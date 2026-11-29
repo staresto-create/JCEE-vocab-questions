@@ -19,7 +19,10 @@ function html(text,base){
    var b=+m[1],k=m[2],n=+m[3],href='',tip='';
    if(tag==='龍'){href=base+'textbook/longteng.html#b'+b+'-l'+(k==='R'?9+n:n);tip='到龍騰第 '+b+' 冊'+(k==='R'?' Review '+n:' Lesson '+n);}
    else if(tag==='核'){if(b>=3&&b<=6){href=base+'core-vocab-'+b+'.html#u'+n;tip='到《核心字彙》第 '+b+' 冊 Unit '+n;}}
-   else{/* 三民：尚無直達課的網址，先維持純文字 */}
+   else{/* 三民：sanmin.html#b索引-u單元；索引：乙版第 1–5 冊＝0–4，乙版 115 改版（只有第 1 冊）＝5，甲版第 1–5 冊＝6–10 */
+    var si=tag==='乙'?b-1:tag==='甲'?5+b:(tag==='乙115'&&b===1?5:-1);
+    if(si>=0){href=base+'textbook/sanmin.html#b'+si+'-u'+n;tip='到三民'+(tag==='甲'?'甲版':tag==='乙'?'乙版':'乙版 115 改版')+'第 '+b+' 冊 Unit '+n;}
+   }
    return href?'<a class="tbl" href="'+href+'" title="'+tip+'">'+c+'</a>':c;
   }).join('、');
   return tag+' '+out;

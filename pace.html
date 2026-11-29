@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每天要做幾題？算算考前的練習量｜高中英文自學題庫</title>
+<meta name="description" content="選你考哪一年的學測、勾選想練的題型，算出離考試還有幾天、還沒做的歷屆試題有幾題，平均每天要做幾題。">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--sub:#5B5648;--line:#DCD3BB;--gold:#7E5A1A;--gold-soft:#F1EADA;--sage:#3E6E52;--link:#9C2C1E;--field:#8C8269}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#DAD8D3;--line:#514A37;--gold:#E0D1B2;--gold-soft:#2B271E;--sage:#8FC3A4;--link:#E8BEB9;--field:#857D6A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px 60px}
+.sitenav{margin:14px 0 0;font-size:14px}.sitenav a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+a{color:var(--link)}
+h1,h2{font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;font-weight:900}
+h1{font-size:clamp(24px,5.5vw,30px);line-height:1.35;margin:6px 0 8px}
+h2{font-size:20px;margin:30px 0 6px;line-height:1.4}
+.lead,.sec-lead{color:var(--sub);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.seg{display:flex;border:1px solid var(--gold);border-radius:4px;overflow:hidden;margin:0 0 12px}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--gold);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--card)}
+.days{font-size:15px;color:var(--sub)}.days b{font-family:'Noto Serif TC',serif;font-size:34px;color:var(--ink);margin:0 4px}
+.rv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:15px}
+.rv input{width:5em;min-height:44px;border:1px solid var(--field);background:var(--card);color:var(--ink);border-radius:4px;padding:6px 8px;font:inherit;text-align:center}
+.rv input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:0 8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row label.ck{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--sage)}
+.row .nm{font-weight:700;min-width:0}.row .nm a{display:inline-block;padding:9px 0}.row .nm small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.row .pd{font-variant-numeric:tabular-nums;text-align:right;font-size:13px;color:var(--sub);white-space:nowrap}
+.row .pd b{display:block;font-size:20px;color:var(--ink);font-family:'Noto Serif TC',serif}
+.row.off{opacity:.7}
+.track{height:8px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:3px}.track i{display:block;height:100%;background:var(--sage)}
+.total{font-size:16px}.total b{font-family:'Noto Serif TC',serif;font-size:24px;white-space:nowrap}.go{margin:12px 0 0;font-size:15px}.go a{display:inline-flex;align-items:center;min-height:44px;margin:0 14px 0 0}
+.note{font-size:13px;color:var(--sub)}
+ul.cv{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--sub)}ul.cv li{margin:6px 0}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+@media print{.seg button{border:1px solid #000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sitenav"><a href="index.html">← 回題庫首頁</a><a href="weakness.html">我的待加強題型</a><a href="diagnosis.html">答對率診斷</a></p>
+<h1>每天要做幾題？</h1>
+<p class="lead">選你考哪一年的學測，再勾你想練的題型，這一頁會算出離考試前，平均每天要做幾題。這只是平均：閱讀測驗一題比單字題久，不用當成每天固定要做的量。</p>
+<p class="note" style="margin:0 0 4px">你做過的題數，存在這個瀏覽器裡（換手機或清除網站資料就會歸零，換之前可以先到<a href="backup.html">備份頁</a>存進度）。答錯的題不算在這裡，請看<a href="weakness.html">我的待加強題型</a>。</p>
+
+<h2>1. 離考試還有幾天</h2>
+<div class="card">
+<div class="seg" role="group" aria-label="選擇學測屆別"><button type="button" id="y116" aria-pressed="true">116 學測</button><button type="button" id="y117" aria-pressed="false">117 學測</button></div>
+<div class="days" id="days" aria-live="polite"></div>
+<p class="note" id="examtext" style="margin:6px 0 0"></p>
+<label class="rv" for="rest">考前最後幾天只複習、不做新題（選填）：<input id="rest" type="number" min="0" max="60" inputmode="numeric" value="0">天</label>
+<p class="note" style="margin:6px 0 0">不填也可以。填 5，就是算到考前第 5 天為止。</p>
+</div>
+
+<h2>2. 勾選要練的題型</h2>
+<p class="sec-lead">題數是題庫裡的歷屆試題。選過答案的題就算做過，答對答錯都算。指考題也能練，想練就自己勾；「歷屆試題中的片語」是片語練習。</p>
+<div class="card" id="rows"></div>
+
+<h2>3. 算出來的結果</h2>
+<div class="card total" id="sum" aria-live="polite"></div>
+
+<h2>補充</h2>
+<div class="card"><ul class="cv">
+<li>每天題數是「還沒做的題數」除以天數，再進位。各題型各自進位，所以各列加起來，會比最上面的總數多一點。</li>
+<li>想知道自己哪一大題相對較弱，可以用<a href="diagnosis.html">答對率診斷</a>，輸入模考或歷屆試題的成績比一比。</li>
+</ul></div>
+
+<footer><a href="./">← 回題庫首頁</a><br>© 2026 staresto-create ZZSH · 免費、無廣告的非營利自學題庫</footer>
+</div>
+<script src="progress.js"></script>
+<script>
+/* 各題庫的題數，要和首頁「你的練習進度」那張表（index.html 的 mountHome）保持一致；題庫增減題目時兩邊一起改。 */
+var ROWS=[
+ {site:'vocab-gsat',label:'學測單字',total:500,href:'gsat/',on:1},
+ {site:'gsat-cloze',label:'學測克漏字',total:565,href:'https://staresto-create.github.io/grammar-cloze-test/',on:1},
+ {site:'passage',label:'文意選填',total:560,href:'https://staresto-create.github.io/passage-completion/',on:1,sub:'含學測、指考'},
+ {site:'discourse',label:'篇章結構',total:167,href:'https://staresto-create.github.io/discourse-structure/',on:1,sub:'含學測、指考'},
+ {site:'reading',label:'閱讀測驗',total:959,href:'https://staresto-create.github.io/reading-comprehension/',on:1,sub:'含學測、指考'},
+ {site:'mixed',label:'混合題',total:33,href:'https://staresto-create.github.io/mixed-format/',on:1},
+ {site:'vocab-translate',label:'中譯英',total:218,href:'translate/',on:1},
+ {site:'vocab-zhikao',label:'指考單字',total:343,href:'zhikao/',on:0},
+ {site:'zhikao-cloze',label:'指考克漏字',total:310,href:'https://staresto-create.github.io/zhikao-cloze-test/',on:0},
+ {site:'idiom-bank',label:'歷屆試題中的片語',total:1049,href:'idiom-bank.html',on:0}
+];
+var EXAMS={'116':{date:'2027-01-23T00:00:00+08:00',approx:false,text:'學測英文科預計在 2027 年 1 月 23 日（六），以大考中心公布的時間表為準。'},'117':{date:'2028-01-23T00:00:00+08:00',approx:true,text:'預估日期是 2028 年 1 月中下旬，正式日期以大考中心公告為準。'}};
+var LS='scSprintV1',st={y:'116',rest:0,off:{}};
+(function(){try{var v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object'){if(v.y==='117')st.y='117';var r=Math.round(+v.rest);if(r>=0&&r<=60)st.rest=r;if(v.on&&typeof v.on==='object')st.on=v.on}}catch(e){}})();
+if(!st.on){st.on={};ROWS.forEach(function(r){st.on[r.site]=r.on?1:0})}
+function save(){try{localStorage.setItem(LS,JSON.stringify({y:st.y,rest:st.rest,on:st.on}))}catch(e){}}
+function done(site,total){var n=0;try{n=Object.keys(window.SCProgress.doneMap(site)).length}catch(e){}return Math.min(n,total)}
+function fmt(n){return n.toLocaleString('en-US')}
+function render(){
+ var E=EXAMS[st.y],D=Math.ceil((new Date(E.date)-new Date())/86400000);
+ document.getElementById('y116').setAttribute('aria-pressed',String(st.y==='116'));
+ document.getElementById('y117').setAttribute('aria-pressed',String(st.y==='117'));
+ var dh=document.getElementById('days');
+ dh.innerHTML=D>0?(E.approx?'約':'')+'還有<b>'+fmt(D)+'</b>天':'這一屆的考試日期已經過了，請選另一屆。';
+ document.getElementById('examtext').textContent=E.text;
+ var avail=D-st.rest,box=document.getElementById('rows');box.innerHTML='';
+ var tr=0,k=0,golinks=[];
+ ROWS.forEach(function(r){
+  var n=done(r.site,r.total),left=r.total-n,on=!!st.on[r.site];
+  if(on){tr+=left;k++;if(left>0)golinks.push('<a href="'+r.href+'">'+r.label+' →</a>')}
+  var d=document.createElement('div');d.className='row'+(on?'':' off');
+  var per=(on&&avail>0)?Math.ceil(left/avail):null;
+  d.innerHTML='<label class="ck"><input type="checkbox" data-s="'+r.site+'"'+(on?' checked':'')+' aria-label="'+r.label+'：納入計算"></label>'
+   +'<div class="nm"><a href="'+r.href+'">'+r.label+'</a><small>已做 '+fmt(n)+'／'+fmt(r.total)+' 題，還沒做 '+fmt(left)+' 題'+(r.sub?'（'+r.sub+'）':'')+'</small><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="'+r.total+'" aria-valuenow="'+n+'" aria-label="'+r.label+'已做 '+n+' 題，共 '+r.total+' 題"><i style="width:'+(n>0?Math.max(2,n/r.total*100):0)+'%"></i></div></div>'
+   +'<div class="pd">'+(per===null?(on?'—':'未計入'):(left===0?'已做完':'<b>'+fmt(per)+'</b>題／天'))+'</div>';
+  box.appendChild(d);
+ });
+ var s=document.getElementById('sum');
+ if(!k)s.innerHTML='還沒有勾選題型。請在上面勾選想練的題型。';
+ else if(D<=0)s.innerHTML='這一屆的考試日期已經過了，請在上面選另一屆。';
+ else if(avail<=0)s.innerHTML='你選的題型，還沒做的共有 <b>'+fmt(tr)+'</b> 題。留給複習的天數，已經等於或多於離考試的天數，所以算不出每天的題數；請把「留給複習」的天數改少一點。';
+ else if(tr===0)s.innerHTML='你勾選的題型，歷屆試題都做過了。可以改勾其他題型，或回頭重做答錯的題。';
+ else s.innerHTML='勾選 '+k+' 個題型，還沒做的共有 <b>'+fmt(tr)+'</b> 題。'+(st.rest?'離考試 '+fmt(D)+' 天，扣掉最後 '+st.rest+' 天，':'離考試 '+fmt(D)+' 天，')+'平均每天要做 <b>'+fmt(Math.ceil(tr/avail))+'</b> 題。'+(golinks.length?'<p class="go">現在就去做：'+golinks.join('')+'</p>':'');
+}
+document.getElementById('y116').onclick=function(){st.y='116';save();render()};
+document.getElementById('y117').onclick=function(){st.y='117';save();render()};
+document.getElementById('rest').addEventListener('input',function(e){var v=Math.round(+e.target.value);if(v>60){v=60;e.target.value=60}st.rest=(v>=0)?v:0;save();render()});
+document.getElementById('rows').addEventListener('change',function(e){var c=e.target.closest('input[type=checkbox]');if(!c)return;st.on[c.dataset.s]=c.checked?1:0;save();render()});
+document.getElementById('rest').value=st.rest;
+render();
+</script>
+<script src="data-basis.js" defer></script>
+</body>
+</html>

@@ -234,6 +234,8 @@ th[scope=row]{font-weight:400;text-align:left}
 .bd-g3{border-color:var(--hi);color:var(--hi);font-weight:700}
 .bd-t{border-color:var(--tx);color:var(--tx);font-weight:700}
 .bd-no{border-style:dotted;color:var(--sub)}
+.bd-tb{border-color:var(--sub);color:var(--ink)}
+.fnote{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--sub)}.fnote a{color:inherit}
 .tiles.t3 .tile.a{border-top-color:var(--es)}.tiles.t3 .tile.a .big{color:var(--es)}
 .tiles.t3 .tile.b{border-top-color:var(--mx)}.tiles.t3 .tile.b .big{color:var(--mx)}
 .tiles.t3 .tile.c{border-top-color:var(--hi)}.tiles.t3 .tile.c .big{color:var(--hi)}
@@ -420,7 +422,7 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
 <header class="hero">
   <div class="kicker">大考・英檢・多益單字</div>
   <h1>單字總表</h1>
-  <p class="lead">大考詞彙表、英檢補強清單與多益補充字表的單字，一字一列，標出級別。點一下單字，可以看詞性、中文意思，部分字還有例句和字詞搭配。</p>
+  <p class="lead">《高中英文參考詞彙表》、英檢補強清單與多益補充字表的單字，一字一列，標出級別。點一下單字，可以看詞性、中文意思，部分字還有例句和字詞搭配。</p>
 <script>try{RES.auto("list")}catch(e){}</script>
 </header>
 <main>
@@ -433,10 +435,12 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
    <div class="fgrp"><b>大考詞彙表</b><div class="fbs" id="fc" role="group" aria-label="大考級別"></div></div>
    <div class="fgrp"><b>英檢（每個字歸在最低的級別）</b><div class="fbs" id="fg" role="group" aria-label="英檢級別"></div></div>
    <div class="fgrp"><b>多益</b><div class="fbs" id="ft" role="group" aria-label="多益"></div></div>
+   <div class="fgrp" id="gk" hidden><b>課本單字</b><div class="fbs" id="fk" role="group" aria-label="課本單字"></div><p class="fnote" id="fknote"></p></div>
    <div class="fgrp"><b>我的標記</b><div class="fbs" id="fm" role="group" aria-label="我的標記"></div></div>
    <div class="fgrp"><b>特別清單</b><div class="fbs" id="ff" role="group" aria-label="特別清單"></div></div>
    <div class="fgrp"><b id="segl">排列</b><div class="sortrow"><div class="seg" id="seg" role="radiogroup" aria-labelledby="segl"><button type="button" role="radio" data-o="" aria-checked="true">字母順序</button><button type="button" role="radio" data-o="f" aria-checked="false">學測出現份數</button><button type="button" role="radio" data-o="r" aria-checked="false">隨機</button></div><button type="button" class="lnk" id="bReshuf" hidden>重新隨機排序</button></div></div>
-   <div class="legend2">標籤顏色：<span class="bd bd-c">大考</span><span class="bd bd-g1">英檢初級</span><span class="bd bd-g2">英檢中級</span><span class="bd bd-g3">英檢中高級</span><span class="bd bd-t">多益補充字表</span></div>
+   <div class="legend2">標籤顏色：<span class="bd bd-c">大考</span><span class="bd bd-g1">英檢初級</span><span class="bd bd-g2">英檢中級</span><span class="bd bd-g3">英檢中高級</span><span class="bd bd-t">多益補充字表</span><span class="bd bd-tb">課本</span></div>
+   <p class="fnote" id="lgtb" hidden>課本標籤：龍＝龍騰、乙＝三民乙版、乙115＝三民乙版 115 改版、甲＝三民甲版；標籤列出這個字出現在哪幾版課本。</p>
   </details>
 </section>
 <section class="results" aria-label="搜尋結果">
@@ -470,7 +474,7 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
     <li><b>Quizlet</b>（要用網頁版，電腦或手機的瀏覽器都可以）：按「複製」，到 Quizlet 網站建立學習集，按「Import」，把內容貼進去。每個字一行，英文和後面的音標、詞性、中文之間用 Tab 分開。</li>
     <li><b>Anki</b>：按「下載 Anki 匯入檔」，在電腦版 Anki 選匯入，選這個 .txt 檔。</li>
     <li>匯出的是<b>目前篩選出來的全部字</b>，不只是畫面上目前顯示的。複製與 Anki 匯入檔不含沒有中文意思的字，CSV 則全部包含。字太多時，先用上方的級別或字母篩選，分批匯出。</li>
-    <li><b>CSV</b> 可用 Excel、Google 試算表開啟，欄位是單字、詞性、中文意思、大考級別、英檢級別、多益補充字表。檔案只含單字、詞性、級別與本題庫自編的中文意思；官方字表請看頁尾連結。</li>
+    <li><b>CSV</b> 可用 Excel、Google 試算表開啟，欄位是單字、詞性、中文意思、大考級別、英檢級別、多益補充字表、課本單字（出現在哪幾版課本）。檔案只含單字、詞性、級別與本題庫自編的中文意思；官方字表請看頁尾連結。</li>
     <li><b>學測出現份數</b>：這個字（字形變化併入原形計算）出現在 83 到 115 學年度學測（含補考）共 35 份試卷中的幾份，文章、題目和選項都算。排序時份數多的在前面，份數一樣再依字母；沒有標份數的字，表示這 35 份試卷裡沒有出現。細節請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/freq.html">學測全卷用字統計</a>。</li>
     <li><b>列印</b>是三欄排版，只印單字、詞性和中文意思，不印例句。勾選「列印時中文意思留白」，中文欄會變成空白底線，可以拿來默寫。</li>
    </ul></details>
@@ -484,6 +488,7 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
     <li>大考級別：大考中心<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309" target="_blank" rel="noopener">《高中英文參考詞彙表》</a>（111 學年度起適用）。字尾變化、衍生字依該表的編輯原則併入同一詞條；本總表以單字計，把「achieve(ment)」這類寫法展開成兩個字各佔一列，所以字數會多於詞條數。</li>
     <li>英檢級別：語言訓練測驗中心（LTTC）<a href="https://www.lttc.ntu.edu.tw/en/vocabulary" target="_blank" rel="noopener">全民英檢字表</a>，每個字歸在最低的級別。</li>
     <li>多益：<a href="https://www.newgeneralservicelist.com/toeic-service-list" target="_blank" rel="noopener">TOEIC Service List 1.2</a>（Browne &amp; Culligan，CC BY-SA 4.0），是多益常見字的補充字表，不是多益官方字表。</li>
+    <li>課本單字：龍騰、三民乙版（含 115 改版）、三民甲版課本單字表，整理自本題庫的課本字彙頁；只標出這份總表收的字。</li>
     <li>中文意思、例句與字詞搭配為本題庫自編；沒有中文意思的字，請點開後看劍橋字典。</li>
     <li>本頁為個人整理，與大考中心、LTTC、多益測驗主辦單位均無關，也未經其審定。</li>
   </ul></div>
@@ -516,7 +521,7 @@ var rows=L.rowWords().map(function(w){
  return {w:w,p:z?z[0]:'',z:z?z[1]:'',c:r.c,g:r.gn||0,t:r.t?1:0,gap:HM.has(w)?1:0,x:hc(W.x,w)?1:0,s:z?z[1]:'',f:hc(W.fr,w)||0}});
 var $=function(id){return document.getElementById(id)};
 var q=$('q'),az=$('az'),rowsEl=$('rows'),moreB=$('more'),emp=$('emp'),cnt=$('cnt'),cond=$('cond'),clr=$('clr'),tm=$('toolmsg');
-var S={q:'',l:'',c:'',g:'',t:'',f:'',b:'',m:'',o:'',h:'',a:'',s:''};var seed=(Math.random()*4294967296)>>>0;
+var S={q:'',l:'',c:'',g:'',t:'',f:'',k:'',b:'',m:'',o:'',h:'',a:'',s:''};var seed=(Math.random()*4294967296)>>>0;
 var FG={
  c:[['','全部'],['1','1 級'],['2','2 級'],['3','3 級'],['4','4 級'],['5','5 級'],['6','6 級'],['9','附錄字'],['0','不在大考詞彙表']],
  g:[['','全部'],['1','初級','g1'],['2','中級','g2'],['3','中高級','g3'],['0','不在英檢字表']],
@@ -524,6 +529,7 @@ var FG={
  m:[['','全部'],['1','↻ 再複習'],['2','✓ 我會了'],['0','還沒標記'],['3','還沒學會（沒有標成「我會了」）']],
  f:[['','全部'],['gap','英檢補強清單（1,282 字）'],['x','歷屆學測試題中出現 2 份以上的 40 字']]};
 var FID={c:'fc',g:'fg',t:'ft',f:'ff',m:'fm'};
+var TBN={l:'龍騰',n:'三民乙版',r:'三民乙版 115 改版',o:'三民甲版'},TBS={l:'龍',n:'乙',r:'乙115',o:'甲'},TBK=['l','n','r','o'];
 Object.keys(FG).forEach(function(k){$(FID[k]).innerHTML=FG[k].map(function(o){return '<button type="button" class="fb '+(o[2]||'')+'" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join('')});
 var LT={};rows.forEach(function(r){if(/^[a-z]/.test(r.w))LT[r.w[0]]=1});
 az.innerHTML=Object.keys(LT).sort().map(function(l){return '<button type="button" data-l="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>'}).join('');
@@ -537,6 +543,7 @@ function passFilters(r){
  if(S.m==='3'){if(L.mark(r.w)===2)return false}else if(S.m!==''&&L.mark(r.w)!==+S.m)return false;
  if(S.f==='gap'&&!r.gap)return false;
  if(S.f==='x'&&!r.x)return false;
+ if(S.k&&(!r.k||r.k.indexOf(S.k)<0))return false;
  return true}
 function textMatch(r,qq){
  if(S.l)return r.w[0]===S.l;
@@ -556,8 +563,9 @@ function compute(){
  return base.length}
 function hlq(w){var qq=S.q&&!S.l&&!note?norm(S.q):'';if(qq&&!cjk.test(qq)&&w.indexOf(qq)===0)return '<mark class="hl">'+esc(w.slice(0,qq.length))+'</mark>'+esc(w.slice(qq.length));return esc(w)}
 function hlz(z){var qq=S.q&&!S.l?S.q.trim():'';return L.zh(z,qq&&cjk.test(qq)?qq:'')}
+function tbChip(r){return r.k?'<span class="bd bd-tb" title="課本：'+TBK.filter(function(x){return r.k.indexOf(x)>=0}).map(function(x){return TBN[x]}).join('、')+'">課本 '+TBK.filter(function(x){return r.k.indexOf(x)>=0}).map(function(x){return TBS[x]}).join('・')+'</span>':''}
 function rowHTML(r,i){
- var m=L.mark(r.w);return '<li class="r" data-w="'+esc(r.w)+'" data-i="'+i+(m?'" data-m="'+m:'')+'" tabindex="-1" role="option" aria-selected="false"><div class="l1"><span class="w" lang="en">'+hlq(r.w)+'</span>'+(r.p?'<span class="p">'+esc(r.p)+'</span>':'')+(window.KK?KK.html(r.w):'')+(window.SPK?(SPK.html(r.w)||''):'')+'<span class="mk"></span>'+(r.f?'<span class="fq">學測 '+r.f+' 份</span>':'')+'<span class="bs">'+L.badges({c:r.c,gn:r.g,t:r.t},false,true)+'</span></div><div class="rz'+(r.z?'':' none')+'"'+(S.h==='1'?' aria-hidden="true"':'')+'>'+(r.z?hlz(r.z):'（中文意思請看劍橋字典）')+'</div></li>'}
+ var m=L.mark(r.w);return '<li class="r" data-w="'+esc(r.w)+'" data-i="'+i+(m?'" data-m="'+m:'')+'" tabindex="-1" role="option" aria-selected="false"><div class="l1"><span class="w" lang="en">'+hlq(r.w)+'</span>'+(r.p?'<span class="p">'+esc(r.p)+'</span>':'')+(window.KK?KK.html(r.w):'')+(window.SPK?(SPK.html(r.w)||''):'')+'<span class="mk"></span>'+(r.f?'<span class="fq">學測 '+r.f+' 份</span>':'')+'<span class="bs">'+L.badges({c:r.c,gn:r.g,t:r.t},false,true)+tbChip(r)+'</span></div><div class="rz'+(r.z?'':' none')+'"'+(S.h==='1'?' aria-hidden="true"':'')+'>'+(r.z?hlz(r.z):'（中文意思請看劍橋字典）')+'</div></li>'}
 function renderMore(){
  var end=Math.min(cur.length,shown+CHUNK),h='';
  for(var i=shown;i<end;i++)h+=rowHTML(cur[i],i);
@@ -575,6 +583,7 @@ function condText(){
  if(S.t)a.push('多益補充字表');
  FG.m.forEach(function(o){if(S.m!==''&&o[0]===S.m)a.push('標記：'+o[1].replace(/^[↻✓] /,''))});
  FG.f.forEach(function(o){if(S.f&&o[0]===S.f)a.push(o[1].replace(/（.*/,''))});
+ if(S.k)a.push('課本：'+TBN[S.k]);
  if(S.o==='r')a.push('隨機排序');if(S.o==='f')a.push('依學測出現份數排列');
  return a}
 function render(){
@@ -604,11 +613,11 @@ function prog(){var a=0,b=0;cur.forEach(function(r){var m=L.mark(r.w);if(m===2)a
  $('prog').textContent=cur.length?(tot?'這份清單：我會了 '+N(a)+'、再複習 '+N(b)+'、還沒標記 '+N(cur.length-a-b)+' 字。':'點任何一個字，可以標記「再複習」或「我會了」。')+(L.canStore()?'':'（這個瀏覽器不能儲存標記，關掉頁面後標記會消失。）'):'';
  $('rvbar').hidden=!tot;var c=$('bClrM');$('clrrow').hidden=!tot;if(tot){c.textContent='清除我的全部標記（共 '+N(tot)+' 字）';$('clrn').textContent=N(tot)}else{$('clrask').hidden=true;c.hidden=false}}
 /* 網址 hash */
-function toHash(){var p=new URLSearchParams();if(S.o==='r')S.s=String(seed);else S.s='';['q','l','c','g','t','f','b','m','o','h','a','s'].forEach(function(k){if(S[k]!=='')p.set(k,S[k])});var h=p.toString();return h?'#'+h:''}
+function toHash(){var p=new URLSearchParams();if(S.o==='r')S.s=String(seed);else S.s='';['q','l','c','g','t','f','k','b','m','o','h','a','s'].forEach(function(k){if(S[k]!=='')p.set(k,S[k])});var h=p.toString();return h?'#'+h:''}
 function save(){try{history.replaceState(null,'',location.pathname+location.search+toHash())}catch(e){}}
 function load(){
  var p=new URLSearchParams(location.hash.replace(/^#/,''));
- ['q','l','c','g','t','f','b','m','o','h','a','s'].forEach(function(k){S[k]=(p.get(k)||'').trim()});
+ ['q','l','c','g','t','f','k','b','m','o','h','a','s'].forEach(function(k){S[k]=(p.get(k)||'').trim()});
  if(/^\d{1,10}$/.test(S.s))seed=(+S.s)>>>0;else S.s='';
  if(['','0','1','2','3'].indexOf(S.m)<0)S.m='';if(S.o!=='r'&&S.o!=='f')S.o='';if(S.h!=='1')S.h='';if(S.a!=='1')S.a='';
  if(S.q)S.l='';
@@ -618,6 +627,7 @@ function load(){
  if(S.t!=='1')S.t='';
  if(S.b!=='1')S.b='';
  if(['','gap','x'].indexOf(S.f)<0)S.f='';
+ if(['','l','n','r','o'].indexOf(S.k)<0||(S.k&&!TBREADY))S.k='';
  q.value=S.q;$('blank').checked=S.b==='1';$('ans').checked=S.a==='1'}
 function upd(){render();save()}
 /* 事件 */
@@ -626,7 +636,7 @@ q.addEventListener('compositionstart',function(){comp=true});q.addEventListener(
 q.addEventListener('input',function(e){if(comp||e.isComposing)return;qgo()});
 az.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var l=b.getAttribute('data-l');S.l=S.l===l?'':l;S.q='';q.value='';upd()});
 document.querySelector('.ctrls').addEventListener('click',function(e){var b=e.target.closest('.fb');if(!b)return;S[b.getAttribute('data-k')]=b.getAttribute('data-v');upd()});
-function clearAll(){S={q:'',l:'',c:'',g:'',t:'',f:'',b:S.b,m:'',o:'',h:S.h,a:S.a,s:''};q.value='';upd();q.focus()}
+function clearAll(){S={q:'',l:'',c:'',g:'',t:'',f:'',k:'',b:S.b,m:'',o:'',h:S.h,a:S.a,s:''};q.value='';upd();q.focus()}
 clr.addEventListener('click',clearAll);
 emp.addEventListener('click',function(e){if(e.target.id==='clr2')clearAll()});
 moreB.addEventListener('click',function(){renderMore()});
@@ -645,7 +655,7 @@ function msg2(t){$('st').textContent=t;cond.innerHTML+=(cond.innerHTML?'<br>':''
 L.onMark=function(w,v){prog()};
 var topb=$('top');var lastY=0;window.addEventListener('scroll',function(){var y=window.pageYOffset;topb.hidden=P.isOpen()||!(y>900&&y<lastY);lastY=y},{passive:true});
 az.addEventListener('scroll',function(){az.classList.toggle('end',az.scrollLeft+az.clientWidth>=az.scrollWidth-4)},{passive:true});topb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});topb.hidden=true});
-window.addEventListener('hashchange',function(){load();render();save();if(S.c||S.g||S.t||S.f||S.m||S.l||S.o)$('fd').open=true});
+window.addEventListener('hashchange',function(){load();render();save();if(S.c||S.g||S.t||S.f||S.k||S.m||S.l||S.o)$('fd').open=true});
 /* 面板 */
 var selLi=null;
 function sel(w,i){if(selLi){selLi.classList.remove('sel');selLi.setAttribute('aria-selected','false')}selLi=null;if(i<0)return;topb.hidden=true;
@@ -672,8 +682,8 @@ $('bAnki').addEventListener('click',function(){
  msg('已下載 '+N(list.length)+' 字的 Anki 匯入檔'+(cur.length>list.length?'（另有 '+N(cur.length-list.length)+' 字沒有中文意思，沒有放進去）':'')+'。')});
 function csvq(s){s=String(s);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 $('bCsv').addEventListener('click',function(){
- var h=['單字','詞性','中文意思（本題庫自編）','大考級別','英檢級別','多益補充字表'];
- var body=cur.map(function(r){return [r.w,r.p,r.z,lvC(r),lvG(r),r.t?'在表內':'不在表內'].map(csvq).join(',')});
+ var h=['單字','詞性','中文意思（本題庫自編）','大考級別','英檢級別','多益補充字表','課本單字'];
+ var body=cur.map(function(r){return [r.w,r.p,r.z,lvC(r),lvG(r),r.t?'在表內':'不在表內',r.k?TBK.filter(function(x){return r.k.indexOf(x)>=0}).map(function(x){return TBN[x]}).join('；'):''].map(csvq).join(',')});
  dl('wordlist.csv','﻿'+h.join(',')+'\r\n'+body.join('\r\n')+'\r\n','text/csv;charset=utf-8');
  msg('已下載 '+N(cur.length)+' 字的 CSV 檔。')});
 /* 列印 */
@@ -684,14 +694,30 @@ function buildPrint(){
 window.addEventListener('beforeprint',buildPrint);
 $('bPrint').addEventListener('click',function(){buildPrint();window.print()});
 var typed=q.value.trim();
+/* 課本單字：讀 textbook/tb_index.json，標出每個字出現在哪幾版課本；讀不到就不顯示這一組，其餘功能照常 */
+function initTB(){
+ if(!window.fetch)return;
+ fetch('textbook/tb_index.json').then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j||!j.w)return;var w=j.w,cnt={l:0,n:0,r:0,o:0},i;
+  rows.forEach(function(r){var v=w[r.w];if(!v)return;var k='';
+   if(v.l&&v.l.length)k+='l';(v.s||[]).forEach(function(x){if(['n','r','o'].indexOf(x[0])>=0&&k.indexOf(x[0])<0)k+=x[0]});
+   if(k){r.k=k;for(i=0;i<k.length;i++)cnt[k[i]]++}});
+  TBREADY=true;
+  FG.k=[['','全部']].concat(TBK.map(function(x){return [x,TBN[x]+'（'+N(cnt[x])+' 字）']}));
+  $('fk').innerHTML=FG.k.map(function(o){return '<button type="button" class="fb" data-k="k" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join('');
+  $('fknote').innerHTML='字數只計算這份單字總表收的字。課本裡的衍生字（例如 abruptly）和專有名詞不在總表，請到<a href="textbook/longteng.html">龍騰</a>、<a href="textbook/sanmin.html">三民</a>課本字彙頁查看；三民乙版 115 改版目前只有第 1 冊。';
+  $('gk').hidden=false;$('lgtb').hidden=false;
+  if(['l','n','r','o'].indexOf(K0)>=0){S.k=K0;$('fd').open=true}
+  render();save()}).catch(function(){})}
+var TBREADY=false,K0=(new URLSearchParams(location.hash.replace(/^#/,'')).get('k')||'').trim();
 /* 網址帶 e=1（例如從英檢、多益頁連過來）：直接打開匯出區，並說明匯出的是哪一份 */
 var wantExp=/(^|&)e=1(&|$)/.test(location.hash.replace(/^#/,''));
 function expMsg(){if(!wantExp)return;var ca=condText().map(function(x){return x.replace(/<[^>]*>/g,'')});var what=(S.c==='0'&&S.t==='1'&&ca.length===2)?'多益補充字表中，不在大考詞彙表內的字':(ca.length?'「'+ca.join('、')+'」':'全部的字');msg('要匯出的是'+what+(ca.length&&what.charAt(0)==='「'?'這一份':'')+'，共 '+N(cur.length)+' 字。按上面的按鈕就能複製或下載。')}
 if(window.KK)KK.ready.then(function(){render();expMsg()});
 load();
 if(!S.q&&typed){S.q=typed;S.l='';q.value=typed}
-render();save();
-$('fd').open=!!(S.c||S.g||S.t||S.f||S.m||S.l||S.o);$('td').open=wantExp;
+render();save();initTB();
+$('fd').open=!!(S.c||S.g||S.t||S.f||S.k||S.m||S.l||S.o);$('td').open=wantExp;
 if(wantExp){expMsg();setTimeout(function(){$('td').scrollIntoView({block:'start'})},0)}
 $('goTd').addEventListener('click',function(e){e.preventDefault();var t=$('td');t.open=true;t.scrollIntoView({block:'start'});var s=t.querySelector('summary');if(s)s.focus()})
 })();

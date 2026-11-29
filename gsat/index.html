@@ -220,10 +220,13 @@
   .gloss-line .g-pron .kkp i{display:block; margin-left:0;}
   .gloss-line .g-level{font-family:'IBM Plex Mono','Noto Sans TC',monospace; color:var(--gold); font-size:12px;}
   .gloss-line .g-zh{color:var(--ink-soft); font-family:'Noto Sans TC',sans-serif; overflow-wrap:anywhere;}
+  .level-note .ln-p{margin:0 0 6px;}
+  .level-note .ln-p:last-child{margin-bottom:0;}
   .level-note{margin-top:14px; padding-top:10px; border-top:1px dashed var(--rule); font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
   .acc-tag{margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:'IBM Plex Mono','Noto Sans TC',monospace; display:none;}
   .acc-tag.show{display:block;}
   .acc-tag .acc-num{color:var(--sage); font-weight:600;}
+  .acc-tag .acc-dnote{display:block; margin-top:2px; font-family:'Noto Sans TC',sans-serif; font-size:12px; color:var(--ink-soft);}
   .acc-tag.low .acc-num{color:var(--crimson); font-weight:700;}
   .span-tag{
     display:none; margin-top:8px; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px;
@@ -607,7 +610,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="sec-title">依難易度篩選<span class="diff-hint">（選填，可複選，跟上方範圍條件一起套用；不選則不限難易度）</span></div>
       <div class="cat-grid" id="diffGrid"></div>
       <div class="diff-note">
-        <b>難易度</b>依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）；大考中心公布的答對率都是整數。切點取 25% 與 75%，是因為四選一的題目就算完全用猜的，期望答對率也有 25%；低於這條線，代表全體考生的表現並不比亂猜好，75% 則取對稱的另一端。大考中心沒有公布分級的切點百分比，官方評述各年試題時用的是「難、中偏難、中偏易、易」四級用語，和本題庫的三級不是同一套，不要互相對照。<br>
+        <b>難易度</b>依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）；大考中心公布的答對率都是整數。切點取 25% 與 75%，是因為四選一的題目就算完全用猜的，期望答對率也有 25%；答對率在這條線以下，代表全體考生平均答對的比例，不高於四選一全用猜的期望值；75% 則取對稱的另一端。大考中心沒有公布分級的切點百分比，官方評述各年試題時用的是「難、中偏難、中偏易、易」四級用語，和本題庫的三級不是同一套，不要互相對照。<br>
         <b>特殊</b>看的不是難易度，而是<b>鑑別度</b>（D 值）。大考中心把原始得分前三分之一的考生定為高分組、後三分之一定為低分組，D 值就是兩組答對率的差；官方說明指出「良好試題的鑑別度應該要大於0」，若為負值，代表低分組考生答對率反而高於高分組。這類題目特別適合拿來討論、練習。鑑別度為負的題目也照答對率歸在難、中、易其中一級，所以勾「難」時，答對率 25% 以下的這類題目一樣會選到。<br>
         兩點提醒：本題庫 500 題中有 150 題沒有官方答對率（原因見作答頁說明），<b>只要勾選任何一個難易度，這 150 題就會被排除</b>；另外，作答頁把答對率低於 35% 的題目標成紅色並註明「偏低」（包含「難」，以及「中」裡 26–34% 的那一段），題目地圖也把這一段另用黃色標出。<br>
         資料來源：逐題答對率與鑑別度取自大考中心<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0J018604485538810196" target="_blank" rel="noopener">學科能力測驗統計資料↗</a>各年度統計圖表；名詞說明見<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">《一起來認識學測與指考的試題答對率》↗</a>、<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K073687789378174143" target="_blank" rel="noopener">《一起來認識學測與指考的試題鑑別度》↗</a>（選才電子報「數字真相」專欄）。
@@ -618,7 +621,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="diff-note">
         這裡的級別看的是<b>該題答案</b>的級別，不是四個選項各自的級別。你按下「只練 3–4 級」，要的是「答案落在這個範圍」的題目；四個選項各有各的級別，如果一起算，幾乎每一題都會被選中。<br>
         分級出自大考中心《<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309" target="_blank" rel="noopener">高中英文參考詞彙表（111 學年度起適用）↗</a>》，本題庫所有題目一律依這一版標示。110 學年度以前的考題當年適用的是 91 年版，部分字兩版級別不同（如 <code>individual</code> 舊版第 3 級、現行版第 2 級），<a href="https://www.ceec.edu.tw/SourceUse/ce37/ce37.htm" target="_blank" rel="noopener">91 年版↗</a>也可以在大考中心網站查閱。<br>
-        級別旁的 <b>＊</b> 表示詞彙表未單獨收錄該形式，級別另有依據（字根或 91 年版）；篩選時併入同一級。<br>
+        級別旁的 <b>＊</b> 表示《高中英文參考詞彙表》未單獨收錄該形式，級別另有依據（字根或 91 年版）；篩選時併入同一級。<br>
         <b>片語</b>與<b>無級別的單字</b>兩格另外列出，是因為詞彙表不收錄片語、也不另外收錄變化形——本題庫這一格幾乎都是變化形（<code>preferably</code>、<code>drowsiness</code>），<b>它們沒有級別，和難易無關</b>。只勾選 1–6 級時，這兩格的題目會被排除。
       </div>
 
@@ -760,7 +763,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="explain" id="qExplain">
         <div class="zh" id="explainZh"></div>
         <div id="explainGloss"></div>
-        <div class="level-note">＊未標示級別 [ ] 的有三類，<b>沒有級別不等於這個字很難</b>：<b>片語</b>（詞彙表只收錄單詞，不收錄片語，<code>on the whole</code>、<code>come across</code> 都在這一類）、<b>單字的變化形</b>（如 -ly 副詞、-ness 名詞，詞彙表因變化規則固定而不另外收錄，<code>faulty</code> 未收錄，但 <code>fault</code> 是第 2 級），以及<b>確實未收錄的字</b>。這三類都不是資料缺漏。<br>＊83–90 年與 91、92 學年度學測補考未顯示答對率，是因為大考中心沒有公布這些場次的逐題答對率統計，不是資料缺漏。<br>＊<b>不是每一題都有字詞搭配欄</b>：大考中心的考試說明把詞彙題的測驗目標寫成構詞、語意、字詞搭配三項，本題庫 500 題中 430 題附上這一欄，其餘 70 題的測驗重點落在前兩項，留白不是資料缺漏。</div>
+        <div class="level-note" id="qLevelNote"><p class="ln-p" data-n="lv">＊未標示級別 [ ] 的有三類，<b>沒有級別不等於這個字很難</b>：<b>片語</b>（詞彙表只收錄單詞，不收錄片語，<code>on the whole</code>、<code>come across</code> 都在這一類）、<b>單字的變化形</b>（如 -ly 副詞、-ness 名詞，詞彙表因變化規則固定而不另外收錄，<code>faulty</code> 未收錄，但 <code>fault</code> 是第 2 級），以及<b>確實未收錄的字</b>。這三類都不是資料缺漏。</p><p class="ln-p" data-n="rate">＊83–90 年與 91、92 學年度學測補考未顯示答對率，是因為大考中心沒有公布這些場次的逐題答對率統計，不是資料缺漏。</p><p class="ln-p" data-n="coll">＊<b>不是每一題都有字詞搭配欄</b>：大考中心的考試說明把詞彙題的測驗目標寫成構詞、語意、字詞搭配三項，本題庫 500 題中 430 題附上這一欄，其餘 70 題的測驗重點落在前兩項，留白不是資料缺漏。</p></div>
         <div class="acc-tag" id="qAccTag"></div>
         <div class="span-tag" id="qSpanTag"></div>
         <div class="tb-box" id="qTbBox"></div>
@@ -1061,7 +1064,7 @@ function reviewWrongBook(){
 
 function retryWrongFromResult(){
   if(session.wrongIds.length===0){ goHome(); return; }
-  startQuiz(shuffle(session.wrongIds), '本回錯題重練');
+  startQuiz(shuffle(session.wrongIds), '這一回錯題重練');
 }
 
 /* ---------- Quiz flow ---------- */
@@ -1286,13 +1289,26 @@ function selectAnswer(letter, q){
     const isLow = q.accuracyRate < 35;   // 與首頁說明「低於 35% 標成紅色」一致
     accTag.innerHTML = '本題全體考生答對率：<span class="acc-num">'+q.accuracyRate+'%</span>'+(isLow?'<span class="acc-lowtxt">偏低</span>':'')
       + '<span class="acc-bar" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,q.accuracyRate))+'%"></i></span>'
-      + '鑑別度：'+q.discrimination;
+      + '鑑別度：'+q.discrimination+'<span class="acc-dnote">（高分組答對率減低分組答對率；負值表示高分組反而答得比較差）</span>';
     accTag.classList.toggle('low', isLow);
     accTag.classList.add('show');
   } else {
     accTag.innerHTML = '';
     accTag.classList.remove('show','low');
   }
+
+  /* 三段資料說明只在這一題真的碰到時才顯示（2026-11-29）：有選項沒標級別、沒有官方答對率、沒有搭配欄 */
+  (function(){
+    const ln = document.getElementById('qLevelNote'); if(!ln) return;
+    const show = {
+      lv: Object.keys(q.o || {}).some(function(k){ return !(q.l && q.l[k]); }),
+      rate: typeof q.accuracyRate !== 'number',
+      coll: !q.collocation
+    };
+    let any = false;
+    ln.querySelectorAll('.ln-p').forEach(function(p){ const on = !!show[p.getAttribute('data-n')]; p.hidden = !on; if(on) any = true; });
+    ln.hidden = !any;
+  })();
 
   const spanTag = document.getElementById('qSpanTag');
   spanTag.textContent = '';
@@ -1363,6 +1379,7 @@ function selectAnswer(letter, q){
     noteBox.innerHTML = '';
     noteBox.classList.remove('show');
   }
+  if(window.QREF)QREF.run([collBox,noteBox],QUESTIONS,'gsat');
 
   const discBox = document.getElementById('qDiscBox');
   if(q.discriminationNote){
@@ -1465,7 +1482,7 @@ function finishQuiz(){
   if(session.wrongIds.length===0){
     wrapWrong.innerHTML = '<p class="empty-note" style="text-align:center;">這一回全部答對。</p>';
   } else {
-    wrapWrong.innerHTML = '<div class="sec-title">本回錯題</div>' + session.wrongIds.filter(id=>byId(id)).map(id=>{
+    wrapWrong.innerHTML = '<div class="sec-title">這一回錯題</div>' + session.wrongIds.filter(id=>byId(id)).map(id=>{
       const q = byId(id);
       return '<div class="wrong-list-item"><span>'+q.y+'年·第'+q.q+'題</span><span>答案 '+q.a+') '+q.o[q.a]+'</span></div>';
     }).join('');
@@ -1545,7 +1562,7 @@ function scrSaveQ(q){
 
 scrMountStrip();
 initHome();
-startFromSetHash() || startFromHash();
+if(startFromSetHash() || startFromHash()){ try{ if(/^#(q-|set)/.test(location.hash || '')) quizTop(true); }catch(e){} }
 /* 從題目地圖點進來（地圖會留一個一次性的記號）才顯示「← 回題目地圖」；記號讀到就清掉 */
 try{ var fm = sessionStorage.getItem('jgFromMap'); sessionStorage.removeItem('jgFromMap'); if(fm && /^#q-/.test(location.hash || '')){ var bm0 = document.getElementById('backMap'); if(bm0) bm0.hidden = false; var bm1 = document.getElementById('backMapEnd'); if(bm1) bm1.hidden = false; quizTop(true); } }catch(e){}
 </script>
@@ -1605,5 +1622,7 @@ function safePrint(){
 }
 </script>
 <!--/safePrint-->
+<script src="../data-basis.js" defer></script>
+<script src="../qref-link.js" defer></script>
 </body>
 </html>

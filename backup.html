@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>備份進度、換手機｜高中英文自學題庫</title>
+<meta name="description" content="換手機或換瀏覽器之前，先產生備份代碼，貼到新的裝置就能接著練。不用登入，資料不會上傳。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F1E4;--paper-card:#FFFDF7;--ink:#221F1A;--ink-soft:#5B5648;--rule:#DCD3BB;--crimson:#AE3626;--sage:#3E6E52;--gold:#A9812E;--tint-sage:#F2F7F1;--tint-crimson:#FBF1EE;--tint-gold:#FBF6E9;--link-crimson:#9C2C1E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#1B1916;--paper-card:#26231F;--ink:#EDE7D8;--ink-soft:#B8B0A0;--rule:#4C463B;--crimson:#E57B68;--sage:#82C09C;--gold:#DDA94F;--tint-sage:#1F2D25;--tint-crimson:#3A2420;--tint-gold:#342C18;--link-crimson:#E57B68;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',system-ui,-apple-system,'PingFang TC',sans-serif;line-height:1.7}
+main{max-width:660px;margin:0 auto;padding:18px 14px 56px}
+h1{font-family:'Noto Serif TC',serif;font-size:24px;margin:6px 0 4px}
+.lead{color:var(--ink-soft);font-size:14px;margin:0 0 14px;text-wrap:pretty}
+.card{background:var(--paper-card);border:1px solid var(--rule);border-radius:6px;padding:14px;margin:0 0 12px}
+.card h2{font-size:18px;margin:0 0 6px;font-family:'Noto Serif TC',serif}
+.few{font-size:13px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty;margin:6px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.go,.tg{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:22px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.go{border:1px solid var(--crimson);color:var(--link-crimson);background:transparent}
+.tg{border:1px solid var(--ink-soft);background:var(--paper-card);color:var(--ink)}
+.go:disabled,.tg:disabled{opacity:.45;cursor:not-allowed}
+.go:focus-visible,.tg:focus-visible,footer a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea{width:100%;min-height:110px;margin-top:10px;padding:10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;resize:vertical}
+.msg{margin:10px 0 0;padding:8px 12px;border-radius:4px;font-size:14px;line-height:1.65}
+.msg.ok{background:var(--tint-sage);border-left:4px solid var(--sage)}
+.msg.bad{background:var(--tint-crimson);border-left:4px solid var(--crimson)}
+.msg.info{background:var(--tint-gold);border-left:4px solid var(--gold)}
+.sumlist{margin:6px 0 0;padding-left:20px;font-size:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;font-size:14px;cursor:pointer}
+.opt input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.opt small{display:block;color:var(--ink-soft);font-size:12.5px;line-height:1.55}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-soft);text-wrap:balance}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--link-crimson);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>備份進度、換手機</h1>
+<p class="lead">你的做題進度、錯題本和標記不會的單字，都只存在這支手機的這個瀏覽器裡，換手機、換瀏覽器或清除瀏覽資料之後就會不見。換之前先在這裡產生備份代碼，換好之後貼上，就能接著練。不用登入，資料也不會傳到任何地方。</p>
+
+<section class="card" aria-labelledby="hEx">
+<h2 id="hEx">(1) 備份：產生代碼</h2>
+<p class="few">備份的內容有：各題庫做過的題、錯題本與練習紀錄、標記不會的單字。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
+<div class="acts"><button type="button" class="go" id="btnMake">產生備份代碼</button></div>
+<div id="exMsg" role="status" aria-live="polite"></div>
+<div id="exBox" hidden>
+<textarea id="exCode" readonly aria-label="備份代碼" onclick="this.select()"></textarea>
+<div class="acts">
+<button type="button" class="tg" id="btnCopy">複製代碼</button>
+<button type="button" class="tg" id="btnSave">下載成文字檔</button>
+</div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="hIm">
+<h2 id="hIm">(2) 還原：貼上代碼</h2>
+<p class="few">在新的手機或瀏覽器打開這一頁，把代碼貼在下面，或選擇下載的文字檔。先按「檢查代碼」，看過內容再決定要不要還原。</p>
+<textarea id="imCode" aria-label="貼上備份代碼" placeholder="在這裡貼上備份代碼"></textarea>
+<div class="acts">
+<label class="tg filebtn">選擇備份檔<input type="file" id="imFile" accept=".txt,text/plain"></label>
+<button type="button" class="go" id="btnCheck">檢查代碼</button>
+</div>
+<div id="imMsg" role="status" aria-live="polite"></div>
+<div id="imBox" hidden>
+<label class="opt"><input type="radio" name="mode" value="merge" checked><span><b>合併（建議）</b><small>保留這支手機已有的紀錄，再加上代碼裡的。做過的題與錯題本取兩邊的聯集。</small></span></label>
+<label class="opt"><input type="radio" name="mode" value="replace"><span><b>取代</b><small>以代碼為準，這支手機上同一類的紀錄會被蓋掉。</small></span></label>
+<div class="acts"><button type="button" class="go" id="btnImport">還原到這支手機</button></div>
+</div>
+</section>
+
+<details class="card">
+<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">常見問題（點開看）</summary>
+<p class="few"><b>代碼裡有我的個資嗎？</b>沒有。只有題目編號、錯題編號和你標記的單字，沒有姓名、帳號或位置。</p>
+<p class="few"><b>代碼會過期嗎？</b>不會，但它只是備份當下的樣子。備份之後做的題不在裡面，要重新產生。</p>
+<p class="few"><b>兩支手機都在用怎麼辦？</b>選「合併」，兩邊的紀錄會疊在一起。</p>
+<p class="few"><b>清除瀏覽資料或無痕視窗？</b>清除之前請先備份。無痕視窗關掉就不留紀錄，備份與還原在無痕視窗內也可能無法使用。</p>
+</details>
+
+<footer><a href="./">← 回題庫首頁</a><br>© 2026 staresto-create ZZSH · 免費、無廣告的非營利自學題庫</footer>
+</main>
+<script>
+(function(){
+'use strict';
+/* 備份代碼格式：SCB2.<壓縮後 base64url>.<檢查碼>（瀏覽器不支援壓縮時用 SCB1，內容不壓縮）。
+   內容 {v:1, t:備份時間, d:{儲存鍵:字串值}}。只備份學習紀錄，不備份外觀偏好與測試用的鍵。 */
+var SKIP={'rt_t':1,'wl_t':1,'scProgressHomeOpen':1,'cvTheme':1,'ww-wheel':1,'ww-range':1,'jcee_liaison_vol':1};
+var NAMES={'vocab-gsat':'學測單字','vocab-zhikao':'指考單字','gsat-cloze':'學測克漏字','zhikao-cloze':'指考克漏字','passage':'文意選填','discourse':'篇章結構','reading':'閱讀測驗','mixed':'混合題','vocab-translate':'中譯英','idiom-bank':'片語'};
+var LIM={keys:200,val:600000,total:2000000};
+function $(i){return document.getElementById(i)}
+function msg(id,cls,html){var b=$(id);b.innerHTML=html?'<div class="msg '+cls+'">'+html+'</div>':''}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hasLS(){try{var k='__t';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}}
+function hash(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('00000000'+h.toString(16)).slice(-8)}
+function b64enc(bytes){var s='';for(var i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64dec(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var s=atob(t),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function pipe(bytes,stream){return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+var canZ=(typeof CompressionStream==='function'&&typeof DecompressionStream==='function');
+
+function collect(){
+  var d={},n=0;
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);if(SKIP[k]||!/^[A-Za-z0-9_.:\-]{1,60}$/.test(k))continue;
+    var v=localStorage.getItem(k);if(typeof v!=='string'||v.length>LIM.val)continue;d[k]=v;n++;
+  }
+  return d;
+}
+function parse(v){try{return JSON.parse(v)}catch(e){return null}}
+function summarize(d){
+  var L=[],p=parse(d.scProgressV1||''),tot=0,per=[];
+  if(p&&p.s)Object.keys(p.s).forEach(function(s){var c=Array.isArray(p.s[s])?p.s[s].length:0;if(c){tot+=c;per.push((NAMES[s]||s)+' '+c)}});
+  if(tot)L.push('做過的題：共 '+tot+' 題（'+per.join('、')+'）');
+  var w=0;['gswVocabWrongBook','translate_wrongbook_v1'].forEach(function(k){var a=parse(d[k]||'');if(Array.isArray(a))w+=a.length});
+  if(w)L.push('錯題本：'+w+' 題');
+  var h=parse(d.gswVocabHistory||'');if(Array.isArray(h)&&h.length)L.push('練習紀錄：'+h.length+' 筆');
+  var f=parse(d.rt_flag||'');if(f&&typeof f==='object'){var c=Object.keys(f).length;if(c)L.push('標記不會的單字：'+c+' 個')}
+  var other=Object.keys(d).filter(function(k){return ['scProgressV1','gswVocabWrongBook','translate_wrongbook_v1','gswVocabHistory','rt_flag','rt_seen','rt_opt','scResumeV1'].indexOf(k)<0}).length;
+  if(other)L.push('其他各題庫的練習紀錄：'+other+' 項');
+  return L;
+}
+function encode(obj){
+  var json=JSON.stringify(obj),bytes=new TextEncoder().encode(json);
+  if(canZ){return pipe(bytes,new CompressionStream('deflate-raw')).then(function(z){var p=b64enc(z);return 'SCB2.'+p+'.'+hash(p)})}
+  var p=b64enc(bytes);return Promise.resolve('SCB1.'+p+'.'+hash(p));
+}
+function decode(code){
+  code=String(code||'').replace(/\s+/g,'');
+  var m=/^(SCB[12])\.([A-Za-z0-9_\-]+)\.([0-9a-f]{8})$/.exec(code);
+  if(!m)return Promise.reject('這不是本題庫的備份代碼。請確認有完整複製，從 SCB 開頭一直到最後。');
+  if(hash(m[2])!==m[3])return Promise.reject('代碼有缺漏或被改到，檢查碼對不上。請重新複製一次完整的代碼。');
+  var bytes;try{bytes=b64dec(m[2])}catch(e){return Promise.reject('代碼的內容讀不懂，請重新複製。')}
+  var go=m[1]==='SCB2'?(typeof DecompressionStream==='function'?pipe(bytes,new DecompressionStream('deflate-raw')):Promise.reject('這個瀏覽器版本太舊，無法讀取壓縮的代碼。請改用較新的瀏覽器。')):Promise.resolve(bytes);
+  return go.then(function(b){
+    var o;try{o=JSON.parse(new TextDecoder().decode(b))}catch(e){throw '代碼的內容讀不懂，請重新複製。'}
+    if(!o||o.v!==1||!o.d||typeof o.d!=='object')throw '代碼的版本不符，無法還原。';
+    var keys=Object.keys(o.d),tot=0;
+    if(keys.length>LIM.keys)throw '代碼裡的項目太多，不像是本題庫產生的。';
+    var d={};
+    keys.forEach(function(k){var v=o.d[k];if(!/^[A-Za-z0-9_.:\-]{1,60}$/.test(k)||SKIP[k]||typeof v!=='string'||v.length>LIM.val)return;tot+=v.length;d[k]=v});
+    if(tot>LIM.total)throw '代碼太大，無法還原。';
+    return {t:o.t,d:d};
+  },function(e){throw (typeof e==='string'?e:'代碼的內容讀不懂，請重新複製。')});
+}
+function union(a,b){var seen={},r=[];(a||[]).concat(b||[]).forEach(function(x){var k=typeof x==='string'?x:JSON.stringify(x);if(!seen[k]){seen[k]=1;r.push(x)}});return r}
+function mergeVal(k,local,inc){
+  var a=parse(local),b=parse(inc);
+  if(k==='scProgressV1'&&a&&b&&a.s&&b.s){var s={};Object.keys(a.s).concat(Object.keys(b.s)).forEach(function(x){s[x]=union(a.s[x],b.s[x]).slice(0,5000)});return JSON.stringify({v:1,s:s})}
+  if(Array.isArray(a)&&Array.isArray(b)){var u=union(b,a);return JSON.stringify(k==='gswVocabHistory'?u.slice(0,60):u)}
+  if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)&&(k==='rt_flag'||k==='rt_seen')){var o={};Object.keys(a).forEach(function(x){o[x]=a[x]});Object.keys(b).forEach(function(x){o[x]=b[x]});return JSON.stringify(o)}
+  return local;
+}
+function applyImport(d,mode){
+  var n=0;
+  Object.keys(d).forEach(function(k){
+    var cur=localStorage.getItem(k);
+    if(mode==='replace'||cur===null){localStorage.setItem(k,d[k]);n++}
+    else{var m=mergeVal(k,cur,d[k]);if(m!==cur){localStorage.setItem(k,m);n++}}
+  });
+  return n;
+}
+
+var pending=null;
+$('btnMake').onclick=function(){
+  if(!hasLS()){msg('exMsg','bad','這個瀏覽器不讓網頁存資料（可能是無痕視窗），所以沒有可以備份的紀錄。');return}
+  var d=collect(),lines=summarize(d);
+  if(!lines.length){$('exBox').hidden=true;msg('exMsg','info','這個瀏覽器目前沒有可以備份的紀錄。做過幾題之後再來。');return}
+  encode({v:1,t:Date.now(),d:d}).then(function(code){
+    $('exCode').value=code;$('exBox').hidden=false;
+    msg('exMsg','ok','備份好了，這個代碼包含：<ul class="sumlist">'+lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul><div class="few">共 '+code.length.toLocaleString('en-US')+' 個字元。請複製下來保存。</div>');
+  },function(){msg('exMsg','bad','產生代碼時出了問題，請重新整理後再試一次。')});
+};
+$('btnCopy').onclick=function(){
+  var t=$('exCode');t.focus();t.select();var done=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){msg('exMsg','ok','已複製。請貼到自己的筆記或傳給自己保存。')},function(){fallback()});return}}catch(e){}
+  function fallback(){try{done=document.execCommand('copy')}catch(e){}msg('exMsg',done?'ok':'info',done?'已複製。請貼到自己的筆記或傳給自己保存。':'請長按上面的代碼，選「全選」再「拷貝」。')}
+  fallback();
+};
+$('btnSave').onclick=function(){
+  var code=$('exCode').value;if(!code)return;
+  var dt=new Date(),p=function(n){return ('0'+n).slice(-2)};
+  var name='題庫進度備份_'+dt.getFullYear()+p(dt.getMonth()+1)+p(dt.getDate())+'.txt';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+};
+$('imFile').onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>3000000){msg('imMsg','bad','這個檔案太大，不像是備份檔。');return}
+  var r=new FileReader();r.onload=function(){$('imCode').value=String(r.result||'').trim();msg('imMsg','info','已讀入檔案，請按「檢查代碼」。')};r.readAsText(f);
+};
+$('btnCheck').onclick=function(){
+  pending=null;$('imBox').hidden=true;
+  if(!hasLS()){msg('imMsg','bad','這個瀏覽器不讓網頁存資料（可能是無痕視窗），無法還原。請改用一般視窗。');return}
+  var code=$('imCode').value;if(!code.trim()){msg('imMsg','info','請先貼上備份代碼，或選擇備份檔。');return}
+  decode(code).then(function(o){
+    var lines=summarize(o.d);
+    if(!lines.length){msg('imMsg','info','這個代碼是空的，沒有可以還原的紀錄。');return}
+    var when='';if(o.t){var dt=new Date(o.t);when='（備份時間：'+dt.getFullYear()+'/'+(dt.getMonth()+1)+'/'+dt.getDate()+'）'}
+    pending=o;$('imBox').hidden=false;
+    msg('imMsg','ok','代碼沒有問題'+when+'，裡面有：<ul class="sumlist">'+lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>');
+  },function(e){msg('imMsg','bad',esc(typeof e==='string'?e:'代碼的內容讀不懂，請重新複製。'))});
+};
+$('btnImport').onclick=function(){
+  if(!pending)return;
+  var mode=(document.querySelector('input[name=mode]:checked')||{}).value||'merge';
+  if(mode==='replace'&&!confirm('「取代」會蓋掉這支手機上同一類的紀錄，確定要繼續嗎？'))return;
+  try{var n=applyImport(pending.d,mode);pending=null;$('imBox').hidden=true;
+    msg('imMsg','ok','還原完成，更新了 '+n+' 項紀錄。回到<a href="./" style="color:var(--link-crimson);font-weight:700">題庫首頁</a>，進度總表就會看到。')}
+  catch(e){msg('imMsg','bad','還原時出了問題，可能是這個瀏覽器的儲存空間不夠。已經寫入的部分不會復原，請重新檢查後再試一次。')}
+};
+})();
+</script>
+<script src="backbar.js" defer></script>
+</body>
+</html>

@@ -482,7 +482,7 @@ function renderPractice(){
 }
 function render(){
   pick();
-  $('lede').innerHTML='學測、指考歷屆試題出現過的片語和慣用語，<b>'+DATA.filter(function(r){return r.tag!=='備考'&&r.tag!=='課本'}).length.toLocaleString()+' 條</b>，另收課本片語 '+DATA.filter(function(r){return r.tag==='課本'}).length+' 條、備考 '+DATA.filter(function(r){return r.tag==='備考'}).length+' 條。考過的片語附考卷原句和中譯，並標出出現在幾場考試。';
+  $('lede').innerHTML='學測、指考歷屆試題出現過的片語和慣用語，<b>'+DATA.filter(function(r){return r.tag!=='備考'&&r.tag!=='課本'}).length.toLocaleString()+' 條</b>，另收課本片語 '+DATA.filter(function(r){return r.tag==='課本'}).length+' 條、備考 '+DATA.filter(function(r){return r.tag==='備考'}).length+' 條。歷屆試題中的片語都附考卷原句和中譯，並標出出現在幾場考試。';
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.m===S.m)});
   Array.prototype.forEach.call(document.querySelectorAll('.tagrow button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===S.t)});
   var q=S.q.trim(),ch=$('chips');

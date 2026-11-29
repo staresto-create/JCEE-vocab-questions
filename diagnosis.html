@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測英文模考診斷與學測、指考歷年答對率</title>
+<meta name="description" content="輸入模考或歷屆試題各大題答對題數，對照大考中心公布的各成績組答對率，看哪一大題相對較弱；另附學測 91–115 年、指考 91–110 年各大題答對率色階表。">
+<style>
+:root{--bg:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--sub:#5B5648;--line:#DCD3BB;--gold:#7E5A1A;--gold-soft:#F1EADA;--es:#3E6E52;--tr:#AE3626;--link:#9C2C1E;--you:#8A6420;--all:#9A9384;
+--h1:#C79A45;--h2:#D9B879;--h3:#E8D2A3;--h4:#F1E3C2;--h5:#F9F1DE}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#DAD8D3;--line:#514A37;--gold:#E0D1B2;--gold-soft:#2B271E;--es:#CBDDD2;--tr:#E4B6B0;--link:#E8BEB9;--you:#E3B54A;--all:#A9A396;
+--h1:#8A6B2A;--h2:#6E5622;--h3:#54431C;--h4:#3E3317;--h5:#2C2411}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px 60px}
+header{padding:28px 0 8px}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--tr);font-weight:600}
+h1,h2{font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif}
+h1{font-weight:900;font-size:clamp(24px,5.5vw,30px);line-height:1.35;margin:6px 0 8px}
+h2{font-weight:900;font-size:20px;margin:38px 0 4px;line-height:1.4;scroll-margin-top:12px}
+.lead,.sec-lead{color:var(--sub);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+a{color:var(--link)}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:700}.row .nm small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.seg{display:flex;border:1px solid var(--gold);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--gold);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--card)}
+.row .nm .ec{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--gold-soft);color:var(--ink);font-size:22px;cursor:pointer}
+.stp button:active{background:var(--line)}
+.stp output{min-width:56px;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.stp output small{font-size:13px;color:var(--sub);font-weight:400}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:4px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.pri{background:var(--gold);color:var(--card)}
+.res{margin-top:14px}
+.sum{font-size:17px}.sum b{font-family:'Noto Serif TC',serif}
+.note{font-size:13px;color:var(--sub)}
+.bar{margin:12px 0 4px}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.bar .t span.tag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.tag.weak{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}.tag.strong{background:#DCE9DF;color:#2E5B41}.tag.mid{background:var(--gold-soft);color:var(--gold)}
+@media (prefers-color-scheme:dark){.tag.strong{background:#27412F;color:#CBE3D2}}
+.track{position:relative;height:14px;margin:6px 0;background:var(--gold-soft);border-radius:2px}
+.track i{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.track i.you{background:var(--you);height:6px;top:0}
+.track i.exp{background:var(--es);height:6px;top:8px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:6px 0 0}
+.leg s{display:inline-block;width:12px;height:6px;margin-right:4px;vertical-align:middle;text-decoration:none}
+.nums{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.acts{margin-top:6px;font-size:14px}
+.acts a{margin-right:10px;white-space:nowrap}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:inherit;fill:var(--ink)}
+.tbl{overflow:visible}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--bg)}
+thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:13px;border-bottom:1px solid var(--line)}
+tbody th{font-weight:700;background:var(--card);text-align:center;white-space:nowrap}
+td small{display:block;font-size:11px;color:var(--sub);line-height:1.1}
+td.c1{background:var(--h1)}td.c2{background:var(--h2)}td.c3{background:var(--h3)}td.c4{background:var(--h4)}td.c5{background:var(--h5)}td.na{color:var(--sub)}
+tr.div td{border-top:3px solid var(--gold)}
+tr.lab td{background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;padding:3px}
+.sw{display:inline-block;width:18px;height:12px;vertical-align:middle;margin:0 3px 0 8px;border:1px solid var(--line)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:0;color:var(--sub);font-size:15px}
+ul.cv{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--sub)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.wm{position:fixed;right:10px;bottom:6px;font-size:11px;color:var(--gold);opacity:.35;pointer-events:none}
+@media print{.btns,.stp button,.wm{display:none}body{background:#fff}}
+
+.band{position:relative;height:16px;margin:8px 0 4px;background:var(--gold-soft);border-radius:2px}
+.band i.rng{position:absolute;top:0;bottom:0;background:var(--es);opacity:.35}
+.band i.me{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;background:var(--you);border-radius:2px}
+.recs{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.recs button{border:1px solid var(--line);background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:4px 10px;margin:0 6px 6px 0;min-height:44px;font:inherit;cursor:pointer}
+.warn{background:var(--gold-soft);border-radius:4px;padding:10px 12px;font-size:14px;color:var(--sub);margin:0 0 12px}
+
+.rname{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:8px 10px;font:inherit;font-size:15px;min-height:44px;flex:1;min-width:120px}
+ol.five{margin:0;padding-left:22px}ol.five li{margin:6px 0}
+.gapt td,.gapt th{padding:6px 3px;font-size:14px}.gapt td b{font-size:16px}.gapt td small{font-size:11px}
+.gapt th.l{text-align:left;white-space:nowrap}
+.gapt th.lw{text-align:left;white-space:normal}
+.gapt.sm{table-layout:fixed}.gapt.sm th:first-child{width:3.4em}.gapt.sm th,.gapt.sm td{font-size:13px}.gapt.sm thead th{line-height:1.3;vertical-align:bottom}
+.gapt.tt th,.gapt.tt td{font-size:13px}.gapt td small{display:block;font-size:11px;color:var(--sub)}
+.gapt th span,#tbl thead th span{display:inline-block}
+.gapt tbody td,.gapt tbody th{border-bottom-color:var(--line)}
+.nx{margin:6px 0 0;padding:0;list-style:none}.nx li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.nx li:last-child{border-bottom:0}
+.nx .pc{display:block;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.hd{font-family:'Noto Serif TC',serif;font-weight:900;font-size:17px;margin:18px 0 4px}
+.meta{display:grid;gap:8px;margin:0 0 12px}
+.meta label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:15px}
+.meta label:not(.tl){grid-template-columns:5.2em 1fr}
+.meta label.tl{grid-template-columns:1fr;gap:4px}
+.meta .u{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px}.meta .u .rsel{width:6em;text-align:center}
+.rsel{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:8px 10px;font:inherit;font-size:15px;min-height:44px;width:100%;min-width:0}
+:root{--field:#8C8269}@media (prefers-color-scheme:dark){:root{--field:#857D6A}}
+.rsel,.rname{border-color:var(--field)}.rsel:focus,.rname:focus{outline:2px solid var(--gold);outline-offset:1px}
+#res>details>summary{border:1px solid var(--gold);border-radius:4px;padding:0 12px;background:var(--card);color:var(--gold);font-weight:700;margin-bottom:6px;text-decoration:none}
+.tdet>summary{border:1px solid var(--field);border-radius:4px;padding:0 12px;background:var(--card);color:var(--ink);font-weight:700;margin-bottom:8px}
+td.c1 small{color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sitenav{margin:14px 0 0;font-size:14px}.sitenav a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="sitenav"><a href="index.html">← 回題庫首頁</a><a href="type-rate.html">各大題的題型答對率</a><a href="weakness.html">我的待加強題型</a></p>
+<header>
+<div class="kicker">GSAT ENGLISH · 模考診斷</div>
+<h1>寫完模考或歷屆試題，哪一大題該先加強？</h1>
+<p class="lead">輸入各大題答對幾題，和總分差不多的考生（依大考中心公布的答對率）比一比，看哪一大題該先補。模考、歷屆試題都可以用，資料只在你的瀏覽器裡計算，不會上傳。</p>
+
+</header>
+
+<section id="diag">
+<h2>輸入這次的成績</h2>
+<p class="sec-lead">先選這一份是哪一年的學測（模考請選「模考或其他」），再用「＋」「－」填各大題答對幾題。填好就會馬上顯示這一次的結果（在輸入區下方）；按「加入這次成績」，是把這一次存起來，累積幾次再一起看，最多 20 次。</p>
+<div class="card">
+<div class="meta"><label>這一份是<select id="ryear" class="rsel"><option value="">模考或其他</option><option value="115">115 學測</option><option value="114">114 學測</option><option value="113">113 學測</option><option value="112">112 學測</option><option value="111">111 學測</option></select></label><label>選擇題有沒有寫完<select id="rfin" class="rsel"><option value="">寫完了</option><option value="1">最後幾題來不及寫（這次不做大題比較）</option></select></label><details class="tdet"><summary>記錄作答時間（選填）</summary><label class="tl">選擇題（第 1–46 題）用了幾分鐘<span class="u"><input id="rmin" class="rsel" type="number" min="0" max="300" inputmode="numeric" placeholder="例：55" aria-describedby="rhint">分鐘</span></label><label class="tl">你預計給選擇題的時間（選填，這個瀏覽器會記憶，不用每次重填）<span class="u"><input id="rusual" class="rsel" type="number" min="0" max="300" inputmode="numeric" placeholder="例：60" aria-describedby="rhint">分鐘</span></label><label class="tl">你的老師建議的選擇題時間（選填，這個瀏覽器會記憶，不用每次重填）<span class="u"><input id="rtea" class="rsel" type="number" min="0" max="300" inputmode="numeric" placeholder="例：50" aria-describedby="rhint">分鐘</span></label><p class="note" id="rhint" style="margin:0 0 8px">用了幾分鐘，是從開始寫第 1 題，到第 46 題寫完為止。本題庫老師的建議是選擇題 50 分鐘內，這樣才有時間寫混合題、翻譯與作文；你的老師如果有不同的建議，請填在上面，這些時間都只供參考。</p></details></div>
+<div class="seg" role="group" aria-label="輸入方式"><button type="button" id="mc" aria-pressed="true">輸入答對題數</button><button type="button" id="mw" aria-pressed="false">輸入錯題數</button></div>
+<p class="note" id="modenote" style="margin:0 0 4px"></p>
+<ul class="steps" id="rows"></ul>
+<div class="btns"><input class="rname" id="rname" type="text" maxlength="12" placeholder="試卷名稱（選填）" aria-label="試卷名稱（選填）"><button class="btn pri" id="addrec" type="button">加入這次成績</button><button class="btn" id="reset" type="button">這次題數歸零</button></div>
+<p class="note" id="addhint" style="margin:6px 0 0"></p><div class="recs" id="recs"></div>
+<div class="res" id="res" aria-live="polite"></div>
+<details class="warn" style="margin:12px 0 0"><summary>看結果前，先看這一點</summary><p style="margin:0">一次少答對一兩題，常常只是這份卷子或當天的狀況，所以建議把幾次的成績累積起來一起看。重寫已經寫過的歷屆試題，成績通常比第一次好，所以歷屆試題的成績，請和模考分開看。</p></details>
+</div>
+</section>
+
+<section id="how">
+<h2>讀懂這些數字的五件事</h2>
+<div class="card">
+<p class="sec-lead" style="margin-bottom:8px">學測是和全國考生比較的考試，所以看模考成績時，重點不只是「我答對幾題」，更是「和程度跟我差不多的人比，哪一大題還能多拿分」。下面五件事，可以幫你把數字讀得更有用。</p>
+<ol class="five">
+<li><b>只有一次少答對一兩題，先不用緊張。</b>每份模考的題目不同，剛好考到你不熟的內容，是常有的事。如果連續幾次模考，同一個大題都比程度相近的考生少答對，才表示這個大題真的需要加強。</li>
+<li><b>要和總分跟你差不多的考生比，不要和滿分比。</b>拿滿分來比，只會覺得每一大題都不夠好。和程度相近的考生比，才看得出下一步最容易進步的地方。</li>
+<li><b>大家都答錯的題，看懂詳解就好；程度和你相近的考生大多答對、你卻答錯的題，請優先重做。</b>因為這種題，是你最有機會補上的分數。</li>
+<li><b>猜對的題，也要看詳解。</b>這次猜對，只是剛好運氣好，下一次遇到同一類題目，不一定還有這個運氣。</li>
+<li><b>看懂詳解，不代表已經學會。</b>隔幾天之後，把答案蓋起來再做一次；這時候還能答對，才算真的會了。</li>
+</ol>
+<div class="hd">想再往上一組，選擇題差在哪裡</div>
+<p class="sec-lead" style="margin-bottom:8px">大考中心把每年的考生，依英文科原始得分由高到低分成五組，每組大約 20%。以中間那一組（41–60%）來說，上一組（21–40%）的考生，選擇題平均多拿約 10.5 分（111–115 年在 9.6 到 11.5 分之間），其中閱讀測驗約占 4 分。不過，這是兩群不同考生的比較，並不是同一個人進步的紀錄；所以，也不能說只要把某一個大題練好，就一定能多拿到這些分數。</p>
+<details id="gapd"><summary>看相鄰兩組在各大題的差距</summary><div id="gapbox"></div></details>
+</div>
+</section>
+
+<section id="shift">
+<h2>111 年新型學測前後，各大題答對率</h2>
+<p class="sec-lead">91–110 年平均與 111–115 年平均答對率（%）並排。111 年起題型與題數改變：詞彙、克漏字各為 10 題（之前是 15 題，克漏字 91、92 年為 10 題），閱讀測驗為 12 題（之前 15–16 題），並新增篇章結構與混合題。</p>
+<div class="card"><div id="dumb"></div>
+<details><summary>看資料說明</summary><p class="note" style="margin:8px 0 0">平均是依題數加權。篇章結構從 111 年才有，所以沒有前後對照。兩段時期的題型與題數不同，每年的考生也不同，所以答對率的高低變化，不能只歸因於題目變難或變容易。</p></details></div>
+</section>
+
+<section id="heat">
+<h2>學測、指考歷年各大題答對率</h2>
+<p class="sec-lead" id="heatlead">每格上方是該年該大題全部題目的平均答對率（%），下方小字是題數；顏色只是輔助，每一格都印有數字。顏色愈深，表示答對率愈低（考生愈常答錯）；愈淺，表示愈高。這是全體考生的表現，不代表你的個人弱項。數字全部依大考中心公布的〈答對率及鑑別度表〉計算。</p>
+<div class="seg" role="group" aria-label="選擇考試"><button type="button" id="hx" aria-pressed="true">學測 91–115 年</button><button type="button" id="hz" aria-pressed="false">指考 91–110 年</button></div>
+<div class="card tbl">
+<div class="note" style="margin-bottom:8px">答對率（顏色愈深愈低）：<span class="sw" style="background:var(--h1)"></span>未滿 45<span class="sw" style="background:var(--h2)"></span>45–49.9<span class="sw" style="background:var(--h3)"></span>50–54.9<span class="sw" style="background:var(--h4)"></span>55–59.9<span class="sw" style="background:var(--h5)"></span>60 以上</div>
+<table id="tbl"><thead><tr><th>年</th><th>詞彙</th><th>克漏字</th><th>文意選填</th><th>篇章結構</th><th>閱讀測驗</th></tr></thead><tbody></tbody></table>
+<p class="note" style="margin:8px 0 0">各大題的選項數不同（例如文意選填有 10 個選項），用猜的答對機會也不同，所以同一大題跨年度來比，比較合理；不同大題之間只能大致參考。</p><p class="note" id="heatnote" style="margin:8px 0 0"></p>
+<details id="more"><summary>看更早的年份（學測 91–105 年）</summary></details>
+</div>
+</section>
+
+<section id="src">
+<h2>資料來源與計算方式</h2>
+<div class="card">
+<dl>
+<dt>資料來源</dt><dd>大考中心每年公布的〈各科答對率及鑑別度表〉，學測、指考都有。逐題答對率從 91 年起才有公布；補考與參考試卷沒有公布，不在表內。91 年指考的原表是掃描圖檔，由本題庫逐題輸入，並用「高分組減低分組等於鑑別度」「五個成績組的平均接近全體答對率」兩項檢查過。詳見大考中心的說明文章：<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">大考中心：答對率與鑑別度說明</a>。</dd>
+<dt>答對率（P）</dt><dd>全體考生中答對該題的比例。</dd>
+<dt>成績組（Pa–Pe）</dt><dd>大考中心把考生依英文科原始得分由高到低分成五組，每組約 20%：Pa 是前 20%，Pb 是 21–40%，Pc 是 41–60%，Pd 是 61–80%，Pe 是 81–100%。大考中心表中的 Pa–Pe 是各組考生的答對率。</dd>
+<dt>診斷的計算方式</dt><dd>以其中一個大題來說，先算出你在其餘四個大題一共答對幾題。大考中心把考生分成五組（Pa–Pe），本頁用各組在每一大題的答對率，畫出一條曲線：其餘大題答對得愈多的考生，這一大題通常也答對得愈多。再用這條曲線，推算「其餘四個大題表現和你相同的考生」，在這一大題大約答對幾題。選了年度，用的是那一年的各成績組答對率；沒選年度（一般模考），用 111–115 年合併的資料。預期值只看其餘四個大題，是因為如果連這一大題一起算進總分，預期值會受你自己這一大題的成績影響，偏低的情況就不容易看出來。每個大題顯示的是約 80% 以上的考生會落入的範圍，這個範圍大致考慮了猜題的隨機性，以及曲線和各組實際答對率之間的誤差；同一篇文章的題目常會一起答對或答錯，所以實際的範圍可能更寬。只有你的題數明顯低於這個範圍（約低於預期 2.3 個標準差，已考慮四個大題同時比較），才會標示「這次明顯偏低」（累積兩次以上時是「合併後明顯偏低」）。</dd>
+<dt>各組差距與練習清單</dt><dd>各組差距是相鄰兩組在每題的答對率差，乘上該題配分後加總：詞彙、克漏字、文意選填每題 1 分，篇章結構、閱讀測驗每題 2 分，選擇題共 62 分。表中的小字是 111–115 年逐年的最低與最高。練習清單從這五年的題目中挑出：和你總分差不多的考生有 25–60% 答對，而且上一組的考生至少高出 20 個百分點，每年最多取 3 題。</dd>
+</dl>
+<ul class="cv">
+<li>模考和學測的試題、考生都不同，請看各大題之間的相對高低，不要拿模考的分數直接對照學測。</li>
+<li>篇章結構只有 4 題，差一題就差 25 個百分點，本頁只列題數，不做比較。</li>
+<li>選擇題答對 13 題以下，成績已接近全部用猜的，各大題的差異大多來自猜題；40 題以上，預期值本身不穩定。這兩種情況本頁不做大題比較。</li>
+<li>大考中心的成績組是依英文科原始得分分組，這個分數包含混合題與非選擇題的得分，本頁只用選擇題推算，兩者可能略有出入。</li>
+<li>各組差距只含選擇題（62 分），不含混合題與非選擇題；最低的兩組答對題數接近全部用猜的，最左邊那一欄（81–100%→61–80%）的數字變動很大。</li>
+<li>以測驗學的標準來看，這種只有幾題的大題分數，信度不高，也很難和總分區分開來，不足以做正式診斷，所以本頁只當練習方向的提醒。題數少的分項成績，可靠度本來就有限，測驗學界的研究也建議不要單看分項（例如 <a href="https://www.ets.org/research/policy_research_reports/publications/article/2008/gqat.html" target="_blank" rel="noopener">Haberman, 2008</a>）。</li>
+<li>答對率反映的是當年那一批考生的作答結果，不能直接推論題目本身的性質。</li>
+<li>選了年度（111–115 年），預期值用的是那一年大考中心公布的各成績組答對率。91–110 年的題型與題數不同，目前還不能算。</li>
+<li>重寫已經寫過的歷屆試題（看過解答，或隔一段時間重寫），成績通常比第一次好，所以歷屆試題和模考的成績，請分開看。</li>
+<li>作答時間只記錄，不判斷快慢。大考中心只規定整份英文考卷的作答時間是 100 分鐘，包含混合題、翻譯與作文（<a href="https://www.ceec.edu.tw/xmdoc/cont?xsmsid=0J018585669569761568" target="_blank" rel="noopener">大考中心：學測測驗時間</a>），沒有訂選擇題要在幾分鐘內寫完；「選擇題 50 分鐘內」是本題庫老師的建議，因為還要留時間給混合題、翻譯與作文，只供參考，各校老師的建議可能不同，所以本頁也讓你自己填。本頁沒有各大題的作答時間資料。</li>
+<li>模考診斷（上方的輸入區）只比對 111–115 年學測的題型與題數；91–110 年與指考的題型、題數不同，所以只列在歷年答對率表，不做診斷。翻譯、作文與混合題請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/nonmc-stats.html">非選擇題成績統計</a>。</li>
+</ul>
+</div>
+</section>
+
+<footer>© 2026 staresto-create ZZSH · 免費、無廣告的非營利自學題庫<br>內容以 CC BY-NC 授權，請標示出處、不得商用。</footer>
+</div>
+<div class="wm">staresto-create</div>
+<script>
+const G={"詞彙": {"P": 49.4, "Ph": 72.7, "Pl": 27.7, "Pa": 78.0, "Pb": 62.5, "Pc": 47.8, "Pd": 33.8, "Pe": 25.0}, "克漏字": {"P": 46.9, "Ph": 71.7, "Pl": 25.6, "Pa": 78.1, "Pb": 59.1, "Pc": 43.3, "Pd": 30.1, "Pe": 23.8}, "文意選填": {"P": 46.3, "Ph": 79.9, "Pl": 15.0, "Pa": 87.3, "Pb": 65.2, "Pc": 44.0, "Pd": 23.4, "Pe": 11.4}, "篇章結構": {"P": 50.1, "Ph": 80.0, "Pl": 24.2, "Pa": 87.2, "Pb": 65.7, "Pc": 45.7, "Pd": 30.7, "Pe": 21.0}, "閱讀測驗": {"P": 55.5, "Ph": 81.8, "Pl": 28.6, "Pa": 86.8, "Pb": 72.0, "Pc": 56.3, "Pd": 39.0, "Pe": 23.7}};
+const T={"詞彙": {"91": [44.6, 15], "92": [49.2, 15], "93": [55.2, 15], "94": [49.133, 15], "95": [53.067, 15], "96": [47.667, 15], "97": [60.4, 15], "98": [59.0, 15], "99": [68.867, 15], "100": [62.6, 15], "101": [65.0, 15], "102": [61.333, 15], "103": [59.6, 15], "104": [60.333, 15], "105": [65.8, 15], "106": [57.067, 15], "107": [60.733, 15], "108": [66.067, 15], "109": [61.0, 15], "110": [51.667, 15], "111": [56.7, 10], "112": [51.6, 10], "113": [41.3, 10], "114": [50.2, 10], "115": [47.3, 10]}, "克漏字": {"91": [46.4, 10], "92": [41.1, 10], "93": [43.133, 15], "94": [54.2, 15], "95": [50.933, 15], "96": [45.533, 15], "97": [63.067, 15], "98": [55.2, 15], "99": [48.733, 15], "100": [65.333, 15], "101": [64.4, 15], "102": [48.533, 15], "103": [55.2, 15], "104": [56.667, 15], "105": [53.667, 15], "106": [46.4, 15], "107": [55.133, 15], "108": [50.267, 15], "109": [51.333, 15], "110": [44.2, 15], "111": [45.3, 10], "112": [47.4, 10], "113": [40.9, 10], "114": [51.2, 10], "115": [49.8, 10]}, "文意選填": {"91": [59.1, 10], "92": [36.0, 10], "93": [42.9, 10], "94": [46.6, 10], "95": [44.7, 10], "96": [55.3, 10], "97": [52.3, 10], "98": [46.8, 10], "99": [40.8, 10], "100": [67.6, 10], "101": [54.5, 10], "102": [58.8, 10], "103": [53.8, 10], "104": [47.7, 10], "105": [62.1, 10], "106": [42.2, 10], "107": [55.2, 10], "108": [55.6, 10], "109": [44.6, 10], "110": [43.3, 10], "111": [48.3, 10], "112": [42.4, 10], "113": [44.6, 10], "114": [40.3, 10], "115": [55.8, 10]}, "篇章結構": {"111": [51.25, 4], "112": [45.5, 4], "113": [42.25, 4], "114": [51.0, 4], "115": [60.75, 4]}, "閱讀測驗": {"91": [60.0, 15], "92": [51.133, 15], "93": [58.333, 15], "94": [55.875, 16], "95": [56.0, 16], "96": [57.75, 16], "97": [63.625, 16], "98": [53.75, 16], "99": [53.938, 16], "100": [59.75, 16], "101": [64.312, 16], "102": [65.75, 16], "103": [64.375, 16], "104": [58.625, 16], "105": [52.5, 16], "106": [55.938, 16], "107": [61.062, 16], "108": [65.125, 16], "109": [63.625, 16], "110": [58.25, 16], "111": [57.75, 12], "112": [57.25, 12], "113": [59.417, 12], "114": [53.583, 12], "115": [49.667, 12]}};
+const SECS=[
+ {k:'詞彙',n:10,links:[['練習','https://staresto-create.github.io/JCEE-vocab-questions/gsat/'],['我的待加強題型','https://staresto-create.github.io/JCEE-vocab-questions/weakness.html']]},
+ {k:'克漏字',n:10,links:[['練習','https://staresto-create.github.io/grammar-cloze-test/'],['大部分考生都答錯的題','https://staresto-create.github.io/grammar-cloze-test/hard/']]},
+ {k:'文意選填',n:10,links:[['練習','https://staresto-create.github.io/passage-completion/'],['大部分考生都答錯的題','https://staresto-create.github.io/passage-completion/hard/']]},
+ {k:'篇章結構',n:4,links:[['練習','https://staresto-create.github.io/discourse-structure/']]},
+ {k:'閱讀測驗',n:12,links:[['練習','https://staresto-create.github.io/reading-comprehension/']]}
+];
+// 各年度、各大題的曲線參數 [c, m, s, 誤差餘地]，由大考中心各科答對率及鑑別度表（英文）算出
+const PAR={"5y":[[0.0316,18.828,9.647,0.05],[0.1593,23.19,7.16,0.05],[0,19.306,5.639,0.05],[0.1426,23.936,6.711,0.05],[0,14.021,7.185,0.05]],"111":[[0,15.242,9.479,0.03],[0.1995,26.001,6.125,0.03],[0.0282,20.012,4.997,0.03],[0,21.233,11.327,0.03],[0,14.187,6.846,0.03]],"112":[[0,16.697,10.839,0.03],[0.1924,22.923,5.372,0.03],[0,21.094,6.594,0.03],[0.2046,27.429,4.604,0.03],[0,13.173,6.593,0.035]],"113":[[0.0866,23.495,9.007,0.03],[0.1949,25.493,5.771,0.03],[0.0101,18.552,5.415,0.03],[0.1864,27.415,5.532,0.03],[0,10.914,5.838,0.076]],"114":[[0.0764,19.015,8.5,0.03],[0,16.845,9.265,0.03],[0.0364,22.691,5.977,0.03],[0.1499,23.03,5.131,0.03],[0,14.657,7.1,0.03]],"115":[[0.172,24.08,6.517,0.03],[0.0446,19.908,10.32,0.03],[0,16.21,4.128,0.03],[0,16.642,6.854,0.03],[0.067,19.259,8.407,0.039]]};
+const EX={"lv": [{"詞彙": [0.88, 0.31, 1.52], "克漏字": [0.63, 0.19, 1.02], "文意選填": [1.2, 0.85, 1.63], "篇章結構": [0.78, 0.36, 1.42], "閱讀測驗": [3.66, 3.26, 4.36], "合計": [7.2, 6.3, 8.3]}, {"詞彙": [1.4, 1.08, 1.68], "克漏字": [1.31, 0.77, 1.69], "文意選填": [2.05, 1.51, 3.21], "篇章結構": [1.2, 0.62, 1.98], "閱讀測驗": [4.16, 3.4, 4.48], "合計": [10.1, 8.5, 11.9]}, {"詞彙": [1.47, 1.18, 1.81], "克漏字": [1.58, 1.36, 1.97], "文意選填": [2.12, 1.7, 2.47], "篇章結構": [1.6, 1.0, 2.18], "閱讀測驗": [3.76, 3.46, 4.26], "合計": [10.5, 9.6, 11.5]}, {"詞彙": [1.55, 1.24, 1.91], "克漏字": [1.9, 1.27, 2.46], "文意選填": [2.22, 1.25, 2.83], "篇章結構": [1.73, 0.8, 2.5], "閱讀測驗": [3.55, 2.98, 4.06], "合計": [10.9, 8.9, 12.7]}], "Q": {"Pe": [{"y": 113, "q": 35, "s": "閱讀測驗", "a": 38, "b": 78, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p1.html"}, {"y": 113, "q": 36, "s": "閱讀測驗", "a": 28, "b": 67, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p1.html"}, {"y": 115, "q": 44, "s": "閱讀測驗", "a": 28, "b": 66, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p3.html"}, {"y": 112, "q": 35, "s": "閱讀測驗", "a": 30, "b": 65, "u": "https://staresto-create.github.io/reading-comprehension/p/g112p1.html"}, {"y": 111, "q": 2, "s": "詞彙", "a": 28, "b": 60, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0452"}, {"y": 111, "q": 1, "s": "詞彙", "a": 45, "b": 77, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0451"}, {"y": 115, "q": 31, "s": "篇章結構", "a": 32, "b": 64, "u": "https://staresto-create.github.io/discourse-structure/q/dg115-31/"}, {"y": 115, "q": 43, "s": "閱讀測驗", "a": 25, "b": 56, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p3.html"}, {"y": 114, "q": 38, "s": "閱讀測驗", "a": 39, "b": 69, "u": "https://staresto-create.github.io/reading-comprehension/p/g114p1.html"}, {"y": 114, "q": 2, "s": "詞彙", "a": 37, "b": 66, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0482"}, {"y": 114, "q": 20, "s": "克漏字", "a": 33, "b": 61, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G114_20_2"}, {"y": 111, "q": 17, "s": "克漏字", "a": 35, "b": 62, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G111_17_2"}, {"y": 112, "q": 37, "s": "閱讀測驗", "a": 30, "b": 57, "u": "https://staresto-create.github.io/reading-comprehension/p/g112p1.html"}, {"y": 113, "q": 37, "s": "閱讀測驗", "a": 29, "b": 56, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p1.html"}, {"y": 112, "q": 1, "s": "詞彙", "a": 33, "b": 59, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0461"}], "Pd": [{"y": 115, "q": 30, "s": "文意選填", "a": 44, "b": 86, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy115_30"}, {"y": 115, "q": 22, "s": "文意選填", "a": 33, "b": 73, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy115_22"}, {"y": 115, "q": 28, "s": "文意選填", "a": 30, "b": 69, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy115_28"}, {"y": 112, "q": 39, "s": "閱讀測驗", "a": 33, "b": 70, "u": "https://staresto-create.github.io/reading-comprehension/p/g112p2.html"}, {"y": 112, "q": 24, "s": "文意選填", "a": 42, "b": 79, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy112_24"}, {"y": 113, "q": 40, "s": "閱讀測驗", "a": 49, "b": 85, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p2.html"}, {"y": 113, "q": 28, "s": "文意選填", "a": 47, "b": 81, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy113_28"}, {"y": 114, "q": 19, "s": "克漏字", "a": 53, "b": 87, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G114_19_2"}, {"y": 114, "q": 12, "s": "克漏字", "a": 45, "b": 79, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G114_12_1"}, {"y": 112, "q": 22, "s": "文意選填", "a": 32, "b": 65, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy112_22"}, {"y": 114, "q": 37, "s": "閱讀測驗", "a": 28, "b": 61, "u": "https://staresto-create.github.io/reading-comprehension/p/g114p1.html"}, {"y": 111, "q": 39, "s": "閱讀測驗", "a": 58, "b": 90, "u": "https://staresto-create.github.io/reading-comprehension/p/g111p2.html"}, {"y": 111, "q": 21, "s": "文意選填", "a": 40, "b": 71, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_21"}, {"y": 111, "q": 43, "s": "閱讀測驗", "a": 37, "b": 67, "u": "https://staresto-create.github.io/reading-comprehension/p/g111p3.html"}, {"y": 113, "q": 2, "s": "詞彙", "a": 27, "b": 55, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0472"}], "Pc": [{"y": 115, "q": 36, "s": "閱讀測驗", "a": 32, "b": 66, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p1.html"}, {"y": 115, "q": 26, "s": "文意選填", "a": 44, "b": 76, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy115_26"}, {"y": 115, "q": 24, "s": "文意選填", "a": 41, "b": 73, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy115_24"}, {"y": 112, "q": 19, "s": "克漏字", "a": 45, "b": 76, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G112_19_2"}, {"y": 113, "q": 45, "s": "閱讀測驗", "a": 38, "b": 69, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p3.html"}, {"y": 113, "q": 41, "s": "閱讀測驗", "a": 49, "b": 79, "u": "https://staresto-create.github.io/reading-comprehension/p/g113p2.html"}, {"y": 114, "q": 32, "s": "篇章結構", "a": 34, "b": 64, "u": "https://staresto-create.github.io/discourse-structure/q/dg114-32/"}, {"y": 111, "q": 23, "s": "文意選填", "a": 54, "b": 83, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_23"}, {"y": 114, "q": 45, "s": "閱讀測驗", "a": 32, "b": 61, "u": "https://staresto-create.github.io/reading-comprehension/p/g114p3.html"}, {"y": 114, "q": 34, "s": "篇章結構", "a": 37, "b": 66, "u": "https://staresto-create.github.io/discourse-structure/q/dg114-34/"}, {"y": 112, "q": 14, "s": "克漏字", "a": 53, "b": 81, "u": "https://staresto-create.github.io/grammar-cloze-test/index.html#q-G112_14_1"}, {"y": 111, "q": 29, "s": "文意選填", "a": 55, "b": 82, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_29"}, {"y": 112, "q": 36, "s": "閱讀測驗", "a": 34, "b": 61, "u": "https://staresto-create.github.io/reading-comprehension/p/g112p1.html"}, {"y": 113, "q": 31, "s": "篇章結構", "a": 38, "b": 65, "u": "https://staresto-create.github.io/discourse-structure/q/dg113-31/"}, {"y": 111, "q": 41, "s": "閱讀測驗", "a": 43, "b": 69, "u": "https://staresto-create.github.io/reading-comprehension/p/g111p2.html"}], "Pb": [{"y": 113, "q": 25, "s": "文意選填", "a": 44, "b": 86, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy113_25"}, {"y": 112, "q": 26, "s": "文意選填", "a": 26, "b": 65, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy112_26"}, {"y": 111, "q": 28, "s": "文意選填", "a": 48, "b": 86, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_28"}, {"y": 112, "q": 31, "s": "篇章結構", "a": 47, "b": 84, "u": "https://staresto-create.github.io/discourse-structure/q/dg112-31/"}, {"y": 113, "q": 32, "s": "篇章結構", "a": 36, "b": 73, "u": "https://staresto-create.github.io/discourse-structure/q/dg113-32/"}, {"y": 113, "q": 22, "s": "文意選填", "a": 45, "b": 82, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy113_22"}, {"y": 112, "q": 34, "s": "篇章結構", "a": 56, "b": 90, "u": "https://staresto-create.github.io/discourse-structure/q/dg112-34/"}, {"y": 114, "q": 22, "s": "文意選填", "a": 47, "b": 80, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy114_22"}, {"y": 114, "q": 21, "s": "文意選填", "a": 38, "b": 71, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy114_21"}, {"y": 111, "q": 26, "s": "文意選填", "a": 58, "b": 90, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_26"}, {"y": 111, "q": 22, "s": "文意選填", "a": 38, "b": 70, "u": "https://staresto-create.github.io/passage-completion/index.html#q-Vy111r_22"}, {"y": 114, "q": 10, "s": "詞彙", "a": 56, "b": 88, "u": "https://staresto-create.github.io/JCEE-vocab-questions/gsat/index.html#q-V0490"}, {"y": 115, "q": 46, "s": "閱讀測驗", "a": 57, "b": 85, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p3.html"}, {"y": 115, "q": 45, "s": "閱讀測驗", "a": 53, "b": 81, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p3.html"}, {"y": 115, "q": 38, "s": "閱讀測驗", "a": 26, "b": 51, "u": "https://staresto-create.github.io/reading-comprehension/p/g115p1.html"}]}};
+const GT=[9.7,14.6,22.1,29.9,38.2]; // 各成績組選擇題平均答對題數（Pe..Pa）
+const LS='gsat-diag-v4';
+let val=SECS.map(()=>0),recs=[],ltch=null;
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object'){try{if(Array.isArray(v.val)&&v.val.length===5)val=v.val.map((x,i)=>Math.max(0,Math.min(SECS[i].n,x|0)))}catch(e){}try{if(Array.isArray(v.tch)&&v.tch.length===5)ltch=v.tch.map(x=>x?1:0)}catch(e){}try{if(Array.isArray(v.recs))recs=v.recs.filter(r=>r&&Array.isArray(r.v)&&r.v.length===5).slice(0,20).map(r=>({v:r.v.map((x,i)=>Math.max(0,Math.min(SECS[i].n,x|0))),n:typeof r.n==='string'?r.n.slice(0,12):'',y:/^11[1-5]$/.test(r.y)?String(r.y):'',t:Math.max(0,Math.min(300,+r.t||0)),u:Math.max(0,Math.min(300,+r.u||0)),g:Math.max(0,Math.min(300,+r.g||0)),f:r.f?1:0}))}catch(e){}}}catch(e){}
+let mode='c';try{mode=localStorage.getItem('gsat-diag-mode')==='w'?'w':'c'}catch(e){}
+const uin=document.getElementById('rusual');
+try{const u0=Math.max(0,Math.min(300,+localStorage.getItem('gsat-diag-usual')||0));if(u0>0)uin.value=u0}catch(e){}
+uin.addEventListener('input',()=>{try{localStorage.setItem('gsat-diag-usual',String(Math.round(Math.max(0,Math.min(300,+uin.value||0)))))}catch(e){}});
+const tin=document.getElementById('rtea');
+try{const g0=Math.max(0,Math.min(300,+localStorage.getItem('gsat-diag-tea')||0));if(g0>0)tin.value=g0}catch(e){}
+tin.addEventListener('input',()=>{try{localStorage.setItem('gsat-diag-tea',String(Math.round(Math.max(0,Math.min(300,+tin.value||0)))))}catch(e){}});
+const blank=()=>SECS.map(s=>mode==='w'?s.n:0);
+let tch=ltch||SECS.map(()=>val.some(x=>x>0)?1:0),touched=val.some(x=>x>0)||tch.some(x=>x);
+if(!touched)val=blank();
+function ready(){return touched&&(mode!=='w'||tch.every(x=>x))}
+function setMode(m){mode=m;if(!touched){val=blank();tch=SECS.map(()=>0)}else{const nb=blank();val=val.map((x,i)=>tch[i]?x:nb[i])}try{localStorage.setItem('gsat-diag-mode',m)}catch(e){}render()}
+document.getElementById('mc').onclick=()=>setMode('c');
+document.getElementById('mw').onclick=()=>setMode('w');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sp=k=>k.replace(/^(..)(..)$/,'<span>$1</span><span>$2</span>');
+function yAvg(y){let s=0;SECS.forEach(x=>{s+=T[x.k][y][0]*x.n});return s/46}
+const rows=document.getElementById('rows');
+SECS.forEach((s,i)=>{
+ const li=document.createElement('li');li.className='row';
+ li.innerHTML='<div class="nm">'+s.k+'<small>共 '+s.n+' 題</small><span class="ec" id="e'+i+'"></span></div><div class="stp"><button type="button" id="m'+i+'" data-i="'+i+'" data-d="-1">－</button><output id="o'+i+'"></output><button type="button" id="p'+i+'" data-i="'+i+'" data-d="1">＋</button></div>';
+ rows.appendChild(li);
+});
+rows.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;touched=true;tch[i]=1;const d=+b.dataset.d*(mode==='w'?-1:1);val[i]=Math.max(0,Math.min(SECS[i].n,val[i]+d));render()});
+document.getElementById('reset').onclick=()=>{touched=false;tch=SECS.map(()=>0);val=blank();render()};
+document.getElementById('addrec').onclick=()=>{if(!ready()||val.reduce((a,b)=>a+b,0)===0||recs.length>=20)return;const nm=document.getElementById('rname'),m=curMeta();recs.push({v:val.slice(),n:nm.value.trim().slice(0,12),y:m.y,t:m.t,u:m.u,g:m.g,f:m.f});nm.value='';document.getElementById('rmin').value='';document.getElementById('rfin').value='';touched=false;tch=SECS.map(()=>0);val=blank();document.getElementById('ryear').value='';render()};
+['ryear','rmin','rusual','rtea','rfin'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const t=e.target;if(t.type==='number'&&t.value!==''){if(+t.value>300)t.value=300;else if(+t.value<0||+t.value%1)t.value=Math.max(0,Math.round(+t.value))}render()}));
+function curMeta(){const y=document.getElementById('ryear').value,t=Math.max(0,Math.min(300,+document.getElementById('rmin').value||0));return{y:/^11[1-5]$/.test(y)?y:'',t:t,u:Math.max(0,Math.min(300,+document.getElementById('rusual').value||0)),g:Math.max(0,Math.min(300,+document.getElementById('rtea').value||0)),f:document.getElementById('rfin').value?1:0}}
+document.getElementById('recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.arm!=='1'){document.querySelectorAll('#recs button').forEach(x=>{x.dataset.arm='';x.textContent=x.dataset.t});b.dataset.arm='1';b.textContent='再按一次移除這筆';return}recs.splice(+b.dataset.r,1);render()});
+const SIG=2.33,Z80=1.28;
+function curve(i,key,x){const p=PAR[key][i];return Math.min(0.99,Math.max(0.2,p[0]+(0.995-p[0])/(1+Math.exp(-(x-p[1])/p[2]))))}
+function evalExam(v,y){
+ const tot=v.reduce((a,b)=>a+b,0);
+ if(tot<=13||tot>=40)return null;
+ const key=PAR[y]?y:'5y';
+ return SECS.map((s,i)=>{const p=curve(i,key,tot-v[i]),pp=PAR[key][i][3];return{E:s.n*p,V0:s.n*p*(1-p),M:pp*s.n}});
+}
+function basisText(ok){
+ const ys=[...new Set(ok.map(x=>x.y))];
+ if(ys.length===1&&ys[0])return '比較的對象，是 '+ys[0]+' 學測各成績組的考生。';
+ if(ys.length===1)return '比較的對象，是 111–115 年學測各成績組考生的合併資料。';
+ return '有選年度的，和那一年學測各成績組的考生比；沒選年度的，和 111–115 年合併的資料比。';
+}
+function timeHtml(exams){
+ const tm=exams.filter(e=>e.t>0),yrs=[...new Set(exams.map(e=>e.y).filter(y=>y&&T['詞彙'][y]))].sort().reverse();
+ if(!tm.length&&!yrs.length)return '';
+ let h='<div class="hd">作答時間與試題難度</div>';
+ if(tm.length===1){const e=tm[0];h+='<p style="margin:0 0 6px">'+esc(e.label)+'：選擇題用了 <b>'+e.t+'</b> 分鐘'+(e.u>0?'，你預計的是 <b>'+e.u+'</b> 分鐘':'')+(e.g>0?'，你的老師建議是 <b>'+e.g+'</b> 分鐘':'')+(e.f?'（最後幾題來不及寫）':'')+'。</p>'}
+ else if(tm.length===2){h+='<p class="note" style="margin:0 0 6px">目前有 2 次填了作答時間的紀錄。再記錄 1 次，就會把每次的作答時間和答對題數並列成表。</p>'}
+ else if(tm.length>2){
+  const hasU=tm.some(e=>e.u>0),hasG=tm.some(e=>e.g>0);
+  h+='<p class="note" style="margin:0 0 4px">「作答」'+(hasU?'、「預計」':'')+(hasG?'、「建議」':'')+'的單位是分鐘；「答對」是選擇題答對的題數（共 46 題）；「該年全體」是那一年全體考生選擇題平均答對的題數（共 46 題），模考沒有這一項。</p><table class="gapt tt"><thead><tr><th class="lw">試卷</th><th>作答</th>'+(hasU?'<th>預計</th>':'')+(hasG?'<th>建議</th>':'')+'<th>答對</th><th>該年<br>全體</th></tr></thead><tbody>'+tm.map(e=>'<tr><th class="lw">'+esc(e.label)+'</th><td>'+e.t+'</td>'+(hasU?'<td>'+(e.u>0?e.u:'—')+'</td>':'')+(hasG?'<td>'+(e.g>0?e.g:'—')+'</td>':'')+'<td>'+e.v.reduce((a,b)=>a+b,0)+(e.f?'<small>來不及寫</small>':'')+'</td><td>'+(e.y&&T['詞彙'][e.y]?(yAvg(e.y)*0.46).toFixed(1):'—')+'</td></tr>').join('')+'</tbody></table><p class="note">這張表只是把每次的紀錄排在一起，不替你下結論。作答時間和答對題數一起變化，可能是因為試題難易不同、題目寫過、練習多了整體進步，不一定是時間長短造成的。紀錄只有兩三次的時候，更看不出兩者的關係。</p>';
+ }
+ if(tm.length&&tm.length<exams.length)h+='<p class="note">沒填作答時間的 '+(exams.length-tm.length)+' 次，不列在這裡。</p>';
+ if(yrs.length)h+='<p class="note" style="margin:10px 0 4px">下表是你選的年度，全體考生各大題的平均答對率（%）。同一大題的數字愈低，表示那一年這一大題的答對率愈低，可以當作那份試題難易的參考；不過每年考生不同，只能大致比較。不同大題的題型不同，數字不要互相比較，也不是拿來和你自己的答對率比高低的。篇章結構只有 4 題，差一題就差 25 個百分點。</p><table class="gapt sm"><thead><tr><th class="lw">學測</th>'+SECS.map(s=>'<th>'+sp(s.k)+'</th>').join('')+'</tr></thead><tbody>'+yrs.map(y=>'<tr><th class="lw">'+y+'</th>'+SECS.map(s=>'<td>'+T[s.k][y][0].toFixed(1)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ return h;
+}
+function nextList(avgTot,pref){
+ let idx=0,bd=1e9;GT.forEach((g,i)=>{const d=Math.abs(g-avgTot);if(d<bd){bd=d;idx=i}});
+ const key=['Pe','Pd','Pc','Pb','Pb'][idx],top=idx===4;
+ let L=EX.Q[key].slice();const kf=r=>(r.s==='文意選填'||r.s==='篇章結構')?r.y+r.s:(r.s==='閱讀測驗'?r.u:r.y+r.s+r.q),seen={};
+ const first=[],rest=[];L.forEach(r=>{const k=kf(r);if(seen[k])rest.push(r);else{seen[k]=1;first.push(r)}});
+ const pf=a=>pref&&pref.length?a.filter(r=>pref.indexOf(r.s)>=0).concat(a.filter(r=>pref.indexOf(r.s)<0)):a;L=pf(first).concat(pf(rest));
+ const li=r=>'<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener">':'')+r.y+' 學測第 '+r.q+' 題'+(r.u?'</a>':'')+'（'+r.s+'）<span class="pc">'+(top?'排名 21–40% 的考生：<b>'+r.a+'%</b> 答對<br>前 20% 的考生：<b>'+r.b+'%</b> 答對':'和你成績差不多的考生：<b>'+r.a+'%</b> 答對<br>成績更高一組的考生：<b>'+r.b+'%</b> 答對')+'</span></li>';
+ return '<div class="hd">最值得先練的題</div><p class="note" style="margin:0 0 4px">'+(top?'你的成績在前 20% 左右。下面這些題，排名 21–40% 的考生只有約 25–60% 答對，連前 20% 的考生也有一到五成答錯。把這些題弄懂，才守得住前 20%。點題號可以直接去做（111–115 年學測）。':'下面這些題，和你成績差不多的考生只有約 25–60% 答對，成績更高一組的考生卻多答對至少 20 個百分點，是每年兩組差最多的幾題。把這些題弄懂，最有機會多拿分。點題號可以直接去做（111–115 年學測）。「組」是大考中心依英文科成績分的，每組約 20% 的考生；用模考時，是用這份卷子的選擇題答對題數粗估你在哪一組，只能大致對照。')+'</p><ul class="nx">'+L.slice(0,6).map(li).join('')+'</ul><details><summary>看更多（再 '+(L.length-6)+' 題）</summary><ul class="nx">'+L.slice(6).map(li).join('')+'</ul></details><p class="note">這份清單不知道你錯了哪一題。到本題庫的練習頁做這些題，答錯的題會留在錯題本，並依題型統計在<a href="https://staresto-create.github.io/JCEE-vocab-questions/weakness.html" target="_blank" rel="noopener">我的待加強題型</a>。</p>';
+}
+function render(){
+ const W=mode==='w';
+ document.getElementById('mc').setAttribute('aria-pressed',String(!W));document.getElementById('mw').setAttribute('aria-pressed',String(W));
+ document.getElementById('modenote').textContent=W?'現在輸入的是「錯題數」（含空白沒寫的），頁面會自動換算成答對題數。五個大題都要填過才會算；某一大題都答對的話，按一下「－」就算填過。':'現在輸入的是「答對題數」（猜對也算）。';
+ SECS.forEach((s,i)=>{const v=W?s.n-val[i]:val[i];
+  document.getElementById('o'+i).innerHTML=(W&&!tch[i])?'<small>未填</small>':(W?'錯 ':'')+v+'<small> / '+s.n+'</small>';
+  document.getElementById('e'+i).textContent=(W&&!tch[i])?'還沒填':'答對 '+val[i]+' 題　錯或空白 '+(s.n-val[i])+' 題';
+  document.getElementById('m'+i).setAttribute('aria-label',s.k+(W?' 錯題少一題':' 答對少一題'));
+  document.getElementById('p'+i).setAttribute('aria-label',s.k+(W?' 錯題多一題':' 答對多一題'))});
+ try{localStorage.setItem(LS,JSON.stringify({val:touched?val:SECS.map(()=>0),tch:tch,recs:recs}))}catch(e){}
+ const cur=ready()?val.reduce((a,b)=>a+b,0):0;
+ document.getElementById('addrec').disabled=cur===0||recs.length>=20;document.getElementById('addhint').textContent=cur===0&&recs.length<20?'先用上面的「＋」「－」填好各大題，這個按鈕才能按。':'';
+ document.getElementById('recs').innerHTML=recs.length?'已加入 '+recs.length+' 次（要移除的話，連按兩下那一筆）：'+(recs.length>=20?'已達 20 次上限，移除一筆才能再加入。':'')+'<br>'+recs.map((r,j)=>'<button type="button" data-r="'+j+'" data-t="第 '+(j+1)+' 次'+(r.y?'　'+r.y+' 學測':'　模考或其他')+(r.n?'　'+esc(r.n):'')+'　'+r.v.reduce((a,b)=>a+b,0)+' / 46　✕">第 '+(j+1)+' 次'+(r.y?'　'+r.y+' 學測':'　模考或其他')+(r.n?'　'+esc(r.n):'')+'　'+r.v.reduce((a,b)=>a+b,0)+' / 46　✕</button>').join(''):'';
+ const exams=recs.map((r,j)=>({v:r.v,y:r.y||'',t:r.t||0,u:r.u||0,g:r.g||0,f:r.f?1:0,label:'第 '+(j+1)+' 次'+(r.y?' '+r.y+' 學測':' 模考')+(r.n?' '+r.n:'')}));if(cur>0){const m=curMeta();exams.push({v:val.slice(),y:m.y,t:m.t,u:m.u,g:m.g,c:1,f:m.f,label:'這一次'+(m.y?' '+m.y+' 學測':' 模考')})}
+ const res=document.getElementById('res');
+ if(!exams.length){res.innerHTML='<p class="note">你的診斷結果會顯示在這裡：填好上面各大題的題數就會出現。還沒有成績的話，可以先選一個最接近的程度（大考中心依英文科原始分數由高到低，每 20% 分一組，和頂標、前標的級分不同），看這一組考生最值得先練的題：</p>'+[['前 20%',4],['21–40%',3],['41–60%',2],['61–80%',1],['81–100%',0]].map(p=>'<details><summary>全國考生中，英文科成績約排 '+p[0]+'</summary>'+nextList(GT[p[1]])+'</details>').join('')+'<p class="note">不知道自己在哪一組，可以先輸入成績。也可以直接看全體考生答對率偏低的題：<a href="https://staresto-create.github.io/grammar-cloze-test/hard/" target="_blank" rel="noopener">克漏字：大部分考生都答錯的題</a>　<a href="https://staresto-create.github.io/passage-completion/hard/" target="_blank" rel="noopener">文意選填：大部分考生都答錯的題</a></p>';return}
+ const ok=[],skip=[],unf=[];exams.forEach(e=>{if(e.f){unf.push(e);return}const r=evalExam(e.v,e.y);r?ok.push({v:e.v,r:r,y:e.y,c:e.c}):skip.push(e.v.reduce((a,b)=>a+b,0))});
+ let h='';
+ if(skip.length)h+='<p class="note">有 '+skip.length+' 次（答對 '+skip.join('、')+' 題）答對的題數太少（13 題以下）或太多（40 題以上），各大題的差異不容易看出來，先不比較。</p>';
+ if(unf.length)h+='<p class="note">有 '+unf.length+' 次標示「最後幾題來不及寫」。來不及寫的題目，多半是用猜的，答對題數會偏低，所以這些紀錄先不做大題比較。</p>';
+ if(!ok.length){res.innerHTML=h+timeHtml(exams);return}
+ const tot=ok.reduce((a,x)=>a+x.v.reduce((p,q)=>p+q,0),0),all=ok.length*46;
+ h+='<p class="sum">'+(ok.length>1?'合併 <b>'+ok.length+'</b> 次'+(ok.some(x=>x.c)?'（含還沒按「加入」的這一次）':'')+'，':'')+'選擇題共答對 <b>'+tot+' / '+all+'</b> 題。每一條裡，綠色色帶是和你總分差不多的考生，大多（約 80%）會答對的題數範圍；金色直線是你的題數。</p><p class="note">'+basisText(ok)+'</p><!--c-->';
+ const items=SECS.map((s,i)=>{
+  let A=0,E=0,V=0,M=0,N=0,low=0;ok.forEach(x=>{A+=x.v[i];E+=x.r[i].E;V+=x.r[i].V0;M+=x.r[i].M;N+=s.n;if(x.v[i]<x.r[i].E)low++});
+  const sd=Math.sqrt(V+M*M),lo=Math.max(0,Math.round(E-Z80*sd)),hi=Math.min(N,Math.round(E+Z80*sd)),z=(A-E)/sd;
+  return{s:s,i:i,A:A,E:E,N:N,lo:lo,hi:hi,z:z,low:low,flag:s.k!=='篇章結構'&&z<=-SIG&&(E-A)/ok.length>=2};
+ });
+ items.forEach(x=>{
+  h+='<div class="bar"><div class="t"><span>'+x.s.k+'</span>'+(x.flag?'<span class="tag weak">'+(ok.length>1?'合併後明顯偏低':'這次明顯偏低')+'</span>':'')+'</div>';
+  if(x.s.k==='篇章結構'){h+='<div class="nums">你答對 '+x.A+' / '+x.N+' 題。每份試卷只有 4 題，差一題就差 25 個百分點，這一大題只列題數，不做比較。</div></div>';return}
+  h+='<div class="band"><i class="rng" style="left:'+(x.lo/x.N*100)+'%;width:'+Math.max(2,(x.hi-x.lo)/x.N*100)+'%"></i><i class="me" style="left:'+(x.A/x.N*100)+'%"></i></div>'
+   +'<div class="nums">你答對 '+x.A+' / '+x.N+' 題；和你總分差不多的考生約答對 '+x.lo+'–'+x.hi+' 題'+(ok.length>1?'；'+ok.length+' 次中有 '+x.low+' 次低於預期題數（色帶的中間）':'')+'。</div>';
+  if(x.flag)h+='<div class="acts">'+x.s.links.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join('')+'</div>';
+  h+='</div>';
+ });
+ const fl=items.filter(x=>x.flag).sort((a,b)=>a.z-b.z);
+ let C='';if(fl.length)C+='<p class="sum" style="margin-top:14px"><b>先看結論：</b>'+fl.map(x=>x.s.k).join('、')+'答對的題數，明顯少於和你總分差不多的考生。不同份試卷的難度不一樣，落差也可能來自那一份；要在不同份試卷都出現，才比較可信。</p>';
+ else{
+  const lw=items.filter(x=>x.s.k!=='篇章結構').sort((a,b)=>a.z-b.z)[0];
+  C+='<p class="sum" style="margin-top:14px"><b>先看結論：</b>沒有哪一大題明顯低於和你總分差不多的考生。相對低一些的是 <b>'+lw.s.k+'</b>，但差一兩題也可能只是題目或運氣的關係。</p>';
+ }
+ h=h.replace('<!--c-->',C);const avg=tot/ok.length;
+ h+=timeHtml(exams)+nextList(avg,fl.map(x=>x.s.k));
+ res.innerHTML=h;
+}
+render();
+// 各大題與各組的差距
+(function(){
+ const lab=['81–100%<br>→61–80%','61–80%<br>→41–60%','41–60%<br>→21–40%','21–40%<br>→前 20%'];
+ const r5=x=>(Math.round(x*2)/2).toFixed(1);
+ let t='<table class="gapt"><thead><tr><th></th>'+lab.map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>';
+ ['詞彙','克漏字','文意選填','篇章結構','閱讀測驗'].forEach(k=>{
+  t+='<tr><th class="l">'+k+(k==='篇章結構'||k==='閱讀測驗'?'（×2）':'')+'</th>'+EX.lv.map(l=>'<td><b>'+r5(l[k][0])+'</b><small>'+r5(l[k][1])+'–'+r5(l[k][2])+'</small></td>').join('')+'</tr>';
+ });
+ t+='<tr><th class="l">合計</th>'+EX.lv.map(l=>'<td><b>'+l['合計'][0].toFixed(1)+'</b><small>'+l['合計'][1].toFixed(1)+'–'+l['合計'][2].toFixed(1)+'</small></td>').join('')+'</tr></tbody></table>';
+ t+='<p class="note" style="margin-top:8px">單位是選擇題的分數，粗體數字是 111–115 年平均，下方小字是這五年中的最低到最高。（×2）表示每題 2 分。這是相鄰兩組考生的比較；最低的兩組答對題數接近全部用猜的，最左邊那一欄的數字變動很大。</p>';
+ document.getElementById('gapbox').innerHTML=t;
+})();
+// 前後對照
+(function(){
+ const ks=['詞彙','克漏字','文意選填','閱讀測驗'];
+ function avg(k,a,b){let s=0,n=0;for(const y in T[k]){if(+y>=a&&+y<=b){s+=T[k][y][0]*T[k][y][1];n+=T[k][y][1]}}return s/n}
+ const W=400,H=50+ks.length*54,x0=78,x1=380,mn=40,mx=65;
+ const X=v=>x0+(v-mn)/(mx-mn)*(x1-x0);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="各大題 91–110 年平均與 111–115 年平均答對率對照">';
+ [40,45,50,55,60,65].forEach(v=>{s+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="28" y2="'+(H-6)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="20" font-size="11" text-anchor="middle" fill="var(--sub)">'+v+'</text>'});
+ ks.forEach((k,i)=>{const y=62+i*54,a=avg(k,91,110),b=avg(k,111,115);
+  s+='<text x="0" y="'+(y+5)+'" font-size="15" font-weight="700">'+k+'</text><line x1="'+X(b)+'" x2="'+X(a)+'" y1="'+y+'" y2="'+y+'" stroke="var(--all)" stroke-width="3"/>'
+   +'<circle cx="'+X(a)+'" cy="'+y+'" r="7" fill="var(--es)"/><rect x="'+(X(b)-7)+'" y="'+(y-7)+'" width="14" height="14" fill="var(--tr)"/>'
+   +'<text x="'+X(a)+'" y="'+(y-12)+'" font-size="13" text-anchor="middle">'+a.toFixed(1)+'</text><text x="'+X(b)+'" y="'+(y+25)+'" font-size="13" text-anchor="middle">'+b.toFixed(1)+'</text>'});
+ s+='</svg><div class="leg"><span><s style="background:var(--es);height:10px;border-radius:50%;width:10px"></s>91–110 年平均</span><span><s style="background:var(--tr);height:10px;width:10px"></s>111–115 年平均</span></div>';
+ document.getElementById('dumb').innerHTML=s;
+})();
+// 色階表（學測、指考）
+(function(){
+ const HD={"學測":{"91":{"詞彙":[44.6,15],"克漏字":[46.4,10],"文意選填":[59.1,10],"閱讀測驗":[60.0,15]},"92":{"詞彙":[49.2,15],"克漏字":[41.1,10],"文意選填":[36.0,10],"閱讀測驗":[51.133,15]},"93":{"詞彙":[55.2,15],"克漏字":[43.133,15],"文意選填":[42.9,10],"閱讀測驗":[58.333,15]},"94":{"詞彙":[49.133,15],"克漏字":[54.2,15],"文意選填":[46.6,10],"閱讀測驗":[55.875,16]},"95":{"詞彙":[53.067,15],"克漏字":[50.933,15],"文意選填":[44.7,10],"閱讀測驗":[56.0,16]},"96":{"詞彙":[47.667,15],"克漏字":[45.533,15],"文意選填":[55.3,10],"閱讀測驗":[57.75,16]},"97":{"詞彙":[60.4,15],"克漏字":[63.067,15],"文意選填":[52.3,10],"閱讀測驗":[63.625,16]},"98":{"詞彙":[59.0,15],"克漏字":[55.2,15],"文意選填":[46.8,10],"閱讀測驗":[53.75,16]},"99":{"詞彙":[68.867,15],"克漏字":[48.733,15],"文意選填":[40.8,10],"閱讀測驗":[53.938,16]},"100":{"詞彙":[62.6,15],"克漏字":[65.333,15],"文意選填":[67.6,10],"閱讀測驗":[59.75,16]},"101":{"詞彙":[65.0,15],"克漏字":[64.4,15],"文意選填":[54.5,10],"閱讀測驗":[64.312,16]},"102":{"詞彙":[61.333,15],"克漏字":[48.533,15],"文意選填":[58.8,10],"閱讀測驗":[65.75,16]},"103":{"詞彙":[59.6,15],"克漏字":[55.2,15],"文意選填":[53.8,10],"閱讀測驗":[64.375,16]},"104":{"詞彙":[60.333,15],"克漏字":[56.667,15],"文意選填":[47.7,10],"閱讀測驗":[58.625,16]},"105":{"詞彙":[65.8,15],"克漏字":[53.667,15],"文意選填":[62.1,10],"閱讀測驗":[52.5,16]},"106":{"詞彙":[57.067,15],"克漏字":[46.4,15],"文意選填":[42.2,10],"閱讀測驗":[55.938,16]},"107":{"詞彙":[60.733,15],"克漏字":[55.133,15],"文意選填":[55.2,10],"閱讀測驗":[61.062,16]},"108":{"詞彙":[66.067,15],"克漏字":[50.267,15],"文意選填":[55.6,10],"閱讀測驗":[65.125,16]},"109":{"詞彙":[61.0,15],"克漏字":[51.333,15],"文意選填":[44.6,10],"閱讀測驗":[63.625,16]},"110":{"詞彙":[51.667,15],"克漏字":[44.2,15],"文意選填":[43.3,10],"閱讀測驗":[58.25,16]},"111":{"詞彙":[56.7,10],"克漏字":[45.3,10],"文意選填":[48.3,10],"篇章結構":[51.25,4],"閱讀測驗":[57.75,12]},"112":{"詞彙":[51.6,10],"克漏字":[47.4,10],"文意選填":[42.4,10],"篇章結構":[45.5,4],"閱讀測驗":[57.25,12]},"113":{"詞彙":[41.3,10],"克漏字":[40.9,10],"文意選填":[44.6,10],"篇章結構":[42.25,4],"閱讀測驗":[59.417,12]},"114":{"詞彙":[50.2,10],"克漏字":[51.2,10],"文意選填":[40.3,10],"篇章結構":[51.0,4],"閱讀測驗":[53.583,12]},"115":{"詞彙":[47.3,10],"克漏字":[49.8,10],"文意選填":[55.8,10],"篇章結構":[60.75,4],"閱讀測驗":[49.667,12]}},"指考":{"91":{"詞彙":[52.667,15],"克漏字":[47.8,15],"文意選填":[55.6,10],"篇章結構":[45.7,10],"閱讀測驗":[45.267,15]},"92":{"詞彙":[45.0,15],"克漏字":[50.867,15],"文意選填":[59.8,10],"篇章結構":[69.8,5],"閱讀測驗":[45.4,15]},"93":{"詞彙":[39.667,15],"克漏字":[51.133,15],"文意選填":[26.3,10],"篇章結構":[44.4,5],"閱讀測驗":[39.909,11]},"94":{"詞彙":[47.2,10],"克漏字":[45.75,20],"文意選填":[45.9,10],"篇章結構":[52.8,5],"閱讀測驗":[50.909,11]},"95":{"詞彙":[39.8,10],"克漏字":[51.55,20],"文意選填":[43.0,10],"篇章結構":[49.2,5],"閱讀測驗":[41.091,11]},"96":{"詞彙":[48.9,10],"克漏字":[38.9,20],"文意選填":[42.6,10],"篇章結構":[32.0,5],"閱讀測驗":[45.818,11]},"97":{"詞彙":[55.5,10],"克漏字":[50.55,20],"文意選填":[55.4,10],"篇章結構":[61.0,5],"閱讀測驗":[54.818,11]},"98":{"詞彙":[53.7,10],"克漏字":[42.7,10],"文意選填":[37.3,10],"篇章結構":[70.4,5],"閱讀測驗":[62.438,16]},"99":{"詞彙":[57.5,10],"克漏字":[56.7,10],"文意選填":[59.5,10],"篇章結構":[62.0,5],"閱讀測驗":[61.688,16]},"100":{"詞彙":[57.4,10],"克漏字":[53.1,10],"文意選填":[50.4,10],"篇章結構":[53.6,5],"閱讀測驗":[62.75,16]},"101":{"詞彙":[55.3,10],"克漏字":[62.1,10],"文意選填":[42.6,10],"篇章結構":[61.2,5],"閱讀測驗":[62.375,16]},"102":{"詞彙":[58.1,10],"克漏字":[54.0,10],"文意選填":[63.7,10],"篇章結構":[77.2,5],"閱讀測驗":[55.938,16]},"103":{"詞彙":[58.1,10],"克漏字":[64.1,10],"文意選填":[64.7,10],"篇章結構":[57.8,5],"閱讀測驗":[58.125,16]},"104":{"詞彙":[45.8,10],"克漏字":[44.2,10],"文意選填":[52.1,10],"篇章結構":[47.4,5],"閱讀測驗":[52.688,16]},"105":{"詞彙":[56.2,10],"克漏字":[53.3,10],"文意選填":[57.2,10],"篇章結構":[58.0,5],"閱讀測驗":[54.625,16]},"106":{"詞彙":[49.6,10],"克漏字":[54.2,10],"文意選填":[46.0,10],"篇章結構":[62.0,5],"閱讀測驗":[58.062,16]},"107":{"詞彙":[57.2,10],"克漏字":[45.3,10],"文意選填":[51.4,10],"篇章結構":[47.6,5],"閱讀測驗":[55.688,16]},"108":{"詞彙":[62.9,10],"克漏字":[58.5,10],"文意選填":[52.7,10],"篇章結構":[59.2,5],"閱讀測驗":[58.938,16]},"109":{"詞彙":[57.9,10],"克漏字":[50.5,10],"文意選填":[56.3,10],"篇章結構":[70.2,5],"閱讀測驗":[61.5,16]},"110":{"詞彙":[66.4,10],"克漏字":[62.4,10],"文意選填":[47.8,10],"篇章結構":[64.6,5],"閱讀測驗":[56.938,16]}}};
+ const ks=['詞彙','克漏字','文意選填','篇章結構','閱讀測驗'];
+ const tb=document.querySelector('#tbl tbody'),dm=document.getElementById('more'),note=document.getElementById('heatnote');
+ const NOTE={'學測':'<p style="margin:0 0 8px">91、92 年的選擇題，除了這五個大題，還有「句子配合題」（第 16–20 題，共 5 題，從選項中選出能和題幹合成一個通順句子的部分）。這一大題從 93 年起就沒有再考，現行學測也沒有，所以本頁不列入。這表示 91、92 年表中各大題加起來只有 50 題，不是 55 題；如果你想看這兩年整份選擇題的難易，請不要把表中的數字直接加總。</p>','指考':'<p style="margin:0 0 8px">指考每年的題型與題數不同（見表中各組的說明），年與年之間要比較時，請留意小字的題數。91–93 年詞彙與慣用語為第 1–15 題，94–97 年為第 1–10 題，克漏字則是第 11–30 題的 20 題。同一大題跨年度來比，比不同大題互比更合理。</p>'};
+ let ex='學測';
+ function cls(v){return v<45?'c1':v<50?'c2':v<55?'c3':v<60?'c4':'c5'}
+ function row(y){const tr=document.createElement('tr');
+  let h='<th>'+y+'</th>';
+  ks.forEach(k=>{const d=HD[ex][y][k];h+=d?'<td class="'+cls(d[0])+'">'+d[0].toFixed(1)+'<small>'+d[1]+' 題</small></td>':'<td class="na">—</td>'});
+  tr.innerHTML=h;return tr}
+ function lab(t,dv){const tr=document.createElement('tr');tr.className='lab'+(dv?' div':'');tr.innerHTML='<td colspan="6">'+t+'</td>';return tr}
+ function build(){
+  tb.innerHTML='';dm.querySelectorAll('table').forEach(t=>t.remove());
+  document.getElementById('hx').setAttribute('aria-pressed',String(ex==='學測'));document.getElementById('hz').setAttribute('aria-pressed',String(ex==='指考'));
+  note.innerHTML=NOTE[ex];
+  if(ex==='學測'){
+   tb.appendChild(lab('新型學測（111 年起）'));
+   for(let y=115;y>=106;y--){if(y===110)tb.appendChild(lab('舊型學測（110 年以前）',1));tb.appendChild(row(y))}
+   const t2=document.createElement('table');t2.innerHTML='<tbody></tbody>';t2.style.tableLayout='fixed';
+   for(let y=105;y>=91;y--)t2.querySelector('tbody').appendChild(row(y));
+   dm.appendChild(t2);dm.style.display='';
+  }else{
+   dm.style.display='none';
+   for(let y=110;y>=91;y--){
+    if(y===110)tb.appendChild(lab('98–110 年：詞彙 10、克漏字 10、文意選填 10、篇章結構 5、閱讀測驗 16'));
+    if(y===97)tb.appendChild(lab('94–97 年：詞彙 10、克漏字 20、文意選填 10、篇章結構 5、閱讀測驗 11',1));
+    if(y===93)tb.appendChild(lab('91–93 年：詞彙 15、克漏字 15、文意選填 10、篇章結構 5 或 10、閱讀測驗 11 或 15',1));
+    tb.appendChild(row(y));
+   }
+  }
+ }
+ document.getElementById('hx').onclick=()=>{ex='學測';build()};
+ document.getElementById('hz').onclick=()=>{ex='指考';build()};
+ document.getElementById('tbl').style.tableLayout='fixed';
+ document.querySelectorAll('#tbl thead th').forEach(th=>{th.innerHTML=sp(th.textContent)});
+ build();
+})();
+</script>
+<script src="data-basis.js" defer></script>
+</body>
+</html>

@@ -49,7 +49,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 <body>
 <div class="wrap">
 <header>
-<p class="back"><a href="./">← 回題庫首頁</a></p>
+<p class="back"><a href="./">← 回題庫首頁</a>　·　<a href="diagnosis.html">答對率診斷</a></p>
 <div class="kicker">GSAT · JCEE ENGLISH · 題型答對率</div>
 <h1>每個大題裡，哪一類題型較容易答錯？</h1>
 <p class="lead">五個大題各有自己的題型分類（詞彙看答案的詞性，克漏字與文意選填看考的文法或用字，篇章結構用大考中心的命題分類，閱讀測驗用本題庫自訂的題型），學測另有混合題。每個大題先看各年的平均答對率，再看每一類題型在三個時期的變化，最後附逐年逐類的數字。</p>
@@ -152,5 +152,6 @@ function render(){
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ex=b.dataset.ex;render()});
 render();
 </script>
+<script src="data-basis.js" defer></script>
 </body>
 </html>
