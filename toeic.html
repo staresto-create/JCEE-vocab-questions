@@ -381,7 +381,7 @@ body{padding-bottom:72px}
 <section class="ctrls" aria-label="搜尋與篩選">
   <label class="qlab" for="q">查單字（英文開頭，或中文意思）</label>
   <input id="q" class="qbox" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 reimb 或 償還">
-  <p class="note">下面的按鈕可以只看某一個情境。字旁的小標籤是這個字在全民英檢字表的級別；沒有標籤，表示英檢字表沒有收這個字。</p>
+  <p class="note">下面的按鈕可以只看某一個情境。單字旁的小標籤是這個單字在全民英檢字表的級別；沒有標籤，表示英檢字表沒有收這個字。另外，單字旁標「當過答案」「當過誘答」的，表示這個單字在學測（83 學年度起）、指考與聯考詞彙題當過答案或誘答，補考、補救考試與參考試卷也算。選項如果是這個單字的字尾變化或不規則變化，也算，例如選項 designated 算 designate 當過誘答；衍生字不算；沒有標示，只代表這個單字沒有當過詞彙題的選項。按標示可以看是哪幾題。</p>
   <div class="tfb" id="tfb" role="group" aria-label="依多益情境篩選"><button type="button" class="fb" data-s="" aria-pressed="true">全部（289）</button><button type="button" class="fb" data-s="gen" aria-pressed="false">一般商務（48）</button><button type="button" class="fb" data-s="off" aria-pressed="false">辦公室（35）</button><button type="button" class="fb" data-s="pers" aria-pressed="false">人事（31）</button><button type="button" class="fb" data-s="fin" aria-pressed="false">金融／預算（25）</button><button type="button" class="fb" data-s="purch" aria-pressed="false">採購（15）</button><button type="button" class="fb" data-s="mfg" aria-pressed="false">製造業（7）</button><button type="button" class="fb" data-s="tech" aria-pressed="false">技術層面（19）</button><button type="button" class="fb" data-s="corp" aria-pressed="false">企業發展（3）</button><button type="button" class="fb" data-s="house" aria-pressed="false">房屋／公司地產（21）</button><button type="button" class="fb" data-s="travel" aria-pressed="false">旅遊（42）</button><button type="button" class="fb" data-s="dine" aria-pressed="false">外食（15）</button><button type="button" class="fb" data-s="ent" aria-pressed="false">娛樂（8）</button><button type="button" class="fb" data-s="health" aria-pressed="false">保健（6）</button><button type="button" class="fb" data-s="other" aria-pressed="false">其他（14）</button></div>
   <div class="tbar"><button type="button" class="tb" id="bHide" aria-pressed="false">遮住中文意思</button><span id="cnt" aria-live="polite"></span></div>
   <p class="note hint" id="hh" hidden>已遮住中文。點一張字卡，可以單獨看那一張的答案；再點一次又會遮住。列印前先選好情境，只會印出那一類。</p>
@@ -427,6 +427,9 @@ body{padding-bottom:72px}
   <p class="cc-note">本頁其餘自行整理的部分（比對、計算與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示-非商業性）授權：可以分享，但須註明出處，不得用於商業用途。大考詞彙表與英檢字表的原始內容，著作權分屬大考中心與語言訓練測驗中心；多益補充字表（TOEIC Service List 1.2，Browne &amp; Culligan）本身，以及由它計算出的多益欄位與數字，依原授權採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-SA 4.0</a>，不受上述非商業限制。完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
 </footer>
 </div>
+<script src="ansmark-data.js?v=20261130c"></script>
+<script src="ansmark.js?v=20261130c"></script>
+<script>(function(){if(!window.AM)return;[].forEach.call(document.querySelectorAll("li.tw"),function(li){var h=AM.html(li.getAttribute("data-w"));if(!h)return;var r=li.querySelector(".twh");if(r)r.insertAdjacentHTML("beforeend",h)})})()</script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/speaker.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
 <script>

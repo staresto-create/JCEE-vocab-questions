@@ -96,6 +96,8 @@ function detail(w,opt){opt=opt||{};
  if(z&&w!==lw){var pk='（複數 '+w+'）',pi=z[1].indexOf(pk);if(pi>=0){var pr=z[1].slice(pi+pk.length).split(/[；（]/)[0];if(pr)m.unshift('<b>注意</b>：寫成複數 <b>'+esc(w)+'</b> 時，意思是「'+esc(pr)+'」')}}
  if(xw)m.push('歷屆學測試題中出現 '+xw[0]+' 份（'+esc(xw[1])+' 學年度）');
  if(m.length)h+='<div class="m">'+m.join('<br>')+'</div>';
+ var am=window.AM?(AM.html(lw)||(lw!==w?AM.html(w):'')):'';
+ if(am)h+='<div class="m">'+am+'</div>';
  if(ex){
   h+='<div class="ex"><div class="exh">例句</div><p class="en">'+hl(ex.e,lw===w||!hc(EX,w)?lw:w)+'</p><p class="zhx">'+esc(ex.z)+'</p></div>';
   if(ex.c&&ex.c.length)h+='<div class="co" id="wco"><div class="exh">字詞搭配</div><ul>'+ex.c.map(function(c){return '<li><span class="ce">'+esc(c[0])+'</span> <span class="cz">'+esc(c[1])+'</span></li>'}).join('')+'</ul></div>';
@@ -170,6 +172,7 @@ function rove(box,sel,onKey){
  box.addEventListener('keydown',function(e){var li=e.target.closest&&e.target.closest(sel);if(!li||!box.contains(li))return;
   var k=e.key,items=[].filter.call(box.querySelectorAll(sel),function(x){return !x.hidden&&!x.classList.contains('hid')&&!x.classList.contains('nc')});
   var i=items.indexOf(li),go=null;
+  if((k==='Enter'||k===' ')&&e.target.closest('button,a'))return;
   if(k==='Enter'||k===' '){e.preventDefault();li.click();return}
   if(k==='ArrowRight'||k==='ArrowDown')go=items[i+1];else if(k==='ArrowLeft'||k==='ArrowUp')go=items[i-1];
   else if(k==='Home')go=items[0];else if(k==='End')go=items[items.length-1];
