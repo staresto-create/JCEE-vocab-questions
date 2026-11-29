@@ -1,0 +1,65 @@
+/* 字根樹與單字排排站共用的名牌樣式：顏色、外框、●○ 標記、「新」、旗子、選項按鈕。
+   名牌顏色依「枝」輪流三色（b0、b1、b2），同一個單字在兩頁顏色一樣。 */
+:root{
+ --pl-focus:#000;--pl-ink:#17282f;--pl-mark:#1f6f6a;--pl-new:#c0392b;--pl-flag:#c0392b;--pl-flag2:#e04a3a;
+ --pl-bg0:#ffffff;--pl-bd0:#2d6a3e;--pl-bg1:#fff1c9;--pl-bd1:#b07d00;--pl-bg2:#dff3e6;--pl-bd2:#1f7a46;
+ --pl-on-bg:#fff3c4;--pl-on-bd:#d99a00;--pl-shadow:rgba(23,40,47,.22);
+ --pl-seenbase:#eef2ee;--pl-text:#17282f;--pl-sub:#586a71;--pl-line:#cdd6d6;--pl-card:#fff;--pl-green:#1f7a46;--pl-legend:#1f6f6a;
+}
+@media (prefers-color-scheme:dark){:root{--pl-seenbase:#3a3a36;--pl-focus:#fff;--pl-flag:#ff6f61;--pl-text:#e9eff2;--pl-sub:#bac0c2;--pl-line:#3f4747;--pl-card:#2d2a25;--pl-legend:#7fd1c9}}
+.b0{--pb:var(--pl-bg0);--pd:var(--pl-bd0)}
+.b1{--pb:var(--pl-bg1);--pd:var(--pl-bd1)}
+.b2{--pb:var(--pl-bg2);--pd:var(--pl-bd2)}
+
+/* 圖例：●○ 與旗子 */
+.legend{font-size:12.5px;color:var(--pl-sub);margin:0}
+.ld{color:var(--pl-legend);font-size:15px}
+.ld-flag{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+
+/* SVG 名牌（字根樹） */
+.pr{fill:var(--pb);stroke:var(--pd);stroke-width:2}
+.tgp{fill:var(--pb);stroke:var(--pd);stroke-width:1.6}
+.ma{fill:var(--pl-mark)}
+.md{fill:none;stroke:var(--pl-mark);stroke-width:2.2}
+.mn{fill:var(--pl-new)}
+.nt{fill:#fff}
+.fl{stroke:var(--pl-flag);stroke-width:2;fill:var(--pl-flag2)}
+
+/* HTML 名牌（單字排排站、字根樹的清單版） */
+.pl{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 8px 2px 10px;border:2px solid var(--pd);border-radius:10px;background:var(--pb);color:var(--pl-ink);box-shadow:2px 3px 0 var(--pl-shadow);font-weight:700}
+.pl .ms{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;min-width:26px;margin-left:auto}
+.pl .mk-a,.pl .mk-d{display:inline-block;width:11px;height:11px;border-radius:50%;box-sizing:border-box}
+.pl .mk-a{background:var(--pl-mark)}
+.pl .mk-d{border:2.2px solid var(--pl-mark)}
+.pl .mk-n{position:absolute;right:6px;top:-9px;font-size:11px;font-weight:700;line-height:15px;padding:0 6px;border-radius:7px;background:var(--pl-new);color:#fff;font-style:normal}
+.pl svg.fl{display:none;position:absolute;left:-6px;top:-9px;width:22px;height:22px}
+.pl.flag svg.fl{display:block}
+.pl.flag,.pchip.flag{box-shadow:inset 0 0 0 3px var(--pl-flag2),2px 3px 0 var(--pl-shadow)}
+
+/* 清單版名牌（字根樹的「其他」頁） */
+.pchip{min-height:44px;padding:0 12px;border:2px solid var(--pd);border-radius:10px;background:var(--pb);color:var(--pl-ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pchip .dot{font-style:normal;color:var(--pl-mark)}
+.pchip .nw{font-style:normal;font-size:11px;background:var(--pl-new);color:#fff;border-radius:7px;padding:0 5px}
+.pchip.seen:not(.on){background:color-mix(in srgb,var(--pb) 55%,var(--pl-seenbase))}.pchip.on{background:var(--pl-on-bg)}
+.pchip:focus-visible{outline:4px solid var(--pl-focus)}
+
+/* 「我不會」旗子按鈕：兩頁同一顆 */
+.mkb{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0;border:2px solid var(--pl-flag);border-radius:999px;background:transparent;color:var(--pl-text);font:inherit;font-size:14px;cursor:pointer}
+.mkb svg{width:20px;height:20px;stroke:var(--pl-flag);stroke-width:2;fill:none}
+.mkb[aria-pressed=true]{background:var(--pl-flag);color:#fff}
+.mkb[aria-pressed=true] svg{stroke:#fff;fill:#fff}
+.mkb.mkt{padding:0 16px;border-radius:8px;font-size:inherit}
+.mkb:focus-visible{outline:3px solid var(--pl-focus);outline-offset:2px}
+
+/* 選項按鈕（遮住中文、只看答案、只看我標記的字） */
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts label{flex:none;position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--pl-line);border-radius:999px;background:var(--pl-card);color:var(--pl-text);font-size:14px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:-1px;width:auto;height:auto;margin:0;cursor:pointer}
+.opts label:has(input:checked){background:var(--pl-green);color:#fff;border-color:var(--pl-green)}
+.opts label:has(input:focus-visible){outline:3px solid var(--pl-focus);outline-offset:1px}
+#fcount{font-weight:400}
+.mknote{font-size:13px;color:var(--pl-sub);margin:2px 0}
+
+@media (prefers-color-scheme:dark){.mkb[aria-pressed=true]{background:#c0392b}}
+/* 文字裡的連結：外觀不變，可點的範圍上下各加高，手機上手指才點得準（至少 44px 高） */
+.intro a,.warn a,.sh a,.jd a,.cc-note a,.alink a,.ex a,.sumbox a{padding:15px 0}

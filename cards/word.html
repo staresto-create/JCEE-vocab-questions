@@ -96,6 +96,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .btnl{display:flex;align-items:center;min-height:44px;margin:.4rem 0 0;padding:.4rem .8rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:3px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none;font-size:.92rem;line-height:1.4}
 .sgs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0}
 .sgs a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:999px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none;font-size:1rem}
+.tbl{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px 0}
+.fp{margin:.8rem 0 .2rem;padding:.7rem .9rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:6px;background:var(--ad-xF7ECE8-bg)}.fp .fpt{margin:0;font-weight:700;line-height:1.5}.fp .fps{margin:.15rem 0 0;font-size:.88rem;opacity:.85}.fpl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}.fpl button,.fpl a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.95rem;text-decoration:none;cursor:pointer}.fpl button:hover,.fpl a:hover{text-decoration:underline;text-underline-offset:3px}.fpl button:focus-visible,.fpl a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.fp{display:none}}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
@@ -103,12 +105,14 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<script src="../resbar.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <h1>查單字</h1>
     <div class="sub">依大考中心高中英文參考詞彙表與歷屆學測、指考試題</div>
+<script src="../tb-link.js"></script><script>try{RES.auto("none")}catch(e){}</script>
   </header>
 
   <section class="card" id="sc" aria-labelledby="h-q">
@@ -132,7 +136,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 
 <script src="../speaker.js"></script>
 <script src="../kk.js"></script>
-<script src="../passage-vocab.js?v=20261112c"></script>
+<script src="../passage-vocab.js?v=20261129a"></script>
 <script>
 (function(){
 'use strict';
@@ -259,9 +263,9 @@ function tbSec(key,typed){
   if(!hasTb){
     var miss=TB?((rows.length||!CV)?'龍騰、三民課本的單字表裡沒有查到這個字。'+(rows.length?'<br>':''):'龍騰、三民課本和《核心字彙》的單字表裡沒有查到這個字。'):'';
     if(!miss&&!rows.length)return '';
-    return h+'<p>'+miss+esc(rows.join('；'))+'</p>'+(rows.length?legend:'')+'</div>';
+    return h+'<p>'+miss+TBL.html(rows.join('；'),'../')+'</p>'+(rows.length?legend:'')+'</div>';
   }
-  return h+'<p>'+esc(rows.join('；'))+'</p>'+legend+'<p class="tnote"><a href="../textbook/longteng.html">龍騰課本單字</a>　<a href="../textbook/sanmin.html">三民課本單字</a></p></div>';
+  return h+'<p>'+TBL.html(rows.join('；'),'../')+'</p>'+legend+'<p class="tnote"><a href="../textbook/longteng.html">龍騰課本單字</a>　<a href="../textbook/sanmin.html">三民課本單字</a></p></div>';
 }
 function hl(sentence,w){
   var stem=w.length>4?w.replace(/e$/,''):w;
@@ -302,6 +306,26 @@ function rootSec(key,typed){
   if(x.fam&&x.fam.length)h+='<dt>字根家族表</dt><dd lang="en"><a href="../roots/#w='+w+'">'+esc(x.fam.join('、'))+'</a></dd>';
   if(x.aff&&x.aff.length)h+='<dt>字首字尾表</dt><dd lang="en"><a href="../affixes/#w='+w+'">'+esc(x.aff.join('、'))+'</a></dd>';
   return h+'</dl></div>';
+}
+
+/* 這個字在站上的足跡：把下面各區塊已有的資料整理成一行，每一項點了捲到那一區；沒有資料的項目不顯示 */
+function tag(html,id){return html?html.replace('<div class="sec','<div id="'+id+'" class="sec'):html;}
+function footprint(key,typed,e,parts){
+  var it=[];
+  var r=FREQ&&(FIDX[key]||FIDX[typed]);
+  if(r&&parts.freq)it.push(['fp-freq','出現在 '+r[3]+' 份學測試卷']);
+  var items=refList(key,typed,e);
+  if(items.length&&parts.ref){var a=items.filter(function(x){return x.k==='a';}).length;it.push(['fp-ref','出現過的題目 '+items.length+' 題'+(a?'，當過答案 '+a+' 次':'')]);}
+  if(parts.tb){var rows=PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；'),tg=[];
+    if(/龍 B/.test(rows))tg.push('龍騰');if(/(乙|甲)\s?B|乙115/.test(rows))tg.push('三民');if(/核 B/.test(rows))tg.push('核心字彙');
+    if(tg.length)it.push(['fp-tb','教材：'+tg.join('、')]);}
+  if(parts.ex)it.push(['fp-ex','例句與字詞搭配']);
+  if(parts.poly)it.push(['fp-poly','一字多義']);
+  if(parts.conf)it.push(['fp-conf','易混淆字組']);
+  if(parts.root)it.push(['fp-root','字根與字首字尾']);
+  if(!it.length)return '';
+  return '<div class="fp" id="fp"><p class="fpt">這個字在站上有 '+it.length+' 處資料</p><p class="fps">點一項，就跳到下面那一區。</p><div class="fpl">'+
+    it.map(function(x){return '<button type="button" data-fp="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div></div>';
 }
 
 /* ---------- 查詢 ---------- */
@@ -359,7 +383,11 @@ function search(raw,quiet){
   var h=note+head+'<div class="zh">'+(g?esc(g):'這個字的中文意思請看<a href="'+PV.camUrl(key)+'" target="_blank" rel="noopener">劍橋英漢字典</a>。')+'</div><div class="bds">'+badges(key,e)+'</div>'+
     (key==='measure'?'<p class="tnote">大考詞彙表把這個字分成兩條：動詞 measure(ment)「測量」在第 2 級，名詞 measure(s)「措施」在第 4 級，上方顯示的是動詞的級別。</p>':'');
   var lvn=(e&&!e.out)?e.lv:0;
-  h+=freqSec(key,typed,lvn)+refSec(key,typed,e)+tbSec(key,typed)+exSec(key,typed)+polySec(key,typed)+confSec(key,typed)+rootSec(key,typed);
+  var P={freq:freqSec(key,typed,lvn),ref:refSec(key,typed,e),tb:tbSec(key,typed),ex:exSec(key,typed),poly:polySec(key,typed),conf:confSec(key,typed),root:rootSec(key,typed)};
+  /* 「沒查到」的區塊也是一個區塊，但不算這個字有資料：只有真的有內容的才列進足跡 */
+  var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B/.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
+  h+=footprint(key,typed,e,has2);
+  h+=tag(P.freq,'fp-freq')+tag(P.ref,'fp-ref')+tag(P.tb,'fp-tb')+tag(P.ex,'fp-ex')+tag(P.poly,'fp-poly')+tag(P.conf,'fp-conf')+tag(P.root,'fp-root');
   h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">英檢、多益與大考詞彙表單字對照</a></p></div>';
   show(h);
   if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(key));}catch(x){}}
@@ -369,7 +397,7 @@ function fromHash(){
   try{w=m?decodeURIComponent(m[1]):'';}catch(x){w=m?m[1]:'';}
   if(w){$('q').value=w;search(w,true);}
 }
-$('res').addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-sg]');if(a){ev.preventDefault();$('q').value=a.getAttribute('data-sg');search(a.getAttribute('data-sg'));}});
+$('res').addEventListener('click',function(ev){var f=ev.target.closest&&ev.target.closest('button[data-fp]');if(f){var t=document.getElementById(f.getAttribute('data-fp'));if(t){t.scrollIntoView({block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true});}return;}var a=ev.target.closest&&ev.target.closest('a[data-sg]');if(a){ev.preventDefault();$('q').value=a.getAttribute('data-sg');search(a.getAttribute('data-sg'));}});
 $('f').addEventListener('submit',function(ev){ev.preventDefault();var v=$('q').value.trim();if(v)search(v);});
 [].forEach.call(document.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){var w=b.getAttribute('data-w');$('q').value=w;if(ready)search(w);});});
 window.addEventListener('hashchange',function(){if(ready)fromHash();});

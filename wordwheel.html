@@ -7,7 +7,7 @@
 <title>單字輪｜龍騰版 B1–B5 完整版</title>
 <meta name="description" content="龍騰版高中英文第一到第五冊的課本單字，依字首、字根、字尾排成輪狀，拆開來看每個單字為什麼是這個意思；並標出龍騰高二第三冊的一段、二段、期末考範圍。">
 <meta property="og:title" content="單字輪｜龍騰版 B1–B5 完整版">
-<meta property="og:description" content="67 個單字輪、1199 個字，拆開來記。橘色是目前選的範圍（預設是龍騰高二第三冊的一段、二段、期末考累進），白色是範圍外的單字。">
+<meta property="og:description" content="67 個單字輪、1199 個字，拆開來記。橘色是目前選的範圍（預設是全部範圍），白色是範圍外的單字。">
 <style>
 :root{
   --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
@@ -214,12 +214,14 @@ li.empty{color:var(--ad-x3d5059-fg);font-size:.92rem}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<script src="resbar.js"></script>
 </head>
 <body>
 <div class="wrap">
   <h1>單字輪</h1>
   <div data-spk-help></div>
-  <p class="lede">龍騰版高中英文第一到第五冊（B1–B5）的課本單字，依字首、字根、字尾排成輪狀（共 67 輪），拆開來看每個單字為什麼是這個意思。預設顯示龍騰高二第三冊（B3）的一段、二段、期末考累進範圍。</p>
+  <p class="lede">龍騰版高中英文第一到第五冊（B1–B5）的課本單字，依字首、字根、字尾排成輪狀（共 67 輪），拆開來看每個單字為什麼是這個意思。預設顯示全部範圍，也可以按下面的按鈕，只看某一冊或某次段考的範圍。</p>
+<script>try{RES.auto("wheel")}catch(e){}</script>
   <p class="legend1"><span><span class="swatch"></span><b>橘色</b>是目前範圍內的單字</span><span><span class="swatch sup"></span><b>白色</b>是範圍外的單字</span></p>
   <div class="fqleg"><div><b>學測出現 7 份</b>：35 份學測試卷（83 到 115 學年度，含補考）中，有 7 份出現這個單字；文章、題目和選項都算。同一份試卷出現好幾次，也只算 1 份。</div><div><b>看份數表</b>：看這個單字在試卷裡一共出現幾次；有「詞彙題 →」的字，還能再連到詞彙表覆蓋清單。</div><div><b>查單字</b>：看這個單字的級別、出現在哪些歷屆詞彙題、克漏字和中譯英（點了就能作答），以及教材有沒有收。</div><div><b>份數的寫法</b>：第 2 到 6 級的單字沒有出現過就寫 0；第 1 級寫「份數表不列這一級」；不在詞彙表、份數表也找不到的單字，不標份數。</div><div><b>＊</b>：份數是這個單字和原形、衍生字（或縮寫）合併計算，清單在頁尾。</div></div>
   <details class="use"><summary>使用說明與標籤說明</summary>
@@ -286,7 +288,7 @@ if(!window.SPK) window.SPK = {html:()=>''};
 const EXAMS = {1:'一段', 2:'二段', 3:'B1', 4:'B2', 5:'B4', 6:'B5', 7:'期末考'}, EXS = EXAMS;
 const RCHIPS = [[1,'一段'], [2,'二段'], [7,'期末考'], [3,'龍騰 B1'], [4,'龍騰 B2'], [5,'龍騰 B4'], [6,'龍騰 B5']];
 const CUM = [1,2,7];
-let rset = new Set(CUM);
+let rset = new Set(RCHIPS.map(c=>c[0]));  /* 預設：全部範圍 */
 try{
   const q = /[?&]range=([0-9a-z,]+)/.exec(location.search);
   const v = q ? q[1] : localStorage.getItem('ww-range');

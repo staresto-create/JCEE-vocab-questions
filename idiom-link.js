@@ -36,7 +36,7 @@ function run(roots){
       pick.forEach(function(m){
         if(m.s>pos)frag.appendChild(document.createTextNode(txt.slice(pos,m.s)));
         var a=document.createElement('a');a.className='idl';a.setAttribute('data-id',m.id);a.href=BASE+(SWAP[m.id]||m.id);a.target='_blank';a.rel='noopener';
-        a.title='到慣用語庫看這個片語';a.textContent=txt.slice(m.s,m.e);frag.appendChild(a);pos=m.e;
+        a.title='到片語頁看這個片語';a.textContent=txt.slice(m.s,m.e);frag.appendChild(a);pos=m.e;
       });
       if(pos<txt.length)frag.appendChild(document.createTextNode(txt.slice(pos)));
       node.parentNode.replaceChild(frag,node);

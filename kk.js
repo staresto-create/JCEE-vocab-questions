@@ -16,7 +16,7 @@
   var st = document.createElement('style');
   st.setAttribute('data-kk', '1');
   st.textContent = '.kkp{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-size:.8rem;color:var(--ink-soft,#6b6256);margin-left:.5rem}' +
-    '.kkp i{font-style:normal;margin-left:.4rem;white-space:nowrap;display:inline-block}.kkp i:first-child{margin-left:0}' +
+    '.kkp i{font-style:normal;margin-left:.15rem;white-space:nowrap;display:inline-block}.kkp i:first-child{margin-left:0}' +
     '@media screen and (prefers-color-scheme:dark){.kkp{color:#B8B0A0}}';
   (document.head || document.documentElement).appendChild(st);
 
@@ -29,7 +29,7 @@
     return raw.split('　').map(function (x) {
       var m = /^（(.+?)）(.+)$/.exec(x);
       return '<i>' + (m ? m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/') + ' [' + esc(m[2]) + ']' : '[' + esc(x) + ']') + '</i>';
-    }).join('');
+    }).join(' ');
   }
   function parts(word) {
     var r = raw(word);
@@ -39,12 +39,17 @@
       return m ? { lab: m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/'), kk: m[2] } : { lab: '', kk: x };
     });
   }
+  /* 合併寫法（例如 refine（ment））查不到時，用括號前的單字的音標 */
+  function look(word) {
+    var k = String(word == null ? '' : word).trim().toLowerCase();
+    return MAP[k] || (k.indexOf('（') > 0 ? MAP[k.slice(0, k.indexOf('（'))] : '') || '';
+  }
   function html(word) {
-    var raw = MAP[String(word == null ? '' : word).trim().toLowerCase()];
+    var raw = look(word);
     return raw ? '<span class="kkp">' + inner(raw) + '</span>' : '';
   }
   function raw(word) {
-    return MAP[String(word == null ? '' : word).trim().toLowerCase()] || '';
+    return look(word);
   }
   function el(word) {
     var h = html(word);

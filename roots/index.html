@@ -107,6 +107,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <div class="wrap">
   <h1>字根家族表</h1>
   <p class="lede">把大考中心《高中英文參考詞彙表》（111 學年度起適用）5,992 個詞條裡可以用字根拆解的字，依字根分組，同一個字根的字收在同一個家族裡，不分級別全部收齊；龍騰、三民課本裡不在詞彙表的字，拆得出字根的也一併收進來，標出是哪一版課本的字，不標級別。一、二級的熟字排在前面，先從認得的字看懂字根的意思，再拿去推五、六級的難字。每個家族後面列出容易拆錯的字，那些是看起來像、其實不是這個字根的字。字首、字尾另見<a href="../affixes/">字首字尾表</a>。</p>
+  <script src="../resbar.js"></script>
+  <script>/* 單字資源列：直接接在說明後面畫出來，版面一開始就留好位置，不會等資料再往下推 */
+  var RESBAR=window.RES?RES.mount(document.querySelector('.lede'),{cur:'roots',counts:true}):null;</script><style>.rlk{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0;font-size:14px}.rlk b{font-weight:600}.rlk a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600}@media print{.rlk{display:none}}</style><p class="rlk"><b>換個方式看這些字根：</b><a href="tree.html">字根樹</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="drill.html">字根大量練習</a></p>
 
   <div class="tools">
     <input type="search" id="q" placeholder="搜尋單字、拆解或意思" aria-label="搜尋">
@@ -174,7 +177,7 @@ function render(){
       {const kb=KK.el(it.w); if(kb) w.appendChild(kb);}
       if(it.lv){const b=document.createElement('span');b.className='badge';b.textContent='第 '+it.lv+' 級';w.appendChild(b);}
       else if(it.tb && it.tb.length){const b=document.createElement('span');b.className='badge tb';b.textContent=it.tb.join('、')+'課本字';w.appendChild(b);}
-      li.appendChild(w);
+      li.appendChild(w); li.dataset.w=it.w;
       const p=document.createElement('div'); p.className='p'; p.textContent=it.p; li.appendChild(p);
       const gg=document.createElement('div'); gg.className='g'; gg.textContent=it.g; li.appendChild(gg);
       if(it.refs && it.refs.length && DATA.sites){
@@ -194,6 +197,7 @@ function render(){
       }
       if(it.aff && it.aff.length){const al=document.createElement('div'); al.className='also'; al.append('字首字尾表：');
         const x=document.createElement('a'); x.href='../affixes/#w='+encodeURIComponent(it.w); x.textContent=it.aff.join('、'); x.title='到字首字尾表看 '+it.w; al.appendChild(x); li.appendChild(al);}
+      {const ch=window.RES&&RES.chips(it.w); if(ch) li.appendChild(ch);}
       ul.appendChild(li);
     });
     sec.appendChild(ul);
@@ -261,6 +265,11 @@ Promise.all([fetch('roots_data.json').then(r=>r.json()),fetch('../lexicon/lexico
   readHash(); window.addEventListener('hashchange',()=>{readHash();render();});
   $('#foot').textContent=d.note+' 資料更新：'+d.updated+'。「出現」那一行的連結可以點進本題庫，看這個字出現的那一題；拆解與中文說明是本題庫整理的，字源依 Online Etymology Dictionary 查證；詞彙表著作權屬財團法人大學入學考試中心基金會，本表只供非營利教學使用。';
   render();
+  /* 單字資源列的資料等字表畫好再抓，不跟本頁資料搶頻寬；到了以後就地補上小標籤，不整頁重畫，捲動位置不跳 */
+  if(RESBAR) RES.load().then(()=>{
+    RES.fill(RESBAR, d.groups.flatMap(g=>g.items.map(it=>it.w)));
+    document.querySelectorAll('#body li[data-w]').forEach(li=>{if(!li.querySelector('.rchips')){const ch=RES.chips(li.dataset.w); if(ch) li.appendChild(ch);}});
+  });
 }).catch(()=>{
   $('#body').innerHTML='<p class="empty">讀不到 roots_data.json 或 lexicon_data.json。這個頁面要跟資料檔放在同一個網站上。</p>';
 });

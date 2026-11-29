@@ -208,7 +208,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="../speaker.js"></script>
 <script src="../kk.js"></script>
 <script src="../vocab-export.js"></script>
-<script src="../passage-vocab.js?v=20261112c"></script>
+<script src="../passage-vocab.js?v=20261129a"></script>
 <script>
 (function(){
 'use strict';
@@ -276,11 +276,11 @@ function tbLineOf(e){
 }
 function tbTag(e){
   var r=tbLineOf(e);
-  return r.length?'<span class="tnote">教材　'+esc(r.join('；'))+'</span>':'';
+  return r.length?'<span class="tnote">教材　'+TBL.html(r.join('；'),'../')+'</span>':'';
 }
 function tbPanel(e){
   var r=tbLineOf(e);if(!r.length)return '';
-  return '<dt>教材</dt><dd>'+esc(r.join('；'))+'<br><span class="tnote">'+esc(PV.tb.legend({form:PV.tb.hasForm(r)}))+'</span></dd>';
+  return '<dt>教材</dt><dd>'+TBL.html(r.join('；'),'../')+'<br><span class="tnote">'+esc(PV.tb.legend({form:PV.tb.hasForm(r)}))+'</span></dd>';
 }
 function wordLi(e){
   var f=Object.keys(e.forms).filter(function(x){return x!==e.key;}).join('、');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>慣用語庫</title>
+<title>歷屆試題中的片語</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -197,7 +197,7 @@ article[id]{scroll-margin-top:110px}article.hit{background:var(--gold-bg);box-sh
 </head>
 <body>
 <div class="wrap">
-<header class="top"><h1>慣用語庫</h1><div class="sub">學測 · 指考歷屆試題中的片語與慣用語</div></header>
+<header class="top"><h1>歷屆試題中的片語</h1><div class="sub">學測 · 指考歷屆試題中的片語與慣用語</div></header>
 <p class="lede" id="lede"></p>
 <details class="legend-wrap" id="legwrap"><summary>標籤和符號代表什麼？</summary>
 <div class="legend" aria-label="標籤說明">
@@ -415,8 +415,8 @@ function bindCtl(){
 function drawChips(){}
 function sheetHtml(chunk){
   var code=enc(QS.map(function(r){return r.i})),tl=(S.rng&&S.rng!=='全部'?S.rng+'、':'')+(S.ptype&&S.ptype!=='全部'?S.ptype:'全部類型');
-  var head='<div class="ptop"><h1>慣用語庫　練習卷</h1><span class="pcode">'+fmtCode(code)+'</span></div><div class="pinfo"><div>範圍：'+esc(tl)+'</div><div>班級：<span>&nbsp;</span></div><div>座號：<span>&nbsp;</span></div><div>姓名：<span>&nbsp;</span></div></div><p class="pguide">題目取自學測、指考歷屆試題原句（課本片語則用辭典例句改寫）。請把片語寫在空格裡，動詞時態、單複數要配合句子。每個空格的中文意思和單字數標在題目下方。</p>';
-  var foot='<div class="pfoot">對答案：到「慣用語庫」的「練習」頁，在「有題組代碼？」的欄位輸入這組代碼，再按「載入題組」，就能對這張練習卷的答案，並記錄進度。<br>題組代碼：<span class="pcode">'+fmtCode(code)+'</span>　網址：'+esc(PBASE)+'</div>';
+  var head='<div class="ptop"><h1>歷屆試題中的片語　練習卷</h1><span class="pcode">'+fmtCode(code)+'</span></div><div class="pinfo"><div>範圍：'+esc(tl)+'</div><div>班級：<span>&nbsp;</span></div><div>座號：<span>&nbsp;</span></div><div>姓名：<span>&nbsp;</span></div></div><p class="pguide">題目取自學測、指考歷屆試題原句（課本片語則用辭典例句改寫）。請把片語寫在空格裡，動詞時態、單複數要配合句子。每個空格的中文意思和單字數標在題目下方。</p>';
+  var foot='<div class="pfoot">對答案：到「歷屆試題中的片語」的「練習」頁，在「有題組代碼？」的欄位輸入這組代碼，再按「載入題組」，就能對這張練習卷的答案，並記錄進度。<br>題組代碼：<span class="pcode">'+fmtCode(code)+'</span>　網址：'+esc(PBASE)+'</div>';
   var pages=[],i;
   for(i=0;i<QS.length;i+=chunk){
     var h=(i===0?head:'')+'<ol>';

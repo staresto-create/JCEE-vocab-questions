@@ -73,8 +73,9 @@
   function linkify(s){
     s = esc(s);
     s = s.replace(/(線上單字卡開放|線上 L[456] 字搭卡)/g, '<a href="./">$1</a>');
-    s = s.replace(/(單字輪 L[456])/g, '<a href="../wordwheel.html">$1</a>');
-    s = s.replace(/U(\d+) 圖表組織/g, '<a href="../outline-202610-u$1.html">U$1 圖表組織</a>');
+    s = s.replace(/(單字輪 L[456])/g, '<a href="../wordwheel.html?range=cum">$1</a>');
+    var OUTL=[1,2,3,5,7,8,9,11,12,13];
+    s = s.replace(/U(\d+) 圖表組織/g, function(m,n){return OUTL.indexOf(+n)>=0?'<a href="../outline-202610-u'+n+'.html">U'+n+' 圖表組織</a>':m;});
     return s;
   }
   // 小考範圍連結：把「小考」欄的文字轉成練習頁的網址（#n=單字編號&c=字搭課別&t=標題）。

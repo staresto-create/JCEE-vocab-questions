@@ -67,11 +67,13 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<script src="../resbar.js"></script>
 </head><body><div class="wrap">
 <h1>龍騰版課本字彙　Book 1–5</h1>
 <div class="sub">每一課的單字與片語，依課排列，附音標、詞性、中文與衍生字。</div>
+<script>try{RES.auto("lt")}catch(e){}</script>
 <div class="note">
- <b>怎麼用</b>：先點上面的冊別，再點課別直接跳到那一課；也可以在搜尋框輸入英文字或中文，從全部五冊裡找。<br>
+ <b>怎麼用</b>：先點下面的冊別，再點課別直接跳到那一課；也可以在搜尋框輸入英文字或中文，從全部五冊裡找。<br>
  <b>三個分類</b>：每一課依龍騰課本分成 Words for Production、Idioms and Phrases、Words for Recognition 三部分；Book 1–4 另有 Review 1–3（Review 只有前兩部分）。中文、詞性與音標（KK）都照龍騰官方的《英文隨身讀》。<br>
  單字下方縮排的小字是<b>衍生字</b>（同一個字根的詞類變化）。<br>
 有字首、字尾、字根可以拆的字，或是由兩個英文字合成的複合詞，下面會多一行<b>拆解</b>；點右邊的連結可以看這個字在字首字尾表或字根家族表的位置，複合詞沒有連結。<br>
@@ -214,6 +216,8 @@ KK.ready.then(function init(){
  var m=/^#b(\d)(?:-l(\d+))?$/.exec(location.hash);
  if(m&&DATA[+m[1]-1]){cur.b=+m[1];if(m[2]&&DATA[cur.b-1][+m[2]-1])cur.l=+m[2]}
  drawLessons();render();
+ window.addEventListener('hashchange',function(){var h=/^#b(\d)(?:-l(\d+))?$/.exec(location.hash);if(h&&DATA[+h[1]-1]){cur.b=+h[1];cur.l=(h[2]&&DATA[cur.b-1][+h[2]-1])?+h[2]:0;drawLessons();render();if(cur.l){var o=document.getElementById('out');if(o)window.scrollTo(0,o.getBoundingClientRect().top+window.pageYOffset-10)}}});
+ if(m&&cur.l){var go=function(){var o=document.getElementById('out');if(o)window.scrollTo(0,o.getBoundingClientRect().top+window.pageYOffset-10)};setTimeout(go,60);setTimeout(go,500)}
 });
 </script>
 <p class="cc-note" style="font-size:12px;color:var(--mute);margin:12px auto;max-width:60em;padding:0 1em">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener" style="color:inherit">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms" style="color:inherit">使用與著作權</a>。</p>

@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字根樹｜高中英文參考詞彙表</title>
+<meta name="description" content="把大考中心《高中英文參考詞彙表》中拆得出字根的單字，依字根畫成樹：點名牌看級別、拆解與歷屆試題，標記不會的單字，只看當過答案的單字。"><meta property="og:type" content="website"><meta property="og:title" content="字根樹｜高中英文參考詞彙表"><meta property="og:description" content="把大考中心《高中英文參考詞彙表》中拆得出字根的 3,155 個單字，依字根畫成樹；點名牌看拆解，也看它在歷屆試題的哪幾題出現。"><meta property="og:url" content="https://staresto-create.github.io/JCEE-vocab-questions/roots/tree.html"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="plate.css"><script src="../resbar.js"></script>
+<style>
+:root{--ground:#f1f3f2;--ink:#17282f;--teal:#1f6f6a;--muted:#586a71;--line:#cdd6d6;--card:#fff;--warn:#fdf4e7;--warnfg:#8f4d0e;--sky1:#dff3f7;--sky2:#f3f9ec}
+@media(prefers-color-scheme:dark){:root{--ground:#1f2020;--ink:#e9eff2;--teal:#cdeae9;--muted:#bac0c2;--line:#3f4747;--card:#2d2a25;--warn:#2d2821;--warnfg:#e7caaf;--sky1:#1c2d33;--sky2:#202a24}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+body.sh{padding-bottom:46vh}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 40px}
+h1{font-size:19px;margin:4px 0 0}.lede{font-size:14.5px;color:var(--muted);margin:0 0 6px}
+a{color:var(--teal)}
+.bar{background:var(--ground);padding:6px 0;border-bottom:1px solid var(--line)}
+.bar select,.bar input[type=text]{font:inherit;width:100%;min-height:44px;padding:8px;margin:3px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.srow{display:flex;gap:6px}.srow button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#1f7a46;color:#fff;font:inherit;cursor:pointer}
+#msg{font-size:14px;color:var(--warnfg);min-height:1.2em}
+.foot{margin:20px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px}.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}.alink{margin:8px 0}.alink a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:700}
+#sum{font-weight:700;margin:4px 0 0;font-size:15px}.note{font-size:12.5px;color:var(--muted);margin:0 0 2px}
+.warn{background:var(--warn);color:var(--warnfg);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:14px}
+details.more{font-size:14px;margin:6px 0}details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;font-weight:600;color:var(--teal)}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:'＋ 展開';margin-left:auto;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:400}details.more[open] summary::after{content:'－ 收合'}
+#jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin:4px 0}.jc{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+#again{display:block;margin:6px 0 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#1f7a46;color:#fff;font:inherit;font-size:13px;cursor:pointer}@media(prefers-reduced-motion:reduce){#again{display:none}}.sky{background:linear-gradient(var(--sky1),var(--sky2) 55%,var(--ground));border-radius:16px;margin:.4rem 0;overflow:hidden}
+svg.t{display:block;width:100%;height:auto}
+.tx{font-family:inherit;pointer-events:none}
+g[role=button]{cursor:pointer;outline:none}
+g[role=button]:focus-visible .pr{stroke:#000;stroke-width:4}
+.plate{transform-box:fill-box;transform-origin:50% 60%}
+.plate.on .pr{fill:var(--pl-on-bg);stroke:var(--pl-on-bd);stroke-width:3}
+.plate.seen:not(.on) .pr{fill:color-mix(in srgb,var(--pb) 55%,var(--pl-seenbase))}
+.plate .fl{display:none}.plate.flag .fl{display:block;transform:translate(0px,2px)}
+.tag{transform-box:fill-box;transform-origin:0 50%}
+@keyframes grow{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+.fall{animation:fall 7s linear 2;opacity:0;transform-box:fill-box}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(40px,var(--fy,300px)) rotate(240deg);opacity:0}}
+.off .fall{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.fall{animation:none!important;display:none}}
+#more{display:block;margin:8px auto;min-height:44px;padding:0 18px;border:1px solid var(--teal);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+#empty{text-align:center;color:var(--muted);padding:20px}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;background:var(--card);color:var(--ink);border-top:3px solid var(--teal);border-radius:16px 16px 0 0;padding:10px 16px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s;z-index:9}
+#sheet.open{transform:none}
+@media(prefers-reduced-motion:reduce){#sheet{transition:none}}
+#sheet>*{max-width:560px;margin-left:auto;margin-right:auto}
+.sh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sh-top h2{margin:0;font-size:1.5rem}.sh-top .x{margin-left:auto;min-height:44px;min-width:64px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.meta{margin:2px 0;display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px}.lv{background:#2d6a3e;color:#fff;border-radius:4px;padding:0 8px}.tg{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.zh{font-size:1.1rem;margin:4px 0}.rev{min-height:44px;padding:0 14px;border:1px dashed var(--teal);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.et{font-size:.98rem;margin:4px 0}.root{background:#fffdf5;color:#17282f;border:2px solid #1f6f6a;border-radius:6px;padding:0 5px;font-weight:700}
+
+.srange{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ex{margin:8px 0 2px;border-top:1px solid var(--line);padding-top:6px}.exh{font-size:.98rem;margin:0 0 2px}
+.xv{list-style:none;margin:0;padding:0}.xv li{margin:0;min-height:36px;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;font-size:.95rem}
+.xr{font-weight:700;font-size:13px;min-width:3.6em}.xr.a{color:var(--teal)}.xf{color:var(--muted);font-size:13px}
+a.xl{color:var(--teal);text-decoration:underline;padding:6px 0}.xo{margin:2px 0;font-size:.95rem;line-height:1.9}
+details.xm summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:600;font-size:.95rem}
+
+.sh-top{position:sticky;top:-10px;z-index:2;background:var(--card);padding:10px 0 4px;margin-top:-10px}
+.xs{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.xv li{min-height:44px}a.xl{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.xfm{margin-right:6px}.xr2{font-weight:700;font-size:13px;margin-right:6px}
+.xf{color:var(--ink);opacity:.85}
+details.xm summary::after{content:'＋ 展開';margin-left:auto;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:400}details.xm[open] summary::after{content:'－ 收合'}
+details.xm summary{list-style:none;gap:8px}details.xm summary::-webkit-details-marker{display:none}
+.ref{font-size:.95rem;margin:2px 0}.lnk{min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer}
+#sheet .mkb{margin-top:6px;display:flex;width:max-content;margin-left:max(0px,calc((100% - 560px)/2));margin-right:0}#sheet .spk{min-width:44px;min-height:44px}
+#plist{display:none}
+.lst{padding:10px 12px 16px}.lh{font-size:14.5px;margin:12px 0 4px}.lrow{display:flex;flex-wrap:wrap;gap:8px}
+@media print{.bar,.opts,.legend,.sky,#sheet,#more,#jump,#sum,.note,#warns,.lede,h1,#mknote,#starnote,.foot,#again{display:none!important}#plist{display:block}body{background:#fff;color:#000}}
+.legend .li{display:inline-block;margin-right:6px}.minelink{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700}</style></head><body><div class="wrap">
+<h1>字根樹</h1>
+<p class="lede">輸入一個單字，看這個單字和哪些單字同字根；點樹上的名牌，看中文、拆解和發音。收的是大考中心詞彙表拆得出字根的單字，以第 2 到 6 級為主，另有少數第 1 級單字。</p><script>try{RES.auto("tree")}catch(e){}</script>
+<div class="bar">
+ <select id="fam" aria-label="選擇字根家族"></select>
+ <div class="srow"><input id="q" type="text" placeholder="輸入英文單字或字根" aria-label="輸入英文單字或字根，找它所在的字根樹" autocomplete="off" autocapitalize="off"><button id="go" type="button">找</button></div>
+ <div id="msg" role="status"></div>
+</div>
+<div class="opts">
+ <label><input type="checkbox" id="o-mask"><span>遮住中文自己猜</span></label>
+ <label><input type="checkbox" id="o-ans"><span>只看當過答案的單字</span></label>
+ <label><input type="checkbox" id="o-flag"><span>只看我標記不會的單字<b id="fcount"></b></span></label> <a href="mine.html" class="minelink">看清單、匯出、練習</a>
+</div>
+<div id="sum"></div><div id="mknote" class="mknote" role="status"></div>
+<div class="legend"><span class="li"><span class="ld">●</span> 當過歷屆學測、指考（含聯考）詞彙題的答案</span>　<span class="li"><span class="ld">○</span> 當過歷屆學測、指考（含聯考）詞彙題的誘答</span>　<span class="li"><svg class="ld-flag" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M8 3v14M8 3h11l-3 4 3 4H8" stroke-linejoin="round" stroke-linecap="round"/></svg> 標記為「我不會」的單字</span>　<span class="li">顏色較淡的名牌：你點過的單字</span>　<span class="li">同一枝的名牌顏色相同，相鄰兩枝顏色不同</span></div>
+<p class="note">同一個字根的單字，意思不一定相近。</p>
+<div id="jump" aria-label="跳到這一枝"></div>
+<div class="skywrap"><div class="sky" id="stage"><p style="padding:60px 0;text-align:center;color:var(--ink,inherit)">載入字根樹中…</p></div></div>
+<button id="again" type="button">🌱 再長一次</button>
+<p id="empty" hidden></p>
+<button id="more" type="button" hidden></button>
+<p id="origin" class="note"></p>
+<div id="warns"></div>
+<p id="starnote" class="note" hidden></p>
+<div id="plist"></div><div id="veBox"></div>
+<div class="foot">相關頁面：<a href="index.html">字根家族表</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="mine.html">我的不會清單</a><a href="drill.html">字根大量練習</a></div>
+</div>
+<div id="sheet" role="dialog" aria-modal="false" aria-label="單字說明" aria-hidden="true" inert></div>
+<script src="../speaker.js"></script><script src="../kk.js"></script><script src="../vocab-export.js"></script>
+<script>window.ALIGN_URL="align.html"</script><script src="marks.js"></script><script src="roots-data.js"></script><script src="roots-tree.js"></script>
+<script>try{VE.mount(document.getElementById("veBox"),function(){var f=window.ROOTS[document.getElementById("fam").value],o=[],seen={};if(!f)return o;f.b.forEach(function(b){b.i.forEach(function(i){if(!seen[i[0]]){seen[i[0]]=1;o.push({w:i[0],d:i[4]})}})});return o},{scope:"目前這棵樹上的全部單字",file:"ziGen",unit:"個單字"})}catch(e){}</script>
+<script src="../backbar.js" defer></script>
+</body></html>

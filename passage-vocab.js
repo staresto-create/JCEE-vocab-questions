@@ -7,6 +7,25 @@
 (function(){
 'use strict';
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src;return s?s.slice(0,s.lastIndexOf('/')+1):'';})();
+/* 教材標記連結（同 tb-link.js） */
+var PVBASE=(function(){var s=document.currentScript;return s&&s.src?s.src.replace(/[^\/]*(\?.*)?$/,''):'';})();
+(function(){if(document.head&&!document.getElementById('tblcss')){var s=document.createElement('style');s.id='tblcss';s.textContent='a.tbl{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px 0}';document.head.appendChild(s);}})();
+if(!window.TBL){(function(){function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function html(text,base){
+ base=base||'';
+ return esc2(text).replace(/(龍|乙115|乙|甲|核) ((?:B\d[LRU]\d+△?(?:、)?)+)/g,function(all,tag,codes){
+  var out=codes.split('、').map(function(c){
+   var m=/^B(\d)([LRU])(\d+)(△?)$/.exec(c);if(!m)return c;
+   var b=+m[1],k=m[2],n=+m[3],href='',tip='';
+   if(tag==='龍'){href=base+'textbook/longteng.html#b'+b+'-l'+(k==='R'?9+n:n);tip='到龍騰第 '+b+' 冊'+(k==='R'?' Review '+n:' Lesson '+n);}
+   else if(tag==='核'){if(b>=3&&b<=6){href=base+'core-vocab-'+b+'.html#u'+n;tip='到《核心字彙》第 '+b+' 冊 Unit '+n;}}
+   else{/* 三民：尚無直達課的網址，先維持純文字 */}
+   return href?'<a class="tbl" href="'+href+'" title="'+tip+'">'+c+'</a>':c;
+  }).join('、');
+  return tag+' '+out;
+ });
+}
+window.TBL={html:html};})();}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var D=null, IDX={}, ROWS=[], GROUP={}, POLY={}, LEX={}, EX={}, TB=null, CV=null, loading=null;
 /* 不規則變化 */
@@ -241,7 +260,7 @@ function loadTb(){
   return tbLoading;
 }
 function load(){
-  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=10').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
+  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=13').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
     D=r[0];setup(D.rows);
     if(r[1])r[1].w.forEach(function(x){POLY[String(x.w).toLowerCase()]=x;});
     if(r[2]){var W=r[2].words;Object.keys(W).forEach(function(k){LEX[k.toLowerCase()]=W[k];});}
@@ -260,7 +279,7 @@ function li(e){
   h+='<span class="pvMeta">'+(e.out?'':e.lv+' 級'+(/^[a-z.\/]+\.\s/.test(g)?'':'　'+esc(e.pos||'')))+(f?(e.out?'':'　')+'文中：<span lang="en">'+esc(f)+'</span>':'')+'</span>';
   h+=g?'<span class="pvZh">'+esc(g)+'</span>':'<span class="pvZh pvNo"><a href="'+camUrl(e.key)+'" target="_blank" rel="noopener">查劍橋英漢 →</a></span>';
   var tr=tbRows(e);
-  if(tr.length)h+='<span class="pvTb">教材　'+tr.map(esc).join('；')+'</span>';
+  if(tr.length)h+='<span class="pvTb">教材　'+TBL.html(tr.join('；'),PVBASE)+'</span>';
   return h+'</li>';
 }
 function html(text,opt){
