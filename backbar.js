@@ -10,7 +10,7 @@
   var st = document.createElement('style');
   st.textContent =
     '.pgnav{display:flex;flex-wrap:wrap;gap:0 1.2rem;align-items:center;margin:0 0 .4rem;font-size:.9rem;line-height:1.4}' +
-    '.pgnav a{display:inline-block;padding:.55rem 0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border:0;background:none;border-radius:0;font-family:inherit}' +
+    '.pgnav a{display:inline-flex;align-items:center;min-height:44px;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border:0;background:none;border-radius:0;font-family:inherit}' +
     '.pgnav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
     '@media print{.pgnav{display:none!important}}';
   document.head.appendChild(st);

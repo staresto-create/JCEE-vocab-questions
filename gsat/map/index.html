@@ -133,7 +133,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <div class="mp-panel" id="filters" hidden>
     <h2>難易（依答對率；按鈕前的色塊就是格子的底色）</h2>
     <div class="mp-chips" id="tierChips"></div>
-    <p class="mp-hint">「中」分成兩種底色：26–39% 用黃色，是「中」裡答對率偏低的一段。<span id="spNote" hidden>格子左上角標「特」的是鑑別度為負的題目：高分組考生的答對率反而比低分組低。</span></p>
+    <p class="mp-hint">「中」分成兩種底色：26–34% 用黃色，是「中」裡答對率偏低的一段。<span id="spNote" hidden>格子左上角標「特」的是鑑別度為負的題目：高分組考生的答對率反而比低分組低。</span></p>
     <h2>答案的級別（依大考中心詞彙表；看的是答案那個字，每題只算一級）</h2>
     <div class="mp-chips" id="catChips"></div>
     <div id="statBox" hidden>
@@ -153,7 +153,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <noscript><p class="mp-status">這一頁需要開啟 JavaScript 才能顯示。你也可以從<a href="../">題庫首頁</a>瀏覽全部題目。</p></noscript>
   <div id="out"></div>
 
-  <p class="mp-src">這張圖收錄歷屆學測詞彙題（含 91、92 年學測補考）共 <span id="total"></span> 題，一格一題：上面是題號（和大考原卷相同），下面是大考中心公布的全體考生答對率。答對率是當年全體到考考生的結果，每年的考生不同，不同年度的數字只能大致參考。<br>答對率與鑑別度取自大考中心公布的統計資料。難易三級（難：25% 以下／中：26–75%／易：76% 以上）是本題庫自訂的切點，和學測英文詞彙題庫首頁相同，切點的由來請見首頁「依難易度篩選」的說明。答案的級別依大考中心《高中英文參考詞彙表（111 學年度起適用）》。<br>學測從 83 年開始舉辦，最早是為「推薦甄選」入學管道設計的考試。83 到 90 年的題目都標示為學測。</p>
+  <p class="mp-src">這張圖收錄歷屆學測詞彙題（含 91、92 年學測補考）共 <span id="total"></span> 題，一格一題：上面是題號（和大考原卷相同），下面是大考中心公布的全體考生答對率。答對率是當年全體到考考生的結果，每年的考生不同，不同年度的數字只能大致參考。<br>答對率與鑑別度取自大考中心公布的統計資料。難易三級（難：25% 以下／中：26–75%／易：76% 以上）是本題庫自訂的切點；本頁另把「中」以 35% 為界分成兩段（26–34%、35–75%），答對率低於 35% 的題目，作答頁會標成紅色並註明偏低。三級的切點和學測英文詞彙題庫首頁相同，由來請見首頁「依難易度篩選」的說明。答案的級別依大考中心《高中英文參考詞彙表（111 學年度起適用）》。<br>學測從 83 年開始舉辦，最早是為「推薦甄選」入學管道設計的考試。83 到 90 年的題目都標示為學測。</p>
 <footer><div class="mp-foot" style="font-family:'Noto Sans TC',sans-serif; font-size:13px; line-height:1.6; margin-bottom:12px;"><a href="../" style="color:#9C2C1E; font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;">← 回學測英文詞彙題庫</a><span style="padding:0 8px; opacity:.5;">·</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/" style="color:#9C2C1E; font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;">回題庫首頁</a><span style="padding:0 8px; opacity:.5;">·</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/#rules" style="color:#9C2C1E; font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;">🧩 五個詞：拼圖的規則</a></div>資料來源：83–115 年學測與 91、92 年學測補考歷屆詞彙題（大考中心公布），級別依大考中心高中英文參考詞彙表<br>© 2026 staresto-create ZZSH · 免費、無廣告的非營利自學題庫 · <a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms" style="color:#9C2C1E; font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;">📖 使用與著作權</a></footer>
 </div>
 
@@ -168,14 +168,14 @@ function gj(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error(u +
 var LABELS = {"推薦甄選":"{y} 年學測","學測補考":"{y} 年學測補考"};
 var SITE = {catOrder:["1","2","3","4","5","6","phrase","unlisted"], catLabel:function(c){ return {"1":"第 1 級","2":"第 2 級","3":"第 3 級","4":"第 4 級","5":"第 5 級","6":"第 6 級","phrase":"片語（無級別）","unlisted":"無級別的單字"}[c]; }, load: function(){ return fetch("../data.js").then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(s){ var i = s.indexOf("["); var depth = 0, j = i, inStr = false, esc = false; for (; j < s.length; j++){ var ch = s[j]; if (inStr){ if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === "\"") inStr = false; continue; } if (ch === "\"") inStr = true; else if (ch === "[") depth++; else if (ch === "]"){ depth--; if (depth === 0) break; } } var d = JSON.parse(s.slice(i, j + 1)); return d.map(function(it){ var v = String((it.l || {})[it.a] || "").trim(); var m = /^([1-6])\*?$/.exec(v); var w = String((it.o || {})[it.a] || "").trim(); var lv = m ? m[1] : ((w.indexOf(" ") >= 0 || w.indexOf("-") >= 0) ? "phrase" : "unlisted"); var label = LABELS[it.t] ? LABELS[it.t].replace("{y}", it.y) : it.y + " 年" + it.t; return {exam:"", rowKey:it.y + "|" + it.t, rowLabel:label, rowOrd:it.y * 10 - ((it.t === "學測" || it.t === "推薦甄選") ? 0 : 5), rowHref:null, no:parseInt(it.q,10), grp:it.y + "|" + it.t, rate:num(it.accuracyRate), disc:num(it.discrimination), cats:[lv], tipCat:(m ? "答案：第 " + m[1] + " 級" : lv === "phrase" ? "答案是片語（無級別）" : "答案是無級別的單字"), href:"../#q-" + it.id, id:it.id}; }); }); }};
 
-var TIERS = [['hard','難：25% 以下'],['low','中：26–39%'],['mid','中：40–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊：鑑別度為負']];
+var TIERS = [['hard','難：25% 以下'],['low','中：26–34%'],['mid','中：35–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊：鑑別度為負']];
 function isNum(v){ return typeof v === 'number'; }
 function tierOf(it){ return baseTier(it); }
 function isSpecial(it){ return isNum(it.disc) && it.disc < 0; }
 function baseTier(it){
   if (!isNum(it.rate)) return 'none';
   if (it.rate <= 25) return 'hard';
-  if (it.rate < 40) return 'low';
+  if (it.rate < 35) return 'low';
   if (it.rate <= 75) return 'mid';
   return 'easy';
 }

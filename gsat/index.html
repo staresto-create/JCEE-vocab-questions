@@ -494,6 +494,45 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .printMobile{flex:0 0 100%;font-size:12.5px;line-height:1.7;opacity:.8;}
 @media print{.printBar{display:none !important;}}
 </style>
+<style id="ans-screen-css">
+/* 答題畫面（2026-11-29 第四十場，樣本來自第三十九場 ref39/answer_screen_sample.html）
+   只在 #quiz 內生效；底部固定列放在 #quiz 裡面，#quiz 隱藏或列印時整列不出現。 */
+#quiz .opt{min-height:52px;}
+#quiz .opt .mark{position:static;margin-left:auto;padding-left:10px;flex:none;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:700;transform:none;white-space:nowrap;}
+#quiz .opt.correct .mark,#quiz .opt.wrong .mark{transform:none;}
+#quiz .opt.locked{cursor:default;}
+#quiz .opt.locked:not(.correct):not(.wrong){opacity:.72;}
+#quiz .opt:focus-visible{outline:3px solid var(--crimson);outline-offset:2px;}
+#quiz .explain{scroll-margin-top:12px;}
+#quiz .quiz-meta,#backMap{scroll-margin-top:8px;}
+#quiz .next-row{display:none;}
+.acc-bar{display:block;height:12px;border-radius:6px;background:var(--rule);overflow:hidden;margin:6px 0 2px;max-width:420px;}
+.acc-bar i{display:block;height:100%;background:var(--ink-soft);}
+.acc-lowtxt{color:var(--crimson);font-weight:700;margin-left:4px;}
+.acc-tag.low .acc-bar i{background:var(--crimson);}
+.ansbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--paper-card);border-top:1px solid var(--rule);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:8px 16px calc(8px + env(safe-area-inset-bottom));}
+.ansbar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;height:56px;}
+.ansbar .st{flex:1;min-width:0;height:56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:none;border:0;padding:0;color:var(--ink-soft);font:inherit;font-size:16px;line-height:1.3;cursor:default;}
+.ansbar .st b{font-size:17px;}
+.ansbar .st.ok b{color:var(--sage);}
+.ansbar .st.no b{color:var(--crimson);}
+.ansbar .st small{display:block;font-size:14px;color:var(--ink-soft);}
+.ansbar .st small[hidden]{display:none;}
+#quiz .printBtn{min-height:44px;}
+#quiz .why-readmore a{display:inline-block;padding:14px 0;line-height:1.4;}
+#quiz .spk{position:relative;}
+#quiz .spk::after{content:'';position:absolute;left:-10px;right:-10px;top:-15px;bottom:-15px;}
+#quiz .report-row a.report-link{display:inline-block;padding:12px 0;min-height:44px;}
+.ansbar .st.canjump{cursor:pointer;}
+.ansbar .st.canjump small{text-decoration:underline;text-underline-offset:3px;}
+.ansbar .st[tabindex="-1"]{pointer-events:none;}
+.ansbar .nx{flex:none;min-width:132px;height:52px;border:0;border-radius:3px;background:var(--ink);color:var(--paper-card);font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;letter-spacing:.04em;cursor:pointer;}
+.ansbar .nx:disabled{background:var(--rule);color:var(--ink-soft);cursor:not-allowed;}
+.ansbar .st:focus-visible,.ansbar .nx:focus-visible{outline:3px solid var(--crimson);outline-offset:2px;}
+.ansbar-space{height:92px;}
+@media print{.ansbar,.ansbar-space{display:none !important;}}
+#quiz ~ [data-spk-hint],[data-spk-hint]{bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -570,7 +609,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="diff-note">
         <b>難易度</b>依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）；大考中心公布的答對率都是整數。切點取 25% 與 75%，是因為四選一的題目就算完全用猜的，期望答對率也有 25%；低於這條線，代表全體考生的表現並不比亂猜好，75% 則取對稱的另一端。大考中心沒有公布分級的切點百分比，官方評述各年試題時用的是「難、中偏難、中偏易、易」四級用語，和本題庫的三級不是同一套，不要互相對照。<br>
         <b>特殊</b>看的不是難易度，而是<b>鑑別度</b>（D 值）。大考中心把原始得分前三分之一的考生定為高分組、後三分之一定為低分組，D 值就是兩組答對率的差；官方說明指出「良好試題的鑑別度應該要大於0」，若為負值，代表低分組考生答對率反而高於高分組。這類題目特別適合拿來討論、練習。鑑別度為負的題目也照答對率歸在難、中、易其中一級，所以勾「難」時，答對率 25% 以下的這類題目一樣會選到。<br>
-        兩點提醒：本題庫 500 題中有 150 題沒有官方答對率（原因見作答頁說明），<b>只要勾選任何一個難易度，這 150 題就會被排除</b>；另外，作答頁把答對率低於 35% 的數字標成紅色，那是提醒「這題偏難」的另一條線，與上面的 25／75 分級是兩回事。<br>
+        兩點提醒：本題庫 500 題中有 150 題沒有官方答對率（原因見作答頁說明），<b>只要勾選任何一個難易度，這 150 題就會被排除</b>；另外，作答頁把答對率低於 35% 的題目標成紅色並註明「偏低」（包含「難」，以及「中」裡 26–34% 的那一段），題目地圖也把這一段另用黃色標出。<br>
         資料來源：逐題答對率與鑑別度取自大考中心<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0J018604485538810196" target="_blank" rel="noopener">學科能力測驗統計資料↗</a>各年度統計圖表；名詞說明見<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">《一起來認識學測與指考的試題答對率》↗</a>、<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K073687789378174143" target="_blank" rel="noopener">《一起來認識學測與指考的試題鑑別度》↗</a>（選才電子報「數字真相」專欄）。
       </div>
 
@@ -735,11 +774,15 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
           <a href="https://forms.gle/VDNSJUywjKSBptjU9" target="_blank" rel="noopener" class="report-link" id="reportLink">🚩 回報這題有問題</a>
         </div>
       </div>
-      <div class="next-row">
-        <button class="ghost-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">下一題 →</button>
-      </div>
+      <div class="next-row"></div>
       <a class="mapEnd noPrint" id="backMapEnd" href="map/?back" hidden>← 回題目地圖</a>
     </div>
+  <div class="ansbar-space noPrint" aria-hidden="true"></div>
+  <div class="ansbar noPrint" id="ansBar"><div class="in">
+    <button type="button" class="st" id="ansSt" tabindex="-1"><b id="ansMsg">請選一個選項</b><small id="ansHint" hidden>↓ 往下看解析</small></button>
+    <button type="button" class="nx" id="ansNext" disabled>下一題</button>
+    <span id="ansLive" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"></span>
+  </div></div>
   </div>
 
   <!-- RESULT -->
@@ -1051,6 +1094,7 @@ function startQuiz(ids, label){
   document.getElementById('quizModeLabel').textContent = session.mode;
   renderQuestion();
   buildPrintSheet();
+  quizTop(true);
 }
 
 /* 「同一個結構還有這些」：全程用 createElement／textContent，不經 innerHTML（同 coll-box 的做法） */
@@ -1151,13 +1195,15 @@ function renderQuestion(){
     if(!q.o[letter]) return;
     const div = document.createElement('div');
     div.className = 'opt';
+    div.setAttribute('role','button'); div.tabIndex = 0;
     div.innerHTML = '<span class="letter">'+letter+'</span><span>'+q.o[letter]+'</span><span class="mark"></span>';
     div.onclick = ()=>selectAnswer(letter, q);
+    div.onkeydown = (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectAnswer(letter, q); } };
     optsBox.appendChild(div);
   });
 
   document.getElementById('qExplain').classList.remove('show');
-  document.getElementById('nextBtn').style.display = 'none';
+  ansBarAsk();
   document.getElementById('qAccTag').classList.remove('show','low');
   document.getElementById('qAccTag').innerHTML = '';
   document.getElementById('qSpanTag').classList.remove('show','cross');
@@ -1197,14 +1243,14 @@ function drawQSeg(){
 function selectAnswer(letter, q){
   const opts = document.querySelectorAll('#qOptions .opt');
   if(opts[0].classList.contains('locked')) return; // already answered
-  opts.forEach(o=>o.classList.add('locked'));
+  opts.forEach(o=>{ o.classList.add('locked'); o.setAttribute('aria-disabled','true'); });
 
   try{ if(window.SCProgress) SCProgress.mark('vocab-gsat', q.id); }catch(e){}   // 完成度：作答就算做過
   const correct = letter === q.a;
   opts.forEach((o,i)=>{
     const L = ['A','B','C','D'][i];
-    if(L === q.a){ o.classList.add('correct'); o.querySelector('.mark').textContent = '○'; }
-    else if(L === letter && !correct){ o.classList.add('wrong'); o.querySelector('.mark').textContent = '✕'; }
+    if(L === q.a){ o.classList.add('correct'); o.querySelector('.mark').textContent = '✓ 答案'; }
+    else if(L === letter && !correct){ o.classList.add('wrong'); o.querySelector('.mark').textContent = '✕ 你選的'; }
   });
 
   if(session.results) session.results[session.idx] = correct ? 'ok' : 'no';
@@ -1237,9 +1283,10 @@ function selectAnswer(letter, q){
 
   const accTag = document.getElementById('qAccTag');
   if(typeof q.accuracyRate === 'number'){
-    const isLow = q.accuracyRate < 40;
-    accTag.innerHTML = '本題全體考生答對率：<span class="acc-num">'+q.accuracyRate+'%</span>'
-      + '　鑑別度：'+q.discrimination;
+    const isLow = q.accuracyRate < 35;   // 與首頁說明「低於 35% 標成紅色」一致
+    accTag.innerHTML = '本題全體考生答對率：<span class="acc-num">'+q.accuracyRate+'%</span>'+(isLow?'<span class="acc-lowtxt">偏低</span>':'')
+      + '<span class="acc-bar" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,q.accuracyRate))+'%"></i></span>'
+      + '鑑別度：'+q.discrimination;
     accTag.classList.toggle('low', isLow);
     accTag.classList.add('show');
   } else {
@@ -1330,14 +1377,81 @@ function selectAnswer(letter, q){
   catch(e){ const fb = document.getElementById('qFamBox'); fb.textContent = ''; fb.classList.remove('show'); }
   if(window.IDIOMLINK)IDIOMLINK.run([collBox,noteBox,ctxBox,discBox]);
   document.getElementById('qExplain').classList.add('show');
-  document.getElementById('nextBtn').style.display = 'inline-block';
-  document.getElementById('nextBtn').textContent = (session.idx < session.list.length-1) ? '下一題 →' : '看結果 →';
+  ansBarDone(correct, q);
 }
+
+/* 底部固定列：作答前顯示「請選一個選項」；作答後顯示答對／答錯，
+   解說還在畫面外時才出現「↓ 往下看解析」（可點），解說已看得到就不顯示。
+   作答不會自動捲動頁面，題幹留在原位。 */
+let ansDone = false;
+function ansBarAsk(){
+  ansDone = false;
+  const st = document.getElementById('ansSt');
+  st.className = 'st'; st.tabIndex = -1; st.setAttribute('aria-disabled','true');
+  document.getElementById('ansMsg').textContent = '請選一個選項';
+  document.getElementById('ansHint').hidden = true;
+  document.getElementById('ansLive').textContent = '';
+  const nx = document.getElementById('ansNext');
+  nx.disabled = true;
+  nx.textContent = (session.idx < session.list.length-1) ? '下一題' : '看結果';
+}
+function ansBarDone(correct, q){
+  ansDone = true;
+  const st = document.getElementById('ansSt');
+  st.className = 'st ' + (correct ? 'ok' : 'no');
+  document.getElementById('ansMsg').textContent = correct ? '✓ 答對了' : '✕ 答錯了';
+  document.getElementById('ansLive').textContent = correct ? '答對了' : ('答錯了，答案是 ' + q.a + '，' + q.o[q.a]);
+  const nx = document.getElementById('ansNext');
+  nx.disabled = false;
+  nx.textContent = (session.idx < session.list.length-1) ? '下一題' : '看結果';
+  ansHintUpdate();
+}
+function ansHintUpdate(){
+  const hint = document.getElementById('ansHint'), st = document.getElementById('ansSt');
+  if(!hint || !st) return;
+  let show = false;
+  if(ansDone){
+    const z = document.getElementById('explainZh');
+    const bar = document.getElementById('ansBar');
+    const r = z.getBoundingClientRect();
+    const limit = window.innerHeight - bar.offsetHeight - 8;
+    show = !(r.top >= 0 && r.top < limit - 24);
+    if(r.top < 0) show = false;   // 已經捲過解說開頭，表示正在看解說
+  }
+  hint.hidden = !show;
+  st.classList.toggle('canjump', show);
+  st.tabIndex = show ? 0 : -1;
+  if(show) st.removeAttribute('aria-disabled'); else st.setAttribute('aria-disabled','true');
+}
+(function(){
+  let t = 0;
+  function sched(){ if(t) return; t = requestAnimationFrame(function(){ t = 0; ansHintUpdate(); }); }
+  window.addEventListener('scroll', sched, {passive:true});
+  window.addEventListener('resize', sched);
+  document.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('ansSt').addEventListener('click', function(){
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('qExplain').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    });
+    document.getElementById('ansNext').addEventListener('click', function(){ if(!this.disabled) nextQuestion(); });
+  });
+})();
 
 function nextQuestion(){
   session.idx++;
   if(session.idx >= session.list.length){ finishQuiz(); return; }
+  const hadFocus = document.activeElement && document.activeElement.id === 'ansNext';
   renderQuestion();
+  quizTop();
+  if(hadFocus){ const o1 = document.querySelector('#qOptions .opt'); if(o1) o1.focus({preventScroll:true}); }
+}
+/* 回到題目頂端：從題目地圖進來時，先讓「← 回題目地圖」看得到；先中斷進行中的平滑捲動 */
+function quizTop(fresh){
+  window.scrollTo({top: window.scrollY, behavior:'instant'});
+  const bm = document.getElementById('backMap');
+  /* 剛開始作答時捲到整個作答區頂端（含列印列）；換題時捲到題目資訊列 */
+  const t = (bm && !bm.hidden) ? bm : (fresh ? document.getElementById('quiz') : document.querySelector('#quiz .quiz-meta'));
+  if(t) t.scrollIntoView({block:'start', behavior:'instant'});
 }
 
 function finishQuiz(){
@@ -1345,11 +1459,11 @@ function finishQuiz(){
   document.getElementById('result').style.display='block';
   const total = session.list.length;
   document.getElementById('resultScore').innerHTML = session.correctCount + '<span> / '+total+'</span>';
-  document.getElementById('resultSub').textContent = session.mode + ' · 正確率 ' + Math.round(session.correctCount/total*100) + '%';
+  document.getElementById('resultSub').textContent = session.mode + ' · 你的答對率 ' + Math.round(session.correctCount/total*100) + '%';
 
   const wrapWrong = document.getElementById('wrongListWrap');
   if(session.wrongIds.length===0){
-    wrapWrong.innerHTML = '<p class="empty-note" style="text-align:center;">這回全對，太扎實了。</p>';
+    wrapWrong.innerHTML = '<p class="empty-note" style="text-align:center;">這一回全部答對。</p>';
   } else {
     wrapWrong.innerHTML = '<div class="sec-title">本回錯題</div>' + session.wrongIds.filter(id=>byId(id)).map(id=>{
       const q = byId(id);
@@ -1433,7 +1547,7 @@ scrMountStrip();
 initHome();
 startFromSetHash() || startFromHash();
 /* 從題目地圖點進來（地圖會留一個一次性的記號）才顯示「← 回題目地圖」；記號讀到就清掉 */
-try{ var fm = sessionStorage.getItem('jgFromMap'); sessionStorage.removeItem('jgFromMap'); if(fm && /^#q-/.test(location.hash || '')){ var bm0 = document.getElementById('backMap'); if(bm0) bm0.hidden = false; var bm1 = document.getElementById('backMapEnd'); if(bm1) bm1.hidden = false; } }catch(e){}
+try{ var fm = sessionStorage.getItem('jgFromMap'); sessionStorage.removeItem('jgFromMap'); if(fm && /^#q-/.test(location.hash || '')){ var bm0 = document.getElementById('backMap'); if(bm0) bm0.hidden = false; var bm1 = document.getElementById('backMapEnd'); if(bm1) bm1.hidden = false; quizTop(true); } }catch(e){}
 </script>
 <script>
 /* 單元列：連到收合區塊的錨點會先展開；「↑ 單元列」在單元列捲出畫面後才出現 */
