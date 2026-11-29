@@ -55,7 +55,7 @@ st.textContent='.am{display:inline-block;vertical-align:middle;margin:0 0 0 6px;
 +'.amt.d{background:transparent;color:inherit}'
 +'.amb{display:block;box-sizing:border-box;margin:4px 0 8px;padding:8px 12px;border:1px solid var(--line,#c8ced8);border-radius:8px;font-size:.88rem;line-height:1.6;max-width:32em;font-weight:400;color:inherit}'
 +'.amb[hidden]{display:none}.amb .amf{white-space:nowrap}'
-+'@media print{.am .amc{display:none}.amb{display:none}.am .amq{min-height:0}}'
++'@media print{.am .amc{display:none}.amb{display:none}.am .amq{min-height:0}.amt.a{background:#fff;color:#000;border:2px solid #000;font-weight:700}.amt.d{color:#000;border-color:#555}}'
 +'.amb .amw{display:block;font-weight:700;margin-bottom:2px}.amb .amh{display:block;margin:4px 0 2px;font-weight:600}.amb ul{margin:0 0 4px;padding-left:1.3em}.amb li{display:list-item;margin:2px 0}.amb a{display:inline-block;padding:11px 0;color:inherit;text-decoration:underline}';
 document.head.appendChild(st);
 window.AM={html:html,has:has,count:count,get:get};
