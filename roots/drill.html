@@ -38,11 +38,12 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 .foot{margin:20px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px}.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
 .sum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
 .spk{min-width:44px;min-height:44px}
-@media print{.tabs,.tools,.acts,#undo,.foot,#quiz,.veBar{display:none!important}body{background:#fff;color:#000}ul.wl li{break-inside:avoid;border-color:#999}}
+@media print{.rec,.tabs,.tools,.acts,#undo,.foot,#quiz,.veBar{display:none!important}body{background:#fff;color:#000}ul.wl li{break-inside:avoid;border-color:#999}}
 .sel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.sel label{font-size:14px}.sel select{min-height:44px;font:inherit;padding:0 8px;border:1px solid var(--teal);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}.sel button[aria-pressed=true]{background:var(--teal);color:var(--ground);font-weight:700}.sc{font-size:14px;color:var(--muted)}.mkrow{margin:6px 0}.fam{font-size:.95rem;color:var(--muted)}.sentfb{margin:12px 0;padding:10px 12px;border-left:4px solid var(--teal);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;line-height:1.7}.sentfb .sfs{font-weight:600}.sentfb .sfz{margin-top:2px}.sentfb .sfc{margin-top:6px;font-size:.95rem}@media(prefers-color-scheme:dark){.btn.pri{color:#0b2a17}}
+.rec{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}.rec summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec summary::before{content:'▸';display:inline-block;width:1.2em}.rec[open] summary::before{content:'▾'}.rec[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.rec table{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}.rec th,.rec td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.rec th{color:var(--muted);font-weight:400}.rec .wk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}.rec .wk span{flex:1 1 9em}.rec p{margin:6px 0}.rec .sm{font-size:13px;color:var(--muted)}.rec .rb{padding-bottom:10px}.rec .rb button{margin-top:8px}.rec .wk strong{font-weight:700}
 </style></head><body><div class="wrap">
 <h1>字根大量練習</h1>
-<p class="lede">先選範圍，每一輪 10 題，做完可以再來一輪。題型有選意思、選單字、字根的意思、哪個單字屬於這個家族、看拆解猜單字，以及句子填空（每題附字詞搭配或線索）。句子題目前共 791 題，題目陸續增加中。</p>
+<p class="lede">先選範圍，每一輪 10 題，做完可以再來一輪。題型有選意思、選單字、字根的意思、哪個單字屬於這個家族、看拆解猜單字，以及句子填空（每題附字詞搭配或線索）。句子填空目前共 791 題，陸續增加中。</p>
 <div class="sel" role="group" aria-label="練習範圍">
  <label for="sc">範圍</label>
  <select id="sc">
@@ -58,6 +59,7 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 <div id="note" class="note" role="status" style="font-size:13px;color:var(--warnfg)"></div>
 <div id="stat" class="sc" role="status"></div>
 <div id="qarea"></div>
+<details class="rec" id="rec"><summary>我的練習紀錄<span class="sm">　（只存在這個瀏覽器）</span></summary><div id="recbody"></div></details>
 <div class="foot">相關頁面：<a href="tree.html">字根樹</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="mine.html">我的不會清單</a><a href="index.html">字根家族表</a></div>
 </div>
 <script src="../speaker.js"></script><script src="../kk.js"></script>
@@ -120,8 +122,8 @@ var TYPES=['A','B','C','D','E'];
 function build(it){if(SENT[it[0]]&&Math.random()<0.75){var f=mkF(it);if(f)return f}var ts=sh(TYPES);for(var i=0;i<ts.length;i++){var q=mk(it,ts[i]);if(q)return q}return null}
 /* 流程 */
 var Q=null,QUEUE=[],TOT={n:0,ok:0};
-function start(){var L=scope();if(!L.length){msg($('sc').value==='mine'?'你還沒有標記單字，或標記的單字字根樹沒有收。先到其他頁面按「標記我不會」，或換一個範圍。':'這個範圍沒有單字。');return}
- QUEUE=sh(L);TOT={n:0,ok:0};round()}
+function start(){var L=scope();if(!L.length){Q=null;$('stat').textContent='';msg($('sc').value==='mine'?'你還沒有標記單字，或是標記的單字不在字根樹的收錄範圍。先到其他頁面按「標記我不會」，或換一個範圍。':'這個範圍沒有單字。');return}
+ QUEUE=sh(L);TOT={n:0,ok:0};$('stat').textContent='';round()}
 function msg(t){var a=$('qarea');a.textContent='';var e=H('div','empty');e.appendChild(H('p','',t));a.appendChild(e)}
 function round(){var qs=[];while(qs.length<10&&QUEUE.length){var it=QUEUE.shift(),q=build(it);if(q)qs.push(q)}
  if(!qs.length){QUEUE=sh(scope());if(!QUEUE.length){msg('這個範圍沒有單字。');return}round();return}
@@ -134,7 +136,7 @@ function ask(){var a=$('qarea');a.textContent='';if(Q.i>=Q.qs.length){summary();
  var ops=H('div','ops'),fb=H('p','fb');fb.setAttribute('role','status');var done=false,miss=false;
  opts.forEach(function(o){var b=H('button','',o.t);b.type='button';
   b.onclick=function(){if(done)return;if(o.c){done=true;b.classList.add('ok');fb.textContent='答對了！';fb.className='fb g1';ops.querySelectorAll('button').forEach(function(x){x.disabled=true});
-    Q.first[Q.i]=!miss;TOT.n++;if(!miss)TOT.ok++;stat();after(box,q)}
+    Q.first[Q.i]=!miss;TOT.n++;if(!miss)TOT.ok++;stat();after(box,q);try{record(q.word,!miss)}catch(e){}}
    else{b.disabled=true;if(!miss){miss=true;Q.wrong.push(q.word)}fb.textContent='不是這個，再想想，換一個選項試試。';fb.className='fb g0'}};ops.appendChild(b)});
  box.appendChild(ops);box.appendChild(fb);a.appendChild(box);var fo=ops.querySelector('button');if(fo)fo.focus({preventScroll:false})}
 function after(box,q){var w=q.word,it=IDX[w].it,f=IDX[w].f;
@@ -146,9 +148,35 @@ function stat(){$('stat').textContent='這次已作答 '+TOT.n+' 題，第一次
 function summary(){var a=$('qarea');a.textContent='';var n=Q.qs.length,k=Q.first.filter(Boolean).length;
  var s=H('div','sum');s.appendChild(H('p','','這一輪做完了！第一次就答對 '+k+' 題，共 '+n+' 題。'));
  if(Q.wrong.length){var u=Q.wrong.filter(function(w,i){return Q.wrong.indexOf(w)===i});s.appendChild(H('p','','需要再看一次的單字：'+u.join('、')+'。'));var mkb=H('button','btn','把這些單字全部標記為「我不會」');mkb.type='button';mkb.onclick=function(){u.forEach(function(w){if(!RTM.isFlag(w))RTM.toggle(w)});mkb.disabled=true;mkb.textContent='已標記，可以到「我的不會清單」集中複習'};if(!u.every(function(w){return RTM.isFlag(w)}))s.appendChild(mkb)}
- var acts=H('div','acts');var again=H('button','btn pri','再練一輪');again.type='button';again.onclick=round;acts.appendChild(again);
+ if(SOK&&WOK)s.appendChild(H('p','sm','累計成績在下方「我的練習紀錄」。'));var acts=H('div','acts');var again=H('button','btn pri','再練一輪');again.type='button';again.onclick=round;acts.appendChild(again);
  var ml=H('a','','我的不會清單');ml.href='mine.html';acts.appendChild(ml);s.appendChild(acts);a.appendChild(s);again.focus()}
+/* 我的練習紀錄：只存在這個瀏覽器（localStorage），每題第一次作答的結果 */
+var SK='rt_drill_stats',SOK=true;
+function nn(x){return Number.isInteger(x)&&x>=0}
+function pairs(o){var r=Object.create(null);if(!o||typeof o!=='object'||Array.isArray(o))return r;Object.keys(o).forEach(function(k){var a=o[k];if(Array.isArray(a)&&a.length===2&&nn(a[0])&&nn(a[1])&&a[1]<=a[0]&&a[0]<=1e6)r[k]=[a[0],a[1]]});return r}
+function sload(){var raw=null,d=null;try{raw=localStorage.getItem(SK);SOK=true}catch(e){SOK=false}
+ try{d=raw?JSON.parse(raw):null}catch(e){d=null}
+ if(!d||typeof d!=='object')d={};var l=pairs(d.l),n=0,ok=0;Object.keys(l).forEach(function(k){if(!/^[1-6]$/.test(k))delete l[k]});Object.keys(l).forEach(function(k){n+=l[k][0];ok+=l[k][1]});return {n:n,ok:ok,f:pairs(d.f),l:l}}
+var WOK=true;function ssave(d){try{localStorage.setItem(SK,JSON.stringify(d));WOK=true}catch(e){WOK=false}}
+function bump(o,k,ok){var a=o[k]||[0,0];a[0]++;if(ok)a[1]++;o[k]=a}
+function record(w,ok){var x=IDX[w];if(!x)return;var d=sload();d.n++;if(ok)d.ok++;bump(d.f,x.f.c,ok);bump(d.l,String(x.it[1]),ok);ssave(d);drawRec()}
+function pct(a){return a[0]?Math.round(a[1]*100/a[0])+'%':'—'}
+function famLabel(c){for(var i=0;i<fs.options.length;i++)if(fs.options[i].value===c)return fs.options[i].textContent;return c}
+function drawRec(){var b=$('recbody');b.textContent='';var rb=H('div','rb');b.appendChild(rb);
+ if(!SOK){rb.appendChild(H('p','','這個瀏覽器目前無法儲存紀錄（可能是開啟了無痕或私密瀏覽模式），所以這裡不會累計成績，練習不受影響。'));return}
+ var d=sload();if(!SOK){drawRec();return}
+ if(!WOK)rb.appendChild(H('p','','這次的作答沒有存進去（瀏覽器的儲存空間可能已滿）。'));
+ if(!d.n){rb.appendChild(H('p','','還沒有紀錄。做幾題之後，這裡會列出累計作答題數、各級別第一次就答對的比例，以及最需要加強的字根家族。'));rb.appendChild(H('p','sm','紀錄只存在這支手機或這台電腦的瀏覽器裡，不會上傳。換手機、換瀏覽器，或清除瀏覽資料之後，就看不到這些紀錄。'));return}
+ rb.appendChild(H('p','','累計作答 '+d.n+' 題，第一次就答對 '+d.ok+' 題（'+pct([d.n,d.ok])+'）。'));
+ var t=H('table'),hr=H('tr');['級別','作答題數','第一次就答對'].forEach(function(x){var th=H('th','',x);th.scope='col';hr.appendChild(th)});t.appendChild(hr);
+ [1,2,3,4,5,6].forEach(function(k){var a=d.l[k];if(!a)return;var tr=H('tr');tr.appendChild(H('td','','第 '+k+' 級'));tr.appendChild(H('td','',a[0]));tr.appendChild(H('td','',a[1]+' 題（'+pct(a)+'）'));t.appendChild(tr)});rb.appendChild(t);
+ var wk=Object.keys(d.f).filter(function(c){return d.f[c][0]>=3&&d.f[c][1]<d.f[c][0]&&Object.prototype.hasOwnProperty.call(FAMW,c)}).sort(function(a,b){return (d.f[a][1]+1)/(d.f[a][0]+2)-(d.f[b][1]+1)/(d.f[b][0]+2)||d.f[b][0]-d.f[a][0]}).slice(0,3);
+ if(wk.length){rb.appendChild(H('p','','最需要加強的字根家族（最多列 3 個）：'));wk.forEach(function(c){var r=H('div','wk');var sp=H('span','');var nm=H('strong','',famLabel(c));sp.appendChild(nm);sp.appendChild(document.createElement('br'));sp.appendChild(document.createTextNode(d.f[c][0]+' 題中，第一次就答對 '+d.f[c][1]+' 題'));r.appendChild(sp);var bt=H('button','btn','只練這個家族');bt.type='button';bt.onclick=function(){if(Q&&Q.i<Q.qs.length&&!(Q.i===Q.qs.length-1&&Q.first[Q.i]!==undefined)&&!confirm('這一輪還沒做完。改練這個家族的話，剩下的題目會略過，已答完的題目仍會計入紀錄。要改練嗎？'))return;$('sc').value='fam';fs.hidden=false;fs.value=c;start();$('qarea').scrollIntoView({block:'start'})};r.appendChild(bt);rb.appendChild(r)})}
+ else rb.appendChild(H('p','sm','最需要加強的字根家族：同一個家族作答滿 3 題，而且其中有題目不是第一次就答對，才會列出來。'));
+ rb.appendChild(H('p','sm','紀錄只存在這支手機或這台電腦的瀏覽器裡，不會上傳。換手機、換瀏覽器，或清除瀏覽資料之後，就看不到這些紀錄。'));
+ var cl=H('button','btn','清除我的練習紀錄');cl.type='button';cl.onclick=function(){if(confirm('確定要清除所有練習紀錄嗎？清除後無法復原。「我的不會清單」不受影響。')){try{localStorage.removeItem(SK)}catch(e){}drawRec();$('rec').querySelector('summary').focus()}};rb.appendChild(cl)}
 $('go').onclick=start;
+try{drawRec()}catch(e){}
 $('note').textContent=RTM.warnText();
 })();
 </script><script src="../backbar.js" defer></script></body></html>
