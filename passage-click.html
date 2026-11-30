@@ -164,10 +164,10 @@ const P = [
 {
   kind:"swap",
   title:"Following the Pink Supercar",
-  tag:"轉折語・點底線的轉折語，選出功能相同的說法",
+  tag:"轉折詞・點底線的轉折詞，選出功能相同的說法",
   text:"Every spring, hundreds of thousands of people walk behind a pink sedan chair across western Taiwan. People call it the pink supercar because it moves quickly and has a pink cover. The chair carries the sea goddess Mazu from Gongtian Temple in Miaoli to Chaotian Temple in Yunlin. Most Mazu processions follow a planned route; the Baishatun one, {1}, has none. At each fork in the road, the carriers ask Mazu which way to go by tossing moon blocks, {2}, a pair of crescent-shaped wooden pieces. There is no timetable either. {3}, nobody can say in advance exactly when the chair will arrive. {4}, a record number of people, about 460,000, signed up for the 2026 pilgrimage, which lasted eight days.",
   gloss:"pilgrimage 進香　sedan chair 轎　goddess 女神　moon blocks 筊杯　crescent-shaped 新月形的　timetable 時間表",
-  src:"事實出處：Focus Taiwan（2026/2/2、2026/4/20）、TVBS News（2026/3/8）、Taiwan News（筊杯決定路線）；報名人數 463,588 人（廟方統計）：公視新聞網（2026/4/10）、自由時報（2026/4/13）。轉折語功能依 Longman、Merriam-Webster 查證。",
+  src:"事實出處：Focus Taiwan（2026/2/2、2026/4/20）、TVBS News（2026/3/8）、Taiwan News（筊杯決定路線）；報名人數 463,588 人（廟方統計）：公視新聞網（2026/4/10）、自由時報（2026/4/13）。轉折詞的功能依 Longman、Merriam-Webster 查證。",
   q:{
     1:{word:"however",rel:"tr",ans:"by contrast",opts:["by contrast","likewise","for instance","consequently"]},
     2:{word:"that is",rel:"tr",ans:"in other words",opts:["in other words","in addition","afterward","similarly"]},
@@ -178,10 +178,10 @@ const P = [
 {
   kind:"swap",
   title:"A Fly, a Glass Wall, and the Public Toilet",
-  tag:"轉折語・點底線的轉折語，選出功能相同的說法",
+  tag:"轉折詞・點底線的轉折詞，選出功能相同的說法",
   text:"Few people think of public toilets as exciting, but two places have tried to change that. At Amsterdam's Schiphol Airport, a picture of a fly is etched into the urinals to give men something to aim at. Aad Kieboom, the manager who introduced it, says that it cut spillage by 80 percent. {1}, he admits that the number was only an estimate, and that no scientific study was ever done. {2}, in Tokyo, a project run by the Nippon Foundation has rebuilt 17 public toilets in Shibuya. Some of them are quite unusual. {3}, architect Shigeru Ban designed two toilets whose glass walls turn opaque once the door is locked. When nobody is inside, the glass is clear, so people can see that the room is clean and free. {4}, they do not need to knock or guess. The foundation says the project aims to change the idea that public toilets are dark, dirty, smelly, and scary.",
   gloss:"urinal 小便斗　etched 蝕刻的　spillage 濺出　estimate 估計　opaque 不透明的",
-  src:"事實出處：Works That Work（Urinal fly）、NPR（2009/12、2020/8/19）、Lonely Planet、JStories。轉折語功能依 Longman、Merriam-Webster 查證。",
+  src:"事實出處：Works That Work（Urinal fly）、NPR（2009/12、2020/8/19）、Lonely Planet、JStories。轉折詞的功能依 Longman、Merriam-Webster 查證。",
   q:{
     1:{word:"In fact",rel:"tr",ans:"actually",opts:["actually","otherwise","in short","likewise"]},
     2:{word:"Meanwhile",rel:"tr",ans:"at the same time",opts:["at the same time","in the end","in particular","in other words"]},
@@ -498,7 +498,7 @@ P.forEach((p,pi)=>{
     if(n){
       const q = p.q[n];
       const done = state.done[n];
-      const hintText = (p.kind==='swap'||p.kind==='ref') ? `第 ${n} 題：${({syn:`找出 <b>${q.word}</b> 的同義字`,ant:`找出 <b>${q.word}</b> 的反義字`,ell:`選出 <b>${q.word}</b> 的完整說法`,func:`選出作者用 <b>${q.word}</b> 做什麼`,mean:`選出 <b>${q.word}</b> 在這裡的意思`,tr:`選出和 <b>${q.word}</b> 功能相同的轉折語`,ref:`點一下文中 <b>${q.word}</b> 指的是什麼（虛線的字句就是選項）`,pos:`選出詞性和 <b>${q.word}</b> 在這裡相同的用法`})[q.rel]}` : `第 ${n} 題：選出最適合填入空格的字`;
+      const hintText = (p.kind==='swap'||p.kind==='ref') ? `第 ${n} 題：${({syn:`找出 <b>${q.word}</b> 的同義字`,ant:`找出 <b>${q.word}</b> 的反義字`,ell:`選出 <b>${q.word}</b> 的完整說法`,func:`選出作者用 <b>${q.word}</b> 做什麼`,mean:`選出 <b>${q.word}</b> 在這裡的意思`,tr:`選出和 <b>${q.word}</b> 功能相同的轉折詞`,ref:`點一下文中 <b>${q.word}</b> 指的是什麼（虛線的字句就是選項）`,pos:`選出詞性和 <b>${q.word}</b> 在這裡相同的用法`})[q.rel]}` : `第 ${n} 題：選出最適合填入空格的字`;
       panel = `<div class="panel"><div class="hint">${hintText}</div><button class="spk sent" aria-label="播放這句發音">🔊 聽這句</button><div class="opts">` +
         (q.opts||[]).map(o=>{
           const w = (state.wrong[n]||[]).includes(o);
