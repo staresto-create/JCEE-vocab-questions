@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>字根大量練習｜高中英文參考詞彙表</title>
-<meta name="description" content="從大考中心《高中英文參考詞彙表》整理出字根資料的 3,155 個單字都能練：選意思、選單字、字根的意思、看拆解猜單字，另有 791 題句子填空，每一輪 10 題，可以一直練下去。">
+<meta name="description" content="從大考中心《高中英文參考詞彙表》整理出字根資料的 3,155 個單字都能練：選意思、選單字、字根的意思、看拆解猜單字，另有 791 題文意字彙，題數持續增加中，每一輪 10 題，可以一直練下去。">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="plate.css">
 <style>
@@ -43,12 +43,13 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 .rec{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}.rec summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec summary::before{content:'▸';display:inline-block;width:1.2em}.rec[open] summary::before{content:'▾'}.rec[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.rec table{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}.rec th,.rec td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.rec th{color:var(--muted);font-weight:400}.rec .wk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}.rec .wk span{flex:1 1 9em}.rec p{margin:6px 0}.rec .sm{font-size:13px;color:var(--muted)}.rec .rb{padding-bottom:10px}.rec .rb button{margin-top:8px}.rec .wk strong{font-weight:700}
 </style></head><body><div class="wrap">
 <h1>字根大量練習</h1>
-<p class="lede">先選範圍，每一輪 10 題，做完可以再來一輪。題型有選意思、選單字、字根的意思、哪個單字屬於這個家族、看拆解猜單字，以及句子填空（每題附字詞搭配或線索）。句子填空目前共 791 題，陸續增加中。</p>
+<p class="lede">先選範圍，每一輪 10 題，做完可以再來一輪。題型分成兩類：<br><b>單字題</b>：看單字選意思、看意思選單字、字根的意思、哪個單字屬於這個字根家族、看拆解猜單字。3,155 個單字都有，練習認得單字和字根。<br><b>文意字彙</b>：題目是有一個空格的句子，讀完句子，選出最適合填入空格的單字，形式比照學測詞彙題。目前有 791 題，題數持續增加中，答完會列出字詞搭配或作答線索。</p>
 <div class="sel" role="group" aria-label="練習範圍">
  <label for="sc">範圍</label>
  <select id="sc">
   <option value="all">全部單字</option>
   <option value="ans">當過歷屆詞彙題答案的單字</option>
+  <option value="sent">只練文意字彙（791 題）</option>
   <option value="L2">第 2 級</option><option value="L3">第 3 級</option><option value="L4">第 4 級</option><option value="L5">第 5 級</option><option value="L6">第 6 級</option>
   <option value="mine">我標記不會的單字</option>
   <option value="fam">只練一個字根家族…</option>
@@ -63,7 +64,7 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 <div class="foot">相關頁面：<a href="tree.html">字根樹</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="mine.html">我的不會清單</a><a href="index.html">字根家族表</a></div>
 </div>
 <script src="../speaker.js"></script><script src="../kk.js"></script>
-<script src="marks.js"></script><script src="roots-data.js"></script><script src="pos-data.js"></script><script src="sent-data.js?v=20261130a"></script>
+<script src="marks.js"></script><script src="roots-data.js"></script><script src="pos-data.js"></script><script src="sent-data.js?v=20261130c"></script>
 <script>
 (function(){
 'use strict';
@@ -85,6 +86,7 @@ $('sc').onchange=function(){fs.hidden=this.value!=='fam'};
 function scope(){var v=$('sc').value,L;
  if(v==='all')L=POOL.slice();else if(v==='ans')L=POOL.filter(function(it){return it[2]});
  else if(v[0]==='L')L=POOL.filter(function(it){return it[1]===+v.slice(1)});
+ else if(v==='sent')L=POOL.filter(function(it){return SENT[it[0]]&&SENT[it[0]].length});
  else if(v==='mine')L=RTM.list().filter(function(w){return IDX[w]}).map(function(w){return IDX[w].it});
  else L=(FAMW[fs.value]||[]).slice();
  return L}
@@ -117,9 +119,9 @@ function mk(it,type){
  return null}
 var SENT=window.SENT||{};
 function mkF(it){var L=SENT[it[0]];if(!L||!L.length)return null;var q=L[Math.floor(Math.random()*L.length)];
- return {stem:q.s.replace('___','＿＿＿'),hint:'選出最適合填入空格的單字',opts:q.o.map(function(t,i){return {t:t,c:i===0?1:0}}),word:it[0],sent:q,small:1}}
+ return {stem:q.s.replace('___','＿＿＿'),hint:'讀句子，選出最適合填入空格的單字',opts:q.o.map(function(t,i){return {t:t,c:i===0?1:0}}),word:it[0],sent:q,small:1}}
 var TYPES=['A','B','C','D','E'];
-function build(it){if(SENT[it[0]]&&Math.random()<0.75){var f=mkF(it);if(f)return f}var ts=sh(TYPES);for(var i=0;i<ts.length;i++){var q=mk(it,ts[i]);if(q)return q}return null}
+function build(it){if(SENT[it[0]]&&($('sc').value==='sent'||Math.random()<0.75)){var f=mkF(it);if(f)return f}var ts=sh(TYPES);for(var i=0;i<ts.length;i++){var q=mk(it,ts[i]);if(q)return q}return null}
 /* 流程 */
 var Q=null,QUEUE=[],TOT={n:0,ok:0};
 function start(){var L=scope();if(!L.length){Q=null;$('stat').textContent='';msg($('sc').value==='mine'?'你還沒有標記單字，或是標記的單字不在字根樹的收錄範圍。先到其他頁面按「標記我不會」，或換一個範圍。':'這個範圍沒有單字。');return}
@@ -129,7 +131,7 @@ function round(){var qs=[];while(qs.length<10&&QUEUE.length){var it=QUEUE.shift(
  if(!qs.length){QUEUE=sh(scope());if(!QUEUE.length){msg('這個範圍沒有單字。');return}round();return}
  Q={qs:qs,i:0,first:[],wrong:[]};ask()}
 function ask(){var a=$('qarea');a.textContent='';if(Q.i>=Q.qs.length){summary();return}
- var q=Q.qs[Q.i],opts=sh(q.opts);var box=H('div','qbox');box.appendChild(H('div','qn','第 '+(Q.i+1)+'／'+Q.qs.length+' 題'));
+ var q=Q.qs[Q.i],opts=sh(q.opts);var box=H('div','qbox');box.appendChild(H('div','qn','第 '+(Q.i+1)+'／'+Q.qs.length+' 題　｜　'+(q.sent?'文意字彙':'單字題')));
  var s=H('div','qs');s.style.fontSize=q.small?'1.05rem':'';s.appendChild(document.createTextNode(q.stem));
  if(q.spk){var sp=H('span','sp');sp.dataset.spk=q.word;s.appendChild(sp)}
  s.appendChild(H('span','qp',q.hint));box.appendChild(s);
