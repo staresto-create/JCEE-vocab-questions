@@ -50,12 +50,12 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
   <option value="all">全部單字</option>
   <option value="ans">當過歷屆詞彙題答案的單字</option>
   <option value="sent">只練文意字彙（791 題）</option>
-  <option value="L2">第 2 級</option><option value="L3">第 3 級</option><option value="L4">第 4 級</option><option value="L5">第 5 級</option><option value="L6">第 6 級</option>
+  <optgroup label="大考中心詞彙表級別"><option value="L2">第 2 級</option><option value="L3">第 3 級</option><option value="L4">第 4 級</option><option value="L5">第 5 級</option><option value="L6">第 6 級</option></optgroup><optgroup label="英檢、多益"><option value="G1">英檢初級</option><option value="G2">英檢中級</option><option value="G3">英檢中高級</option><option value="TO">多益補充字表</option></optgroup>
   <option value="mine">我標記不會的單字</option>
   <option value="fam">只練一個字根家族…</option>
  </select>
  <select id="fm" aria-label="選字根家族" hidden></select>
- <button type="button" class="btn" id="go">開始</button>
+ <span style="flex-basis:100%;height:0"></span><button type="button" class="btn" id="go">開始</button>
 </div>
 <div id="note" class="note" role="status" style="font-size:13px;color:var(--warnfg)"></div>
 <div id="stat" class="sc" role="status"></div>
@@ -64,7 +64,7 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 <div class="foot">相關頁面：<a href="tree.html">字根樹</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="mine.html">我的不會清單</a><a href="index.html">字根家族表</a></div>
 </div>
 <script src="../speaker.js"></script><script src="../kk.js"></script>
-<script src="marks.js"></script><script src="roots-data.js"></script><script src="pos-data.js"></script><script src="sent-data.js?v=20261130c"></script>
+<script src="marks.js"></script><script src="roots-data.js"></script><script src="lv-data.js?v=20261130i"></script><script src="pos-data.js?v=20261130i"></script><script src="sent-data.js?v=20261130c"></script>
 <script>
 (function(){
 'use strict';
@@ -75,25 +75,37 @@ R.forEach(function(f){FAMW[f.c]=[];f.b.forEach(function(b){b.i.forEach(function(
 var PM=window.POSMAP||{},GS={};(window.POSGUESS||[]).forEach(function(w){GS[w]=1});
 function posOf(it){var p=PM[it[0]]||'';return p.split('/')[0].replace(/\.?$/,'.').replace(/^\.$/,'')}
 function posShow(it){return GS[it[0]]?'':(PM[it[0]]||'')}
-function mean(zh){var s=zh.replace(/^\s*(?:(?:n|v|adj|adv|prep|conj|pron|aux|art|int)\.(?:\/(?:n|v|adj|adv|prep|conj)\.?)*\s*)+/,'');return s.split('；')[0].replace(/（[^）]*）/g,'').trim()}
+function mean(zh){var s=zh.replace(/^\s*(?:(?:n|v|adj|adv|prep|conj|pron|aux|art|int)\.(?:\/(?:n|v|adj|adv|prep|conj)\.?)*\s*)+/,'');return s.replace(/（[^）]*）/g,'').split('；')[0].replace(/^[a-z]+：/,'').trim()}
 function bigrams(s){var o={};s=s.replace(/[^一-鿿]/g,'');for(var i=0;i<s.length-1;i++)o[s.substr(i,2)]=1;if(s.length===1)o[s]=1;return o}
 function share(a,b){for(var k in a)if(k in b)return true;return false}
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function etyText(it){return ((it[7]==='origin'||String(it[5]).indexOf('+')<0)?'字源　':'拆解　')+it[5]}
+var LV=window.RLV||{g:{},t:[]},LVT=Object.create(null),LVG=Object.create(null);LV.t.forEach(function(w){LVT[w]=1});Object.keys(LV.g).forEach(function(w){LVG[w]=LV.g[w]});
+function RLVg(w){return LVG[w]||0}function RLVt(w){return !!LVT[w]}
+function wparts(w){var o=[];w.toLowerCase().split('/').forEach(function(x){var m=x.match(/^([a-z\-']+)（([a-z]+)）$/);if(m)o.push(m[1],m[1]+m[2]);else o.push(x.trim())});return o}
+var GN={1:'初級',2:'中級',3:'中高級'};
+function lvTxt(w,lv){var o=['大考第 '+lv+' 級'];if(RLVg(w))o.push('英檢'+GN[RLVg(w)]);if(RLVt(w))o.push('多益補充字表');return o.join('、')}
 /* 範圍 */
 var fs=$('fm'),fseen={};R.slice().sort(function(a,b){var sa=(a.k.charAt(0)==='*'||a.k.indexOf('其他')>=0)?1:0,sb=(b.k.charAt(0)==='*'||b.k.indexOf('其他')>=0)?1:0;return sa-sb||(a.k<b.k?-1:1)}).forEach(function(f){if(fseen[f.c])return;fseen[f.c]=1;var o=document.createElement('option');o.value=f.c;o.textContent=(f.k.indexOf('（')>=0?f.k:f.k+'（'+f.zh+'）')+(f.part[1]>1?'　第 '+f.part[0]+' 棵':'');fs.appendChild(o)});
+['G1','G2','G3','TO','L2','L3','L4','L5','L6'].forEach(function(v){var o=$('sc').querySelector('option[value='+v+']');var n=POOL.filter(function(it){return v==='TO'?RLVt(it[0]):v[0]==='G'?RLVg(it[0])===+v[1]:it[1]===+v[1]}).length;o.textContent+='（'+n.toLocaleString('en-US')+' 個單字）'});
 $('sc').onchange=function(){fs.hidden=this.value!=='fam'};
 function scope(){var v=$('sc').value,L;
  if(v==='all')L=POOL.slice();else if(v==='ans')L=POOL.filter(function(it){return it[2]});
  else if(v[0]==='L')L=POOL.filter(function(it){return it[1]===+v.slice(1)});
+ else if(/^G[123]$/.test(v))L=POOL.filter(function(it){return RLVg(it[0])===+v[1]});
+ else if(v==='TO')L=POOL.filter(function(it){return RLVt(it[0])});
  else if(v==='sent')L=POOL.filter(function(it){return SENT[it[0]]&&SENT[it[0]].length});
  else if(v==='mine')L=RTM.list().filter(function(w){return IDX[w]}).map(function(w){return IDX[w].it});
  else L=(FAMW[fs.value]||[]).slice();
  return L}
 /* 題型 */
-function distractW(it,n,toEn){var pos=posOf(it),m=mean(it[4]),bg=bigrams(m),lv=it[1],out=[],seen={};seen[toEn?it[0]:m]=1;
+/* 誘答不能和答案「任何一個意思」太近：整條中文意思都比對，再加幾組同義說法 */
+var SYN=[['模式','方式','方法','手段'],['經濟','節約','節省'],['漫畫','卡通'],['移居','拓荒','開拓'],['包括','包含','牽涉','容納'],['永恆','永久'],['工資','薪水','薪資'],['修補','修理'],['揭露','揭發','揭幕','公布'],['拘留','監禁'],['超越','超過','勝過'],['驚駭','害怕'],['怪異','古怪','奇特'],['壯麗','壯觀'],['目標','目的'],['繼承','繼任'],['過量','過剩'],['獨創','創造','創意'],['回答','回覆','回應'],['居民','平民','公民','市民'],['對手','競爭'],['包圍','環繞'],['修改','修正','修訂','改變'],['結合','團結','聯合'],['基礎','根本','必要'],['下降','衰退','減少','縮小'],['整合','融合','合併','融入'],['招致','導致','引誘'],['叛亂','反抗','反對'],['可怕','糟透'],['非凡','特別','出色'],['建設','有生產力','有成效']];
+function allm(zh){return String(zh).replace(/^\s*(?:(?:n|v|adj|adv|prep|conj|pron|aux|art|int)\.(?:\/(?:n|v|adj|adv|prep|conj)\.?)*\s*)+/,'').replace(/（[^）]*）/g,'').replace(/[a-z]+：/g,'')}
+function syn(a,b){return SYN.some(function(g){return g.some(function(x){return a.indexOf(x)>=0})&&g.some(function(x){return b.indexOf(x)>=0})})}
+function distractW(it,n,toEn){var pos=posOf(it),m=mean(it[4]),bg=bigrams(m),lv=it[1],out=[],seen={};var AM=allm(it[4]),AB=bigrams(AM);seen[toEn?it[0]:m]=1;
  function ok(c,strict){if(c[0]===it[0])return false;var cm=mean(c[4]);if(!cm)return false;if(toEn){if(c[0].toLowerCase().slice(0,5)===it[0].toLowerCase().slice(0,5)||c[0] in seen)return false}else if(cm in seen)return false;
-  if(share(bg,bigrams(cm)))return false;if(strict&&(posOf(c)!==pos||Math.abs(c[1]-lv)>1))return false;if(!strict&&posOf(c)!==pos)return false;return true}
+  if(share(bg,bigrams(cm)))return false;var CM2=allm(c[4]);if(share(AB,bigrams(CM2))||syn(AM,CM2))return false;for(var q=0;q<out.length;q++){var OM=allm(out[q][4]);if(share(bigrams(OM),bigrams(CM2))||syn(OM,CM2))return false}if(strict&&(posOf(c)!==pos||Math.abs(c[1]-lv)>1))return false;if(!strict&&posOf(c)!==pos)return false;return true}
  [true,false].forEach(function(st){if(out.length>=n)return;sh(POOL).some(function(c){if(out.length>=n)return true;if(ok(c,st)){out.push(c);seen[toEn?c[0]:mean(c[4])]=1}return false})});return out}
 function fam0(f){return f.c.replace(/-\d+$/,'')}
 function spl(f){return f.k.toLowerCase().replace(/（[^）]*）/g,'').split('/').map(function(x){return x.replace(/[^a-z]/g,'')}).filter(Boolean)}
@@ -108,7 +120,7 @@ function mk(it,type){
  if((type==='C'||type==='D')&&(!rootish(f)||(type==='D'&&leaks(f,w))))return null;
  if(type==='A'||type==='B'){var toEn=type==='B',ds=distractW(it,3,toEn);if(ds.length<3)return null;
   return {stem:toEn?mean(it[4]):w,hint:(posShow(it)?posShow(it)+'　':'')+(toEn?'選出符合的英文單字':'選出這個單字的意思'),spk:!toEn,opts:[{t:toEn?w:mean(it[4]),c:1}].concat(ds.map(function(c){return {t:toEn?c[0]:mean(c[4])}})),word:w}}
- if(type==='C'){var m=fz(f),bg=bigrams(m),ds=[],seen={};seen[m]=1;sh(R).some(function(g){var gm=fz(g);if(fam0(g)===fam0(f)||sameSp(g,f)||gm in seen||share(bg,bigrams(gm))||wset(gm).some(function(x){return wset(m).indexOf(x)>=0}))return false;ds.push(gm);seen[gm]=1;return ds.length>=3});if(ds.length<3||!m)return null;
+ if(type==='C'){var m=fz(f),bg=bigrams(m),ds=[],seen={};seen[m]=1;sh(R).some(function(g){if(!rootish(g))return false;var gm=fz(g);if(fam0(g)===fam0(f)||sameSp(g,f)||gm in seen||share(bg,bigrams(gm))||wset(gm).some(function(x){return wset(m).indexOf(x)>=0}))return false;ds.push(gm);seen[gm]=1;return ds.length>=3});if(ds.length<3||!m)return null;
   return {stem:f.k.replace(/（[^）]*）/g,'').replace(/\s*[\u4e00-\u9fff、，；]+\s*$/,'').trim(),hint:'這個字根的意思是？',opts:[{t:m,c:1}].concat(ds.map(function(t){return {t:t}})),word:w,famnote:1}}
  if(type==='D'){var pool=sh(POOL.filter(function(c){return fam0(IDX[c[0]].f)!==fam0(f)&&!sameSp(IDX[c[0]].f,f)&&!hasRoot(f,c)&&!spl(f).some(function(p){return p.length>=3&&c[0].toLowerCase().indexOf(p)>=0})&&posOf(c)===posOf(it)})),ds=[];pool.some(function(c){if(ds.length<3&&ds.every(function(d){return fam0(IDX[d[0]].f)!==fam0(IDX[c[0]].f)}))ds.push(c);return ds.length>=3});if(ds.length<3||!f.zh)return null;
   return {stem:f.k.indexOf('（')<0?f.k+'（'+fz(f)+'）':f.k,hint:'哪個單字屬於這個字根家族？',opts:[{t:w,c:1}].concat(ds.map(function(c){return {t:c[0]}})),word:w}}
@@ -142,8 +154,8 @@ function ask(){var a=$('qarea');a.textContent='';if(Q.i>=Q.qs.length){summary();
    else{b.disabled=true;if(!miss){miss=true;Q.wrong.push(q.word)}fb.textContent='不是這個，再想想，換一個選項試試。';fb.className='fb g0'}};ops.appendChild(b)});
  box.appendChild(ops);box.appendChild(fb);a.appendChild(box);var fo=ops.querySelector('button');if(fo)fo.focus({preventScroll:false})}
 function after(box,q){var w=q.word,it=IDX[w].it,f=IDX[w].f;
- if(q.sent){var sd=H('div','sentfb');sd.appendChild(H('div','sfs',q.sent.s.replace('___',q.sent.o[0])));sd.appendChild(H('div','sfz',q.sent.z));sd.appendChild(H('div','sfc','搭配與線索（'+q.sent.t+'）：'+q.sent.c.replace(/^搭配\s*/,'')));if(q.sent.o[0].toLowerCase().indexOf(w.toLowerCase())>0)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 是 '+w+' 加字首變成的單字；下面是 '+w+' 的資料。'));box.appendChild(sd)}
- var d=H('div','dfn');d.appendChild(H('div','',w+'　'+it[4]));d.appendChild(H('div','et',etyText(it)));d.appendChild(H('div','fam','字根家族：'+f.k+(f.k.indexOf('（')<0?'　'+f.zh:'')));box.appendChild(d);
+ if(q.sent){var sd=H('div','sentfb');sd.appendChild(H('div','sfs',q.sent.s.replace('___',q.sent.o[0])));sd.appendChild(H('div','sfz',q.sent.z));sd.appendChild(H('div','sfc','搭配與線索（'+q.sent.t+'）：'+q.sent.c.replace(/^搭配\s*/,'')));if(q.sent.o[0].toLowerCase().indexOf(w.toLowerCase())>0)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 是 '+w+' 加字首變成的單字；下面是 '+w+' 的資料。'));else if(q.sent.o[0].toLowerCase()!==w.toLowerCase()&&wparts(w).indexOf(q.sent.o[0].toLowerCase())<0&&q.sent.o[0].toLowerCase() in IDX)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 本身也是一個單字；下面是 '+w+' 的資料。'));box.appendChild(sd)}
+ var d=H('div','dfn');d.appendChild(H('div','',w+'　'+it[4]));d.appendChild(H('div','et',etyText(it)));var an=q.sent?q.sent.o[0].toLowerCase():'';if(!q.sent||!(an.indexOf(w.toLowerCase())>0||(an!==w.toLowerCase()&&wparts(w).indexOf(an)<0&&an in IDX)))d.appendChild(H('div','et','級別：'+lvTxt(w,it[1])));d.appendChild(H('div','fam','字根家族：'+f.k+(f.k.indexOf('（')<0?'　'+f.zh:'')));box.appendChild(d);
  var mr=H('div','mkrow');mr.appendChild(RTM.button(w,true));box.appendChild(mr);
  var acts=H('div','acts');var nx=H('button','btn pri',Q.i+1<Q.qs.length?'下一題':'看結果');nx.type='button';nx.onclick=function(){Q.i++;ask()};acts.appendChild(nx);box.appendChild(acts);nx.focus()}
 function stat(){$('stat').textContent='這次已作答 '+TOT.n+' 題，第一次就答對 '+TOT.ok+' 題。'}
@@ -177,7 +189,10 @@ function drawRec(){var b=$('recbody');b.textContent='';var rb=H('div','rb');b.ap
  else rb.appendChild(H('p','sm','最需要加強的字根家族：同一個家族作答滿 3 題，而且其中有題目不是第一次就答對，才會列出來。'));
  rb.appendChild(H('p','sm','紀錄只存在這支手機或這台電腦的瀏覽器裡，不會上傳。換手機、換瀏覽器，或清除瀏覽資料之後，就看不到這些紀錄。'));
  var cl=H('button','btn','清除我的練習紀錄');cl.type='button';cl.onclick=function(){if(confirm('確定要清除所有練習紀錄嗎？清除後無法復原。「我的不會清單」不受影響。')){try{localStorage.removeItem(SK)}catch(e){}drawRec();$('rec').querySelector('summary').focus()}};rb.appendChild(cl)}
-$('go').onclick=start;
+$('go').onclick=function(){if(/^#sc=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}start()};
+/* 從英檢、多益頁面點進來（#sc=G2）：選好範圍並直接開始；不認得的範圍就維持原樣 */
+function fromHash(){var m=location.hash.match(/^#sc=([A-Za-z0-9]+)$/);if(!m)return;if(!/^(G1|G2|G3|TO|L[2-6]|all|ans|sent|mine)$/.test(m[1]))return;var o=$('sc').querySelector('option[value="'+m[1]+'"]');if(!o)return;$('sc').value=m[1];fs.hidden=true;start()}
+fromHash();window.addEventListener('hashchange',fromHash);
 try{drawRec()}catch(e){}
 $('note').textContent=RTM.warnText();
 })();

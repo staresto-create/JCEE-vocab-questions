@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>英檢、多益與大考詞彙表單字對照</title>
+<title>單字分級查詢：大考、英檢、多益各是哪一級</title>
 <meta name="description" content="準備英檢或多益，會不會影響學測？用大考中心《高中英文參考詞彙表》對照英檢字表與多益補充字表，可查單字的級別、看單字總表、做單字健檢。">
 <style>
 :root{
@@ -310,7 +310,7 @@ li.r:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .chkcard{display:flex;flex-direction:column;gap:2px;margin-top:14px;text-decoration:none;color:var(--ink);background:var(--gold-soft);border:2px solid var(--gold);border-radius:4px;padding:12px;min-height:64px}
 .chkcard b{font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;font-size:17px}.chkcard b::after{content:" ›";color:var(--gold)}
 .chkcard span{font-size:13px;color:var(--sub);line-height:1.5}.chkcard:hover{border-color:var(--gold)}
-.pgbar a{word-break:keep-all}
+.pgbar a{word-break:keep-all}.pgbar a:first-child{flex:1.6 1 0}
 
 @media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--sub:#333;--line:#bbb;--gold:#7A5718;--gold-soft:#fff;--link:#000;--es:#3E6E52;--mx:#8A6420;--tr:#AE3626;--hi:#8A3A12;--tx:#2F5B80;color-scheme:light}}
 .card2 a{color:var(--link)}
@@ -344,10 +344,10 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
 <body>
 <div class="wrap">
 <p class="sc-back"><a href="https://staresto-create.github.io/JCEE-vocab-questions/">← 回題庫首頁</a></p>
-<nav class="pgbar" aria-label="單字對照頁面"><a href="wordlevel.html" aria-current="page">單字對照</a><a href="wordlist.html">單字總表</a><a href="wordcheck.html">單字健檢</a><a href="toeic.html">多益單字</a><a href="bestep.html">培力英檢</a></nav>
+<nav class="pgbar" aria-label="單字頁面"><a href="wordlevel.html" aria-current="page">單字分級查詢</a><a href="wordlist.html">單字總表</a><a href="wordcheck.html">單字健檢</a><a href="toeic.html">多益單字</a><a href="bestep.html">培力英檢</a></nav>
 <header class="hero">
   <div class="kicker">大考・英檢・多益單字</div>
-  <h1>英檢、多益與大考詞彙表單字對照</h1>
+  <h1>單字分級查詢</h1>
   <p class="lead"><b>準備英檢、多益，會不會影響學測？不會，大多數的字是通用的。</b>英檢初級、中級的字，九成以上也在大考中心《高中英文參考詞彙表》（以下簡稱詞彙表）內；要另外多背的，主要是英檢中高級。</p>
 <script>try{RES.auto("gept")}catch(e){}</script>
   <label class="qlab" for="q">查單字：大考、英檢、多益各是哪一級</label>
@@ -358,7 +358,7 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
   <div class="four">
     <a class="big4" href="#gap" id="bGap"><b>英檢補強清單</b><span>大考詞彙表沒有、英檢字表有的 1,282 字；其中 40 字在歷屆學測試題中出現 2 份以上</span></a>
     <a class="big4" href="cards/mark.html"><b>貼整篇文章</b><span>整篇文章的每個字都標出級別</span></a>
-    <button type="button" class="big4" id="bLv" aria-expanded="false" aria-controls="lvpick"><b>依級別背單字</b><span>選一個級別，看這一級的全部單字</span></button>
+    <button type="button" class="big4" id="bLv" aria-expanded="false" aria-controls="lvpick"><b>依級別背單字</b><span>選一個級別，看這一級的全部單字，也能用字根練習</span></button>
     <a class="big4" href="wordlist.html"><b>單字總表</b><span>約 8,000 字，一字一列，可搜尋、篩選，也能列印、匯出</span></a>
   </div>
   <div id="lvpick" hidden>
@@ -366,6 +366,7 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
     <div class="g"><b>英檢（每個字歸在最低的級別）</b><div class="lvl"><a class="g1" href="wordlist.html#g=1">初級</a><a class="g2" href="wordlist.html#g=2">中級</a><a class="g3" href="wordlist.html#g=3">中高級</a></div></div>
     <p class="note" style="margin:0 0 8px">想複製到 Quizlet、Anki：<a href="wordlist.html#g=1&amp;e=1">初級</a>、<a href="wordlist.html#g=2&amp;e=1">中級</a>、<a href="wordlist.html#g=3&amp;e=1">中高級</a>。</p>
     <div class="g"><b>多益</b><div class="lvl"><a class="tx" href="wordlist.html#t=1">多益補充字表</a></div></div>
+    <div class="g"><b>用字根練習</b><div class="lvl"><a class="g1" href="roots/drill.html#sc=G1">英檢初級</a><a class="g2" href="roots/drill.html#sc=G2">英檢中級</a><a class="g3" href="roots/drill.html#sc=G3">英檢中高級</a><a class="tx" href="roots/drill.html#sc=TO">多益補充字表</a></div><div class="lvl six" style="margin-top:6px"><a href="roots/drill.html#sc=L2">大考 2 級</a><a href="roots/drill.html#sc=L3">大考 3 級</a><a href="roots/drill.html#sc=L4">大考 4 級</a><a href="roots/drill.html#sc=L5">大考 5 級</a><a href="roots/drill.html#sc=L6">大考 6 級</a></div><p class="note" style="margin:6px 0 0">字根大量練習，只收大考詞彙表內、本題庫已整理出字根資料的單字。</p></div>
     <div class="g"><b>課本單字</b><div class="lvl"><a href="wordlist.html#k=l">龍騰</a><a href="wordlist.html#k=n">三民乙版</a><a href="wordlist.html#k=r">乙版 115 改版</a><a href="wordlist.html#k=o">三民甲版</a></div></div>
     <div class="g" id="myrv" hidden><b>我的標記</b><div class="lvl"><a href="wordlist.html#m=1" id="myrv1">↻ 再複習</a><a href="wordlist.html#m=2" id="myrv2">✓ 我會了</a></div><p class="note" style="margin:6px 0 0">標記只存在這個瀏覽器。點任何一個字，按「再複習」或「我會了」就能標記。</p></div>
   </div>
@@ -467,7 +468,7 @@ window.__wlFail=function(){if(window.__wlFailed)return;window.__wlFailed=1;var d
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
 <script src="ansmark-data.js?v=20261130e"></script>
 <script src="ansmark.js?v=20261130e"></script>
-<script src="wordlevel-core.js?v=20261130c"></script>
+<script src="roots-words.js?v=20261130f"></script><script src="wordlevel-core.js?v=20261130f"></script>
 <script>
 (function(){
 if(!window.WLC){if(window.__wlFail)window.__wlFail();return}

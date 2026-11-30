@@ -129,7 +129,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <section class="card" id="res" hidden></section>
 
   <footer class="foot" id="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="freq.html">學測全卷用字統計</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="level-coverage.html">學測詞彙題答案的級別</a>　·　<a href="../wordlevel.html">英檢、多益與大考詞彙表單字對照</a>
+    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="freq.html">學測全卷用字統計</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="level-coverage.html">學測詞彙題答案的級別</a>　·　<a href="../wordlevel.html">單字分級查詢</a>
   <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
   </footer>
 </div>
@@ -352,7 +352,7 @@ function suggest(t){
 function missHtml(t,cam){
   var sg=/^[a-z]+$/.test(t)?suggest(t):[],h='';
   if(sg.length)h+='<p class="zh">你是不是要找：</p><div class="sgs">'+sg.map(function(w){return '<a href="#w='+encodeURIComponent(w)+'" data-sg="'+esc(w)+'" lang="en">'+esc(w)+'</a>';}).join('')+'</div>';
-  return h+'<p class="tnote">'+cam+'　·　<a href="../wordlevel.html">英檢、多益與大考詞彙表單字對照</a>　·　<a href="freq.html">學測份數表</a></p>';
+  return h+'<p class="tnote">'+cam+'　·　<a href="../wordlevel.html">單字分級查詢</a>　·　<a href="freq.html">學測份數表</a></p>';
 }
 function search(raw,quiet){
   var toks=String(raw).match(/[A-Za-z][A-Za-z'’-]*/g);
@@ -388,7 +388,7 @@ function search(raw,quiet){
   var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B/.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
   h+=footprint(key,typed,e,has2);
   h+=tag(P.freq,'fp-freq')+tag(P.ref,'fp-ref')+tag(P.tb,'fp-tb')+tag(P.ex,'fp-ex')+tag(P.poly,'fp-poly')+tag(P.conf,'fp-conf')+tag(P.root,'fp-root');
-  h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">英檢、多益與大考詞彙表單字對照</a></p></div>';
+  h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">單字分級查詢</a></p></div>';
   show(h);
   if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(key));}catch(x){}}
 }

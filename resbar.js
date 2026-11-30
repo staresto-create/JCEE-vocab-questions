@@ -8,7 +8,7 @@
    核單讀 cards/corevocab_data.json；查單字頁（cards/word.html）大考詞彙表的字都查得到，不必另外抓資料。 */
 (function(){
 var S=document.currentScript, BASE=S?S.src.replace(/[^\/]*$/,''):'';
-var PAGES=[['roots','字根家族表','roots/'],['tree','字根樹','roots/tree.html'],['aff','字首字尾表','affixes/'],['list','單字總表','wordlist.html'],['wheel','單字輪','wordwheel.html'],['core','核心字彙','core-vocab-3.html'],['lt','龍騰課本單字','textbook/longteng.html'],['sm','三民課本單字','textbook/sanmin.html'],['gept','英檢多益對照','wordlevel.html'],['toeic','多益單字','toeic.html'],['card','單字記憶卡','cards/']];
+var PAGES=[['roots','字根家族表','roots/'],['tree','字根樹','roots/tree.html'],['aff','字首字尾表','affixes/'],['list','單字總表','wordlist.html'],['wheel','單字輪','wordwheel.html'],['core','核心字彙','core-vocab-3.html'],['lt','龍騰課本單字','textbook/longteng.html'],['sm','三民課本單字','textbook/sanmin.html'],['gept','單字分級查詢','wordlevel.html'],['toeic','多益單字','toeic.html'],['card','單字記憶卡','cards/']];
 var CORE_PAGES={3:1,4:1,5:1,6:1}; /* 目前只有第 3 到 6 冊有 core-vocab-N.html */
 var css=''+
 '.vrbar{--rb-bg:#fff;--rb-line:#cdd6d6;--rb-cur:#fdf1c8;--rb-curline:#d9a400;--rb-off:rgba(128,128,128,.14);display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px;padding:0;list-style:none}'+

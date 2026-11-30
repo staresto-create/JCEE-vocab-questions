@@ -86,6 +86,7 @@ function zpv(t,q){var s=String(t),segs=s.split('；'),k=-1,i;
  var h=esc(w.slice(0,j))+'<mark class="hl">'+esc(q)+'</mark>'+esc(w.slice(j+q.length));
  return (a>0?'…':'')+tagPos(h)+(b<seg.length?'…':'')}
 /* 單字說明：面板與主頁單字查詢共用 */
+var RT=new Set(window.RTW||[]);
 function detail(w,opt){opt=opt||{};
  var r=lookW(w),lw=lemma(w),z=hc(Z,lw)?Z[lw]:null,xw=hc(W.x,w)||hc(W.x,lw),ex=hc(EX,w)||hc(EX,lw);
  var h='<div class="dw"><span class="w" lang="en">'+esc(w)+'</span>'+(lw!==w&&z?'<span class="p">（原形 '+esc(lw)+'）</span>':'')+(z&&z[0]?'<span class="p">'+esc(z[0])+'</span>':'')+(window.KK?KK.html(w):'')+(window.SPK?(SPK.html(w)||''):'')+'</div>'+
@@ -102,6 +103,8 @@ function detail(w,opt){opt=opt||{};
   h+='<div class="ex"><div class="exh">例句</div><p class="en">'+hl(ex.e,lw===w||!hc(EX,w)?lw:w)+'</p><p class="zhx">'+esc(ex.z)+'</p></div>';
   if(ex.c&&ex.c.length)h+='<div class="co" id="wco"><div class="exh">字詞搭配</div><ul>'+ex.c.map(function(c){return '<li><span class="ce">'+esc(c[0])+'</span> <span class="cz">'+esc(c[1])+'</span></li>'}).join('')+'</ul></div>';
  }
+ var rk=window.RTW&&(RT.has(w.toLowerCase())?w:RT.has(lw.toLowerCase())?lw:'');
+ if(rk)h+='<div class="m"><a href="roots/tree.html#w-'+encodeURIComponent(rk.toLowerCase())+'">到字根樹看「'+esc(rk)+'」</a></div>';
  h+='<div class="m"><a href="https://dictionary.cambridge.org/zht/search/direct/?datasetsearch=english-chinese-traditional&q='+encodeURIComponent(lw)+'" target="_blank" rel="noopener">到劍橋字典看更多</a></div>';
  return h}
 

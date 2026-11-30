@@ -178,6 +178,8 @@ function examBlock(w,it){
   if(st==='tr')p.appendChild(document.createTextNode('（參考答案用到這個單字）'));
   box.appendChild(p)});
  return box}
+var GN={1:'初級',2:'中級',3:'中高級'};
+function lvTags(w){var L=window.RLV,o=[];if(!L)return o;if(Object.prototype.hasOwnProperty.call(L.g,w))o.push('英檢'+GN[L.g[w]]);if(L.t.indexOf(w)>=0)o.push('多益補充字表');return o}
 var lastTrigger=null;
 var curFb=null;
 function dropFb(){if(curFb&&curFb.dispose)curFb.dispose();curFb=null}
@@ -189,7 +191,8 @@ function openSheet(w){
  var m=H('p','meta');m.appendChild(H('span','lv','第 '+it[1]+' 級'));
  if(it[2])m.appendChild(H('span','tg a','● 當過歷屆學測、指考（含聯考）詞彙題的答案'));
  if(it[3])m.appendChild(H('span','tg d','○ 當過歷屆學測、指考（含聯考）詞彙題的誘答'));
- if(!it[2]&&!it[3])m.appendChild(H('span','tg',it[9]&&it[9].v?'歷屆詞彙題沒有出現這個單字本身，只出現相關字形（見下方）':'沒當過歷屆詞彙題的答案或誘答'));sheet.appendChild(m);
+ if(!it[2]&&!it[3])m.appendChild(H('span','tg',it[9]&&it[9].v?'歷屆詞彙題沒有出現這個單字本身，只出現相關字形（見下方）':'沒當過歷屆詞彙題的答案或誘答'));
+ var lt=lvTags(w);lt.forEach(function(x){m.appendChild(H('span','tg',x))});sheet.appendChild(m);
  var z=H('p','zh');
  if(OPT.mask&&!revealed){var rb=H('button','rev','先自己猜，再點這裡看中文');rb.type='button';rb.onclick=function(){revealed=true;openSheet(w)};z.appendChild(rb)}else z.textContent=it[4];
  sheet.appendChild(z);
@@ -220,16 +223,30 @@ RTM.on(function(w){fc();for(var k in plates){if(w==null||k===w){plates[k]._n.cla
 var fam=$('fam');R.forEach(function(f,i){var o=document.createElement('option');o.value=i;o.textContent=f.k+(f.part[1]>1?'（'+f.part[0]+'/'+f.part[1]+'）':'')+'　'+f.zh;fam.appendChild(o)});
 fam.onchange=function(){show(+fam.value,true)};
 var q=$('q'),msg=$('msg');
-function search(){var v=q.value.trim().toLowerCase();msg.textContent='';if(!v){msg.textContent='請輸入英文單字或字根。';q.focus();return}
- if(/[一-鿿]/.test(v)){msg.textContent='請輸入英文單字或字根（目前不能用中文搜尋）';return}
+/* 變化形找原形：只處理 -s、-ies、-ed、-ied、-ing、-ly；排除字面巧合與另成一字的詞 */
+var NOBASE={amends:1,proceeds:1,feed:1,considering:1,provided:1,mechanics:1,proceeding:1,calculating:1,accomplished:1,stunning:1,sporting:1,briefing:1,binding:1,economically:1};
+function baseOf(v){if(NOBASE[v])return '';var o=[],t=function(x,r){if(v.length>x.length+1&&v.slice(-x.length)===x)o.push(v.slice(0,-x.length)+r)};
+ t('ies','y');t('ied','y');t('es','');t('s','');t('ed','');t('ed','e');t('ing','');t('ing','e');t('ly','');t('ily','y');
+ o.slice().forEach(function(x){if(/(.)\1$/.test(x))o.push(x.slice(0,-1))});
+ for(var i=0;i<o.length;i++)if(o[i] in AL)return o[i];return ''}
+function lvNote(v){var M=window.RLM,own=Object.prototype.hasOwnProperty,ls=[];if(M){if(own.call(M.g,v))ls.push('屬於英檢'+GN[M.g[v]]);if(M.t.indexOf(v)>=0)ls.push('在多益補充字表內')}return ls}
+function lvLink(v,sv){var a=document.createElement('a');a.href='../wordlevel.html#w='+encodeURIComponent(v);a.textContent='到單字分級查詢看「'+sv+'」';a.style.cssText='display:inline-block;padding:10px 4px;margin-left:4px';msg.appendChild(a)}
+function search(){var v=q.value.trim().toLowerCase();msg.textContent='';if(!v){closeSheet();msg.textContent='請輸入英文單字或字根。';q.focus();return}
+ if(/[一-鿿]/.test(v)){closeSheet();msg.textContent='請輸入英文單字或字根（目前不能用中文搜尋）';return}
  v=v.replace(/\(/g,'（').replace(/\)/g,'）');
  if(v in AL){go(AL[v]);return}
  if(v in XA){msg.textContent=XR[v]?'「'+v+'」是另一個單字，不算 '+XA[v]+' 本身；顯示 '+XA[v]+' 所在的樹':'「'+v+'」是 '+XA[v]+' 的變化形，顯示 '+XA[v]+' 所在的樹';go(XA[v]);return}
  v=v.replace(/^\*+|-+$/g,'').replace(/^-+/,'');
  var rx=[];R.forEach(function(f,i){if(f.k.toLowerCase().split(/[^a-z]+/).indexOf(v)>=0)rx.push(i)});
- if(rx.length&&!(v in AL)){msg.textContent='顯示 '+v+' 字根的樹'+(rx.length>1?'（這個字根共 '+rx.length+' 棵樹，可用上面的選單換另一棵）':'');show(rx[0],true);return}
+ if(rx.length&&!(v in AL)){var l0=lvNote(v);msg.textContent=(l0.length?'「'+v+'」'+l0.join('、')+'，但字根樹沒有收這個單字。下面是字根 '+v+' 的樹'+(rx.length>1?'（共 '+rx.length+' 棵，可用上面的選單換另一棵）':'')+'。':'顯示 '+v+' 字根的樹'+(rx.length>1?'（這個字根共 '+rx.length+' 棵樹，可用上面的選單換另一棵）':''));if(l0.length)lvLink(v,v);show(rx[0],true);return}
+ var M=window.RLM,own=Object.prototype.hasOwnProperty;
+ /* 英檢、多益的字只以變化形出現（accepted、flooding…）：帶到原形的樹 */
+ if(M&&(own.call(M.g,v)||M.t.indexOf(v)>=0)){var bs=baseOf(v);if(bs){msg.textContent='「'+v+'」'+lvNote(v).join('、')+'，由 '+bs+' 變化而來。下面顯示 '+bs+' 所在的樹和說明，說明裡的級別是 '+bs+' 的。';lvLink(v,v);go(AL[bs]);setTimeout(function(){window.scrollTo(0,0)},60);return}}
+ var ls=lvNote(v);
+ var sv=v.length>40?v.slice(0,40)+'…':v;
+ if(ls.length){closeSheet();msg.textContent='「'+sv+'」'+ls.join('、')+'，但字根樹沒有收這個單字。字根樹收的是大考中心詞彙表拆得出字根的單字，以第 2 到 6 級為主。';lvLink(v,sv);return}
  var hit=Object.keys(AL).filter(function(w){return w.indexOf(v)==0})[0];hit=hit&&AL[hit];if(hit){msg.textContent='顯示 '+hit+' 所在的樹';go(hit);return}
- msg.textContent='字根樹沒有收「'+v+'」。字根樹收大考中心詞彙表拆得出字根的單字，以第 2 到 6 級為主；也請檢查一下拼字，或到字根家族表查查。'}
+ closeSheet();msg.textContent='字根樹沒有收「'+sv+'」。字根樹收的是大考中心詞彙表拆得出字根的單字，以第 2 到 6 級為主；也請檢查一下拼字，或到字根家族表查查。'}
 q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();search()}};$('go').onclick=search;
 [['o-mask','mask'],['o-ans','ans'],['o-flag','flag']].forEach(function(p){var c=$(p[0]);c.checked=!!OPT[p[1]];c.onchange=function(){OPT[p[1]]=c.checked?1:0;RTM.saveOpt(OPT);if(p[1]==='mask'){if(selW)openSheet(selW)}else draw(cur,false)}});
 window.addEventListener('hashchange',function(){var i=fromHash();if(i>=0)show(i,true,false)});
@@ -237,6 +254,9 @@ var TM={};R.forEach(function(f,i){if(!(f.t in TM))TM[f.t]=i});
 function fromHash(){var h=location.hash,m=h.match(/^#fam-(.+)$/),n=h.match(/^#t(\d+)$/);return m&&m[1] in CM?CM[m[1]]:n&&+n[1] in TM?TM[+n[1]]:-1}
 var fi0=Math.max(0,fromHash());
 fc();show(fi0,true,false);
+function fromWord(){var m=location.hash.match(/^#w-(.+)$/);if(!m)return;var w='';try{w=decodeURIComponent(m[1])}catch(e){return}q.value=w.toLowerCase();search()}
+fromWord();
+window.addEventListener('hashchange',fromWord);
 /* 樹不在畫面內時，暫停落葉 */
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){stage.classList.toggle('off',!es[0].isIntersecting)}).observe(stage)}
 })();

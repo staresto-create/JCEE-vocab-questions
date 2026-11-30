@@ -312,7 +312,7 @@ li.r:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .chkcard{display:flex;flex-direction:column;gap:2px;margin-top:14px;text-decoration:none;color:var(--ink);background:var(--gold-soft);border:2px solid var(--gold);border-radius:4px;padding:12px;min-height:64px}
 .chkcard b{font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;font-size:17px}.chkcard b::after{content:" ›";color:var(--gold)}
 .chkcard span{font-size:13px;color:var(--sub);line-height:1.5}.chkcard:hover{border-color:var(--gold)}
-.pgbar a{word-break:keep-all}
+.pgbar a{word-break:keep-all}.pgbar a:first-child{flex:1.6 1 0}
 
 @media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--sub:#333;--line:#bbb;--gold:#7A5718;--gold-soft:#fff;--link:#000;--es:#3E6E52;--mx:#8A6420;--tr:#AE3626;--hi:#8A3A12;--tx:#2F5B80;color-scheme:light}}
 .card2 a{color:var(--link)}
@@ -418,7 +418,7 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
 <body>
 <div class="wrap">
 <p class="sc-back"><a href="https://staresto-create.github.io/JCEE-vocab-questions/">← 回題庫首頁</a></p>
-<nav class="pgbar" aria-label="單字對照頁面"><a href="wordlevel.html">單字對照</a><a href="wordlist.html" aria-current="page">單字總表</a><a href="wordcheck.html">單字健檢</a><a href="toeic.html">多益單字</a><a href="bestep.html">培力英檢</a></nav>
+<nav class="pgbar" aria-label="單字頁面"><a href="wordlevel.html">單字分級查詢</a><a href="wordlist.html" aria-current="page">單字總表</a><a href="wordcheck.html">單字健檢</a><a href="toeic.html">多益單字</a><a href="bestep.html">培力英檢</a></nav>
 <header class="hero">
   <div class="kicker">大考・英檢・多益單字</div>
   <h1>單字總表</h1>
@@ -512,7 +512,7 @@ window.__wlFail=function(){if(window.__wlFailed)return;window.__wlFailed=1;var d
 <script src="vocab-export.js"></script>
 <script src="ansmark-data.js?v=20261130e"></script>
 <script src="ansmark.js?v=20261130e"></script>
-<script src="wordlevel-core.js?v=20261130c"></script>
+<script src="roots-words.js?v=20261130f"></script><script src="wordlevel-core.js?v=20261130f"></script>
 <script>
 (function(){
 if(!window.WLC){if(window.__wlFail)window.__wlFail();return}
@@ -593,6 +593,7 @@ function condText(){
  if(S.k)a.push('課本：'+TBN[S.k]);
  if(S.o==='r')a.push('隨機排序');if(S.o==='f')a.push('依學測出現份數排列');
  return a}
+function drillLink(){if(S.q||S.l||S.f||S.k||S.m||S.v)return'';var v='';if(/^[123]$/.test(S.g)&&!S.c&&!S.t)v='G'+S.g;else if(S.t==='1'&&!S.c&&!S.g)v='TO';else if(/^[2-6]$/.test(S.c)&&!S.g&&!S.t)v='L'+S.c;if(!v)return'';return '<br><a class="noprint" style="display:inline-block;padding:10px 0;color:var(--link)" href="roots/drill.html#sc='+v+'">用字根練習其中有字根資料的單字</a>'}
 function render(){
  var baseN=compute(),ca=condText();
  rowsEl.innerHTML='';shown=0;
@@ -604,7 +605,7 @@ function render(){
   if(S.m!==''&&!S.q&&!S.l&&!L.marked())why='<p>你還沒有標記任何字。點任何一個字，在下方按「再複習」或「我會了」，就會加進來。</p>';else if((S.m==='1'||S.m==='2')&&!S.q&&!S.l)why='<p>目前的條件下，沒有標記為「'+(S.m==='1'?'再複習':'我會了')+'」的字。</p>';
   emp.innerHTML='<div class="empty"><b>'+(S.m!==''&&!S.q&&!S.l?'這裡還沒有字':'找不到符合的字')+'</b>'+why+'<button type="button" class="lnk" id="clr2" style="padding-left:0">清除全部條件，重新找</button></div>'}
  if(cur.length)emp.innerHTML='';
- cond.innerHTML=(ca.length?'目前條件：'+ca.join('、')+'':'')+(note?(ca.length?'':'')+'<br>'+note:'');
+ cond.innerHTML=(ca.length?'目前條件：'+ca.join('、')+'':'')+(note?(ca.length?'':'')+'<br>'+note:'')+drillLink();
  clr.hidden=!ca.length;
  [].forEach.call(document.querySelectorAll('.fb'),function(b){var on=S[b.getAttribute('data-k')]===b.getAttribute('data-v');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
  [].forEach.call(az.children,function(b){var on=b.getAttribute('data-l')===S.l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
