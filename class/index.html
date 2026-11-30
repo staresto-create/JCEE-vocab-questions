@@ -241,6 +241,7 @@
   <section id="home">
     <div class="card">
       <p class="lead">看中文，拼出英文</p>
+      <div class="grp"><span class="glbl">先選考試</span><div class="row" id="examTabs"></div></div>
       <p class="note">選一個範圍開始。答對的會往後推，答錯的當場再來。</p>
       <div id="setGroups"></div>
       <p class="legend">★ 是 ALL+ 閱讀必考的五個單元，段考閱讀從這裡出。</p>
@@ -305,7 +306,7 @@
     </div>
   </section>
 
-  <footer>範圍由老師給的連結決定。題目上方標的是大考中心《高中英文參考詞彙表》的級別。<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+  <footer>進度各考試分開存。範圍可以自己選，也可以由老師給的連結決定。題目上方標的是大考中心《高中英文參考詞彙表》的級別。<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
 </footer>
 </div>
 <script src="../speaker.js"></script>
@@ -357,16 +358,43 @@ var DATA = null;
 
   var SETS = [], sel = 0;
 
-  var AL_UNITS = [['U1',['12/1']],['U2',['12/2','12/3']],['U3',['12/4']],['U4',['12/7','12/8']],
-    ['U5',['12/9']],['U6',['12/10','12/11']],['U7',['12/14','12/15']],['U9',['12/17','12/18']],
-    ['U10',['12/21','12/22']],['U11',['12/23','12/24']],['U12',['12/25','12/28']],['U13',['12/29','12/30']],
-    ['U14',['12/31']]];
-  var AL_STAR = ['U4','U6','U7','U10','U13'];
-  // 期末考的字搭卡一開始就全部開放
-  var UNLOCK = [['L7','2026-01-01'],['L8','2026-01-01'],['L9','2026-01-01']];
+  // 三次考試的設定：新增下一次段考時，加一筆就好
+  var EXAMS = [
+    { id:'3', file:'exam3.json', key:'zz_exam3_v1', name:'期末考', title:'期末考單字練習',
+      sub:'龍騰 B3 L7～L9・核心字彙 U17～U20・ALL+ 十二月號',
+      texts:['L7','L8','L9'], cores:['U17','U18','U19','U20'], max:363, al:'ALL+ 十二月號',
+      alUnits:[['U1',['12/1']],['U2',['12/2','12/3']],['U3',['12/4']],['U4',['12/7','12/8']],
+        ['U5',['12/9']],['U6',['12/10','12/11']],['U7',['12/14','12/15']],['U9',['12/17','12/18']],
+        ['U10',['12/21','12/22']],['U11',['12/23','12/24']],['U12',['12/25','12/28']],['U13',['12/29','12/30']],
+        ['U14',['12/31']]],
+      alStar:['U4','U6','U7','U10','U13'],
+      reading:['12/7','12/8','12/10','12/11','12/14','12/15','12/21','12/22','12/29','12/30'],
+      unlock:[['L7','2026-01-01'],['L8','2026-01-01'],['L9','2026-01-01']] },
+    { id:'2', file:'exam2.json', key:'zz_exam2_v1', name:'第二次段考', title:'第二次段考單字練習',
+      sub:'龍騰 B3 L4～L6・核心字彙 U13～U16・ALL+ 十月號',
+      texts:['L4','L5','L6'], cores:['U13','U14','U15','U16'], max:363, al:'ALL+ 十月號',
+      alUnits:[['U1',['10/1']],['U2',['10/2','10/5']],['U3',['10/6','10/7']],['U4',['10/8','10/9']],
+        ['U5',['10/12','10/13']],['U7',['10/15','10/16']],['U8',['10/19']],['U9',['10/20']],
+        ['U10',['10/21']],['U11',['10/22','10/23']],['U12',['10/26','10/27']],['U13',['10/28','10/29']],
+        ['U14',['10/30']]],
+      alStar:['U2','U3','U7','U11','U12'],
+      reading:['10/2','10/5','10/6','10/7','10/15','10/16','10/22','10/23','10/26','10/27'],
+      unlock:[['L4','2026-01-01'],['L5','2026-01-01'],['L6','2026-01-01']] },
+    { id:'1', file:'exam1.json', key:'zz_exam1_v1', name:'第一次段考', title:'第一次段考單字練習',
+      sub:'龍騰 B3 L1～L3・核心字彙 U9～U12・ALL+ 九月號',
+      texts:['L1','L2','L3'], cores:['U9','U10','U11','U12'], max:344, al:'ALL+ 九月號',
+      alUnits:[['U1',['9/1']],['U2',['9/2','9/3']],['U3',['9/4']],['U4',['9/7','9/8']],
+        ['U5',['9/9']],['U6',['9/10','9/11']],['U8',['9/15','9/16']],['U9',['9/17','9/18']],
+        ['U10',['9/21','9/22']],['U11',['9/23','9/24']],['U12',['9/25']],['U13',['9/28','9/29']],
+        ['U14',['9/30']]],
+      alStar:['U2','U6','U8','U9','U13'],
+      reading:['9/2','9/3','9/10','9/11','9/15','9/16','9/17','9/18','9/28','9/29'],
+      unlock:[['L1','2026-01-01'],['L2','2026-01-01'],['L3','2026-01-01']] }
+  ];
+  var EX = EXAMS[0];
   function unlocked(){
     var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-    return UNLOCK.filter(function(u){ return t>=u[1]; }).map(function(u){ return u[0]; });
+    return EX.unlock.filter(function(u){ return t>=u[1]; }).map(function(u){ return u[0]; });
   }
 
   function makeSets(){
@@ -376,22 +404,22 @@ var DATA = null;
       g.push({ label: '老師指定', sets: [
         { label: scope.title || '這次範圍', nums: scope.nums, lessons: scope.lessons } ] });
     }
-    g.push({ label: '龍騰課本　單字', sets: ['L7','L8','L9'].map(function (l) {
+    g.push({ label: '龍騰課本　單字', sets: EX.texts.map(function (l) {
       return { label: l, secs: [l] }; }) });
     if (lessons.length) g.push({ label: '龍騰課本　字詞搭配', sets: lessons.map(function (l) {
       return { label: l, lessons: [l] }; }) });
-    g.push({ label: '核心字彙', sets: ['U17','U18','U19','U20'].map(function (u) {
+    g.push({ label: '核心字彙', sets: EX.cores.map(function (u) {
       return { label: u, secs: [u] }; }) });
-    var al = AL_UNITS.map(function (u) {
-      var star = AL_STAR.indexOf(u[0]) >= 0;
+    var al = EX.alUnits.map(function (u) {
+      var star = EX.alStar.indexOf(u[0]) >= 0;
       return { label: u[0] + (star ? '★' : ''), secs: u[1] };
     });
-    al.push({ label: '閱讀必考★', secs: ['12/7','12/8','12/10','12/11','12/14','12/15','12/21','12/22','12/29','12/30'] });
-    g.push({ label: 'ALL+ 十二月號', sets: al });
+    al.push({ label: '閱讀必考★', secs: EX.reading });
+    g.push({ label: EX.al, sets: al });
     g.push({ label: '整份', sets: [
-      { label: '單字全部', nums: [[1,363]] } ].concat(lessons.length ? [
+      { label: '單字全部', nums: [[1,EX.max]] } ].concat(lessons.length ? [
       { label: '字搭全部', lessons: lessons },
-      { label: '全部', nums: [[1,363]], lessons: lessons } ] : []) });
+      { label: '全部', nums: [[1,EX.max]], lessons: lessons } ] : []) });
     var flat = [];
     g.forEach(function (grp) { grp.sets.forEach(function (s) { s.g = grp.label; flat.push(s); }); });
     return { groups: g, flat: flat };
@@ -771,26 +799,47 @@ var DATA = null;
   $('homeBtn').addEventListener('click', function(){ $('done').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); });
   $('quitLink').addEventListener('click', function(e){ e.preventDefault(); $('quiz').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); });
   $('clearBtn').addEventListener('click', function(){
-    if (!confirm('確定要清除這台裝置上的練習進度嗎？清掉之後所有字都會變回沒練過。')) return;
+    if (!confirm('確定要清除這台裝置上「'+EX.name+'」的練習進度嗎？清掉之後所有字都會變回沒練過。')) return;
     state={v:1,w:{}}; saveState(); renderHome();
   });
-  window.addEventListener('hashchange', function(){ scope=parseScope(); SETS=makeSets(); sel=0;
+  window.addEventListener('hashchange', function(){ var e=examFromHash(); if (e!==EX && CACHE[e.id]) { EX=e; applyExam(); return; } scope=parseScope(); SETS=makeSets(); sel=0;
     $('stats').classList.add('hide'); $('quiz').classList.add('hide'); $('done').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); });
 
-  // 資料檔：每次段考換這個檔名就好，介面不動
-  var DATA_FILE = 'exam3.json';
-
-  function boot(d){
-    DATA = d;
-    state = loadState(); scope = parseScope(); SETS = makeSets(); sel = 0;
-    renderHome();
+  var CACHE = {};
+  function examFromHash(){
+    var m=/(?:^|&)e=([123])(?:&|$)/.exec((location.hash||'').replace(/^#/,''));
+    if (m) for (var i=0;i<EXAMS.length;i++) if (EXAMS[i].id===m[1]) return EXAMS[i];
+    return EXAMS[0];
   }
-  fetch(DATA_FILE, { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(boot)
-    .catch(function (e) {
-      $('setGroups').innerHTML = '<p class="note">字庫載入失敗，請重新整理頁面試試。</p>';
+  function renderTabs(){
+    var box=$('examTabs'); box.innerHTML='';
+    EXAMS.forEach(function(e){
+      var b=document.createElement('button');
+      b.className='chip'; b.type='button';
+      b.setAttribute('aria-pressed', e===EX?'true':'false');
+      b.textContent=e.name;
+      b.addEventListener('click', function(){ if (e!==EX) switchExam(e); });
+      box.appendChild(b);
     });
+  }
+  function applyExam(){
+    STORE_KEY=EX.key; DATA=CACHE[EX.id];
+    document.title=EX.title;
+    var t=document.querySelector('header.top .title'), u=document.querySelector('header.top .sub');
+    if (t) t.textContent=EX.title; if (u) u.textContent=EX.sub;
+    state=loadState(); scope=parseScope(); SETS=makeSets(); sel=0;
+    renderTabs(); renderHome();
+  }
+  function switchExam(e){
+    EX=e;
+    if (CACHE[e.id]) { applyExam(); return; }
+    $('setGroups').innerHTML='<p class="note">載入中⋯</p>';
+    fetch(e.file, { cache:'no-cache' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(d){ CACHE[e.id]=d; if (EX===e) applyExam(); })
+      .catch(function(){ $('setGroups').innerHTML='<p class="note">字庫載入失敗，請重新整理頁面試試。</p>'; });
+  }
+  switchExam(examFromHash());
   window.__deck={ get state(){return state;}, DATA:DATA, hintFor:hintFor, buildPool:buildPool,
     parseScope:parseScope, get SETS(){return SETS.flat;}, poolOf:poolOf, setSel:function(i){sel=i;}, norm:norm, variants:variants,
     today:today, key:key, get session(){return session;}, renderStats:renderStats };
