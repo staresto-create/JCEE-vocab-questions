@@ -44,7 +44,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 <div class="wrap">
-<p class="sitenav"><a href="index.html">← 回題庫首頁</a><a href="weakness.html">我的待加強題型</a><a href="diagnosis.html">答對率診斷</a></p>
+<p class="sitenav"><a href="index.html">← 回題庫首頁</a><a href="weakness.html">我的待加強題型</a><a href="diagnosis.html">答對率診斷</a><a href="plan.html">考前倒數與每週提醒</a></p>
 <h1>每天要做幾題？</h1>
 <p class="lead">選你考哪一年的學測，再勾你想練的題型，這一頁會算出離考試前，平均每天要做幾題。這只是平均：閱讀測驗一題比單字題久，不用當成每天固定要做的量。</p>
 <p class="note" style="margin:0 0 4px">你做過的題數，存在這個瀏覽器裡（換手機或清除網站資料就會歸零，換之前可以先到<a href="backup.html">備份頁</a>存進度）。答錯的題不算在這裡，請看<a href="weakness.html">我的待加強題型</a>。</p>
@@ -88,7 +88,7 @@ var ROWS=[
  {site:'zhikao-cloze',label:'指考克漏字',total:310,href:'https://staresto-create.github.io/zhikao-cloze-test/',on:0},
  {site:'idiom-bank',label:'歷屆試題中的片語',total:1049,href:'idiom-bank.html',on:0}
 ];
-var EXAMS={'116':{date:'2027-01-23T00:00:00+08:00',approx:false,text:'學測英文科預計在 2027 年 1 月 23 日（六），以大考中心公布的時間表為準。'},'117':{date:'2028-01-23T00:00:00+08:00',approx:true,text:'預估日期是 2028 年 1 月中下旬，正式日期以大考中心公告為準。'}};
+var EXAMS={'116':{date:'2027-01-23T00:00:00+08:00',approx:false,text:'學測英文科在 2027 年 1 月 23 日（六）上午考。'},'117':{date:'2028-01-23T00:00:00+08:00',approx:true,text:'預估日期是 2028 年 1 月中下旬，正式日期以大考中心公告為準。'}};
 var LS='scSprintV1',st={y:'116',rest:0,off:{}};
 (function(){try{var v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object'){if(v.y==='117')st.y='117';var r=Math.round(+v.rest);if(r>=0&&r<=60)st.rest=r;if(v.on&&typeof v.on==='object')st.on=v.on}}catch(e){}})();
 if(!st.on){st.on={};ROWS.forEach(function(r){st.on[r.site]=r.on?1:0})}
