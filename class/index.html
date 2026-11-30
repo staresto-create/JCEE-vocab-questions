@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>第二次段考單字練習</title>
+<title>期末考單字練習</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="段考手寫卷">
@@ -169,8 +169,8 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="title">第二次段考單字練習</span>
-    <span class="sub">龍騰 B3 L4～L6・核心字彙 U13～U16・ALL+ 十月號</span>
+    <span class="title">期末考單字練習</span>
+    <span class="sub">龍騰 B3 L7～L9・核心字彙 U17～U20・ALL+ 十二月號</span>
   </header>
 
 <details class="hs-card" id="hs-card">
@@ -244,6 +244,7 @@
       <p class="note">選一個範圍開始。答對的會往後推，答錯的當場再來。</p>
       <div id="setGroups"></div>
       <p class="legend">★ 是 ALL+ 閱讀必考的五個單元，段考閱讀從這裡出。</p>
+      <p class="legend">按鈕旁邊的數字，是這個範圍有幾張卡，一張卡拼一個單字或片語。衍生字（例如 theory 後面的 theoretical）也各有一張，所以張數會比單字片語表上的編號多。</p>
       <button class="big-btn" id="startBtn">開始練習</button>
       <p class="stat" id="homeStat"></p>
       <div class="minor-row"><button class="minor-btn" id="statsBtn">練習紀錄</button><button class="minor-btn" id="clearBtn">清除我的進度</button></div>
@@ -313,7 +314,7 @@
 var DATA = null;
 (function () {
   'use strict';
-  var STORE_KEY = 'zz_exam2_v1', RELEARN_GAP = 5, PASS = 3;
+  var STORE_KEY = 'zz_exam3_v1', RELEARN_GAP = 5, PASS = 3;
   // 同一輪裡再出現的間距。答對之後要隔得夠遠，下一次才是真的回想，
   // 而不是照抄剛剛看過的答案；答錯的隔近一點，趁還記得再補一次。
   // GAP_OK[已答對次數] → 隔幾張再出現。
@@ -356,13 +357,13 @@ var DATA = null;
 
   var SETS = [], sel = 0;
 
-  var AL_UNITS = [['U1',['10/1']],['U2',['10/2','10/5']],['U3',['10/6','10/7']],['U4',['10/8','10/9']],
-    ['U5',['10/12','10/13']],['U7',['10/15','10/16']],['U8',['10/19']],['U9',['10/20']],
-    ['U10',['10/21']],['U11',['10/22','10/23']],['U12',['10/26','10/27']],['U13',['10/28','10/29']],
-    ['U14',['10/30']]];
-  var AL_STAR = ['U2','U3','U7','U11','U12'];
-  // 字搭卡依日期自動開放（以四班中最早在課堂上給解答的那一天為準），不必再改程式上傳
-  var UNLOCK = [['L4','2026-10-16'],['L5','2026-10-30'],['L6','2026-11-13']];
+  var AL_UNITS = [['U1',['12/1']],['U2',['12/2','12/3']],['U3',['12/4']],['U4',['12/7','12/8']],
+    ['U5',['12/9']],['U6',['12/10','12/11']],['U7',['12/14','12/15']],['U9',['12/17','12/18']],
+    ['U10',['12/21','12/22']],['U11',['12/23','12/24']],['U12',['12/25','12/28']],['U13',['12/29','12/30']],
+    ['U14',['12/31']]];
+  var AL_STAR = ['U4','U6','U7','U10','U13'];
+  // 期末考的字搭卡一開始就全部開放
+  var UNLOCK = [['L7','2026-01-01'],['L8','2026-01-01'],['L9','2026-01-01']];
   function unlocked(){
     var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
     return UNLOCK.filter(function(u){ return t>=u[1]; }).map(function(u){ return u[0]; });
@@ -375,18 +376,18 @@ var DATA = null;
       g.push({ label: '老師指定', sets: [
         { label: scope.title || '這次範圍', nums: scope.nums, lessons: scope.lessons } ] });
     }
-    g.push({ label: '龍騰課本　單字', sets: ['L4','L5','L6'].map(function (l) {
+    g.push({ label: '龍騰課本　單字', sets: ['L7','L8','L9'].map(function (l) {
       return { label: l, secs: [l] }; }) });
     if (lessons.length) g.push({ label: '龍騰課本　字詞搭配', sets: lessons.map(function (l) {
       return { label: l, lessons: [l] }; }) });
-    g.push({ label: '核心字彙', sets: ['U13','U14','U15','U16'].map(function (u) {
+    g.push({ label: '核心字彙', sets: ['U17','U18','U19','U20'].map(function (u) {
       return { label: u, secs: [u] }; }) });
     var al = AL_UNITS.map(function (u) {
       var star = AL_STAR.indexOf(u[0]) >= 0;
       return { label: u[0] + (star ? '★' : ''), secs: u[1] };
     });
-    al.push({ label: '閱讀必考★', secs: ['10/2','10/5','10/6','10/7','10/15','10/16','10/22','10/23','10/26','10/27'] });
-    g.push({ label: 'ALL+ 十月號', sets: al });
+    al.push({ label: '閱讀必考★', secs: ['12/7','12/8','12/10','12/11','12/14','12/15','12/21','12/22','12/29','12/30'] });
+    g.push({ label: 'ALL+ 十二月號', sets: al });
     g.push({ label: '整份', sets: [
       { label: '單字全部', nums: [[1,363]] } ].concat(lessons.length ? [
       { label: '字搭全部', lessons: lessons },
@@ -777,7 +778,7 @@ var DATA = null;
     $('stats').classList.add('hide'); $('quiz').classList.add('hide'); $('done').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); });
 
   // 資料檔：每次段考換這個檔名就好，介面不動
-  var DATA_FILE = 'exam2.json';
+  var DATA_FILE = 'exam3.json';
 
   function boot(d){
     DATA = d;
