@@ -41,9 +41,9 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 @media print{.rec,.tabs,.tools,.acts,#undo,.foot,#quiz,.veBar{display:none!important}body{background:#fff;color:#000}ul.wl li{break-inside:avoid;border-color:#999}}
 .selfnote{font-size:12px;color:var(--muted);margin:2px 0 6px}.sel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.sel label{font-size:14px}.sel select{min-height:44px;font:inherit;padding:0 8px;border:1px solid var(--teal);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}.sel button[aria-pressed=true]{background:var(--teal);color:var(--ground);font-weight:700}.sc{font-size:14px;color:var(--muted)}.mkrow{margin:6px 0}.fam{font-size:.95rem;color:var(--muted)}.sentfb{margin:12px 0;padding:10px 12px;border-left:4px solid var(--teal);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;line-height:1.7}.sentfb .sfs{font-weight:600}.sentfb .sfz{margin-top:2px}.sentfb .sfc{margin-top:6px;font-size:.95rem}@media(prefers-color-scheme:dark){.btn.pri{color:#0b2a17}}
 .rec{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}.rec summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec summary::before{content:'▸';display:inline-block;width:1.2em}.rec[open] summary::before{content:'▾'}.rec[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}.rec table{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}.rec th,.rec td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.rec th{color:var(--muted);font-weight:400}.rec .wk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}.rec .wk span{flex:1 1 9em}.rec p{margin:6px 0}.rec .sm{font-size:13px;color:var(--muted)}.rec .rb{padding-bottom:10px}.rec .rb button{margin-top:8px}.rec .wk strong{font-weight:700}
-</style></head><body><div class="wrap">
+.srcrow a{display:inline-block;padding:6px 2px;min-height:24px}.srcrow .nw{display:inline-block;max-width:100%}</style></head><body><div class="wrap">
 <h1>字根大量練習</h1>
-<p class="lede">先選題型和範圍，再按「開始」。每一輪 10 題，做完可以再來一輪。題型有兩種：<br><b>單字題</b>：有五種問法，分別是看單字選意思、看意思選單字、選出字根的意思、選出屬於同一個字根家族的單字，以及看拆解猜單字。3,155 個單字都能練，可以用來熟悉單字和字根的意思。<br><b>文意字彙</b>：每題是一個有空格的句子，讀完後選出最適合填入空格的單字，形式比照學測詞彙題。題目由本題庫自編，或改寫自歷屆詞彙題，目前有 791 題，還會繼續增加；答完會列出字詞搭配或作答線索。</p>
+<p class="lede">先選題型和範圍，再按「開始」。每一輪 10 題，做完可以再來一輪。題型有兩種：<br><b>單字題</b>：有五種問法，分別是看單字選意思、看意思選單字、選出字根的意思、選出屬於同一個字根家族的單字，以及看拆解猜單字。3,155 個單字都能練，可以用來熟悉單字和字根的意思。<br><b>文意字彙</b>：每題是一個有空格的句子，讀完後選出最適合填入空格的單字，形式比照學測詞彙題。題目由本題庫自編，或改寫自歷屆詞彙題，少數題目的選項取自歷屆試題。目前有 791 題，還會繼續增加；答完會列出字詞搭配或作答線索，改寫的題目另外附上原題連結。</p>
 <div class="sel" role="group" aria-label="練習設定">
  <label for="ty">題型</label>
  <select id="ty">
@@ -70,7 +70,7 @@ ul.wl li{background:var(--card);border:1px solid var(--line);border-radius:10px;
 <div class="foot">相關頁面：<a href="tree.html">字根樹</a><a href="align.html">單字排排站</a><a href="exercise.html">字根練習題</a><a href="mine.html">我的不會清單</a><a href="index.html">字根家族表</a></div>
 </div>
 <script src="../speaker.js"></script><script src="../kk.js"></script>
-<script src="marks.js"></script><script src="roots-data.js"></script><script src="lv-data.js?v=20261130i"></script><script src="pos-data.js?v=20261130i"></script><script src="sent-data.js?v=20261130c"></script>
+<script src="marks.js"></script><script src="roots-data.js"></script><script src="lv-data.js?v=20261130i"></script><script src="pos-data.js?v=20261130i"></script><script src="sent-data.js?v=20261201c"></script>
 <script>
 (function(){
 'use strict';
@@ -147,11 +147,12 @@ var Q=null,QUEUE=[],TOT={n:0,ok:0};
 function start(){CUR={ty:$('ty').value,sc:$('sc').value,fm:fs.value};var L=scope();if(!L.length){Q=null;$('stat').textContent='';var mn=$('sc').value==='mine',hasMark=mn&&RTM.list().some(function(w){return IDX[w]});msg(mn&&!hasMark?'你還沒有標記單字，或是標記的單字不在這個練習收錄的 3,155 個單字內。請先到字根樹，按單字旁的「標記我不會」，或是換一個範圍。':$('ty').value==='sent'?(mn?'你標記的單字目前還沒有文意字彙的題目，請把題型改成「兩種都練」或「只練單字題」，或是換一個範圍。':'這個範圍的單字目前還沒有文意字彙的題目，請把題型改成「兩種都練」或「只練單字題」，或是換一個範圍。'):'這個範圍目前沒有單字，請換一個範圍。');return}
  QUEUE=sh(L);TOT={n:0,ok:0};$('stat').textContent='';round()}
 function msg(t){var a=$('qarea');a.textContent='';var e=H('div','empty');e.appendChild(H('p','',t));a.appendChild(e)}
+var NOTED=0;
 function round(){var qs=[];while(qs.length<10&&QUEUE.length){var it=QUEUE.shift(),q=build(it);if(q)qs.push(q)}
  if(!qs.length){QUEUE=sh(scope());if(!QUEUE.length){msg('這個範圍目前沒有單字，請換一個範圍。');return}round();return}
  Q={qs:qs,i:0,first:[],wrong:[]};ask()}
 function ask(){var a=$('qarea');a.textContent='';if(Q.i>=Q.qs.length){summary();return}
- var q=Q.qs[Q.i],opts=sh(q.opts);var box=H('div','qbox');box.appendChild(H('div','qn','第 '+(Q.i+1)+'／'+Q.qs.length+' 題　｜　'+(q.sent?'文意字彙':'單字題')));if(q.sent)box.appendChild(H('div','selfnote','這一題不是歷屆試題，而是本題庫自編，或改寫自歷屆詞彙題的練習題。'));
+ var q=Q.qs[Q.i],opts=sh(q.opts);var box=H('div','qbox');box.appendChild(H('div','qn','第 '+(Q.i+1)+'／'+Q.qs.length+' 題　｜　'+(q.sent?'文意字彙':'單字題')));if(q.sent&&!NOTED){NOTED=1;box.appendChild(H('div','selfnote','文意字彙題不是歷屆試題，而是本題庫自編或改寫自歷屆詞彙題的練習題，少數題目的選項取自歷屆試題。'))}
  var s=H('div','qs');s.style.fontSize=q.small?'1.05rem':'';s.appendChild(document.createTextNode(q.stem));
  if(q.spk){var sp=H('span','sp');sp.dataset.spk=q.word;s.appendChild(sp)}
  s.appendChild(H('span','qp',q.hint));box.appendChild(s);
@@ -162,8 +163,8 @@ function ask(){var a=$('qarea');a.textContent='';if(Q.i>=Q.qs.length){summary();
    else{b.disabled=true;if(!miss){miss=true;Q.wrong.push(q.word)}fb.textContent='不是這個，再想想，換一個選項試試。';fb.className='fb g0'}};ops.appendChild(b)});
  box.appendChild(ops);box.appendChild(fb);a.appendChild(box);var fo=ops.querySelector('button');if(fo)fo.focus({preventScroll:false})}
 function after(box,q){var w=q.word,it=IDX[w].it,f=IDX[w].f;
- if(q.sent){var sd=H('div','sentfb');sd.appendChild(H('div','sfs',q.sent.s.replace('___',q.sent.o[0])));sd.appendChild(H('div','sfz',q.sent.z));sd.appendChild(H('div','sfc','搭配與線索（'+q.sent.t+'）：'+q.sent.c.replace(/^搭配\s*/,'')));if(q.sent.o[0].toLowerCase().indexOf(w.toLowerCase())>0)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 是 '+w+' 加字首變成的單字；下面是 '+w+' 的資料。'));else if(q.sent.o[0].toLowerCase()!==w.toLowerCase()&&wparts(w).indexOf(q.sent.o[0].toLowerCase())<0&&q.sent.o[0].toLowerCase() in IDX)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 本身也是一個單字；下面是 '+w+' 的資料。'));box.appendChild(sd)}
- var d=H('div','dfn');d.appendChild(H('div','',w+'　'+it[4]));d.appendChild(H('div','et',etyText(it)));var an=q.sent?q.sent.o[0].toLowerCase():'';if(!q.sent||!(an.indexOf(w.toLowerCase())>0||(an!==w.toLowerCase()&&wparts(w).indexOf(an)<0&&an in IDX)))d.appendChild(H('div','et','級別：'+lvTxt(w,it[1])));d.appendChild(H('div','fam','字根家族：'+f.k+(f.k.indexOf('（')<0?'　'+f.zh:'')));box.appendChild(d);
+ if(q.sent){var sd=H('div','sentfb');sd.appendChild(H('div','sfs',q.sent.s.replace('___',q.sent.o[0])));sd.appendChild(H('div','sfz',q.sent.z));sd.appendChild(H('div','sfc','搭配與線索（'+q.sent.t+'）：'+q.sent.c.replace(/^搭配\s*/,'')));if(q.sent.o[0].toLowerCase().indexOf(w.toLowerCase())>0)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 是 '+w+' 加字首變成的單字；下面是 '+w+' 的資料。'));else if(/ly$/i.test(q.sent.o[0])&&q.sent.o[0].toLowerCase()!==w.toLowerCase()&&[w,w.replace(/y$/,'i'),w.replace(/le$/,'')].some(function(x){return q.sent.o[0].toLowerCase().indexOf(x.toLowerCase())===0}))sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 是 '+w+' 的副詞；下面是 '+w+' 的資料。'));else if(q.sent.o[0].toLowerCase()!==w.toLowerCase()&&wparts(w).indexOf(q.sent.o[0].toLowerCase())<0&&q.sent.o[0].toLowerCase() in IDX)sd.appendChild(H('div','sfc','答案 '+q.sent.o[0]+' 本身也是一個單字；下面是 '+w+' 的資料。'));if(q.sent.r){var ro=H('div','sfc srcrow',q.sent.rk==='b'?'這一題的選項大多取自歷屆試題：':'這一題改寫自歷屆試題：');var rw=H('span','nw');var ra=H('a','',q.sent.rl);ra.href='../'+(q.sent.r.indexOf('ZK')===0?'zhikao':'gsat')+'/index.html#q-'+q.sent.r;ra.target='_blank';ra.rel='noopener';rw.appendChild(ra);rw.appendChild(document.createTextNode('（新分頁）'));ro.appendChild(rw);sd.appendChild(ro)}box.appendChild(sd)}
+ var d=H('div','dfn');d.appendChild(H('div','',w+'　'+it[4]));d.appendChild(H('div','et',etyText(it)));var an=q.sent?q.sent.o[0].toLowerCase():'';if(!q.sent||!(an.indexOf(w.toLowerCase())>0||(an!==w.toLowerCase()&&wparts(w).indexOf(an)<0&&an in IDX)))d.appendChild(H('div','et','級別：'+lvTxt(w,it[1])));d.appendChild(H('div','fam','字根家族：'+(f.c==='other'?'其他（同一字根的單字太少，沒有另外分成一個家族）':f.k+(f.k.indexOf('（')<0?'　'+f.zh:''))));box.appendChild(d);
  var mr=H('div','mkrow');mr.appendChild(RTM.button(w,true));box.appendChild(mr);
  var acts=H('div','acts');var nx=H('button','btn pri',Q.i+1<Q.qs.length?'下一題':'看結果');nx.type='button';nx.onclick=function(){Q.i++;ask()};acts.appendChild(nx);box.appendChild(acts);nx.focus()}
 function stat(){$('stat').textContent='這次已作答 '+TOT.n+' 題，第一次就答對 '+TOT.ok+' 題。'}

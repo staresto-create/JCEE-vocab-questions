@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>單字健檢：你該先背哪一級</title>
-<meta name="description" content="用約 6 分鐘的選擇題，看大考詞彙表 2 到 6 級各級認得多少，找出該先背哪一級，答錯的字可以加入再複習。">
+<meta name="description" content="用約 6 分鐘的選擇題，看大考詞彙表第 2 到 6 級各級認得多少，找出該先背哪一級，答錯的字可以加入再複習。">
 <style>
 :root{
   --bg:#F6F1E4; --card:#FFFDF7; --ink:#221F1A; --sub:#5B5648; --line:#DCD3BB;
@@ -420,7 +420,7 @@ window.__wlFail=function(){if(window.__wlFailed)return;window.__wlFailed=1;var d
 <script src="wordlevel-data.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/speaker.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
-<script src="roots-words.js?v=20261130f"></script><script src="wordlevel-core.js?v=20261130f"></script>
+<script src="roots-words.js?v=20261201a"></script><script src="wordlevel-core.js?v=20261201a"></script>
 <script>
 (function(){
 if(!window.WLC){if(window.__wlFail)window.__wlFail();return}
@@ -490,7 +490,7 @@ function evaluate(){var si=R.stages.length-1,sg=R.stages[si],qs=stageQs(si),c=nC
 /* ---------- 畫面 ---------- */
 function say(t){st.textContent=t}
 function view(h,focusSel){app.innerHTML=h;document.body.classList.toggle('quizzing',!!app.querySelector('.opt'));var f=focusSel&&app.querySelector(focusSel);if(f)f.focus();window.scrollTo(0,0)}
-/* 各級字數：和單字總表用同一組字（總表篩選「大考 N 級」看到的字數），分子分母一致 */
+/* 各級字數：和單字總表用同一組字（總表篩選「大考第 N 級」看到的字數），分子分母一致 */
 function levelTotals(){var t={1:0,2:0,3:0,4:0,5:0,6:0};L.rowWords().forEach(function(w){var l=L.levelOf(w);if(l>=1&&l<=6)t[l]++});return t}
 var TOT=null;function getTOT(){return TOT||(TOT=levelTotals())}
 function levelStats(){var a={},b={};for(var l=1;l<=6;l++){a[l]=0;b[l]=0}var m=L.allMarks();Object.keys(m).forEach(function(w){var c=L.levelOf(w);if(c>=1&&c<=6){if(m[w]===2)a[c]++;else if(m[w]===1)b[c]++}});return {a:a,b:b}}
@@ -507,7 +507,7 @@ function myProg(){var st=levelStats(),tot=L.marked(),g=ldGoal(),sg=suggestLv(),c
  else{h+='<p class="lim">這裡統計你在單字總表和單字健檢中標記的「我會了」「再複習」。標記只存在這個瀏覽器，是你自己的標記，不是測驗結果。標「我會了」的字，隔幾天可以遮住中文意思再看一次。</p>';
   h+='<div role="list" aria-label="各級標記進度">';
   for(var l=1;l<=6;l++){h+='<div class="prow" role="listitem"><span>第 '+l+' 級</span><span class="bar" aria-hidden="true"><i style="width:'+pct(st.a[l],getTOT()[l])+'%"></i></span><small>我會了 '+N(st.a[l])+'／'+N(getTOT()[l])+'；再複習 '+N(st.b[l])+'</small></div>'}
-  h+='</div><p class="lim">各級字數和單字總表篩選「大考 N 級」的字數相同：把 achieve(ment) 這類寫法展開成兩個字，也包含可以歸到這一級的衍生字，所以比大考詞彙表每級約 1,000 個詞條多。</p>'}
+  h+='</div><p class="lim">各級字數和單字總表篩選「大考第 N 級」的字數相同：把 achieve(ment) 這類寫法展開成兩個字，也包含可以歸到這一級的衍生字，所以比大考詞彙表每級約 1,000 個詞條多。</p>'}
  h+='</div>';
  h+='<div class="card2 noprint"><h2>每日背誦計畫</h2><p>輸入考試日期，算出每天要看幾個字。預設是 116 學年度學測第一天（2027 年 1 月 22 日）。</p>'+
  '<div class="hrow" style="margin-top:6px"><label>考試日期　<input type="date" class="fld" id="gdate" min="'+todayISO()+'" value="'+esc(g.d||DEFGOAL)+'"></label><label>要背的級別　<select class="fld" id="glv">'+(cur?'':'<option value="" selected>（請選擇）</option>')+[1,2,3,4,5,6].map(function(l){return '<option value="'+l+'"'+(cur==l?' selected':'')+'>第 '+l+' 級</option>'}).join('')+'</select></label></div>'+
@@ -569,7 +569,7 @@ function start(){
  h+=intro;
  if(run&&!run.done){h+='<div class="card2"><h2>有一份還沒做完的健檢</h2><p>上次做到第 '+(Math.min(run.cur,run.qs.length-1)+1)+' 題。</p><div class="hrow"><button class="hbtn pri" id="bRes">繼續上次的健檢</button><button class="hbtn" id="bNew">重新開始</button></div></div>'}
  else{h+='<div class="hrow"><button class="hbtn pri" id="bNew">開始健檢</button></div>';
-  if(last&&last.t)h+='<p class="lim">上次健檢：'+esc(showDate(last.t))+(typeof last.gap==='number'?'（建議先背第 '+last.gap+' 級）':'（第 2 到第 6 級大致穩定）')+'。</p>'}
+  if(last&&last.t)h+='<p class="lim">上次健檢：'+esc(showDate(last.t))+(typeof last.gap==='number'?'（建議先背第 '+last.gap+' 級）':'（第 2 到 6 級大致穩定）')+'。</p>'}
  if(!L.canStore())h+='<p class="lim">這個瀏覽器不能儲存進度，中途離開就要重新開始。</p>';
  if(run&&run.done)h+='<div class="hrow"><button class="hbtn" id="bRep">再看一次上次的報告</button></div>';
  h+='<p class="sub2 noprint">做完健檢之後</p>'+myProg()+'<details class="fold" id="bkup" style="margin-top:12px"><summary>備份與還原我的標記</summary><p class="lim">標記只存在這個瀏覽器。如果要換手機、換瀏覽器，或要清除瀏覽資料，請先備份；之後在新的地方還原。</p><div class="hrow"><button class="hbtn" id="bkDl">下載備份檔</button><button class="hbtn" id="bkCp">複製備份文字</button></div><p>還原：選擇備份檔，或把備份文字貼在下面，選好還原方式再按「還原」。</p><div class="hrow bkmode" role="radiogroup" aria-label="還原方式"><label><input type="radio" name="bkMode" value="merge" checked> <b>合併</b>（建議）：備份裡的標記加進來，目前已有、備份裡沒有的標記保留。</label><label><input type="radio" name="bkMode" value="replace"> <b>取代全部</b>：目前所有標記先清掉，完全改成備份的內容。</label></div><div class="hrow"><label class="hbtn fpick">選擇備份檔（.json）<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label><span class="fname" id="bkFn"></span></div><textarea id="bkTx" class="bkt" aria-label="備份文字" placeholder="在這裡貼上備份文字"></textarea><div class="hrow"><button class="hbtn pri" id="bkRs">還原</button></div><p id="bkMsg" aria-live="polite" class="ok2"></p></details>';
@@ -610,10 +610,10 @@ function report(replay){var added=null;
  var gap=R.gap,h='';
  var good=lvs.filter(function(l){return R.lv[l].pass});
  var head;
- if(gap===1)head='建議先背第 1 級';else if(gap)head='建議先背第 '+gap+' 級';else head='第 2 到第 6 級大致穩定';
+ if(gap===1)head='建議先背第 1 級';else if(gap)head='建議先背第 '+gap+' 級';else head='第 2 到 6 級大致穩定';
  h+='<div class="card2"><h2>你的單字健檢報告</h2><p class="big" id="rh" tabindex="-1">'+head+'</p>';
  if(gap){var stb=lvs.filter(function(l){return R.lv[l].pass&&!R.lv[l].ex}),shk=lvs.filter(function(l){return R.lv[l].pass&&R.lv[l].ex});h+='<p>'+(stb.length?'第 '+stb.join('、')+' 級大致穩定。':'')+(shk.length?'第 '+shk.join('、')+' 級有點不穩。':'')+'從第 '+gap+' 級開始，還有不穩的字。</p>'}
- else h+='<p>第 2 到第 6 級都達到過關標準。'+(wrongs.length?'接下來可以把答錯或用猜的字補起來，再看看下面的建議。':'接下來可以看看下面的建議。')+'</p>';
+ else h+='<p>第 2 到 6 級都達到過關標準。'+(wrongs.length?'接下來可以把答錯或用猜的字補起來，再看看下面的建議。':'接下來可以看看下面的建議。')+'</p>';
  if(gap>=2&&gap<=6)h+='<p class="noprint"><a style="display:inline-block;padding:10px 0" href="roots/drill.html#sc=L'+gap+'">用字根練習第 '+gap+' 級的單字</a></p>';
  h+=(gap===1&&R.lv[1]?'<p>第 1 級（暖身）：答對 '+R.lv[1].c+'／'+R.lv[1].n+' 題。</p>':'')+'<div role="list" aria-label="各級結果">'+lvs.map(function(l){var r=R.lv[l],gp=!r.pass,tag=gp?'不穩':(r.ex?'有點不穩':'大致穩定');
   return '<div class="lvrow'+(gp?' gap':'')+'" role="listitem"><span>第 '+l+' 級</span><span class="bar" aria-hidden="true"><i style="width:'+pct(r.c,r.n)+'%"></i></span><span class="sc">'+r.c+'／'+r.n+'<span class="tg">'+(gp?'× ':r.ex?'△ ':'✓ ')+tag+'</span></span></div>'}).join('')+'</div>';

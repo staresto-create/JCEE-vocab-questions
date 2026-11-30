@@ -44,12 +44,12 @@ function lemma(w){if(hc(Z,w))return w;var cs=[hc(IRT,w)].concat(bases(w));for(va
  return w}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var CP=new Set(W.cp);
-function cl(c){return c===9?'附錄字':c+' 級'}
+function cl(c){return c===9?'附錄字':'第 '+c+' 級'}
 
 /* 級別標籤：英檢初級綠、中級金、中高級紅；大考灰；多益藍。顏色旁一律有文字。 */
 function bd(cls,txt){return '<span class="bd '+cls+'">'+txt+'</span>'}
 function badges(r,all,short){var h='';
- h+=r.c?bd('bd-c',r.c===9?'大考附錄字':'大考 '+r.c+' 級'):bd('bd-no',short?'不在大考':'不在大考詞彙表');
+ h+=r.c?bd('bd-c',r.c===9?'大考附錄字':'大考第 '+r.c+' 級'):bd('bd-no','不在大考詞彙表');
  if(r.gn)h+=bd('bd-g'+r.gn,'英檢'+GN[r.gn]);else if(all)h+=bd('bd-no','不在英檢字表');
  if(r.t)h+=bd('bd-t','多益補充字表');else if(all)h+=bd('bd-no','不在多益補充字表');
  return h}

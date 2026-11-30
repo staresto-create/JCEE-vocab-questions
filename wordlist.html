@@ -512,7 +512,7 @@ window.__wlFail=function(){if(window.__wlFailed)return;window.__wlFailed=1;var d
 <script src="vocab-export.js"></script>
 <script src="ansmark-data.js?v=20261130e"></script>
 <script src="ansmark.js?v=20261130e"></script>
-<script src="roots-words.js?v=20261130f"></script><script src="wordlevel-core.js?v=20261130f"></script>
+<script src="roots-words.js?v=20261201a"></script><script src="wordlevel-core.js?v=20261201a"></script>
 <script>
 (function(){
 if(!window.WLC){if(window.__wlFail)window.__wlFail();return}
@@ -527,7 +527,7 @@ var $=function(id){return document.getElementById(id)};
 var q=$('q'),az=$('az'),rowsEl=$('rows'),moreB=$('more'),emp=$('emp'),cnt=$('cnt'),cond=$('cond'),clr=$('clr'),tm=$('toolmsg');
 var S={q:'',l:'',c:'',g:'',t:'',f:'',k:'',b:'',m:'',o:'',h:'',a:'',s:'',v:''};var seed=(Math.random()*4294967296)>>>0;
 var FG={
- c:[['','全部'],['1','1 級'],['2','2 級'],['3','3 級'],['4','4 級'],['5','5 級'],['6','6 級'],['9','附錄字'],['0','不在大考詞彙表']],
+ c:[['','全部'],['1','第 1 級'],['2','第 2 級'],['3','第 3 級'],['4','第 4 級'],['5','第 5 級'],['6','第 6 級'],['9','附錄字'],['0','不在大考詞彙表']],
  g:[['','全部'],['1','初級','g1'],['2','中級','g2'],['3','中高級','g3'],['0','不在英檢字表']],
  t:[['','全部'],['1','在多益補充字表內','tx']],
  m:[['','全部'],['1','↻ 再複習'],['2','✓ 我會了'],['0','還沒標記'],['3','還沒學會（沒有標成「我會了」）']],
@@ -584,7 +584,7 @@ function condText(){
  var a=[];
  if(S.q)a.push('搜尋「'+esc(S.q)+'」');
  if(S.l)a.push('字母 '+S.l.toUpperCase()+' 開頭');
- FG.c.forEach(function(o){if(S.c!==''&&o[0]===S.c)a.push(/^\d/.test(o[1])?'大考 '+o[1]:o[1]==='附錄字'?'大考附錄字':o[1])});
+ FG.c.forEach(function(o){if(S.c!==''&&o[0]===S.c)a.push(/^第/.test(o[1])?'大考'+o[1]:o[1]==='附錄字'?'大考附錄字':o[1])});
  FG.g.forEach(function(o){if(S.g!==''&&o[0]===S.g)a.push('英檢：'+o[1])});
  if(S.t)a.push('多益補充字表');
  FG.m.forEach(function(o){if(S.m!==''&&o[0]===S.m)a.push('標記：'+o[1].replace(/^[↻✓] /,''))});
@@ -674,7 +674,7 @@ function words(){return cur.map(function(r){return r.w})}
 rowsEl.addEventListener('click',function(e){if(e.target.closest('.spk,.am,.amb'))return;var li=e.target.closest('li.r');if(!li)return;if(S.h==='1'&&!li.classList.contains('rv')&&e.target.closest('.rz')){li.classList.add('rv');return}P.open(words(),+li.getAttribute('data-i'),sel,li)});
 L.rove(rowsEl,'li.r',function(go){P.open(words(),+go.getAttribute('data-i'),sel,go)});
 /* 匯出 */
-function lvC(r){return r.c?(r.c===9?'大考附錄字':'大考 '+r.c+' 級'):'不在大考詞彙表'}
+function lvC(r){return r.c?(r.c===9?'大考附錄字':'大考第 '+r.c+' 級'):'不在大考詞彙表'}
 function lvG(r){return r.g?L.GN[r.g]:'不在英檢字表'}
 function tsv(r){return VE.line(r.w,(r.p?r.p+' ':'')+r.z,$('ckKk').checked)}
 $('ckKk').checked=VE.kkPref();$('ckKk').addEventListener('change',function(){VE.setKkPref(this.checked)});
