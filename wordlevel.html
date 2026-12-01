@@ -175,17 +175,17 @@ footer .cc-note{text-align:left}
 footer a{color:inherit}
 
 /* ===== 單字對照兩頁共用 ===== */
-:root{--tx:#2F5B80;--hi:#A0441A;--ctl-line:#9C907A;color-scheme:light dark}
+:root{--tx:#2F5B80;--hi:#A0441A;--awl:#6B3F8F;--ctl-line:#9C907A;color-scheme:light dark}
 :root[data-theme="light"]{color-scheme:light}
 [hidden]{display:none!important}
 h1{text-wrap:balance}
 h2 .tag{color:#7A5718;font-family:inherit}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--es:#7FC49A;--mx:#E3B54A;--tr:#F28B7D;--hi:#F0A070;--tx:#8DB8EA;--ctl-line:#7A7360;--sub:#B4AFA6;--cc-fg:#A9A49B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--es:#7FC49A;--mx:#E3B54A;--tr:#F28B7D;--hi:#F0A070;--tx:#8DB8EA;--awl:#C9A9E8;--ctl-line:#7A7360;--sub:#B4AFA6;--cc-fg:#A9A49B}
 :root:not([data-theme="light"]) mark.hl,:root:not([data-theme="light"]) .ex .en b{background:#4A3F22;color:var(--mx)}
 :root:not([data-theme="light"]) mark.hl{box-shadow:0 -2px 0 var(--mx) inset}
 :root:not([data-theme="light"]) .big4.pri,:root:not([data-theme="light"]) .chkcard{background:#3A3322}
 :root:not([data-theme="light"]) h2 .tag{color:var(--gold)}}
-:root[data-theme="dark"]{color-scheme:dark;--hi:#F0A070;--ctl-line:#7A7360;--tx:#8DB8EA;--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#B4AFA6;--line:#514A37;--gold:#E0D1B2;--gold-soft:#2B271E;--es:#7FC49A;--tr:#F28B7D;--mx:#E3B54A;--good:#CBDDD2;--shadow:none;--cc-fg:#A9A49B;--link:#E8BEB9}
+:root[data-theme="dark"]{color-scheme:dark;--awl:#C9A9E8;--hi:#F0A070;--ctl-line:#7A7360;--tx:#8DB8EA;--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#B4AFA6;--line:#514A37;--gold:#E0D1B2;--gold-soft:#2B271E;--es:#7FC49A;--tr:#F28B7D;--mx:#E3B54A;--good:#CBDDD2;--shadow:none;--cc-fg:#A9A49B;--link:#E8BEB9}
 :root[data-theme="dark"] mark.hl,:root[data-theme="dark"] .ex .en b{background:#4A3F22;color:var(--mx)}
 :root[data-theme="dark"] mark.hl{box-shadow:0 -2px 0 var(--mx) inset}
 .kicker{color:#7A5718;font-size:12px}
@@ -233,6 +233,9 @@ th[scope=row]{font-weight:400;text-align:left}
 .bd-g2{border-color:var(--mx);color:var(--mx);font-weight:700}
 .bd-g3{border-color:var(--hi);color:var(--hi);font-weight:700}
 .bd-t{border-color:var(--tx);color:var(--tx);font-weight:700}
+.bd-awl{border-color:var(--awl);color:var(--awl);font-weight:700}
+.lvl a.aw{border-color:var(--awl)}
+.awlx ul{margin:6px 0 0;padding-left:1.2em}
 .bd-no{border-style:dotted;color:var(--sub)}
 .tiles.t3 .tile.a{border-top-color:var(--es)}.tiles.t3 .tile.a .big{color:var(--es)}
 .tiles.t3 .tile.b{border-top-color:var(--mx)}.tiles.t3 .tile.b .big{color:var(--mx)}
@@ -350,7 +353,7 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
   <h1>單字分級查詢</h1>
   <p class="lead"><b>準備英檢、多益，會不會影響學測？不會，大多數的字是通用的。</b>英檢初級、中級的字，九成以上也在大考中心《高中英文參考詞彙表》（以下簡稱詞彙表）內；要另外多背的，主要是英檢中高級。</p>
 <script>try{RES.auto("gept")}catch(e){}</script>
-  <label class="qlab" for="q">查單字：大考第幾級、英檢哪一級、在不在多益補充字表</label>
+  <label class="qlab" for="q">查單字：大考第幾級、英檢哪一級、在不在多益補充字表、在不在學術字表（AWL）</label>
   <input id="q" class="qbox" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 negotiate 或 成年">
   <p class="qhint">可以輸入英文單字，也可以輸入中文意思（例如「成年」）。貼上一段英文，會列出其中不在大考詞彙表內的字。</p>
   <div id="out"></div><p id="st" class="sr" aria-live="polite"></p>
@@ -366,11 +369,12 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
     <div class="g"><b>英檢（每個字歸在最低的級別）</b><div class="lvl"><a class="g1" href="wordlist.html#g=1">初級</a><a class="g2" href="wordlist.html#g=2">中級</a><a class="g3" href="wordlist.html#g=3">中高級</a></div></div>
     <p class="note" style="margin:0 0 8px">想複製到 Quizlet、Anki：<a href="wordlist.html#g=1&amp;e=1">初級</a>、<a href="wordlist.html#g=2&amp;e=1">中級</a>、<a href="wordlist.html#g=3&amp;e=1">中高級</a>。</p>
     <div class="g"><b>多益</b><div class="lvl"><a class="tx" href="wordlist.html#t=1">多益補充字表</a></div></div>
+    <div class="g"><b>學術字表（AWL）子表</b><div class="lvl"><a class="aw" href="wordlist.html#w=1">第 1 子表</a><a class="aw" href="wordlist.html#w=2">第 2 子表</a><a class="aw" href="wordlist.html#w=3">第 3 子表</a><a class="aw" href="wordlist.html#w=4">第 4 子表</a><a class="aw" href="wordlist.html#w=5">第 5 子表</a><a class="aw" href="wordlist.html#w=6">第 6 子表</a><a class="aw" href="wordlist.html#w=7">第 7 子表</a><a class="aw" href="wordlist.html#w=8">第 8 子表</a><a class="aw" href="wordlist.html#w=9">第 9 子表</a><a class="aw" href="wordlist.html#w=10">第 10 子表</a><a class="aw" href="wordlist.html#w=y">全部子表</a></div><p class="note" style="margin:6px 0 0">子表編號越小，在學術文章中越常出現；AWL 不是英檢、多益或培力英檢指定的字表。<a href="#awl">什麼是學術字表？</a></p></div>
     <div class="g"><b>用字根練習</b><div class="lvl"><a class="g1" href="roots/drill.html#sc=G1">英檢初級</a><a class="g2" href="roots/drill.html#sc=G2">英檢中級</a><a class="g3" href="roots/drill.html#sc=G3">英檢中高級</a><a class="tx" href="roots/drill.html#sc=TO">多益補充字表</a></div><div class="lvl six" style="margin-top:6px"><a href="roots/drill.html#sc=L2">大考第 2 級</a><a href="roots/drill.html#sc=L3">大考第 3 級</a><a href="roots/drill.html#sc=L4">大考第 4 級</a><a href="roots/drill.html#sc=L5">大考第 5 級</a><a href="roots/drill.html#sc=L6">大考第 6 級</a></div><p class="note" style="margin:6px 0 0">字根大量練習，只收大考詞彙表內、本題庫已整理出字根資料的單字。</p></div>
     <div class="g"><b>課本單字</b><div class="lvl"><a href="wordlist.html#k=l">龍騰</a><a href="wordlist.html#k=n">三民乙版</a><a href="wordlist.html#k=r">乙版 115 改版</a><a href="wordlist.html#k=o">三民甲版</a></div></div>
     <div class="g" id="myrv" hidden><b>我的標記</b><div class="lvl"><a href="wordlist.html#m=1" id="myrv1">↻ 再複習</a><a href="wordlist.html#m=2" id="myrv2">✓ 我會了</a></div><p class="note" style="margin:6px 0 0">標記只存在這個瀏覽器。點任何一個字，按「再複習」或「我會了」就能標記。</p></div>
   </div>
-  <nav class="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#gap">英檢補強清單</a><a href="#nums">英檢、多益與大考詞彙表重疊的字</a><a href="#goal">大考級別與英檢級別對照</a><a href="#sample">英檢官方練習題</a><a href="#src">資料來源與限制</a></div></nav>
+  <nav class="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#gap">英檢補強清單</a><a href="#nums">英檢、多益與大考詞彙表重疊的字</a><a href="#goal">大考級別與英檢級別對照</a><a href="#awl">學術字表（AWL）</a><a href="#sample">英檢官方練習題</a><a href="#src">資料來源與限制</a></div></nav>
 </header>
 
 <main>
@@ -431,6 +435,16 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
     <p style="margin:6px 0 0">1,250 字中，961 字在大考詞彙表內（第 1 到 6 級依序是 89、146、180、213、199、134 字），289 字不在。這 289 字有 98 字在英檢字表內，其餘 191 字兩邊都沒有，不少是商務與辦公情境用字（例如 memo、payroll）。這 289 字整理在<a href="toeic.html">多益單字</a>頁，依多益的出題情境分類，每個字附商務例句和字詞搭配。</p></div>
 </section>
 
+<section id="awl" aria-labelledby="h-awl">
+  <h2 id="h-awl">學術字表（AWL）與大考級別<span class="tag">字數統計</span></h2>
+  <div class="card awlx"><b>什麼是學術字表（AWL）？</b><br>學術字表（Academic Word List，簡稱 AWL）由紐西蘭學者 Averil Coxhead 根據大學課本、期刊文章等學術文本整理而成，收錄 <b>570 個</b>在不同學科的學術文章中經常出現的單字家族（例如 analyze、analysis、analytical 屬於同一家族）。字表不含最常用的 2,000 字（指另一份英文常用字表，和大考級別是兩回事），並依單字家族在學術文章中的出現頻率分成 <b>10 個子表</b>，第 1 子表最常出現。
+  <ul><li>查單字時，標籤「AWL 第 N 子表」就是這個單字所屬的子表；沒有這個標籤，表示這個單字不在 AWL 內。</li><li>想看某一個子表的所有單字，到<a href="wordlist.html#w=y">單字總表</a>選「學術字表（AWL）」，也可以直接點上方「依級別背單字」裡的子表。</li><li>AWL 不是英檢、多益或培力英檢指定的字表，只是準備學術英語時可以參考的字彙資源。</li></ul></div>
+  <p class="sec-lead" id="awlsum">下表每一列是一個子表，列出本題庫單字總表收錄的單字，分別屬於大考詞彙表第幾級。點子表名稱，可以到單字總表看那一個子表的單字。</p>
+  <div class="card tw"><table class="cmp" aria-label="AWL 子表對照大考級別" id="awltb"><thead><tr><th scope="col">AWL</th><th scope="col">第 1<br>級</th><th scope="col">第 2<br>級</th><th scope="col">第 3<br>級</th><th scope="col">第 4<br>級</th><th scope="col">第 5<br>級</th><th scope="col">第 6<br>級</th><th scope="col">不在<br>大考<br>詞彙表</th><th scope="col">合計</th></tr></thead><tbody></tbody></table>
+  <p class="note" style="margin-top:12px"><b>表格說明</b></p>
+  <ul style="margin:6px 0 0;padding-left:1.2em"><li>每一格是<b>單字數</b>，不是家族數：同一個家族裡，單字總表收錄的單字（例如 analyze、analysis、analytical）各算一個，所以合計比 570 多。</li><li>AWL 的 570 個家族中，有幾個家族的代表單字不在本題庫的單字總表內，表中只計算單字總表收錄的單字。</li></ul></div>
+</section>
+
 <section id="sample" aria-labelledby="h-sample">
   <h2 id="h-sample">英檢官方練習題</h2>
   <div class="card"><p style="margin:0 0 8px">想先看英檢的例題，可以直接做語言訓練測驗中心（LTTC）在全民英檢官網公布的練習題。三級的練習題都免費，每一級都有聽力和閱讀的例題，點選就能聽題、作答，做完可以看答案。</p>
@@ -448,6 +462,7 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
   <div class="card"><ul style="margin:0;padding-left:1.2em">
     <li>大考級別：大考中心<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309" target="_blank" rel="noopener">《高中英文參考詞彙表》</a>（111 學年度起適用），每級約 1,000 個、共約 6,000 個詞條。</li>
     <li>英檢級別：語言訓練測驗中心（LTTC）公布的<a href="https://www.lttc.ntu.edu.tw/en/vocabulary" target="_blank" rel="noopener">全民英檢初級、中級、中高級參考字表</a>（2026 年 10 月取得）。本頁只列單字與級別，不收錄字表中的中文意思；中文意思、例句與字詞搭配為本題庫自編。</li>
+    <li>學術字表（AWL）：Coxhead, A. (2000). <a href="https://www.wgtn.ac.nz/lals/resources/academicwordlist" target="_blank" rel="noopener">A new academic word list</a>. <i>TESOL Quarterly</i>, 34(2), 213–238。各家族的代表單字出自論文附錄；家族裡的其他單字，依澳洲查爾斯達爾文大學公開的整理版（標示改編自 Coxhead 字表）。本頁只標出每個單字所屬的子表，不轉載論文內文；一個單字屬於哪個家族、哪個子表，以字表為準，字形相同的單字一律照字形標示（例如 found 可以是 find 的過去式，也可以是「創辦」，都標第 9 子表）。如有著作權或授權相關疑義，請來信告知，本題庫將儘速處理。AWL 不是英檢、多益或培力英檢指定的字表。</li>
     <li>多益：多益測驗沒有公開的官方字表。這裡用的是 TOEIC Service List 1.2（Browne &amp; Culligan，<a href="https://www.newgeneralservicelist.com/toeic-service-list" target="_blank" rel="noopener">字表網頁</a>，CC BY-SA 4.0），這份字表是 NGSL（New General Service List）的補充字表，只代表多益常見字的一部分，不是多益官方字表，也不代表多益會考的全部字。</li>
     <li>當過答案、當過誘答：單字旁的標示，依據是學測（83 學年度起）、指考與聯考詞彙題的選項，補考、補救考試與參考試卷也算。選項如果是這個單字的字尾變化或不規則變化（複數、過去式、分詞、比較級等），也算，例如選項 twisted 算 twist 當過答案；衍生字不算，例如 appreciation 當過答案，appreciate 不會跟著標示；大考詞彙表單獨列出的 -ed、-ing 形容詞也分開計算，例如 interesting 當過誘答，interest 不會跟著標示。沒有標示，只代表這個單字沒有當過詞彙題的選項，不代表沒有在文章或其他大題出現過。按標示可以看是哪幾題。《核心字彙》各頁與「歷屆試題中的課本單字」頁的算法較寬（衍生字歸入原字一起計算），標示會和這裡不完全相同。</li>
     <li>查詢時，字尾變化、衍生字與不規則變化，用規則和對照表併回原形；查不到時，請先檢查拼字，或改查原形。</li>
@@ -457,7 +472,7 @@ mark.hl{background:var(--gold-soft);color:inherit;border-radius:2px;box-shadow:0
 </main>
 <footer>
   © 2026 staresto-create ZZSH · 免費、無廣告的非營利自學題庫
-  <p class="cc-note">本頁其餘自行整理的部分（比對、計算與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示-非商業性）授權：可以分享，但須註明出處，不得用於商業用途。大考詞彙表與英檢字表的原始內容，著作權分屬大考中心與語言訓練測驗中心；多益補充字表（TOEIC Service List 1.2，Browne &amp; Culligan）本身，以及由它計算出的多益欄位與數字，依原授權採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-SA 4.0</a>，不受上述非商業限制。完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+  <p class="cc-note">本頁其餘自行整理的部分（比對、計算與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示-非商業性）授權：可以分享，但須註明出處，不得用於商業用途。大考詞彙表與英檢字表的原始內容，著作權分屬大考中心與語言訓練測驗中心；多益補充字表（TOEIC Service List 1.2，Browne &amp; Culligan）本身，以及由它計算出的多益欄位與數字，依原授權採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-SA 4.0</a>，不受上述非商業限制。學術字表（AWL）的原始內容，著作權屬原作者 Averil Coxhead；本題庫只標示子表，不轉載論文內文。完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
 </footer>
 
 <script>
@@ -468,7 +483,7 @@ window.__wlFail=function(){if(window.__wlFailed)return;window.__wlFailed=1;var d
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
 <script src="ansmark-data.js?v=20261130e"></script>
 <script src="ansmark.js?v=20261130e"></script>
-<script src="roots-words.js?v=20261201a"></script><script src="wordlevel-core.js?v=20261201a"></script>
+<script src="awl-data.js?v=20261201c"></script><script src="roots-words.js?v=20261201a"></script><script src="wordlevel-core.js?v=20261201c"></script>
 <script>
 (function(){
 if(!window.WLC){if(window.__wlFail)window.__wlFail();return}
@@ -514,7 +529,7 @@ function run(){
  tooLong=false;var all=has(seenA,rawk)?[rawk]:tokens(txt);var uniq=all.filter(function(w){return w.length>1||L.look(w).c});var dropped=all.filter(function(w){return uniq.indexOf(w)<0});
  if(!uniq.length){out.innerHTML='<p class="note">'+(tooLong?'這串字母太長，查不到。請檢查是不是少打了空格。':/[A-Za-z]/.test(txt)?'查不到這個寫法，請檢查拼字，或改輸入單字。':'請輸入英文單字。')+'</p>';st.textContent='';return}
  if(uniq.length===1){var w=uniq[0],r=L.look(w);
-  if(!r.c&&!r.g&&!r.t){var sg=sugg(w);var why='請先檢查拼字；如果是過去式、複數這類變化形，請改查原形。人名、地名不在字表內。';
+  if(!r.c&&!r.g&&!r.t&&!r.a){var sg=sugg(w);var why='請先檢查拼字；如果是過去式、複數這類變化形，請改查原形。人名、地名不在字表內。';
    if(sg.length){out.innerHTML='<p class="note">找不到 '+esc(w)+'。'+why+'</p><p class="note">拼法相近的字，你要找的是不是：</p><div class="sg">'+sg.map(function(x){return '<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>';st.textContent='找不到 '+w+'，有 '+sg.length+' 個拼法相近的字';return}
    out.innerHTML='<p class="note">找不到 '+esc(w)+'。'+why+'</p>';st.textContent='找不到 '+w;return}
   out.innerHTML='<div class="inl">'+L.detail(w)+(dropped.length?'<p class="note">已略過單一字母：'+dropped.map(esc).join('、')+'。</p>':'')+(!r.t?'<p class="note">多益補充字表不收 business 這類一般常用字，不在表內不代表多益不考。</p>':'')+'</div>';
@@ -554,6 +569,11 @@ if(location.hash==='#gap')openGap();
 window.addEventListener('hashchange',function(){if(location.hash==='#gap')openGap()});
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.setAttribute('data-o',d.open?'1':'0');d.open=true})});
 window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details[data-o]'),function(d){d.open=d.getAttribute('data-o')==='1'})});
+/* AWL 子表對照大考級別 */
+(function(){try{var tb=document.querySelector('#awltb tbody');if(!tb)return;var T={};for(var i=1;i<=10;i++)T[i]=[0,0,0,0,0,0,0,0];
+L.rowWords().forEach(function(w){var r=L.look(w);if(!r.a)return;var c=r.c,k=(c>=1&&c<=6)?c-1:(c?-1:6);if(k<0)return;T[r.a][k]++;T[r.a][7]++});
+var h='',S=[0,0,0,0,0,0,0,0];for(i=1;i<=10;i++){h+='<tr><th scope="row"><a href="wordlist.html#w='+i+'">第 '+i+' 子表</a></th>';T[i].forEach(function(n,j){S[j]+=n;h+='<td>'+n.toLocaleString('en-US')+'</td>'});h+='</tr>'}
+h+='<tr><th scope="row">合計</th>'+S.map(function(n){return '<td><b>'+n.toLocaleString('en-US')+'</b></td>'}).join('')+'</tr>';tb.innerHTML=h;var sm=document.getElementById('awlsum');if(sm){var inL=S[7]-S[6];sm.textContent=sm.textContent.replace('第幾級。','第幾級；合計 '+S[7].toLocaleString('en-US')+' 字，其中 '+inL.toLocaleString('en-US')+' 字在大考詞彙表內。')}}catch(e){}})();
 var hw=/^#w=(.+)$/.exec(location.hash);if(hw){try{q.value=decodeURIComponent(hw[1])}catch(e){}}
 if(q.value.trim())run();
 if(window.KK)KK.ready.then(function(){if(q.value.trim())run()});

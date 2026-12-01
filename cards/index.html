@@ -713,7 +713,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       var seg = [];
       if (ns.length) seg.push(rangeSegs(ns).join('、') + ' 級');
       if (scope.lv.p) seg.push('片語');
-      if (scope.lv.x) seg.push('超綱');
+      if (scope.lv.x) seg.push('不在大考詞彙表');
       parts.push(seg.join('、'));
     }
     if (scope.mn > 1) parts.push('出現 ' + scope.mn + ' 次以上');
@@ -1677,7 +1677,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 
   function levelText(w) {
     if (w.kd === '片語') return '片語';
-    if (w.kd === '超綱') return '超出詞彙表';
+    if (w.kd === '超綱') return '不在大考詞彙表';
     if (w.kd === '衍生' && w.fam) return w.lv + ' 級 · 源自 ' + w.fam;
     return w.lv ? (w.lv + ' 級') : '未標級';
   }

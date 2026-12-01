@@ -664,7 +664,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       }, true));
     })(i);
     box.appendChild(chip('片語', lv.p, function () { lv.p = !lv.p; drawLevels(); refresh(); }, true));
-    box.appendChild(chip('超出詞彙表', lv.x, function () { lv.x = !lv.x; drawLevels(); refresh(); }, true));
+    box.appendChild(chip('不在大考詞彙表', lv.x, function () { lv.x = !lv.x; drawLevels(); refresh(); }, true));
     box.appendChild(chip('全選', false, function () {
       lv = { n: {1:1,2:1,3:1,4:1,5:1,6:1}, p: true, x: true }; drawLevels(); refresh();
     }, true));
@@ -691,7 +691,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     var by = lvExamples(), parts = [], n;
     for (n = 1; n <= 6; n++) if (lv.n[n] && by[n].length) parts.push('第 ' + n + ' 級：' + by[n].slice(0, 3).join('、'));
     if (lv.p && by.p.length) parts.push('片語：' + by.p.slice(0, 2).join('、'));
-    if (lv.x && by.x.length) parts.push('超出詞彙表：' + by.x.slice(0, 3).join('、'));
+    if (lv.x && by.x.length) parts.push('不在大考詞彙表：' + by.x.slice(0, 3).join('、'));
     box.textContent = parts.length ? '字例（各級考過最多次的字）　' + parts.join('　') : '';
   }
   function drawTb() {

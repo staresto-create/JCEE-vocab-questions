@@ -14,13 +14,16 @@ function bases(w){var c=[],s;
  ['un','in','im','il','ir','non','re'].forEach(function(p){if(w.indexOf(p)===0&&w.length-p.length>=3)add(w.slice(p.length))});
  return c}
 var LS=new Set(W.hi.concat(W.mid));
+/* 學術字表（AWL）：字形先照原樣查，查不到再查不規則變化的原形 */
+var AWS=(window.AWL&&window.AWL.S)||null,AWH=(window.AWL&&window.AWL.H)||null;
+function awlOf(w){if(!AWS)return 0;if(hc(AWS,w))return AWS[w];var b=hc(IRT,w);return b&&hc(AWS,b)?AWS[b]:0}
 function look(w){
- if(LS.has(w)){var g0=hc(G,w);return {c:0,g:g0?GN[g0]:0,gn:g0||0,t:T.has(w)}}
- var cs=[w],b=hc(IRT,w),i,k,r={c:0,g:0,gn:0,t:false};
+ if(LS.has(w)){var g0=hc(G,w);return {c:0,g:g0?GN[g0]:0,gn:g0||0,t:T.has(w),a:awlOf(w)}}
+ var cs=[w],b=hc(IRT,w),i,k,r={c:0,g:0,gn:0,t:false,a:awlOf(w)};
  if(b)cs.push(b);cs=cs.concat(bases(w));
  for(i=0;i<cs.length;i++){k=cs[i];if(!r.c&&hc(C,k))r.c=C[k];if(!r.g&&hc(G,k)){r.gn=G[k];r.g=GN[G[k]]}if(!r.t&&T.has(k))r.t=true}
  return r}
-function hit(r){return r.c||r.g||r.t}
+function hit(r){return r.c||r.g||r.t||r.a}
 function lookW(w){var r=look(w),alt;
  if(!hit(r)&&/[- ]/.test(w)){alt=w.replace(/[- ]/g,'');var r2=look(alt);if(hit(r2))return r2;
   alt=w.indexOf(' ')>=0?w.replace(/ /g,'-'):w.replace(/-/g,' ');r2=look(alt);if(hit(r2))return r2}
@@ -52,6 +55,7 @@ function badges(r,all,short){var h='';
  h+=r.c?bd('bd-c',r.c===9?'大考附錄字':'大考第 '+r.c+' 級'):bd('bd-no','不在大考詞彙表');
  if(r.gn)h+=bd('bd-g'+r.gn,'英檢'+GN[r.gn]);else if(all)h+=bd('bd-no','不在英檢字表');
  if(r.t)h+=bd('bd-t','多益補充字表');else if(all)h+=bd('bd-no','不在多益補充字表');
+ if(r.a)h+=bd('bd-awl','AWL 第 '+r.a+' 子表');else if(all)h+=bd('bd-no','不在學術字表（AWL）');
  return h}
 
 var IRB=null;
@@ -187,6 +191,6 @@ var ROWS=null;
 function rowWords(){if(ROWS)return ROWS;var o=Object.create(null);Object.keys(C).concat(W.hi,W.mid,W.t).forEach(function(w){o[w]=1});ROWS=Object.keys(o).sort(function(a,b){return a<b?-1:a>b?1:0});return ROWS}
 var LVOF=null;
 function levelOf(w){if(!LVOF){LVOF=Object.create(null);rowWords().forEach(function(x){LVOF[x]=lookW(x).c})}return has.call(LVOF,w)?LVOF[w]:0}
-window.WLC={zh:zh,zpv:zpv,rowWords:rowWords,levelOf:levelOf,similar:similar,allMarks:allMarks,importMarks:importMarks,speak:speak,canSpeak:canSpeak,mark:mark,setMark:setMark,clearMarks:clearMarks,marked:marked,canStore:function(){return canStore},W:W,look:lookW,lemma:lemma,Z:Z,hc:hc,esc:esc,cl:cl,GN:GN,badges:badges,bd:bd,detail:detail,P:P,CP:CP,rove:rove,setRoving:setRoving,bases:bases,EX:EX};
+window.WLC={zh:zh,zpv:zpv,rowWords:rowWords,levelOf:levelOf,similar:similar,allMarks:allMarks,importMarks:importMarks,speak:speak,canSpeak:canSpeak,mark:mark,setMark:setMark,clearMarks:clearMarks,marked:marked,canStore:function(){return canStore},W:W,look:lookW,lemma:lemma,Z:Z,hc:hc,esc:esc,cl:cl,GN:GN,badges:badges,bd:bd,awlOf:awlOf,AWH:AWH,detail:detail,P:P,CP:CP,rove:rove,setRoving:setRoving,bases:bases,EX:EX};
 window.__look=lookW;
 })();
