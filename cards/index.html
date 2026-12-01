@@ -2252,7 +2252,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=13', { cache: 'default' })
+    fetch('polysemy_data.json?v=14', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
