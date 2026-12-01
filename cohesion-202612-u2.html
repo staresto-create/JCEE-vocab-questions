@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問題與解決：讀得久不等於讀得好，五個方法接著補上｜Study Smarter, Not Harder</title>
+<meta name="description" content="讀書讀得久，成績就會比較好嗎？這一頁教你認出問題與解決的結構，還有貫穿全文的兩條詞彙線索：作者怎麼替剛說過的詞或句子加註解，以及總稱怎麼帶出五個方法。">
+<meta property="og:title" content="問題與解決：讀得久不等於讀得好，五個方法接著補上｜Study Smarter, Not Harder">
+<meta property="og:description" content="問題只用三行說完，第 4 行用 Fortunately 轉到解決，後面五個方法一個一個接上。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vground-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ad-x3d5059-fg);font-size:.95rem}
+.src{font-size:.8rem;color:var(--ad-vmuted-fg);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.step{border-top:1px solid var(--ad-vline-border);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--ad-vmuted-fg);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--ad-vteal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border:1px solid var(--exam)}
+.tag.b{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ad-vteal-border)}
+.opts button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--ad-vteal-border);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border);color:var(--ad-vink-fg)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--ad-vmuted-fg);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--ad-xfff-bg);border-left:3px solid var(--ad-vteal-border);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.said b{color:var(--ad-vink-fg);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ad-vink-bg);color:var(--ad-onflip-fg);border:1px solid var(--ad-vink-border);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.go[hidden]{display:none}
+
+/* 第一步的可點標記 */
+.lead{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--ad-xfff-bg);color:var(--ad-vexam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--ad-vmuted-fg);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--ad-vexam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ad-x3d5059-fg);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--ad-vmuted-fg);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ad-vground-bg);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ad-vink-fg);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--ad-vgen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--ad-vmuted-fg);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ad-x3d5059-fg);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:#fff;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:11px;fill:var(--ad-vink-fg);font-weight:600}
+.node tspan.n,.node text.n{font-size:9px;font-weight:400;fill:var(--ad-vmuted-fg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--ad-vexam-fg);stroke-width:3}
+.node.on text{fill:var(--ad-vexam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--ad-vexam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.endlab.l{fill:var(--ad-vteal-fg)}
+.endlab.r{fill:var(--ad-vgen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--ad-vexamsoft-bg);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ad-x3d5059-fg);line-height:1.7}
+.daybreak b{display:block;color:var(--ad-vexam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ad-vink-bg);border-color:var(--ad-vink-border);color:var(--ad-onflip-fg)}
+.modes button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.text{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--ad-vmuted-fg);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--ad-vexamsoft-bg)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--ad-vexam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"]{background:none;box-shadow:none}
+.text.off-gen m[data-kind="gen"]{background:none;box-shadow:none}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border)}
+.panel .k.g{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+.panel .k.e{color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ad-vink-fg);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--ad-vmuted-fg);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ad-x3d5059-fg);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ad-x3d5059-fg)}
+.recall b{color:var(--ad-vink-fg)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 抽句題 */
+.gap{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--ad-vgen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--ad-vteal-border);color:var(--ad-vink-fg);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--ad-vtealsoft-bg);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--ad-vmuted-fg);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--ad-vteal-border)}
+.picks button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border)}
+.picks button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.why{font-size:.86rem;color:var(--ad-x3d5059-fg);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--ad-vteal-fg)}
+.series{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ad-x3d5059-fg)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--ad-vteal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--ad-vmuted-fg);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 本單元：放射狀網狀圖與第三步的歸格卡片 */
+.fig .lab{font-family:var(--sans);font-size:10px;fill:var(--ad-x3d5059-fg)}
+.fig .lab.s{font-size:9px;fill:var(--ad-vmuted-fg)}
+.fig .spoke{stroke:var(--line);stroke-width:2;fill:none}
+.fig .node.hub rect{stroke:var(--ad-vmuted-fg)}
+.fig .node.hub.on rect{stroke:var(--ad-vexam-fg)}
+.yn{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;font-size:.9rem;color:var(--ad-vink-fg);font-weight:600}
+.yn button{font:inherit;font-weight:400;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.18rem .75rem;cursor:pointer}
+.yn button:hover{border-color:var(--ad-vteal-border)}
+.yn button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard.open .yn{display:none}
+.qcard .bd .vd{display:block;font-weight:600;margin-bottom:.15rem}
+.qcard .bd .vd.ok{color:var(--ad-vteal-fg)}
+.qcard .bd .vd.ng{color:var(--ad-vexam-fg)}
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+.fig .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .zl{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.fig .zl.l{fill:var(--ad-vteal-fg)}
+.fig .zl.r{fill:var(--ad-vgen-fg)}
+.fig .arr{stroke:var(--ad-vmuted-fg);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fig .pivot{font-family:var(--serif);font-style:italic;font-size:11.5px;fill:var(--ad-vexam-fg)}
+.fig .pn{font-family:var(--sans);font-size:9px;fill:var(--ad-vmuted-fg)}
+
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-onflip-fg:#ffffff;--ad-vexam-bg:var(--exam);--ad-vexam-border:var(--exam);--ad-vexam-fg:var(--exam);--ad-vexamsoft-bg:var(--exam-soft);--ad-vexamsoft-fg:var(--exam-soft);--ad-vgen-bg:var(--gen);--ad-vgen-border:var(--gen);--ad-vgen-fg:var(--gen);--ad-vgensoft-bg:var(--gen-soft);--ad-vground-bg:var(--ground);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vline-border:var(--line);--ad-vline-fg:var(--line);--ad-vmuted-border:var(--muted);--ad-vmuted-fg:var(--muted);--ad-vteal-bg:var(--teal);--ad-vteal-border:var(--teal);--ad-vteal-fg:var(--teal);--ad-vtealsoft-bg:var(--teal-soft);--ad-x3d5059-fg:#3d5059;--ad-x8a8278-fg:#8a8278;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#fff;--ad-xfff-fg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-onflip-fg:#16201F;--ad-vexam-bg:#b4661c;--ad-vexam-border:#b4661c;--ad-vexam-fg:#E7CAAF;--ad-vexamsoft-bg:#2D2821;--ad-vexamsoft-fg:#fdf4e7;--ad-vgen-bg:#4a6a90;--ad-vgen-border:#4a6a90;--ad-vgen-fg:#BBC7D6;--ad-vgensoft-bg:#1E2227;--ad-vground-bg:#1F2020;--ad-vink-bg:#E6EBEE;--ad-vink-border:#E9EFF2;--ad-vink-fg:#E9EFF2;--ad-vline-border:#3F4747;--ad-vline-fg:#cdd6d6;--ad-vmuted-border:#77878d;--ad-vmuted-fg:#BAC0C2;--ad-vteal-bg:#1f6f6a;--ad-vteal-border:#CDEAE9;--ad-vteal-fg:#CDEAE9;--ad-vtealsoft-bg:#1D2524;--ad-x3d5059-fg:#D4DBDF;--ad-x8a8278-fg:#C2BFBB;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#2D2A25;--ad-xfff-fg:#ffffff;color-scheme:dark}
+}
+
+.text.off-sub m.lit[data-kind="sub"],.text.off-gen m.lit[data-kind="gen"]{background:none;box-shadow:none;color:inherit}
+.panel{max-height:45vh;overflow:auto}
+.node rect,.node circle,.node path.bx{fill:var(--ad-xfff-bg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--ad-vexamsoft-bg)}
+.yn button{min-height:40px;padding:.4rem .9rem}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>問題與解決：讀得久不等於讀得好，五個方法接著補上</h1>
+<p class="lede">考試前，大家都以為讀得越久越好。這篇文章先用三行把這個想法打破，接著在第 4 行用 Fortunately 轉到解決，提出五個方法，最後回到開頭的問題收尾。這是說明文五種基本結構裡的<b>問題與解決</b>。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 2（pp. 8–9）　Study Smarter, Not Harder　全文 56 行　12/2 讀第 1–30 行，12/3 讀第 31–56 行</p>
+
+<!-- ═══ 第一步 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>先說問題，再轉折，再預告<span class="tag">上層：組織方式</span></h2>
+  <p>問題與解決的文章，開頭要先讓讀者看見問題。這篇的前七行做了三件事：把大家以為的做法點出破綻、把重點換成「用得聰明」並用 Fortunately 轉折、預告後面有幾個方法。<b>點三個有底色的地方</b>。</p>
+  <div class="lead" id="ld">
+    <c tabindex="0" role="button" data-t="t">Exams are stressful, but studying longer doesn’t always mean studying better.</c> <c tabindex="0" role="button" data-t="p">What matters more is using your study time wisely. Fortunately,</c> <c tabindex="0" role="button" data-t="r">a few proven techniques can help you focus on what’s important, understand information more deeply, and remember it for longer.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>第 4 到 7 行的 <q>a few proven techniques can help you focus on what’s important, understand information more deeply, and remember it for longer</q> 在全文裡負責什麼？</b></p>
+    <div class="opts" id="q1">
+      <button>指出讀得久不一定讀得好，說明問題在哪裡</button>
+      <button>說明五個方法都是為了讓讀者把內容記得更久</button>
+      <button data-ok="1">先說出這些方法的好處，預告後面會逐項介紹</button>
+      <button>請讀者每種方法都試過，找出最適合自己的</button>
+    </div>
+    <div class="said e" id="a1" hidden>
+      <b>先說出這些方法的好處，預告後面會逐項介紹。</b>第 4 行的 Fortunately 是轉折的字：前面第 1 到 3 行是問題，後面開始解決。a few proven techniques 預告後面有幾個方法；三項好處 focus on what’s important、understand information more deeply、remember it for longer，則是這些方法要達到的目標。問題與解決的文章常這樣開頭：先把問題說完，再用一句話預告解決的方向，讀者才知道後面那一串小標題是在做什麼。
+      <br><br>
+      <b>這一句也是整篇的分水嶺：</b>第 4 行以前是問題，第 4 行以後一直到第 56 行都是解決。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「說明五個方法都是為了讓讀者把內容記得更久」——<b>這個最容易選</b>，因為 remember it for longer 真的在這一句裡，而且記憶也是讀書的核心。可是這一句列了三項好處，這個選項只留下最後一項：focus on what’s important 對應的是 80/20 法則，understand information more deeply 對應的是費曼技巧，只有 remember it for longer 對得上間隔練習。拿三分之一當全部，這是範圍錯。
+      <br><br>
+      「請讀者每種方法都試過，找出最適合自己的」——第 55 到 56 行確實有 find what works best for you，這句話課文裡找得到。可是那是結尾請讀者自己選方法的話，不是第 4 到 7 行這一句的功能。這是把結尾的話搬到開頭，歸屬錯。
+       <br><br>
+      「指出讀得久不一定讀得好，說明問題在哪裡」——第 1 到 3 行確實在做這件事，studying longer doesn’t always mean studying better，這句話課文裡找得到。可是那是開頭「問題」的功能；第 4 行 Fortunately 以後已經轉到解決，第 4 到 7 行的功能是預告方法，不是再說一次問題。這一個靠看第 4 行的轉折就排除得掉，這是歸屬錯。
+     </div>
+    <button class="go" id="g1" hidden>整篇怎麼排？</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>問題只有三行，解決一路到結尾<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先回答：<b>這篇文章的推進方式，最接近下列哪一種？</b></p>
+  <div class="opts" id="q2">
+    <button>依照讀書的先後，說明考前每一天要做什麼</button>
+    <button data-ok="1">先點出讀得久未必讀得好，再提出五個方法</button>
+    <button>從頭到尾並列五個讀書方法，沒有先交代要解決什麼</button>
+    <button>比較五個方法，說明哪一個最適合在考前使用</button>
+  </div>
+  <div class="said e" id="a2" hidden>
+    <b>先點出讀得久未必讀得好，再提出五個方法。</b>這是說明文五種基本結構裡的<b>問題與解決</b>（problem and solution）。第 1 到 3 行用一句話說出問題，第 4 行 Fortunately 轉向解決，第 8 到 53 行用五個小標題各提一個方法，第 54 到 56 行收尾，回到開頭的說法：<q>Studying smart isn’t about spending more time at your desk</q>。語言學家 Hoey 把這一類文章的順序整理成「情境、問題、回應、評估」，這篇大致對得上：第 1 行 Exams are stressful 是情境，第 2 到 3 行是問題，第 4 到 53 行是回應，第 54 到 56 行把開頭的說法再講一次，並請讀者自己選適合的方法。這一段當成收尾就可以，不一定要算成評估。
+    <br><br>
+    <b>這篇跟十一月號第五單元（Why Deals Are So Hard to Resist）比，輕重相反。</b>那一篇問題占了第 1 到 49 行，對策只有最後十行；這一篇問題只有三行，解決占了第 4 到 56 行。那一篇用問句提出問題，這一篇用的是直述句。轉折的字同樣是 Fortunately，不同的是這一篇的解決切成五個並列的方法，所以長得像一份清單。<b>有幾節自己也是一個小型的問題與解決：</b>第 22 到 23 行 Reading something over and over doesn’t guarantee understanding it，後面接費曼技巧；第 32 行 Rather than cramming，後面接間隔練習；第 41 行 only half the battle，後面接模擬考試；第 48 到 49 行 Getting an answer wrong can actually work in your favor，後面接錯題紀錄。
+    <br><br>
+    <b>另外三個為什麼排除，每一個都是別種結構：</b>
+    <br><br>
+    「從頭到尾並列五個讀書方法，沒有先交代要解決什麼」——這是<b>描述（列舉）</b>，<b>這個最容易選</b>：五個小標題看起來就是一份清單，五個方法也真的各占一段。可是「沒有先交代要解決什麼」和課文不合：第 1 到 3 行先提出問題，第 4 行 Fortunately 轉向解決，五個方法才有意義；第 54 到 56 行又回到問題的說法。只標成列舉，會漏掉整篇最上面的這一層，層級錯。
+    <br><br>
+    「依照讀書的先後，說明考前每一天要做什麼」——這是<b>序列</b>。第 25 到 26 行確實有 First、Then，第 33 行也有 across several days，看起來像在排先後。可是 First、Then 只排費曼技巧這一節裡的三個步驟，across several days 說的是把讀書分散到好幾天，不是排每一天要做什麼；五個方法的順序也可以對調。這是把一節裡的順序放大成全篇，範圍錯。
+    <br><br>
+    「比較五個方法，說明哪一個最適合在考前使用」——這是<b>比較對照</b>。第 56 行有 what works best for you，第 54 行有 Studying smart，看起來像在評比。可是 works best for you 的意思是「對你自己最有效」，是請讀者自己找適合的；全文沒有任何一處說哪個方法比哪個好。這一個靠讀懂整篇就排除得掉。
+    <br><br>
+    下面這張圖是問題與解決的標準組織圖：左邊是問題，右邊是解決，中間的箭頭標出轉折的地方。這一篇問題只有一格，解決有七格：預告、五個方法、收尾。<b>點任一格</b>，第四步的課文對應行會亮起來（課文還沒打開的話，先把行號記住就好）。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <p class="nt" id="fn" hidden></p>
+  <button class="go" id="g2" hidden>把內容放回組織圖</button>
+</section>
+
+<div class="daybreak" id="db" hidden>
+  <b>12/3 的範圍從這裡開始：第 31–56 行</b>
+  第一、二步用的是 12/2 的第 1–30 行（問題、預告、80/20 法則、費曼技巧）。第三步以後會用到整篇，包含 12/3 的第 31–56 行（間隔練習、模擬考試、錯題紀錄、收尾）。如果你今天是 12/2，做到這裡可以先停，明天再接下去。
+</div>
+
+<!-- ═══ 第三步 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>把內容放回問題解決圖<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定這篇是問題與解決，而不是一份方法清單？<b>先找訊號詞，說出是哪一種結構，再把內容放進組織圖，最後用一句話說出整篇。</b></p>
+  <p>訊號詞分成兩邊。表示問題的：第 1 行 stressful、第 2 行 doesn’t always、第 41 行 only half the battle。表示解決的：第 4 到 5 行 proven techniques、第 5 行 can help，第 55 到 56 行 Try these techniques，第 56 行 works best。兩邊之間只有一個轉折：第 4 行的 Fortunately。問題的字集中在最前面，解決的字從第 4 行一路用到結尾，這就是問題與解決。解決那一邊有好幾節，開頭也各有一個小問題：doesn’t guarantee、Rather than、only half the battle。</p>
+  <p>下面八張卡片寫的是文章裡的內容，<b>都換過說法，也沒有行號</b>。每一張判斷一次：它屬於組織圖的哪一格？點下去就定了，不能改。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3">已放 <em>0</em> / 8，第一次就放對 <em>0</em> 張</p>
+  <div class="said e" id="a3" hidden>
+    <b>八張都放得回去，而且解決那一邊的卡片比問題那一邊多得多。這就是問題與解決。</b>這一篇的作者用三行把問題說完，剩下的篇幅全部拿來給方法。
+    <br><br>
+    <b>最容易放錯的有兩張。</b>第一張是「一遍一遍重讀，並不保證你真的懂」：這一張跟開頭的問題很像，都在說花時間不等於有效。可是第 22 到 23 行是費曼技巧這一節自己的小問題，後面緊接著它的解法。第二張是「聰明地讀書，不是把更多時間花在書桌前」：這一張的意思跟第 1 到 3 行幾乎相同，可是位置在全文最後，後面接的是 Try these techniques，功能是收住五個方法。<b>同一個想法，位置不同，功能就不同。分格看的是這一段的標題和後面接什麼，不是看第一句像不像開頭。</b>
+    <br><br>
+    <b>再看解決方法有沒有對準問題。</b>開頭的問題是「時間花了，成果不一定來」，五個方法都在回答怎麼讓花下去的時間有收穫：80/20 法則挑重點，費曼技巧找漏洞，間隔練習分散時間，模擬考試讓你習慣壓力，錯題紀錄補上缺口。結尾 making your time count 又把這個問題的答案說了一次。
+    <br><br>
+    <b>考卷上怎麼考：</b>主旨題的誘答最愛只寫其中一個方法，或者把一個例子當成整篇。下面試一題摘要題。
+  </div>
+  <div id="q3w" hidden>
+    <p><b>哪一句最適合當這篇文章的一句話摘要？</b></p>
+    <div class="picks" id="q3">
+      <button>The 80/20 rule suggests that about 80 percent of results come from just 20 percent of our efforts or core concepts.</button>
+      <button data-ok="1">Putting in more hours does not guarantee better results, but a handful of tested methods can make study time count.</button>
+      <button>Students who spend more hours at their desks before an exam are the ones who end up with higher scores.</button>
+      <button>Studying vocabulary for twenty minutes a day over a week usually works better than one long session the night before.</button>
+    </div>
+    <div class="said e" id="a3b" hidden>
+      <b>第二句。</b>它把問題和解決兩邊都收進一句話：前半句 does not guarantee better results 對上第 1 到 3 行的問題，後半句 a handful of tested methods can make study time count 對上第 4 行的 proven techniques 和第 54 到 55 行的 making your time count。而且它沒有照抄課文：studying longer 換成 putting in more hours，proven 換成 tested，a few 換成 a handful of。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「The 80/20 rule suggests …」——<b>這個最容易選</b>，因為它幾乎就是第 9 到 12 行的原文，句子完整，看起來最紮實。可是它只是五個方法裡的第一個，一格代表不了整篇。<b>範圍錯</b>。
+      <br><br>
+      「Studying vocabulary for twenty minutes a day …」——這是第 35 到 38 行 For instance 之後的例子，是間隔練習那一節用來說明做法的一個實例。例子只能支持一節，不能代表整篇，<b>層級錯</b>。
+      <br><br>
+      「Students who spend more hours at their desks …」——spend more hours at their desks 對應第 54 到 55 行的 spending more time at your desk，意思很接近。可是第 54 到 55 行說的是 Studying smart isn’t about spending more time at your desk，這個選項把方向弄反了。這一個靠讀懂全篇的立場就排除得掉，<b>方向錯</b>。
+    </div>
+  </div>
+  <button class="go" id="g3" hidden>看兩條詞彙線索</button>
+</section>
+
+<!-- ═══ 第四步 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>作者替剛說過的詞或句子加註解，一個總稱帶出五個方法<span class="tag b">下層：註解語與上義詞下義詞</span></h2>
+  <p>這一篇有一個新工具，青色，還有一個舊工具再練一次，藍灰。兩條線都貫穿全文。</p>
+  <p><b>青色：註解語（新工具）。</b>語言學家 Hyland 研究作者怎麼引導讀者，把「作者回頭替剛說過的詞或句子加註解」的用語叫做 code glosses。他 2007 年的研究把它分成兩種：換個說法（reformulation），例如 also called、this means；舉例（exemplification），例如 for example、for instance。這一篇用了四次：</p>
+  <p>第 9 到 10 行 <q>also called the Pareto principle</q>，替 the 80/20 rule 再取一個名字。第 13 行 <q>this means</q>：前一句講的是抽象的法則，八成的成果來自兩成的投入，this means 把它換成一句具體的建議：該把力氣放在最重要的主題上。第 16 行 <q>For example</q> 和第 35 行 <q>For instance</q>：各舉一個實例，一個教你怎麼找出重點主題，一個用背單字的例子說明分散讀書怎麼做。</p>
+  <p><b>為什麼要認得它？</b>註解語後面的那一段，是作者替前一句寫的白話版、推出來的結論或實例。前一句看不懂的時候，先往後找 this means、For example、also called；做改寫題和指涉題的時候，答案也常常在這裡。<b>它跟九月號的定義框不一樣：</b>定義框是術語第一次出現，後面接它的定義，重點是「這個詞是什麼意思」；註解語是作者說完一句話，怕讀者還沒懂，回頭再說一次，或者補一個例子，重點是「這一句話是什麼意思」。</p>
+  <p><b>藍灰：上義詞與下義詞（九月號第二、第三單元教過）。</b>第 5 行的 techniques 是總稱，往下有五個小標題，各是一種：The 80/20 Rule、The Feynman Technique、Spaced Practice、Exam Simulation、Error Logs。到了第 55 到 56 行，<q>these techniques</q> 再把五個收回來。英文習慣先給總稱再落到實例，所以第 4 到 7 行這一句才能預告全篇。就算把這一句抽掉，你還是能靠五個小標題推回來。</p>
+  <p><b>點課文裡有底色的字</b>，同一條的字會一起亮起來。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">註解語（青）</button>
+    <button id="m2" aria-pressed="true">上義詞與下義詞（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是作者替剛說過的詞或句子加註解的字：also called、this means、For example、For instance；藍灰是總稱 techniques 和它底下的五個方法。</p>
+  </div>
+  <div class="recall">
+    <b>另外三樣，前面單元教過，這篇自己確認得出來：</b>
+    <ul>
+      <li><b>概括名詞。</b>九月號第三、第四單元教過。第 55 到 56 行的 <q>these techniques</q>，用一個名詞 techniques 把前面五個方法一次收進來。另外，第 33 到 34 行 <q>This gives your brain more time…</q> 的 This 後面沒有接名詞，指的是前一句整件事（把讀書時間分散到好幾天），這是回指整件事。</li>
+      <li><b>否定與更正。</b>十一月號第六單元教過，not … but …、rather than、instead of。這一篇有好幾處先否定一個常見的想法，再接作者要你做的：第 2 到 3 行 doesn’t always mean studying better、第 14 到 15 行 rather than studying everything equally、第 23 行 doesn’t guarantee understanding、第 32 行 Rather than cramming、第 41 行 only half the battle、第 54 到 55 行 isn’t about … it’s about。否定的後面，才是作者要你接受的。</li>
+      <li><b>換字。</b>九月號第一單元起教的。第 1 到 2 行 studying longer，到第 54 到 55 行換成 spending more time at your desk；第 32 行 cramming for hours in one sitting，到第 37 到 38 行換成 one long session the night before。同一件事換了說法再出現。讀的時候記住講的是哪一件事，就跟得上。</li>
+    </ul>
+  </div>
+  <div class="recall" id="whatbox"><details><summary><b>順帶一提：雜誌第 11 頁句型欄，第 3 行的 What matters more is… 怎麼看。</b>（點開來看）</summary>
+    <ul>
+      <li>句型欄的標題是「wh- 疑問詞引導的名詞子句」，第 3 到 4 行 <q>What matters more is using your study time wisely</q> 是它的例子之一。框裡的例句其實不只一種 wh- 子句，值得分辨。</li>
+      <li><b>疑問詞子句（間接問句）。</b>框裡的 Nobody knows who broke the window 就是：who 是真的疑問詞，意思是「不知道是誰」。這一類的主句動詞常是 know、wonder、ask、decide，what 的意思是「什麼」，例如 I wonder what you bought（我想知道你買了什麼）。</li>
+      <li><b>複合關係代名詞 what。</b>第 3 行的 What matters more 不是在發問，what 的意思等於 the thing that，同一句可以改成 The thing that matters more is using your study time wisely，意思不變。框裡的 What caused the problem was a small mistake in the instructions 也是這一類。再比較：I like what you bought（我喜歡你買的東西）等於 I like the things that you bought。</li>
+      <li><b>分辨的小測試：</b>把 what 換成 the thing(s) that，句子通順、意思不變，就是複合關係代名詞；換了以後句子不通，或意思變了（I wonder the thing that you bought 不通順），原句問的是「是什麼」，就是疑問詞子句。know、remember 這類動詞後面，有時兩種讀法都通，例如 I remember what she taught me。</li>
+      <li>兩種都能當主詞或受詞，差別在 what 的意思。語法學界（Huddleston 與 Pullum 的《The Cambridge Grammar of the English Language》，2002）把第二種叫融合關係結構（fused relative construction），並認為整個是名詞片語；Quirk 等人（1985）叫它 nominal relative clause；台灣的教材多半叫它「複合關係代名詞 what 引導的名詞子句」。</li>
+    </ul>
+  </details></div>
+  <p style="margin-top:1.1rem"><button class="go" id="g4">考卷怎麼考這種文章</button></p>
+</section>
+
+<!-- ═══ 第五步 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>作者為什麼舉這個做法<span class="tag">上層：考點</span></h2>
+  <p>問題與解決的文章，每個方法底下常有一個具體的做法，考卷最愛問「作者為什麼提到這個細節」。做法是先看這個細節屬於組織圖的哪一格，再問它在這一格裡負責什麼。第 16 到 20 行在 80/20 法則那一格：前面第 9 到 15 行已經把法則講完，For example 帶出來的，是怎麼把法則用出來。</p>
+  <p>試一題：<b>作者在第 16 到 20 行說可以翻過去的考卷和老師的複習資料，目的是什麼？</b></p>
+  <div class="opts en" id="q5">
+    <button>To explain why giving equal time to every topic is the best plan</button>
+    <button>To argue that the hardest topics are the ones worth the most points</button>
+    <button>To suggest that students should memorize every question from past exams</button>
+    <button data-ok="1">To show students a practical way to find the topics most worth studying</button>
+  </div>
+  <div class="said e" id="a5" hidden>
+    <b>第四句。</b>先注意：它沒有照抄課文。第 18 到 19 行的 <q>topics that appear often or are worth more points</q> 換成 the topics most worth studying，look through … to find topics 換成 a practical way to find the topics。這個做法在教怎麼執行 80/20 法則：法則說兩成的投入帶來八成的成果，For example 接著告訴你這兩成怎麼找。<b>另外三句反而滿是課文裡的字。</b>
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br><br>
+    「To suggest that students should memorize every question from past exams」——<b>這個最容易選</b>，因為 past exams 是課文的原字，把考古題背起來又是學生常做的事。可是第 16 到 17 行是 look through past exams or your teacher’s review materials，後面緊接著 to find topics：翻考卷是為了找出哪些主題常考或配分高，不是背題目。這是把「翻過」讀成「背起來」，把課文的做法說成另一件事。
+    <br><br>
+    「To argue that the hardest topics are the ones worth the most points」——第 18 到 19 行有 worth more points，這些字課文裡都找得到。可是課文給的標準是 appear often 或 worth more points，兩個都不是「最難」。這是把課文沒有的條件說成課文的，歸屬錯。
+    <br><br>
+    「To explain why giving equal time to every topic is the best plan」——方向剛好相反。第 15 行 <q>rather than studying everything equally</q> 是作者不建議的做法。這一個靠讀懂第 13 到 15 行就排除得掉。
+  </div>
+  <button class="go" id="g5" hidden>最後一題</button>
+</section>
+
+<!-- ═══ 第六步 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第六步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構</b>題。下面把第 4 到 7 行那一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    Exams are stressful, but studying longer doesn’t always mean studying better. What matters more is using your study time wisely.
+    <span class="blank" id="bl">（空格）</span>
+    <br><span class="lst">（中間省略五個小標題：The 80/20 Rule、The Feynman Technique、Spaced Practice、Exam Simulation、Error Logs）</span>
+    Studying smart isn’t about spending more time at your desk—it’s about making your time count. Try these techniques and find what works best for you.
+  </div>
+  <div class="picks" id="q6">
+    <button data-ok="1">Fortunately, a few proven techniques can help you focus on what’s important, understand information more deeply, and remember it for longer.</button>
+    <button>Applied to exam preparation, this means it pays to focus on the most important topics rather than studying everything equally.</button>
+    <button>Try taking a practice test under real exam conditions: Set a timer, put your phone away, and resist checking your notes.</button>
+    <button>If you get stuck, you’ve found a gap in your knowledge—go back, review, and try explaining it again.</button>
+  </div>
+  <div class="said" id="a6" hidden>
+    <b>四個線索同時指向同一句。</b>這四句單獨看都說得通，沒有一句本身是錯的。要排除，得靠位置和線索。
+    <br><br>
+    <b>先講一個例外。</b>前幾題的正解都換過說法，但<b>抽句題不一樣</b>：抽掉的那一句就是原文，所以正解一定是原文。這一題要靠的是誘答哪裡接不上，不是比對字面。
+    <br><br>
+    <b>一、轉折加預告，而且後面接得住。</b>空格前一句 What matters more is using your study time wisely 說的是方向，正解用 Fortunately 轉到好消息，接著說怎麼做：a few proven techniques 預告後面有幾個方法。空格後面的五個小標題接住這個預告，全文最後的 Try these techniques 又用 these 回頭收。三項好處也依序對上前三節：focus on what’s important 對上 80/20 法則，understand information more deeply 對上費曼技巧，remember it for longer 對上間隔練習。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <br><br>
+    <b>二、指涉落空。</b>「Applied to exam preparation, this means it pays to focus on the most important topics …」<b>這個最容易選</b>：它的內容 focus on the most important topics，跟正解的 focus on what’s important 幾乎同一個意思，看起來像在預告。可是 Applied to 和 this means 都要往前指一個已經講過的法則，空格前面還沒有任何法則；the 80/20 rule 要到第 9 行才出現。放進空格，this 找不到可以指的東西。
+    <br><br>
+    <b>三、層級。</b>「Try taking a practice test under real exam conditions …」是第 42 到 44 行的原句，是模擬考試那一節裡的做法。空格要的是整篇的預告，不是其中一個方法的步驟；把一節裡的具體做法放到最前面，後面的五個小標題就沒有東西可以接。
+    <br><br>
+    <b>四、前提落空。</b>「If you get stuck, you’ve found a gap in your knowledge …」是第 27 到 29 行的原句，是費曼技巧最後的一步。If you get stuck 要先有前面的步驟（study a topic、explain it in simple words），才談得上卡住，空格前面什麼步驟都還沒有。
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的線索：轉折的字、預告的總稱、this 和 these 往前指的對象、一段的歸屬，每一篇問題與解決的文章都找得到。</p>
+</section>
+
+<!-- ═══ 第七步 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>問題與解決的文章，開頭先讓讀者看見問題。</b>這一篇只用三行：第 1 到 3 行說讀得久不一定讀得好，第 4 行 Fortunately 一轉，接著預告 a few proven techniques。</li>
+    <li><b>驗證方法：找出從問題轉到解決的那個字，再看解決有沒有對準問題。</b>這篇是第 4 行的 Fortunately；後面五個方法，都在回答同一件事：怎麼讓讀書的時間有收穫。</li>
+    <li><b>別因為有五個小標題，就讀成列舉。</b>這一篇跟十一月號第五單元同一種結構，輕重相反：那一篇問題寫得長，這一篇問題只有三行，解決占了第 4 到 56 行。有幾節開頭的 doesn’t guarantee、Rather than、only half the battle，是各節自己的小問題。</li>
+    <li><b>下層：註解語。</b>also called、this means、For example、For instance：前一句是作者要講的重點，後面是作者替它加的白話版、推出來的結論或實例。前一句看不懂，就往後找；做改寫題和指涉題的時候，答案也常常在這裡。</li>
+    <li><b>抽句題先看預告，再看回收。</b>空格如果要放整篇的預告，要找有總稱的那一句（techniques），而且後面的小標題接得住、結尾的 these techniques 收得回來。誘答最常放的是一個方法裡面的步驟，或者要往前指卻找不到對象的句子。</li>
+  </ol>
+  <p class="more"><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordwheel.html">單字輪：把字拆成部件來記 →</a></p>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+</nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var KEY="cohesion-202612-u2-v1";
+
+var PREVIEW=false;
+var ST={tags:{},rows:{},q1:0,q2:0,q3:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); var v=r?JSON.parse(r):null; return (v&&typeof v==="object")?v:null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+var TITLE="Study Smarter, Not Harder";
+
+var LINES=[
+"Exams are stressful, but studying",
+"longer doesn’t always mean studying",
+"better. What matters more is using your",
+"study time wisely. Fortunately, a few proven",
+"{techniques|c-hyp|1} can help you focus on what’s",
+"important, understand information more",
+"deeply, and remember it for longer.",
+"{The 80/20 Rule|c-hyp|2}",
+"The 80/20 rule, {also called|c-gl|1} the Pareto",
+"principle, suggests that, often, about 80",
+"percent of results come from just 20",
+"percent of our efforts or core concepts.",
+"Applied to exam preparation, {this means|c-gl|2} it",
+"pays to focus on the most important topics",
+"rather than studying everything equally.",
+"{For example|c-gl|3}, look through past exams",
+"or your teacher’s review materials to find",
+"topics that appear often or are worth more",
+"points. These are your “high-yield” topics",
+"that deserve extra attention.",
+"{The Feynman Technique|c-hyp|3}",
+"Reading something over and over",
+"doesn’t guarantee understanding it.",
+"The Feynman technique helps you check",
+"whether you truly know the material. First,",
+"study a topic. Then, explain it in simple words, as if you",
+"were teaching it to someone else. If you get stuck, you’ve",
+"found a gap in your knowledge—go back, review, and",
+"try explaining it again. Simple examples or memory",
+"tricks can also make tricky ideas easier to recall.",
+"{Spaced Practice|c-hyp|4}",
+"Rather than cramming for hours in one sitting,",
+"spread your study sessions across several days. This",
+"gives your brain more time to absorb and retain",
+"information. {For instance|c-gl|4}, studying vocabulary for 20",
+"minutes a day over a week usually works better than",
+"trying to memorize the same words in one long session",
+"the night before. Short, regular sessions can also make",
+"studying feel far less overwhelming.",
+"{Exam Simulation|c-hyp|5}",
+"Knowing the material is only half the battle—",
+"you also need to perform under pressure. Try taking a",
+"practice test under real exam conditions: Set a timer,",
+"put your phone away, and resist checking your notes.",
+"Afterward, review your answers and note where you",
+"struggled.",
+"{Error Logs|c-hyp|6}",
+"Getting an answer wrong can actually work in your",
+"favor—if you learn from it. Keep an error log to record",
+"questions you got wrong and why. Did you misread the",
+"question? Forget a key fact? Make a careless mistake?",
+"Once you’ve found the cause, write down how to avoid",
+"repeating the mistake.",
+"Studying smart isn’t about spending more time at",
+"your desk—it’s about making your time count. Try {these|c-hyp|7}",
+"{techniques|c-hyp|7} and find what works best for you."
+];
+var INDENT={1:1,9:1,22:1,32:1,41:1,48:1,54:1};
+var HEAD={8:1,21:1,31:1,40:1,47:1};
+var SPLIT=31;
+var SPLIT_TEXT="以上是 12/2 的第 1–30 行。以下是 12/3 的第 31–56 行。";
+
+var CHAINS={
+ "c-gl":{k:"sub",n:"註解語（code glosses），這一篇的新工具。出處：Hyland 2005《Metadiscourse》；Hyland 2007 把它分成換個說法與舉例兩種。作者替剛說過的詞或句子加註解：第 9 行 also called 再取一個名字，第 13 行 this means 換成具體建議，第 16 行 For example、第 35 行 For instance 各舉一個實例。看不懂前一句，就往後找這幾個字。"},
+ "c-hyp":{k:"gen",n:"上義詞與下義詞，九月號第二、第三單元教過。第 5 行的 techniques 是總稱，往下的五個小標題各是一種：The 80/20 Rule、The Feynman Technique、Spaced Practice、Exam Simulation、Error Logs。到了第 55 到 56 行，these techniques 又把五個收回來。英文習慣先給總稱，再落到實例，所以一看到 techniques，就知道後面會一項一項列出來；考卷上的抽句題，也常常靠這種總稱預告後面的項目。"}
+};
+var LB={sub:"註解語",gen:"上義詞與下義詞",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[
+ {nm:"問題",en:"studying longer…",a:1,b:3,
+  n:"第 1 到 3 行。考試讓人緊張，可是讀得久不一定讀得好；第 3 到 4 行 What matters more 把重點換成「把讀書的時間用得聰明」。問題只用三行就說完，後面的五個方法都在回答它：怎麼讓花下去的時間有收穫。"},
+ {nm:"預告",en:"a few proven techniques",a:4,b:7,
+  n:"第 4 到 7 行。第 4 行的 Fortunately 是全篇從問題轉到解決的地方；a few proven techniques 預告後面有幾個方法，三項好處（抓重點、理解得更深、記得更久）則是後面方法要達到的目標。"},
+ {nm:"80/20 法則",en:"The 80/20 Rule",a:8,b:20,
+  n:"第 8 到 20 行。大約八成的成果，來自兩成的投入，所以要把力氣放在最重要的主題上。第 13 行 this means 把法則換成建議，第 16 行 For example 舉出怎麼找出這些「high-yield」主題：翻過去的考卷和老師的複習資料。"},
+ {nm:"費曼技巧",en:"The Feynman Technique",a:21,b:30,
+  n:"第 21 到 30 行。反覆閱讀不保證理解。先讀一個主題，再用簡單的話講給別人聽；卡住的地方就是知識的漏洞，回去複習，再講一次。第一天到這裡為止。"},
+ {nm:"間隔練習",en:"Spaced Practice",a:31,b:39,
+  n:"第 31 到 39 行。與其一次連讀好幾個小時，不如把讀書時間分散到好幾天，讓大腦有時間吸收和記住。第 35 行 For instance 舉的例子：一天背二十分鐘單字，通常比考前一晚一次背很久有效。第二天從這一格開始。"},
+ {nm:"模擬考試",en:"Exam Simulation",a:40,b:46,
+  n:"第 40 到 46 行。知道內容只是一半，還要能在壓力下表現。用接近真實考試的條件做一次練習測驗：設定計時器、手機收起來、不翻筆記；做完再檢討哪裡寫得吃力。"},
+ {nm:"錯題紀錄",en:"Error Logs",a:47,b:53,
+  n:"第 47 到 53 行。答錯可以對你有利，前提是你從中學到東西。把答錯的題目和原因記下來：是看錯題目、忘了關鍵事實，還是粗心？找到原因，就寫下怎麼避免再犯。"},
+ {nm:"收尾",en:"Try these techniques",a:54,b:56,
+  n:"第 54 到 56 行。聰明讀書不是花更多時間坐在書桌前，而是讓花下去的時間有收穫。這一句跟第 1 到 3 行前後呼應：開頭說讀得久不一定讀得好，結尾說要讓花下去的時間有收穫。these techniques 把五個方法收回來，find what works best for you 是請讀者自己選適合的方法。"}
+];
+
+var SPOKES=["問題","預告","80/20","費曼","間隔","模擬","錯題","收尾"];
+var SPN=["問題","預告","80/20 法則","費曼技巧","間隔練習","模擬考試","錯題紀錄","收尾"];
+var ROWS=[
+ {f:"考試讓人緊張，可是把讀書的時間拉長，不一定就讀得更好。",ans:0,
+  note:"第 1 到 3 行。<q>studying longer doesn’t always mean studying better</q>。這是全篇要解決的問題，用一句話就說完了。"},
+ {f:"有幾個已經證明有效的方法，能幫你抓重點、理解得更深，也記得更久。",ans:1,
+  note:"第 4 到 7 行。<q>a few proven techniques can help you focus on what’s important, understand information more deeply, and remember it for longer</q>。第 4 行 Fortunately 是轉折的字，這一句同時預告後面的方法。"},
+ {f:"大約八成的成果來自兩成的投入，所以要把力氣放在最重要的主題。",ans:2,
+  note:"第 9 到 14 行。<q>about 80 percent of results come from just 20 percent of our efforts</q>，第 13 行 this means 再把它換成建議。這一段從第 8 行的小標題 The 80/20 Rule 開始。"},
+ {f:"一遍一遍重讀，並不保證你真的懂；要用簡單的話講給別人聽，講不下去的地方就是漏洞。",ans:3,
+  note:"第 22 到 29 行。這一張最容易放到「問題」那一格，因為它的第一句 <q>Reading something over and over doesn’t guarantee understanding it</q> 也在說「花時間不等於有效」，跟第 1 到 3 行很像。可是這一句只是費曼技巧這一節自己的小問題，後面接的是它的解法（把內容講給別人聽）。分格看的是這一段的標題和做法，不是看第一句像不像開頭。"},
+ {f:"與其一次連讀好幾個小時，不如把讀書時間分散到好幾天。",ans:4,
+  note:"第 32 到 34 行。<q>Rather than cramming for hours in one sitting, spread your study sessions across several days</q>。這一段從第 31 行的小標題 Spaced Practice 開始。"},
+ {f:"光知道內容還不夠，要在接近真正考試的條件下練習一次，習慣壓力。",ans:5,
+  note:"第 41 到 44 行。<q>Knowing the material is only half the battle</q>，後面接具體的做法：Set a timer, put your phone away。這一段從第 40 行的小標題 Exam Simulation 開始。"},
+ {f:"把答錯的題目連同原因記下來，找到原因以後，寫下怎麼避免再犯。",ans:6,
+  note:"第 49 到 53 行。<q>Keep an error log to record questions you got wrong and why</q>。這一段從第 47 行的小標題 Error Logs 開始。"},
+ {f:"聰明地讀書，不是把更多時間花在書桌前，而是讓時間真正有價值。",ans:7,
+  note:"第 54 到 55 行。<q>Studying smart isn’t about spending more time at your desk</q>。這一張最容易放到「問題」那一格，因為它也在講「花更多時間」，跟第 1 到 3 行幾乎是同一個意思。可是它在全文最後，後面接的是 Try these techniques，是在收住五個方法，不是在提出問題。同一個想法，位置不同，功能就不同。"}
+];
+
+var TL={t:"問題",p:"轉折",r:"預告"};
+
+/* ---------- 通用：選擇題 ---------- */
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    settle(); ST[tag]=1; save();
+  });
+  return settle;
+}
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+/* ---------- 第一步 ---------- */
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+$("ld").addEventListener("click",function(e){
+  var c=e.target.closest("c"); if(!c) return;
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+});
+$("ld").addEventListener("keydown",function(e){ if(e.key!=="Enter"&&e.key!==" ") return; var c=e.target.closest&&e.target.closest("c"); if(c){ e.preventDefault(); c.click(); } });
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：問題解決圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 0 420 316" role="group" aria-label="問題解決圖：左邊是問題一格，右邊是解決七格，中間的箭頭是第 4 行的 Fortunately，最後一格用虛線箭頭回到問題">';
+  s+='<text class="zl l" x="73" y="17" text-anchor="middle">問題 Problem</text>';
+  s+='<text class="zl r" x="309" y="17" text-anchor="middle">解決 Solution</text>';
+  s+='<rect class="zone" x="6" y="25" width="134" height="284" rx="8"/>';
+  s+='<rect class="zone" x="204" y="25" width="210" height="284" rx="8"/>';
+  s+='<path class="arr" d="M144 52 L198 52"/><path class="arr" d="M192 46 L199 52 L192 58"/>';
+  s+='<text class="pivot" x="171" y="43" text-anchor="middle" style="font-size:10px">Fortunately</text>';
+  s+='<text class="pn" x="171" y="70" text-anchor="middle">第 4 行</text>';
+  s+='<path class="arr" d="M309 99 L309 99" style="stroke:none"/>';
+  s+='<path class="arr" d="M208 291 L73 291 L73 104" style="stroke-dasharray:5 4"/><path class="arr" d="M67 112 L73 104 L79 112"/>';
+  s+='<text class="pn" x="79" y="205" text-anchor="start">回到開頭</text><text class="pn" x="79" y="217" text-anchor="start">第 54–56 行</text>';
+  var P=[[73,34,118,64],[309,33,194,34],[309,71,194,34],[309,109,194,34],[309,147,194,34],[309,185,194,34],[309,223,194,34],[309,261,194,34]];
+  for(var i=0;i<NODES.length;i++){
+    var d=NODES[i], x=P[i][0], y=P[i][1], w=P[i][2], h=P[i][3];
+    s+='<g class="node" data-i="'+i+'" tabindex="0" role="button">';
+    s+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/>';
+    if(i===0){
+      s+='<text x="'+x+'" y="'+(y+h/2-10)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+h/2+3)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+h/2+15)+'" text-anchor="middle">'+('第 '+d.a+'–'+d.b+' 行')+'</text>';
+    } else {
+      s+='<text x="'+x+'" y="'+(y+14)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+27)+'" text-anchor="middle">'+esc(d.en)+'　第 '+d.a+'–'+d.b+' 行</text>';
+    }
+    s+='</g>';
+  }
+  s+='</svg><figcaption>左邊是問題，右邊是解決，中間的箭頭是第 4 行的 Fortunately：整篇在這裡從問題轉到解決。問題這一邊只有一格，解決這一邊卻有七格：預告、五個方法、收尾，跟十一月號第五單元正好相反（那一篇問題占了大半，對策只有最後十行）。最下面的虛線箭頭表示收尾回到開頭：開頭說讀得久不一定讀得好，結尾說要讓花下去的時間有收穫。點任一格，第四步的課文對應行會亮起來。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent=(i<1?"問題的一格":"解決的一格"); $("pk").className="k e";
+    $("pc").textContent=d.nm+"　"+d.en; $("pt").textContent=d.n; var fn=$("fn"); if(fn){fn.hidden=false; fn.textContent=d.nm+"："+d.n;}
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildRows);
+
+/* ---------- 第三步：把內容放回網狀圖 ---------- */
+var builtRows=false;
+function buildRows(){
+  if(builtRows) return; builtRows=true;
+  var h="";
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i], bt="";
+    for(var k=0;k<SPOKES.length;k++) bt+='<button data-i="'+i+'" data-v="'+k+'">'+SPOKES[k]+'</button>';
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(r.f)+'</span></div>'+
+       '<span class="yn">屬於：'+bt+'</span>'+
+       '<span class="bd" id="bd'+i+'"></span></div>';
+  }
+  $("qs").innerHTML=h;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var i=b.dataset.i; if(ST.rows[i]!==undefined&&ST.rows[i]!==null) return;
+    ST.rows[i]=+b.dataset.v; save(); paintRows();
+  });
+  paintRows();
+}
+function isSet(v){ return typeof v==="number"; }
+function judged(){ var n=0; for(var i=0;i<ROWS.length;i++) if(isSet(ST.rows[i])) n++; return n; }
+function rightRows(){ var n=0; for(var i=0;i<ROWS.length;i++) if(ST.rows[i]===ROWS[i].ans) n++; return n; }
+function paintRows(){
+  for(var i=0;i<ROWS.length;i++){
+    var el=$("cd"+i); if(!el) continue;
+    var v=ST.rows[i], r=ROWS[i];
+    el.classList.toggle("open",isSet(v));
+    if(isSet(v)){
+      var ok=(v===r.ans);
+      var head= ok ? ("放對了：這一張屬於「"+SPN[r.ans]+"」那一格。") : ("再看一次：這一張其實屬於「"+SPN[r.ans]+"」，不是「"+SPN[v]+"」。");
+      $("bd"+i).innerHTML='<span class="vd '+(ok?"ok":"ng")+'">'+head+'</span>'+r.note;
+    }
+  }
+  $("sc3").innerHTML="已放 <em>"+judged()+"</em> / "+ROWS.length+"，第一次就放對 <em>"+rightRows()+"</em> 張";
+  if(judged()>=ROWS.length){ $("a3").hidden=false; $("q3w").hidden=false; }
+}
+var set3=quiz("q3","a3b","g3","q3");
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1&&!HEAD[n-1]?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+  var on0=$("fig").querySelector(".node.on");
+  if(on0){ var d0=NODES[+on0.dataset.i], rs=$("tx").querySelectorAll(".ln"); for(var q=0;q<rs.length;q++){ var n0=+rs[q].dataset.n; rs[q].classList.toggle("hl", n0>=d0.a&&n0<=d0.b); } }
+}
+function lightChain(id){
+  var fn0=$("fn"); if(fn0) fn0.hidden=true;
+  var ms=$("tx").querySelectorAll("m"), items={}, order=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id){
+      ms[i].classList.add("lit");
+      var key=ms[i].dataset.i;
+      if(!items[key]){ items[key]=[]; order.push(key); }
+      items[key].push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  var parts=[];
+  for(var o=0;o<order.length;o++) parts.push(esc(items[order[o]].join(" ")));
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=parts.join('<i>\u2192</i>');
+  $("pt").textContent=c.n;
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m.dataset.c); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m.dataset.c); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].textContent; $("bl").className="blank filled"; }
+  }
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：網址加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  var dt=document.querySelector("#whatbox details"); if(dt) dt.open=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<ROWS.length;i++) ST.rows[i]=ROWS[i].ans;
+  buildRows(); set3();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.rows) ST.rows={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildRows(); if(ST.q3) set3(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:ST.step));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>

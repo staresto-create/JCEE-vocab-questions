@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問題與解決的一種：先提問，再用證據一步一步回答｜A Face in a Stone</title>
+<meta name="description" content="人類想創作藝術的衝動，是從什麼時候開始的？這一頁教你認出提問與回答的結構，還有貫穿全文的兩條詞彙線索：作者對每一句話有多大把握，以及同一顆石頭怎麼一直換說法。">
+<meta property="og:title" content="問題與解決的一種：先提問，再用證據一步一步回答｜A Face in a Stone">
+<meta property="og:description" content="第 6 行先問一個問題，第 7 行預告答案，後面用發現、證據、推論一步一步回答。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vground-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ad-x3d5059-fg);font-size:.95rem}
+.src{font-size:.8rem;color:var(--ad-vmuted-fg);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.step{border-top:1px solid var(--ad-vline-border);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--ad-vmuted-fg);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--ad-vteal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border:1px solid var(--exam)}
+.tag.b{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ad-vteal-border)}
+.opts button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--ad-vteal-border);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border);color:var(--ad-vink-fg)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--ad-vmuted-fg);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--ad-xfff-bg);border-left:3px solid var(--ad-vteal-border);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.said b{color:var(--ad-vink-fg);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ad-vink-bg);color:var(--ad-onflip-fg);border:1px solid var(--ad-vink-border);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.go[hidden]{display:none}
+
+/* 第一步的可點標記 */
+.lead{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--ad-xfff-bg);color:var(--ad-vexam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--ad-vmuted-fg);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--ad-vexam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ad-x3d5059-fg);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--ad-vmuted-fg);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ad-vground-bg);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ad-vink-fg);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--ad-vgen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--ad-vmuted-fg);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ad-x3d5059-fg);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:#fff;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:11px;fill:var(--ad-vink-fg);font-weight:600}
+.node tspan.n,.node text.n{font-size:9px;font-weight:400;fill:var(--ad-vmuted-fg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--ad-vexam-fg);stroke-width:3}
+.node.on text{fill:var(--ad-vexam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--ad-vexam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.endlab.l{fill:var(--ad-vteal-fg)}
+.endlab.r{fill:var(--ad-vgen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--ad-vexamsoft-bg);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ad-x3d5059-fg);line-height:1.7}
+.daybreak b{display:block;color:var(--ad-vexam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ad-vink-bg);border-color:var(--ad-vink-border);color:var(--ad-onflip-fg)}
+.modes button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.text{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--ad-vmuted-fg);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--ad-vexamsoft-bg)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--ad-vexam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"]{background:none;box-shadow:none}
+.text.off-gen m[data-kind="gen"]{background:none;box-shadow:none}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border)}
+.panel .k.g{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+.panel .k.e{color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ad-vink-fg);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--ad-vmuted-fg);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ad-x3d5059-fg);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ad-x3d5059-fg)}
+.recall b{color:var(--ad-vink-fg)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 抽句題 */
+.gap{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--ad-vgen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--ad-vteal-border);color:var(--ad-vink-fg);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--ad-vtealsoft-bg);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--ad-vmuted-fg);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--ad-vteal-border)}
+.picks button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border)}
+.picks button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.why{font-size:.86rem;color:var(--ad-x3d5059-fg);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--ad-vteal-fg)}
+.series{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ad-x3d5059-fg)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--ad-vteal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--ad-vmuted-fg);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 本單元：放射狀網狀圖與第三步的歸格卡片 */
+.fig .lab{font-family:var(--sans);font-size:10px;fill:var(--ad-x3d5059-fg)}
+.fig .lab.s{font-size:9px;fill:var(--ad-vmuted-fg)}
+.fig .spoke{stroke:var(--line);stroke-width:2;fill:none}
+.fig .node.hub rect{stroke:var(--ad-vmuted-fg)}
+.fig .node.hub.on rect{stroke:var(--ad-vexam-fg)}
+.yn{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;font-size:.9rem;color:var(--ad-vink-fg);font-weight:600}
+.yn button{font:inherit;font-weight:400;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.18rem .75rem;cursor:pointer}
+.yn button:hover{border-color:var(--ad-vteal-border)}
+.yn button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard.open .yn{display:none}
+.qcard .bd .vd{display:block;font-weight:600;margin-bottom:.15rem}
+.qcard .bd .vd.ok{color:var(--ad-vteal-fg)}
+.qcard .bd .vd.ng{color:var(--ad-vexam-fg)}
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+.fig .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .zl{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.fig .zl.l{fill:var(--ad-vteal-fg)}
+.fig .zl.r{fill:var(--ad-vgen-fg)}
+.fig .arr{stroke:var(--ad-vmuted-fg);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fig .pivot{font-family:var(--serif);font-style:italic;font-size:11.5px;fill:var(--ad-vexam-fg)}
+.fig .pn{font-family:var(--sans);font-size:9px;fill:var(--ad-vmuted-fg)}
+
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-onflip-fg:#ffffff;--ad-vexam-bg:var(--exam);--ad-vexam-border:var(--exam);--ad-vexam-fg:var(--exam);--ad-vexamsoft-bg:var(--exam-soft);--ad-vexamsoft-fg:var(--exam-soft);--ad-vgen-bg:var(--gen);--ad-vgen-border:var(--gen);--ad-vgen-fg:var(--gen);--ad-vgensoft-bg:var(--gen-soft);--ad-vground-bg:var(--ground);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vline-border:var(--line);--ad-vline-fg:var(--line);--ad-vmuted-border:var(--muted);--ad-vmuted-fg:var(--muted);--ad-vteal-bg:var(--teal);--ad-vteal-border:var(--teal);--ad-vteal-fg:var(--teal);--ad-vtealsoft-bg:var(--teal-soft);--ad-x3d5059-fg:#3d5059;--ad-x8a8278-fg:#8a8278;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#fff;--ad-xfff-fg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-onflip-fg:#16201F;--ad-vexam-bg:#b4661c;--ad-vexam-border:#b4661c;--ad-vexam-fg:#E7CAAF;--ad-vexamsoft-bg:#2D2821;--ad-vexamsoft-fg:#fdf4e7;--ad-vgen-bg:#4a6a90;--ad-vgen-border:#4a6a90;--ad-vgen-fg:#BBC7D6;--ad-vgensoft-bg:#1E2227;--ad-vground-bg:#1F2020;--ad-vink-bg:#E6EBEE;--ad-vink-border:#E9EFF2;--ad-vink-fg:#E9EFF2;--ad-vline-border:#3F4747;--ad-vline-fg:#cdd6d6;--ad-vmuted-border:#77878d;--ad-vmuted-fg:#BAC0C2;--ad-vteal-bg:#1f6f6a;--ad-vteal-border:#CDEAE9;--ad-vteal-fg:#CDEAE9;--ad-vtealsoft-bg:#1D2524;--ad-x3d5059-fg:#D4DBDF;--ad-x8a8278-fg:#C2BFBB;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#2D2A25;--ad-xfff-fg:#ffffff;color-scheme:dark}
+}
+
+.text.off-sub m.lit[data-kind="sub"],.text.off-gen m.lit[data-kind="gen"]{background:none;box-shadow:none;color:inherit}
+.panel{max-height:45vh;overflow:auto}
+.node rect,.node circle,.node path.bx{fill:var(--ad-xfff-bg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--ad-vexamsoft-bg)}
+.yn button{min-height:40px;padding:.4rem .9rem}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>問題與解決的一種：先提問，再用證據一步一步回答</h1>
+<p class="lede">人類想創作藝術的衝動，是從什麼時候開始的？這篇文章不從答案講起，先在第 6 行問這個問題，第 7 行說答案比你想的久遠，後面依序說明發現、證據、推論和意義。這是說明文五種基本結構裡的<b>問題與解決</b>，而且是其中比較特別的一種：<b>提問與回答</b>。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 3（p. 14）　A Face in a Stone　全文 31 行　12/4 一天讀完</p>
+
+<!-- ═══ 第一步 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>先問一個問題，再預告答案的方向<span class="tag">上層：組織方式</span></h2>
+  <p>提問與回答的文章，要先讓讀者看見問題，再告訴讀者答案會往哪裡走。這篇的第 6 到 12 行做了三件事：把問題問出來、預告答案的方向、說出第一個發現。<b>點三個有底色的地方</b>。</p>
+  <div class="lead" id="ld">
+    <c tabindex="0" role="button" data-t="t">But when did this curious impulse begin?</c> <c tabindex="0" role="button" data-t="p">The answer lies much further back than you might think.</c> <c tabindex="0" role="button" data-t="r">In 1925, a teacher exploring a cave in South Africa found a small stone—now known as the Makapansgat pebble—that closely resembled a human face.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>第 7 到 8 行的 <q>The answer lies much further back than you might think</q> 在全文裡負責什麼？</b></p>
+    <div class="opts" id="q1">
+      <button>提醒讀者創作藝術是人類與其他動物的差別之一</button>
+      <button data-ok="1">先告訴讀者答案比想像的久遠，再用證據說明</button>
+      <button>說明這顆石頭是將近三百萬年前留下來的東西</button>
+      <button>先指出創作藝術的時間比想像的晚，再說明原因</button>
+    </div>
+    <div class="said e" id="a1" hidden>
+      <b>先告訴讀者答案比想像的久遠，再用證據說明。</b>第 6 行是問題：這種衝動什麼時候開始？第 7 到 8 行是答案的方向：比你想的久遠得多。它只是預告，沒有說是哪一年，也沒有說根據是什麼；根據要等第 9 行以後才出現。提問與回答的文章常這樣開頭：問句出來以後，馬上用一句話把方向定下來，讀者才知道後面的發現和證據是在做什麼。
+      <br><br>
+      <b>這一句也是整篇的分水嶺：</b>第 7 行以前在問，第 7 行以後一直到第 31 行都在答。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「說明這顆石頭是將近三百萬年前留下來的東西」——<b>這個最容易選</b>，因為石頭和三百萬年前，兩樣都在課文裡。可是這一句的功能只是給方向：第 7 到 8 行沒有年代，也沒有提到石頭，三百萬年前要到第 13 到 14 行、第 25 到 26 行才出現。這是把後面的細節提前當成這一句的功能，層級錯。
+      <br><br>
+      「提醒讀者創作藝術是人類與其他動物的差別之一」——第 1 到 2 行確實有 separates humans from other animals，這幾個字課文裡找得到。可是那是第 1 到 5 行的背景，講的是「誰會創作」；第 6 行問的是「什麼時候」，第 7 到 8 行答的也是「什麼時候」。這是把背景當成這一句的功能，範圍錯。
+      <br><br>
+      「先指出創作藝術的時間比想像的晚，再說明原因」——方向剛好相反。much further back 是「往更早的時候推」，從第 9 行的 1925 和第 13 到 14 行的 nearly three million years 就看得出來，作者要說的是比你想的更早。這一個靠讀懂這一句的意思就排除得掉，方向錯。
+    </div>
+    <button class="go" id="g1" hidden>整篇怎麼排？</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>問句在前，回答占了所有的篇幅<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先回答：<b>這篇文章的推進方式，最接近下列哪一種？</b></p>
+  <div class="opts" id="q2">
+    <button>依照年代，說明人類藝術從洞穴發展到畫布</button>
+    <button>比較人類與其他動物創作藝術的能力有何不同</button>
+    <button>先介紹這顆石頭的外形，再說明它被發現的地點</button>
+    <button data-ok="1">先提出問題，再用發現、證據、推論來回答</button>
+  </div>
+  <div class="said e" id="a2" hidden>
+    <b>先提出問題，再用發現、證據、推論來回答。</b>這是說明文五種基本結構裡的<b>問題與解決</b>（problem and solution）中的「提問與回答」。第 6 到 7 行 But when did this curious impulse begin? 提出問題，第 7 行 The answer lies 轉向回答，第 9 到 15 行是發現，第 16 到 21 行是證據，第 21 到 24 行是推論，第 25 到 31 行說這件事的意義，並且回到開頭的問題。這一篇的「解決」不是一個行動，而是一個答案，所以整篇的樣子是：一個問句，加上一串一步推一步的回答。
+    <br><br>
+    <b>這篇跟十一月號第五單元（Why Deals Are So Hard to Resist）比，回答的方式不同。</b>那一篇用問句提出問題，中間用三個原因回答，三個原因是並列的，可以對調；這一篇的回答是一環接一環的：沒有第 16 到 21 行的證據，第 21 到 24 行的推論就沒有根據；沒有推論，第 25 行以後的「意義」就沒有東西可以談。
+    <br><br>
+    <b>另外三個為什麼排除，每一個都是別種結構：</b>
+    <br><br>
+    「先介紹這顆石頭的外形，再說明它被發現的地點」——這是<b>描述</b>，<b>這個最容易選</b>：第 9 到 15 行確實在介紹石頭和發現的地點，而且這一段最有畫面。可是它只占第 9 到 15 行；第 16 行以後在檢驗、推論，整篇又是從第 6 行的問題開始的。只標成描述，會漏掉問句和回答，範圍錯。
+    <br><br>
+    「依照年代，說明人類藝術從洞穴發展到畫布」——這是<b>序列</b>。第 9 行有 1925，第 13 到 14 行有 three million years，第 5 行還有 canvas，看起來像一條時間線。可是 1925 是石頭被找到的年份，三百萬年前是祖先活著的年代，中間沒有一路往下排的事件；canvas 只是第 4 到 5 行舉的例子，不是發展的終點。這是把兩個年份讀成整篇的順序，範圍錯。
+    <br><br>
+    「比較人類與其他動物創作藝術的能力有何不同」——這是<b>比較對照</b>。第 1 到 2 行有 separates humans from other animals，看起來像在比較。可是 other animals 只出現這一次，第 2 行以後，再也沒有提到任何動物，也沒有拿誰跟誰比。這一個靠讀完整篇就排除得掉。
+    <br><br>
+    下面這張圖是問題與解決的標準組織圖：左邊是提問，右邊是回答，中間的箭頭標出轉折的地方。這一篇提問只有一格，回答有五格：預告答案、發現、證據、推論、意義。<b>點任一格</b>，第四步的課文對應行會亮起來（課文還沒打開的話，先把行號記住就好）。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <p class="nt" id="fn" hidden></p>
+  <button class="go" id="g2" hidden>把內容放回組織圖</button>
+</section>
+
+<!-- ═══ 第三步 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>把內容放回問題解決圖<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定這篇是提問與回答，而不是一篇介紹石頭的描述？<b>先找訊號詞，說出是哪一種結構，再把內容放進組織圖，最後用一句話說出整篇。</b></p>
+  <p>訊號詞分成兩邊。提問的一邊：第 6 行 But when did this curious impulse begin? 問句本身就是訊號。回答的一邊：第 7 行 The answer lies 轉向回答；第 9 行 In 1925 提出發現；第 16 行 Scientists have determined 和第 19 行 However 提出證據；第 21 行 This suggests 做出推論；第 25 行 The possibility 和第 29 行 we may be witnessing 說這件事的意義。每一格開頭，都有一個字或一組字在告訴你「現在換到哪一步」。</p>
+  <p>下面六張卡片寫的是文章裡的內容，<b>都換過說法，也沒有行號</b>。每一張判斷一次：它屬於組織圖的哪一格？點下去就定了，不能改。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3">已放 <em>0</em> / 6，第一次就放對 <em>0</em> 張</p>
+  <div class="said e" id="a3" hidden>
+    <b>六張都放得回去，而且回答這一邊的格子是一環接一環的。這就是提問與回答。</b>作者先問，再一步一步說出答案。
+    <br><br>
+    <b>最容易放錯的有三張。</b>第一張是「答案比一般人想像的要久遠得多」：這一張講的也是「很久以前」，聽起來像結論，可是沒有證據，只是預告；預告和結論的差別，在於後面有沒有接著交代為什麼。第二張是「這表示是遠古的祖先撿到那顆石頭……」：這一張有撿到、認出、帶進洞穴三個具體的動作，讀起來像又一件事實，可是這三個動作沒有人看到，是從上一格的兩件事實推出來的。第三張是「如果祖先真的有這樣的自我意識……」：這一張也有「可能」，也是沒有證實的判斷，可是說的是這件事代表什麼，並且回答了開頭的問題。<b>分格看的是這一句在整串回答裡負責什麼，不是看它有沒有 may 或 suggests。</b>
+    <br><br>
+    <b>再看回答有沒有對準問題。</b>開頭問的是「什麼時候」，結尾第 29 到 31 行 the first step on humanity’s long journey toward creating art 回答的是「從這裡開始」，頭尾接得上。
+    <br><br>
+    <b>考卷上怎麼考：</b>主旨題的誘答最愛只寫其中一格，或者把一個事實當成整篇。下面試一題摘要題。
+  </div>
+  <div id="q3w" hidden>
+    <p><b>哪一句最適合當這篇文章的一句話摘要？</b></p>
+    <div class="picks" id="q3">
+      <button>Early humans carved a human face into a small stone in a South African cave nearly three million years ago.</button>
+      <button>In 1925, a teacher exploring a cave in South Africa found a small stone that closely resembled a human face.</button>
+      <button data-ok="1">A stone found in a South African cave suggests that the impulse behind art may be far older than expected.</button>
+      <button>Humans differ from other animals because they create art, and they take great pleasure in painting or carving their likenesses.</button>
+    </div>
+    <div class="said e" id="a3b" hidden>
+      <b>第三句。</b>它把問題和回答兩邊都收進一句話：前半句 the impulse behind art 對上第 6 行問題裡的 this curious impulse，後半句 may be far older than expected 對上第 7 到 8 行的 further back than you might think。而且它沒有照抄課文：further back 換成 far older，might think 換成 expected；suggests 和 may 保住了作者的把握程度，沒有說成「證明了」。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「In 1925, a teacher exploring a cave …」——<b>這個最容易選</b>，因為它幾乎就是第 9 到 12 行的原文，句子完整，看起來最紮實。可是它只是回答裡的第一步「發現」，後面的證據、推論、意義都沒有，一格代表不了整篇。<b>範圍錯</b>。
+      <br><br>
+      「Humans differ from other animals …」——這是第 1 到 5 行，是問題之前的背景。它講的是「人類會創作」，沒有回答「什麼時候」，更沒有石頭。這一個靠讀懂主旨就排除得掉，<b>範圍錯</b>。
+      <br><br>
+      「Early humans carved a human face into a small stone …」——carved 是第 4 到 5 行 carving 的變化，a small stone 和 nearly three million years 也都找得到。可是第 16 到 19 行 formed naturally through erosion, not shaped by human hands 說石頭是自然形成的，沒有人刻；這個句子把課文的否定說成肯定，<b>方向錯</b>。
+    </div>
+  </div>
+  <button class="go" id="g3" hidden>看兩條詞彙線索</button>
+</section>
+
+<!-- ═══ 第四步 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>作者的把握有多大，同一顆石頭換了幾種說法<span class="tag b">下層：確定程度的語言與換字</span></h2>
+  <p>這一篇沒有新工具，而是把前面教過的兩樣再練熟，因為這兩樣在這一篇出現得特別密集。兩條線都貫穿全文，一條青色，一條藍灰。</p>
+  <p><b>青色：確定程度的語言（十月號第一單元教過 hedging，十一月號第九單元教過加強語氣的字，出處都是 Hyland）。</b>作者每寫一句話，都用字表明自己有多大把握。最確定的在第 16 行 <q>have determined</q>：石頭上的紋路是侵蝕形成的，已經有人查清楚了。其他地方就留餘地：第 14 行和第 26 行的 <q>nearly three million years</q>，將近三百萬年，是大約的數字；第 21 行 <q>about five kilometers</q> 也一樣；第 21 行 <q>This suggests</q>，是「顯示」，不是「證明」。第 25 行 <q>The possibility</q> 把這個推論直接叫做可能性；第 28 行 <q>truly incredible</q> 的 truly 是加強語氣的字，加強的是驚奇，不是把握；第 29 行 <q>we may be witnessing</q> 又退回去，說「我們可能正看到」。第 19 到 20 行的 <q>nearest possible source</q> 不算：它是「所有可能的產地裡最近的一個」，連最近的都在五公里外，反而讓推論更有根據，不是在留餘地。</p>
+  <p><b>為什麼要認得它？</b>這一條線的排法是：已經查清楚的事，用 determined 這類確定的字；估計的數字和推論，就用 nearly、about、suggests、may 這類留餘地的字。考卷問「作者對這個推論有多大把握」，選項常把 suggests 換成 proves，把 may 換成 will；選項如果把這類留餘地的字換掉，多半就是誘答。</p>
+  <p><b>藍灰：換字（九月號第一單元起教的）。</b>同一顆石頭，作者換了五種說法：第 10 行 <q>a small stone</q>，第一次出現用 a；第 11 行 <q>the Makapansgat pebble</q>，有了名字；第 17 行 <q>the stone</q>；第 22 行 <q>the pebble</q>；第 28 到 29 行 <q>this little stone</q>，加了 little，多了一點感情。stone 和 pebble 輪流出現，所以讀的時候把「同一件東西」放在心上，不用逐字比對。<b>要小心一個看起來很像的說法：</b>第 20 行 <q>this type of rock</q> 指的是「這一類岩石」，不是這一顆石頭，它不在這條線上。</p>
+  <p><b>點課文裡有底色的字</b>，同一條的字會一起亮起來。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">確定程度的語言（青）</button>
+    <button id="m2" aria-pressed="true">換字（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是作者表明把握大小、加強語氣的字：nearly、determined、about、suggests、possibility、truly、may be；藍灰是同一顆石頭的不同說法：a small stone、the pebble、this little stone。</p>
+  </div>
+  <div class="recall">
+    <b>另外四樣，前面單元教過，這篇自己確認得出來：</b>
+    <ul>
+      <li><b>對比標記。</b>九月號第八單元教過。第 6 行 <q>But when did</q> 把背景轉到問題；第 19 行 <q>However</q> 把「紋路是自然形成的」轉到「可是產地在五公里外」，後面才是作者要你注意的新事實。</li>
+      <li><b>概括名詞。</b>九月號第三、第四單元教過。第 6 行 <q>this curious impulse</q> 把第 2 到 5 行「創作藝術的能力和愛好」收成一個名詞片語；第 26 到 27 行 <q>this degree of self-awareness</q> 收的是「認出一張臉、把石頭帶走」所需要的那種自覺。概括名詞收的是前面一整段內容，不是最近的一個名詞。</li>
+      <li><b>否定與更正。</b>十一月號第六單元教過。第 17 到 19 行 <q>formed naturally through erosion, not shaped by human hands</q>：先說紋路是侵蝕自然形成的，再用 not 把「人刻的」排除。</li>
+      <li><b>詞形變化的重複。</b>十月號第八單元教過。第 3 行 <q>self-aware</q> 到第 27 行 <q>self-awareness</q>，第 3 行 <q>symbolic thinkers</q> 到第 27 到 28 行 <q>symbolic thought</q>，第 12 行 <q>resembled</q> 到第 23 行 <q>resemblance</q>，第 2 行 <q>create</q> 到第 31 行 <q>creating</q>。字根不變，字尾換了，表示還在講同一件事：人像和創作，從頭到尾是這篇的軸心。</li>
+    </ul>
+  </div>
+  <p style="margin-top:1.1rem"><button class="go" id="g4">考卷怎麼考這種文章</button></p>
+</section>
+
+<!-- ═══ 第五步 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>作者為什麼提到這個距離<span class="tag">上層：考點</span></h2>
+  <p>提問與回答的文章，每一格裡常常有一個具體的細節，考卷最愛問「作者為什麼提到這個細節」。做法是先看這個細節屬於組織圖的哪一格，再問它在這一格裡負責什麼。第 19 到 21 行在「證據」那一格：前面第 16 到 19 行已經說紋路是自然形成的，However 之後帶出來的距離，是第二件證據。</p>
+  <p>試一題：<b>作者在第 20 到 21 行提到最近的產地在五公里外，目的是什麼？</b></p>
+  <div class="opts en" id="q5">
+    <button data-ok="1">To provide a reason to believe the stone did not reach the cave by itself</button>
+    <button>To show that the cave was far from the places where early humans usually lived</button>
+    <button>To prove that erosion alone could not have formed the markings on the stone</button>
+    <button>To explain how scientists measured the age of the human remains found at the site</button>
+  </div>
+  <div class="said e" id="a5" hidden>
+    <b>第一句。</b>先注意：它沒有照抄課文。課文沒有出現 reach、by itself，作者說的是 nearest possible source 和 carried it to the cave；正解把這個意思換成 the stone did not reach the cave by itself。第 19 到 21 行告訴你：石頭的原產地在五公里外，不是原本就在洞裡，所以第 21 到 24 行才會推論有人把它帶進來。<b>另外三句反而滿是課文裡的字。</b>
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br><br>
+    「To prove that erosion alone could not have formed the markings on the stone」——<b>這個最容易選</b>，因為 erosion、markings 都是課文的原字，而且 However 緊接在 erosion 那句後面，容易讀成「推翻」。可是第 16 到 18 行 formed naturally through erosion 是作者接受的結論；However 轉的是另一件事（石頭的產地），沒有推翻紋路是侵蝕形成的。這是把轉折的對象弄反，方向錯。
+    <br><br>
+    「To show that the cave was far from the places where early humans usually lived」——第 13 到 15 行有 early human ancestors 和 the same site，這幾個字課文裡找得到。可是五公里是石頭產地到洞穴的距離，不是人住的地方到洞穴的距離；課文沒有說早期人類住在哪裡。這是把石頭的距離放到人的身上，歸屬錯。
+    <br><br>
+    「To explain how scientists measured the age of the human remains found at the site」——第 13 到 15 行有 remains 和 dating back nearly three million years。可是那一句只給了遺骸的年代，課文沒有說怎麼量；五公里更是跟年代無關。這一個靠讀懂第 19 到 21 行就排除得掉。
+  </div>
+  <button class="go" id="g5" hidden>最後一題</button>
+</section>
+
+<!-- ═══ 第六步 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第六步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構</b>題。下面把第 21 到 24 行那一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    <span class="lst">（前面省略第 1 到 15 行。）</span>
+    <br>Scientists have determined that the markings on the stone were formed naturally through erosion, not shaped by human hands. However, the nearest possible source for this type of rock lies about five kilometers away.
+    <span class="blank" id="bl">（空格）</span>
+    The possibility that an ancestor living nearly three million years ago had this degree of self-awareness and symbolic thought is truly incredible.
+    <br><span class="lst">（後面省略。）</span>
+  </div>
+  <div class="picks" id="q6">
+    <button>Years later, the remains of early human ancestors dating back nearly three million years were also uncovered at the same site.</button>
+    <button>In this little stone, we may be witnessing the first step on humanity’s long journey toward creating art.</button>
+    <button data-ok="1">This suggests that an ancient ancestor found the pebble, recognized its resemblance to a face, and carried it to the cave.</button>
+    <button>As self-aware, symbolic thinkers, we take great pleasure in painting our likenesses on canvas or carving them in stone.</button>
+  </div>
+  <div class="said" id="a6" hidden>
+    <b>四個線索同時指向同一句。</b>這四句單獨看都說得通，沒有一句本身是錯的。要排除，得靠位置和線索。
+    <br><br>
+    <b>先講一個例外。</b>前幾題的正解都換過說法，但<b>抽句題不一樣</b>：抽掉的那一句就是原文，所以正解一定是原文。這一題要靠的是誘答哪裡接不上，不是比對字面。
+    <br><br>
+    <b>一、前面的疑問接得上，後面也接得上。</b>空格前面是 However 加上五公里，讀者此時會問：那石頭是怎麼到洞穴去的？This suggests 正好回答這個問題，並且列出 found、recognized、carried 三個動作。後面第 26 到 28 行 had this degree of self-awareness and symbolic thought 的 this degree，指的就是這三個動作合起來需要的自覺，也就是後面說的自我意識和象徵思考。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <br><br>
+    <b>二、話題落空。</b>「As self-aware, symbolic thinkers, we take great pleasure in painting …」<b>這個最容易選</b>：它有 self-aware 和 symbolic，跟後面的 self-awareness and symbolic thought 幾乎是同一組字，看起來像空格後面 this degree 要指的東西。可是空格前面 However 帶出的問題是「石頭怎麼到洞穴」，這一句講的卻是現代的「我們」喜歡畫畫，話題整個換掉了，問題沒有人回答。
+    <br><br>
+    <b>三、時間落空。</b>「Years later, the remains of early human ancestors …」是第 12 到 15 行的原句。Years later 要接在一個時間點後面，原文裡它接在 1925 後面；空格前面講的是五公里的距離，不是時間，Years later 沒有可以接的東西。
+    <br><br>
+    <b>四、對象落空。</b>「In this little stone, we may be witnessing the first step …」是全篇最後一句的結論。放在這裡，後面 had this degree of self-awareness and symbolic thought 的 this degree 就沒有東西可以指，因為前面沒有說祖先做了什麼事；結論要等推論之後才出現。
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的線索：轉折後面的疑問、this 往前指的對象、事實和推論的先後，每一篇提問與回答的文章都找得到。</p>
+</section>
+
+<!-- ═══ 第七步 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>提問與回答的文章，開頭先問一個問題，再預告答案的方向。</b>這一篇第 6 行問「什麼時候」，第 7 到 8 行說比你想的久遠；它是問題與解決的一種，只是這裡的「解決」是一個答案，不是一個行動。</li>
+    <li><b>驗證方法：找出問句，再看後面每一句在回答的哪一步。</b>發現（In 1925）、證據（have determined、However）、推論（This suggests）、意義（The possibility），一步推一步，最後一句要回到開頭的問題。</li>
+    <li><b>別因為有兩個年份，就讀成序列。</b>1925 是石頭被找到的年份，三百萬年前是祖先的年代，中間沒有一條往下排的時間線；整篇靠的是從事實推到結論。</li>
+    <li><b>下層：確定程度的語言。</b>查清楚的事用確定的字（determined）；估計和推論就留餘地（nearly、about、suggests、possibility、may be）。考卷問作者有多大把握，就看這一條，把 suggests 換成 proves 的選項是誘答。</li>
+    <li><b>抽句題先看前一句帶出什麼疑問，再看後一句的 this 往前指什麼。</b>兩邊都接得上的，才是答案；用字跟前後文很像的句子，常是誘答。</li>
+  </ol>
+  <p class="more"><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordwheel.html">單字輪：把字拆成部件來記 →</a></p>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+</nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var KEY="cohesion-202612-u3-v1";
+
+var PREVIEW=false;
+var ST={tags:{},rows:{},q1:0,q2:0,q3:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); var v=r?JSON.parse(r):null; return (v&&typeof v==="object")?v:null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+var TITLE="A Face in a Stone";
+
+var LINES=[
+"One quality that separates humans",
+"from other animals is our ability to create",
+"art. As self-aware, symbolic thinkers,",
+"we take great pleasure in painting our",
+"likenesses on canvas or carving them in",
+"stone. But when did this curious impulse",
+"begin? The answer lies much further back",
+"than you might think.",
+"In 1925, a teacher exploring a cave in",
+"South Africa found {a small stone|c-rep|1}—now",
+"known as {the Makapansgat pebble|c-rep|2}—that",
+"closely resembled a human face. Years",
+"later, the remains of early human ancestors",
+"dating back {nearly|c-cert|1} three million years were",
+"also uncovered at the same site.",
+"Scientists have {determined|c-cert|2} that the",
+"markings on {the stone|c-rep|3} were formed",
+"naturally through erosion, not shaped",
+"by human hands. However, the nearest",
+"possible source for this type of rock lies",
+"{about|c-cert|3} five kilometers away. This {suggests|c-cert|4}",
+"that an ancient ancestor found {the pebble|c-rep|4},",
+"recognized its resemblance to a face, and",
+"carried it to the cave.",
+"The {possibility|c-cert|5} that an ancestor living",
+"{nearly|c-cert|6} three million years ago had this",
+"degree of self-awareness and symbolic",
+"thought is {truly|c-cert|7} incredible. In {this little|c-rep|5}",
+"{stone|c-rep|5}, we {may be|c-cert|8} witnessing the first",
+"step on humanity’s long journey toward",
+"creating art."
+];
+var INDENT={1:1,9:1,16:1,25:1};
+var HEAD={};
+var SPLIT=0;
+var SPLIT_TEXT="";
+
+var CHAINS={
+ "c-cert":{k:"sub",n:"確定程度的語言，這一篇要再練一次的舊工具。十月號第一單元教過 hedging（留餘地的字），十一月號第九單元教過加強語氣的字，出處是 Hyland（1998、2005）。第 16 行 determined 是查清楚的事，用確定的字；第 14 行與第 26 行的 nearly、第 21 行 about 是約略的數字，對距離和年代留餘地（第 19 到 20 行 nearest possible source 是「最近的一個」，不算）；第 21 行 suggests、第 25 行 possibility、第 29 行 may be 對推論留餘地；第 28 行 truly 只是加強驚奇，不是表示把握。考卷問作者有多大把握，答案就在這一條線上。"},
+ "c-rep":{k:"gen",n:"換字，九月號第一單元起教的。同一顆石頭，作者換了五種說法：第 10 行 a small stone、第 11 行 the Makapansgat pebble、第 17 行 the stone、第 22 行 the pebble、第 28 到 29 行 this little stone。stone 和 pebble 輪流出現，同一個說法不連著用兩次。第一次出現用 a，認識了以後用 the，所以讀的時候把「同一件東西」放在心上。第 20 行 this type of rock 不在這條線上，它是上義詞，指的是「這一類岩石」。"}
+};
+var LB={sub:"確定程度的語言",gen:"換字",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[
+ {nm:"提問",en:"when did it begin?",a:1,b:7,
+  n:"第 1 到 7 行。第 1 到 5 行先交代背景：人類會創作藝術，這是人和其他動物不同的地方。第 6 到 7 行 But when did this curious impulse begin? 把它變成全篇要回答的問題：這種想創作的衝動，是從什麼時候開始的。後面的每一句，都在回答這個問題。"},
+ {nm:"預告答案",en:"The answer lies…",a:7,b:8,
+  n:"第 7 到 8 行。The answer lies much further back than you might think. 先告訴讀者答案的方向：比你想的久遠得多。它還不是答案本身，只是預告；證據要到第 9 行以後才一步一步提出來。"},
+ {nm:"發現",en:"In 1925, …",a:9,b:15,
+  n:"第 9 到 15 行。1925 年，有位老師在南非的洞穴裡找到一顆很像人臉的小石頭；後來同一個地點又挖出將近三百萬年前的早期人類祖先遺骸。這一段只交代找到了什麼，還沒有下判斷。"},
+ {nm:"證據",en:"have determined / However",a:16,b:21,
+  n:"第 16 到 21 行。兩件證據：科學家確定石頭上的紋路是侵蝕自然形成的，不是人手刻的；可是第 19 行 However 以後，最近的同類岩石產地在五公里外。紋路是自然形成的，石頭卻不是原本就在洞裡，這就讓人想問：它怎麼到洞穴去的。"},
+ {nm:"推論",en:"This suggests",a:21,b:24,
+  n:"第 21 到 24 行。This suggests 是推論的字：遠古的祖先撿到石頭，認出它像一張臉，再把它帶進洞穴。這一句是作者從上一格的證據推出來的，不是親眼看到的，所以用 suggests，不用 proves。"},
+ {nm:"意義",en:"The possibility",a:25,b:31,
+  n:"第 25 到 31 行。如果推論成立，將近三百萬年前的祖先就已經有自我意識和象徵思考，作者說這件事 truly incredible；最後一句 we may be witnessing the first step … toward creating art 回答開頭的問題：創作藝術的衝動，可能就是從這裡開始。"}
+];
+
+var SPOKES=["提問","預告","發現","證據","推論","意義"];
+var SPN=["提問","預告答案","發現","證據","推論","意義"];
+var ROWS=[
+ {f:"人類能創作藝術，是跟其他動物不同的地方；那麼，這種想創作的衝動，是從什麼時候開始的？",ans:0,
+  note:"第 1 到 7 行。<q>But when did this curious impulse begin?</q> 這是全篇要回答的問題。前面第 1 到 5 行是在交代背景：人類愛畫畫、愛雕刻，所以才問這種衝動是從什麼時候開始的。"},
+ {f:"答案比一般人想像的要久遠得多。",ans:1,
+  note:"第 7 到 8 行。<q>The answer lies much further back than you might think</q>。這一張最容易放到「意義」那一格，因為它講的也是「很久以前」，聽起來像結論。可是它只說了答案的方向，沒有任何證據，也沒有說是哪一年；證據要到第 9 行以後才出現。預告和結論的差別，在於後面有沒有接著交代為什麼。"},
+ {f:"1925 年，有位老師在南非的洞穴裡找到一顆很像人臉的小石頭；後來同一個地點又挖出將近三百萬年前的早期人類祖先遺骸。",ans:2,
+  note:"第 9 到 15 行。<q>In 1925, a teacher exploring a cave in South Africa found a small stone</q>。這一格只交代找到了什麼，沒有下任何判斷；作者要等第 16 行以後才開始檢驗這顆石頭。"},
+ {f:"科學家確定石頭上的紋路是侵蝕自然形成的，不是人手刻出來的；可是最近的同類岩石產地，卻在五公里外。",ans:3,
+  note:"第 16 到 21 行。<q>Scientists have determined that the markings on the stone were formed naturally</q>，第 19 行 However 之後又多一個事實：產地在五公里外。這兩件都是事實，還不是推論。"},
+ {f:"這表示是遠古的祖先撿到那顆石頭，認出它像一張臉，再把它帶進洞穴。",ans:4,
+  note:"第 21 到 24 行。<q>This suggests that an ancient ancestor found the pebble</q>。這一張最容易放到「證據」那一格，因為它也有撿到、認出、帶進洞穴三個具體的動作，讀起來像又一件事實。可是這三個動作沒有人看到，是作者從第 16 到 21 行的兩件事實推出來的，所以前面才用 suggests。事實放證據，由事實推出來的放推論。"},
+ {f:"如果祖先真的有這樣的自我意識和象徵思考，這顆小石頭，可能就是人類走向創作藝術的第一步。",ans:5,
+  note:"第 25 到 31 行。<q>we may be witnessing the first step on humanity’s long journey toward creating art</q>。這一張最容易放到「推論」那一格，因為它也有「可能」，也是一個沒有證實的判斷。可是推論說的是「祖先做了什麼事」，這一句說的是「這件事代表什麼」，並且回答了第 6 行的問題。"}
+];
+
+var TL={t:"提問",p:"預告答案",r:"發現"};
+
+/* ---------- 通用：選擇題 ---------- */
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    settle(); ST[tag]=1; save();
+  });
+  return settle;
+}
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+/* ---------- 第一步 ---------- */
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+$("ld").addEventListener("click",function(e){
+  var c=e.target.closest("c"); if(!c) return;
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+});
+$("ld").addEventListener("keydown",function(e){ if(e.key!=="Enter"&&e.key!==" ") return; var c=e.target.closest&&e.target.closest("c"); if(c){ e.preventDefault(); c.click(); } });
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：問題解決圖（提問與回答） ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 0 420 316" role="group" aria-label="問題解決圖：左邊是提問一格，右邊是回答五格，中間的箭頭是第 7 行的 The answer lies，最後一格用虛線箭頭回到提問">';
+  s+='<text class="zl l" x="73" y="17" text-anchor="middle">提問 Question</text>';
+  s+='<text class="zl r" x="309" y="17" text-anchor="middle">回答 Answer</text>';
+  s+='<rect class="zone" x="6" y="25" width="134" height="284" rx="8"/>';
+  s+='<rect class="zone" x="204" y="25" width="210" height="284" rx="8"/>';
+  s+='<path class="arr" d="M144 52 L198 52"/><path class="arr" d="M192 46 L199 52 L192 58"/>';
+  s+='<text class="pivot" x="171" y="43" text-anchor="middle" style="font-size:9px">The answer</text>';
+  s+='<text class="pn" x="171" y="70" text-anchor="middle">第 7 行</text>';
+  s+='<path class="arr" d="M208 280 L73 280 L73 104" style="stroke-dasharray:5 4"/><path class="arr" d="M67 112 L73 104 L79 112"/>';
+  s+='<text class="pn" x="79" y="205" text-anchor="start">回答開頭的問題</text><text class="pn" x="79" y="217" text-anchor="start">第 29–31 行</text>';
+  var P=[[73,34,118,64],[309,33,194,40],[309,81,194,40],[309,129,194,40],[309,177,194,40],[309,225,194,40]];
+  for(var i=0;i<NODES.length;i++){
+    var d=NODES[i], x=P[i][0], y=P[i][1], w=P[i][2], h=P[i][3];
+    s+='<g class="node" data-i="'+i+'" tabindex="0" role="button">';
+    s+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/>';
+    if(i===0){
+      s+='<text x="'+x+'" y="'+(y+h/2-10)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+h/2+3)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+h/2+15)+'" text-anchor="middle">'+('第 '+d.a+'–'+d.b+' 行')+'</text>';
+    } else {
+      s+='<text x="'+x+'" y="'+(y+16)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+      s+='<text class="n" x="'+x+'" y="'+(y+31)+'" text-anchor="middle">'+esc(d.en)+'　第 '+d.a+'–'+d.b+' 行</text>';
+    }
+    s+='</g>';
+  }
+  s+='</svg><figcaption>左邊是提問，右邊是回答，中間的箭頭是第 7 行的 The answer lies：整篇在這裡從「問」轉到「答」。回答這一邊分成四步：發現、證據、推論、意義，加上一格預告。最下面的虛線箭頭表示最後一句回到開頭的問題：開頭問「這種衝動什麼時候開始」，結尾答「這顆小石頭可能是第一步」。點任一格，第四步的課文對應行會亮起來。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent=(i<1?"提問的一格":"回答的一格"); $("pk").className="k e";
+    $("pc").textContent=d.nm+"　"+d.en; $("pt").textContent=d.n; var fn=$("fn"); if(fn){fn.hidden=false; fn.textContent=d.nm+"："+d.n;}
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildRows);
+
+/* ---------- 第三步：把內容放回網狀圖 ---------- */
+var builtRows=false;
+function buildRows(){
+  if(builtRows) return; builtRows=true;
+  var h="";
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i], bt="";
+    for(var k=0;k<SPOKES.length;k++) bt+='<button data-i="'+i+'" data-v="'+k+'">'+SPOKES[k]+'</button>';
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(r.f)+'</span></div>'+
+       '<span class="yn">屬於：'+bt+'</span>'+
+       '<span class="bd" id="bd'+i+'"></span></div>';
+  }
+  $("qs").innerHTML=h;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var i=b.dataset.i; if(ST.rows[i]!==undefined&&ST.rows[i]!==null) return;
+    ST.rows[i]=+b.dataset.v; save(); paintRows();
+  });
+  paintRows();
+}
+function isSet(v){ return typeof v==="number"; }
+function judged(){ var n=0; for(var i=0;i<ROWS.length;i++) if(isSet(ST.rows[i])) n++; return n; }
+function rightRows(){ var n=0; for(var i=0;i<ROWS.length;i++) if(ST.rows[i]===ROWS[i].ans) n++; return n; }
+function paintRows(){
+  for(var i=0;i<ROWS.length;i++){
+    var el=$("cd"+i); if(!el) continue;
+    var v=ST.rows[i], r=ROWS[i];
+    el.classList.toggle("open",isSet(v));
+    if(isSet(v)){
+      var ok=(v===r.ans);
+      var head= ok ? ("放對了：這一張屬於「"+SPN[r.ans]+"」那一格。") : ("再看一次：這一張其實屬於「"+SPN[r.ans]+"」，不是「"+SPN[v]+"」。");
+      $("bd"+i).innerHTML='<span class="vd '+(ok?"ok":"ng")+'">'+head+'</span>'+r.note;
+    }
+  }
+  $("sc3").innerHTML="已放 <em>"+judged()+"</em> / "+ROWS.length+"，第一次就放對 <em>"+rightRows()+"</em> 張";
+  if(judged()>=ROWS.length){ $("a3").hidden=false; $("q3w").hidden=false; }
+}
+var set3=quiz("q3","a3b","g3","q3");
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1&&!HEAD[n-1]?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+  var on0=$("fig").querySelector(".node.on");
+  if(on0){ var d0=NODES[+on0.dataset.i], rs=$("tx").querySelectorAll(".ln"); for(var q=0;q<rs.length;q++){ var n0=+rs[q].dataset.n; rs[q].classList.toggle("hl", n0>=d0.a&&n0<=d0.b); } }
+}
+function lightChain(id){
+  var fn0=$("fn"); if(fn0) fn0.hidden=true;
+  var ms=$("tx").querySelectorAll("m"), items={}, order=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id){
+      ms[i].classList.add("lit");
+      var key=ms[i].dataset.i;
+      if(!items[key]){ items[key]=[]; order.push(key); }
+      items[key].push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  var parts=[];
+  for(var o=0;o<order.length;o++) parts.push(esc(items[order[o]].join(" ")));
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=parts.join('<i>\u2192</i>');
+  $("pt").textContent=c.n;
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m.dataset.c); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m.dataset.c); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].textContent; $("bl").className="blank filled"; }
+  }
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：網址加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  var dt=document.querySelector("#whatbox details"); if(dt) dt.open=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<ROWS.length;i++) ST.rows[i]=ROWS[i].ans;
+  buildRows(); set3();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.rows) ST.rows={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildRows(); if(ST.q3) set3(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:ST.step));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>
