@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問題與解決的組織圖｜Study Smarter, Not Harder</title>
+
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --ok:#2e6b4f; --ok-soft:#edf4ef;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vground-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.1rem;color:var(--ad-x3d5059-fg);font-size:.95rem}
+.src{font-size:.8rem;color:var(--ad-vmuted-fg);margin:0 0 1.1rem}
+.preview{font-size:.85rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border:1px dashed var(--exam);
+  border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.preview[hidden]{display:none}
+.resume{font-size:.85rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden]{display:none}
+.resume button{font:inherit;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.step{border-top:1px solid var(--ad-vline-border);padding-top:1.15rem;margin-top:1.7rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--ad-vmuted-fg);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--ad-vteal-fg)}
+p{margin:0 0 .7rem;font-size:.95rem}
+
+/* 組織圖：多列原因結果表 */
+.fig{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .5rem .5rem;margin:.2rem 0 .6rem}
+.fig svg{display:block;width:100%;height:auto;max-width:26rem;margin:0 auto}
+.bx rect{fill:#fff;stroke:var(--line);stroke-width:2}
+.bx text.fn{font-family:var(--sans);font-size:11px;font-weight:600;fill:var(--ad-vink-fg)}
+.bx text.en{font-family:var(--serif);font-size:8.5px;fill:var(--ad-vmuted-fg)}
+.bx text.rf{font-family:var(--sans);font-size:8.5px;fill:var(--ad-vmuted-fg)}
+.bx.aim rect{stroke:var(--ad-vteal-fg);stroke-dasharray:6 4}
+.bx.on rect{fill:var(--ok-soft);stroke:var(--ad-vok-fg);stroke-width:2.5}
+.bx.on text.rf{fill:var(--ad-vok-fg);font-weight:600}
+.bx.sel rect{stroke:var(--ad-vteal-fg);stroke-width:3}
+.lv text{font-family:var(--sans);font-size:9px;fill:var(--ad-vmuted-fg)}
+.cutline{stroke:var(--ad-vexam-fg);stroke-width:2;stroke-dasharray:6 5}
+.frameline{stroke:var(--line);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.cuttag{font-family:var(--sans);font-size:9px;font-weight:600;fill:var(--ad-vexam-fg)}
+
+.panel{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .85rem;margin:0 0 .9rem}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;
+  color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border)}
+.panel .q{font-family:var(--serif);font-size:.95rem;line-height:1.65;margin:.4rem 0 0;color:var(--ad-x3d5059-fg)}
+
+.pool{display:flex;flex-direction:column;gap:.4rem;margin:0 0 .8rem}
+.pool button{font:inherit;font-family:var(--serif);font-size:.93rem;line-height:1.55;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);
+  border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.5rem .7rem;cursor:pointer;text-align:left}
+.pool button:hover{border-color:var(--ad-vteal-border)}
+.pool button.pick{border-color:var(--ad-vteal-border);background:var(--ad-vtealsoft-bg)}
+.pool button.gone{display:none}
+.hint{font-size:.85rem;color:var(--ad-vmuted-fg);margin:0 0 .8rem}
+.hint em{font-style:normal;color:var(--ad-vteal-fg);font-weight:600}
+
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.94rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.3rem;padding:.5rem .8rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ad-vteal-border)}
+.opts button[data-state="right"]{background:var(--ad-voksoft-bg);border-color:var(--ad-vok-border)}
+.opts button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.opts button[disabled]{cursor:default}
+
+.said{background:var(--ad-xfff-bg);border-left:3px solid var(--ad-vteal-border);border-radius:.3rem;padding:.75rem .85rem;
+  margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.said[hidden]{display:none}
+.said b{color:var(--ad-vink-fg)}
+.srcs{margin:.6rem 0 .9rem}
+.srcs .pair{font-family:var(--serif);font-size:.9rem;line-height:1.6;color:var(--ad-x3d5059-fg);
+  border-left:2px solid var(--ad-vline-border);padding:.1rem 0 .1rem .6rem;margin:0 0 .5rem}
+.srcs .pair .t{display:block;font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--ad-vteal-fg)}
+.go{font:inherit;font-size:.92rem;background:var(--ad-vink-bg);color:var(--ad-onflip-fg);border:1px solid var(--ad-vink-border);
+  border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go[hidden]{display:none}
+
+.prompt{background:var(--ad-vexamsoft-bg);border:1px solid var(--ad-xe8d3b4-border);border-radius:.4rem;padding:.75rem .85rem;
+  margin:0 0 .9rem;font-size:.92rem;color:var(--ad-x3d5059-fg)}
+.prompt b{color:var(--ad-vink-fg)}
+.cell{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.6rem .75rem}
+.cell+.cell{margin-top:.6rem}
+.cell .fn{font-size:.78rem;font-weight:600;color:var(--ad-vteal-fg)}
+.cell .fn em{font-style:normal;color:var(--ad-vmuted-fg);font-weight:400;margin-left:.35rem}
+.cell textarea{width:100%;margin-top:.3rem;font-family:inherit;font-size:.93rem;line-height:1.6;
+  padding:.45rem .55rem;border:1px solid var(--ad-vline-border);border-radius:.3rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);resize:vertical}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.bar button{font:inherit;font-size:.9rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vink-border);
+  border-radius:.3rem;padding:.38rem .9rem;cursor:pointer}
+.bar button.p{background:var(--ad-vink-bg);color:var(--ad-onflip-fg)}
+.bar button[disabled]{border-color:var(--ad-vline-border);color:var(--ad-vmuted-fg);cursor:default;background:var(--ad-xfff-bg)}
+pre.ai{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.6rem .7rem;
+  font-size:.8rem;line-height:1.65;white-space:pre-wrap;margin:.4rem 0 0;color:var(--ad-x3d5059-fg)}
+.code{background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border);border-radius:.4rem;padding:.7rem .85rem;margin:1.1rem 0 .5rem}
+.code .t{font-size:.8rem;font-weight:600;color:var(--ad-vteal-fg);margin:0 0 .35rem}
+.code .v{font-family:var(--serif);font-size:1.15rem;letter-spacing:.04em;color:var(--ad-vink-fg);margin:0 0 .5rem}
+.series{border-top:1px solid var(--ad-vline-border);margin-top:2.2rem;padding-top:1.1rem;font-size:.9rem}
+.series a{font-family:var(--serif);font-size:1rem;color:var(--ad-vteal-fg);text-decoration:none}
+.series a:hover{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--ad-vink-bg);color:var(--ad-onflip-fg);
+  padding:.45rem 1rem;border-radius:.3rem;font-size:.86rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.spoke{stroke:var(--line);stroke-width:2;fill:none}
+.bx.hub rect{stroke:var(--ad-vmuted-fg)}
+.bx.hub.on rect{stroke:var(--ad-vok-fg)}
+.bx.sw rect,.bx.hub.on.sw rect{stroke:var(--ad-vexam-fg);stroke-width:2.5}
+.bx.sw text.fn{fill:var(--ad-vexam-fg)}
+.warn{font-family:var(--sans);font-size:9.5px;font-weight:600;fill:var(--ad-vexam-fg)}
+.okk{font-family:var(--sans);font-size:9.5px;font-weight:600;fill:var(--ad-vok-fg)}
+.hint ul{margin:.3rem 0 0;padding-left:1.1rem;color:var(--ad-vexam-fg)}
+.hint ul.ok{color:var(--ad-vok-fg)}
+.hint li{margin-bottom:.2rem}
+.fig .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .zl{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.fig .zl.l{fill:var(--ad-vteal-fg)}
+.fig .zl.r{fill:var(--ad-x4a6a90-fg)}
+.fig .arr{stroke:var(--ad-vmuted-fg);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fig .pivot{font-family:var(--serif);font-style:italic;font-size:11.5px;fill:var(--ad-vexam-fg)}
+.fig .pn{font-family:var(--sans);font-size:9px;fill:var(--ad-vmuted-fg)}
+.bx.cut rect{fill:var(--ground);stroke:var(--ad-vexam-fg);stroke-dasharray:5 4}
+.bx.cut text.fn{fill:var(--ad-vmuted-fg);text-decoration:line-through}
+.bx.cut text.rf{fill:var(--ad-vexam-fg);font-weight:600}
+
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-onflip-fg:#ffffff;--ad-vexam-border:var(--exam);--ad-vexam-fg:var(--exam);--ad-vexamsoft-bg:var(--exam-soft);--ad-vground-bg:var(--ground);--ad-vground-fg:var(--ground);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vline-border:var(--line);--ad-vline-fg:var(--line);--ad-vmuted-fg:var(--muted);--ad-vok-border:var(--ok);--ad-vok-fg:var(--ok);--ad-voksoft-bg:var(--ok-soft);--ad-voksoft-fg:var(--ok-soft);--ad-vteal-border:var(--teal);--ad-vteal-fg:var(--teal);--ad-vtealsoft-bg:var(--teal-soft);--ad-x3d5059-fg:#3d5059;--ad-x4a6a90-fg:#4a6a90;--ad-x8a8278-fg:#8a8278;--ad-xe8d3b4-border:#e8d3b4;--ad-xfff-bg:#fff;--ad-xfff-fg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-onflip-fg:#16201F;--ad-vexam-border:#b4661c;--ad-vexam-fg:#E7CAAF;--ad-vexamsoft-bg:#2D2821;--ad-vground-bg:#1F2020;--ad-vground-fg:#f1f3f2;--ad-vink-bg:#E6EBEE;--ad-vink-border:#E9EFF2;--ad-vink-fg:#E9EFF2;--ad-vline-border:#3F4747;--ad-vline-fg:#cdd6d6;--ad-vmuted-fg:#BAC0C2;--ad-vok-border:#CDE4DA;--ad-vok-fg:#CDE4DA;--ad-voksoft-bg:#1F2321;--ad-voksoft-fg:#edf4ef;--ad-vteal-border:#CDEAE9;--ad-vteal-fg:#CDEAE9;--ad-vtealsoft-bg:#1D2524;--ad-x3d5059-fg:#D4DBDF;--ad-x4a6a90-fg:#BBC7D6;--ad-x8a8278-fg:#C2BFBB;--ad-xe8d3b4-border:#58482F;--ad-xfff-bg:#2D2A25;--ad-xfff-fg:#ffffff;color-scheme:dark}
+}
+
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>問題與解決的組織圖：讀得久，不等於讀得好</h1>
+<p class="lede">上一份單元頁帶你讀完 Study Smarter, Not Harder 這一篇。這一份把整篇整理成一張問題解決圖：左邊是問題和轉折，右邊是解決，中間用第 4 行的 Fortunately 接起來。這張圖跟十一月號第五單元是同一種，可是輕重相反：那一篇問題占了大半，這一篇問題不到四行，解決這一邊有五個並列的方法，加上最後的收尾。</p>
+<p class="preview" id="pv" hidden>預覽模式：全部步驟與答案一次展開，進度不存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 2（pp. 8–9）　Study Smarter, Not Harder　全文 56 行</p>
+
+<!-- 第一步 -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>左邊兩格，右邊六格</h2>
+  <p>每一格的名稱已經印好了：左邊是問題和轉折，右邊是五個方法和收尾。你要放的是每一格在說什麼。</p>
+  <p>八個位置各有各的內容。<b>十張句卡，只有八張放得進去</b>，而且都不是原句，是換過字的說法。</p>
+  <p class="hint" id="h1">先點一張句卡，再點圖上的格子。第一次就放對 <em id="n1">0</em> / 8</p>
+  <div class="pool" id="pool"></div>
+  <figure class="fig" id="fig"></figure>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">這一格</span>
+    <p class="q" id="pq">點圖上任一個格子，看它裝的是哪一句。</p>
+  </div>
+  <div class="said" id="a1" hidden>
+    <b>兩張放不進去的是哪兩張。</b>一張把兩節的細節接在一起：計時器、手機收起來是第 43 到 44 行的模擬考試，找出知識的漏洞、回去再講一次是第 27 到 29 行的費曼技巧，課文從沒有把它們寫成同一個做法。<b>這張最容易放錯</b>，因為它的字面幾乎都照抄課文，兩邊的細節又都是真的，錯在把它們歸到同一個做法。另一張說考前一晚一次讀很久最有效。第 32 到 33 行 Rather than cramming for hours in one sitting 說的剛好相反：把時間分散到好幾天才有效。方向反了，所以哪一格都放不進去。
+    <br><br>
+    <b>十張句卡沒有一張跟課文一樣。</b>下面是八個位置的原文與行號，回去對一次。
+    <div class="srcs" id="src6"></div>
+  </div>
+  <button class="go" id="g1" hidden>下一步：拿掉一格看看</button>
+</section>
+
+<!-- 第二步 -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>拿掉一格，或把兩邊對調</h2>
+  <p>十一月號第五單元，拿掉一個原因，對策就接不上。這一篇的五個方法是並列的，是不是也一樣？<b>按下面的按鈕，圖上的格子會真的拿掉或換邊。</b>三種都試過，才會出題。</p>
+  <div class="bar" id="swbar">
+    <button data-s="1">拿掉「問題」</button>
+    <button data-s="2">拿掉「間隔練習」</button>
+    <button data-s="3">把問題和解決兩邊對調</button>
+    <button class="p" id="undo" hidden>換回來</button>
+  </div>
+  <div class="hint" id="swh">八格照原來的位置排著。任選一種試試看。</div>
+  <div id="q2box" hidden>
+    <p>三種都試過了。<b>哪一句最能說明這篇的結構？</b></p>
+    <div class="opts" id="q2">
+      <button>五個方法都不重要，所以拿掉哪一個都沒有影響</button>
+      <button>問題不到四行，比每個方法都短，所以最容易省掉</button>
+      <button data-ok="1">方法並列，少一個還成立；問題拿掉，後面接不上</button>
+      <button>兩邊可以對調，只要換掉轉折字 Fortunately</button>
+    </div>
+    <div class="said" id="a2" hidden>
+      <b>方法並列，少一個還成立；問題拿掉，後面接不上。</b>第 55 到 56 行 these techniques 把五個方法一起收回來，少了間隔練習，還剩四個，指得回去。第 7 行預告的 remember it for longer 說的是好處，不是哪一個方法，費曼技巧第 30 行的 easier to recall 也在談記得更久，所以預告照樣說得通。可是拿掉第 1 到 4 行，第 4 行的 Fortunately 沒有壞消息可以轉折，結尾第 54 到 55 行 Studying smart isn’t about spending more time at your desk 也失去要回應的對象。這是跟十一月號第五單元的差別：那一篇拿掉一個原因，對策就點名了前面沒有出現過的詞；這一篇的方法是並列的，沒有哪一個被另一個點名。
+      <br><br>
+      <b>另外三個為什麼排除：</b>「五個方法都不重要，所以拿掉哪一個都沒有影響」——五個方法都是作者挑出來回答同一個問題的，只是彼此不依賴，所以拿掉一個，文章還成立。可是還成立不等於不重要：少了它，讀者就少一個可以用的方法。「問題不到四行，比每個方法都短，所以最容易省掉」——<b>這個最容易選</b>，因為第 1 到 4 行確實比每一個方法都短。可是長短跟能不能拿掉沒有關係：拿掉以後，Fortunately 和結尾的 Studying smart isn’t about spending more time at your desk 都失去對象。「兩邊可以對調，只要換掉轉折字 Fortunately」——對調以後，回應問題的結尾 Studying smart isn’t about spending more time 排到問題的前面，預告 a few proven techniques 排在全文最後，換掉轉折字也補不回來。
+    </div>
+  </div>
+  <button class="go" id="g2" hidden>下一步：換成你自己的作文</button>
+</section>
+
+<!-- 第三步 -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>用同一張圖列你的大綱</h2>
+  <p>如果作文題要你先說明某個想法有什麼問題，再提出方法，就可以用這張圖：這就是一篇小小的問題與解決。用剛才那張圖列大綱，有三件事要照這篇學：<br><b>一、第一句就把問題講清楚。</b>這篇第 1 到 4 行先說出問題：讀得久，不一定讀得好。你的第一段也是先講清楚，再用一個理由或例子，說明為什麼是問題。<br><b>二、轉折的字要寫出來。</b>第 4 行的 Fortunately 讓讀者知道，壞消息講完了，接下來是方法。<br><b>三、每個方法寫清楚三件事。</b>方法是什麼、怎麼做、為什麼有用，可以用一個例子說明。這篇每一節都是小標題加做法，其中兩節（第 16 行、第 35 行）還用 For example、For instance 補了例子。最後，結尾要回到開頭的問題。</p>
+  <div class="prompt">
+    <b>練習題目：</b>許多同學相信「考前熬夜讀到最後一刻，成績一定會比較好」。請寫一篇短文：第一段說明這個想法有什麼問題，第二段提出至少兩個更好的方法，並說明每個方法要怎麼做、為什麼有用。文長至少 120 個單詞。<br><span class="hint">學測作文通常附圖片，分兩段、至少 120 個單詞；這一題先練組織，所以沒有圖。</span>
+  </div>
+  <p>每一格寫要點就好，不必寫成完整句子，也先不寫英文。要點寫關鍵詞，之後寫英文時不要逐字翻譯。</p>
+  <div id="mine"></div>
+  <div class="bar">
+    <button class="p" id="cp">複製我寫的內容</button>
+    <button id="sv">存到瀏覽器</button>
+  </div>
+  <p class="hint">這一步沒有標準答案，本題庫不批改。複製之後貼給老師，或貼給 AI 也可以，下面這段指示會跟著一起複製。</p>
+  <pre class="ai" id="aib"></pre>
+  <div class="code">
+    <p class="t">做完了，把這一行貼到 Google Classroom 的作業回覆欄</p>
+    <p class="v" id="cv">—</p>
+    <div class="bar" style="margin:0">
+      <button class="p" id="cc">複製完成碼</button>
+      <button id="rfb">重新產生</button>
+    </div>
+    <p class="hint" style="margin:.5rem 0 0">老師只看這一行，不會看到你寫的內容。你寫的東西只留在這台裝置的瀏覽器裡。</p>
+  </div>
+</section>
+
+<nav class="series">
+  <a href="cohesion.html">← 回讀法練習總表</a>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var KEY="outline-202612-u2-v1";
+var PREVIEW=false;
+var ST={put:{},first:{},miss:{},sw:0,tr:{},q2:0,mine:{},step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on");
+  setTimeout(function(){ t.classList.remove("on"); },1600); }
+
+var CELLS=[{"id": "p", "side": "L", "fn": "問題", "en": "studying longer…", "rf": "第 1–4 行"}, {"id": "t", "side": "L", "fn": "轉折與預告", "en": "Fortunately… techniques", "rf": "第 4–7 行"}, {"id": "s1", "side": "R", "fn": "80/20 法則", "en": "The 80/20 Rule", "rf": "第 8–20 行"}, {"id": "s2", "side": "R", "fn": "費曼技巧", "en": "The Feynman Technique", "rf": "第 21–30 行"}, {"id": "s3", "side": "R", "fn": "間隔練習", "en": "Spaced Practice", "rf": "第 31–39 行"}, {"id": "s4", "side": "R", "fn": "模擬考試", "en": "Exam Simulation", "rf": "第 40–46 行"}, {"id": "s5", "side": "R", "fn": "錯誤紀錄", "en": "Error Logs", "rf": "第 47–53 行"}, {"id": "r", "side": "R", "fn": "收尾", "en": "Try these techniques", "rf": "第 54–56 行"}];
+var CFG={"cut1": "p", "cut2": "s3", "aria": "問題解決圖：左邊問題和轉折兩格，右邊五個方法加收尾共六格，中間的箭頭是第 4 行的 Fortunately", "zl": "問題與轉折 Problem", "zr": "解決 Solution", "pivot": "Fortunately", "pline": "第 4 行", "w1": "結尾的 Studying smart 沒有回應的對象", "w3": "結尾排到問題前面，預告排到全文最後", "full": "八格都滿了。"};
+var SAFE2=["第 55 到 56 行的 these techniques 指的是前面講過的方法，少一個以後仍然指得回去，後面也沒有任何一句單獨點名間隔練習。", "第 4 到 7 行預告的是 a few proven techniques，沒有說幾個，也沒有說名字。第 7 行的 remember it for longer 說的是好處，不是哪一個方法；第 30 行費曼技巧的 easier to recall 也在談記得更久，所以少了間隔練習，預告仍然沒有說錯。"];
+var WARN={"1": ["第 4 行的 Fortunately 是從壞消息轉到好消息的字，問題拿掉以後，它前面沒有壞消息可以轉折。", "第 54 到 55 行 Studying smart isn’t about spending more time at your desk 回應的是第 1 到 3 行 studying longer doesn’t always mean studying better，問題拿掉以後，這一句前面沒有對象。"], "3": ["第 4 到 7 行的預告 a few proven techniques 排到五個方法的後面，方法都講完了才預告，讀者已經用不著它。", "第 54 到 55 行 Studying smart isn’t about spending more time at your desk 回應的是第 1 到 3 行的問題；對調以後，這一句排到問題的前面，讀者還沒讀到問題，就先讀到回應。"]};
+var SENTS=[{"id": "s4", "t": "Knowing the content is only part of the task, so practice under the conditions of a real exam: set a timer, put the phone aside, skip the notes, and check where you struggled afterward."}, {"id": "x2", "t": "Setting a timer and putting your phone away is how you find a gap in your knowledge, and then you go back and try explaining it again."}, {"id": "p", "t": "When you prepare for exams, long hours of study do not necessarily pay off; what counts is the quality of the time you invest."}, {"id": "s2", "t": "Because rereading does not prove you understand, try explaining a topic in plain words as if you were teaching someone; wherever you stumble marks a gap to fix before you try again."}, {"id": "s1", "t": "Roughly four-fifths of your gains tend to come from a fifth of your effort, so find the topics that are asked about most often or carry the most marks and spend your time there."}, {"id": "r", "t": "In the end, good studying is about making each hour count rather than sitting at a desk longer, so try out these methods and keep what suits you."}, {"id": "x1", "t": "Cramming for hours in one sitting is the best way to absorb information, so you should study the same words for a long stretch the night before."}, {"id": "s5", "t": "Keep a record of the questions you miss together with the reason, such as a misread question or a careless slip, and note how to avoid doing it again."}, {"id": "t", "t": "Luckily, several methods that are known to work can sharpen your focus, deepen your understanding, and make what you learn stay in memory longer."}, {"id": "s3", "t": "Spreading short sessions over several days lets the brain hold on to material better than one marathon the night before, and it feels less heavy."}];
+var NOFIT={"x2": "這一張最容易放錯，因為它的字面幾乎都照抄課文，而且兩邊的細節都是真的：計時器、手機收起來是第 43 到 44 行的模擬考試，找出知識的漏洞、回去再講一次是第 27 到 29 行的費曼技巧。可是課文從沒有把兩件事寫成同一個做法，把兩節的細節接在一起，是歸屬錯，所以放不進任何一格。", "x1": "這一張把第 32 到 33 行說反了。課文說的是 Rather than cramming for hours in one sitting，也就是不要一次讀很久，要把讀書的時間分散到好幾天；第 36 到 38 行還說考前一晚一次背很久通常比較差。方向反了，所以放不進任何一格。"};
+var SRCQ=[{"fn": "問題", "rf": "第 1–4 行", "t": "Exams are stressful, but studying longer doesn’t always mean studying better. What matters more is using your study time wisely."}, {"fn": "轉折與預告", "rf": "第 4–7 行", "t": "Fortunately, a few proven techniques can help you focus on what’s important, understand information more deeply, and remember it for longer."}, {"fn": "80/20 法則", "rf": "第 8–20 行", "t": "The 80/20 rule, also called the Pareto principle, suggests that, often, about 80 percent of results come from just 20 percent of our efforts or core concepts. … look through past exams or your teacher’s review materials to find topics that appear often or are worth more points."}, {"fn": "費曼技巧", "rf": "第 21–30 行", "t": "Reading something over and over doesn’t guarantee understanding it. … First, study a topic. Then, explain it in simple words, as if you were teaching it to someone else. If you get stuck, you’ve found a gap in your knowledge—go back, review, and try explaining it again."}, {"fn": "間隔練習", "rf": "第 31–39 行", "t": "Rather than cramming for hours in one sitting, spread your study sessions across several days. This gives your brain more time to absorb and retain information."}, {"fn": "模擬考試", "rf": "第 40–46 行", "t": "Knowing the material is only half the battle—you also need to perform under pressure. Try taking a practice test under real exam conditions: Set a timer, put your phone away, and resist checking your notes."}, {"fn": "錯誤紀錄", "rf": "第 47–53 行", "t": "Keep an error log to record questions you got wrong and why. … Once you’ve found the cause, write down how to avoid repeating the mistake."}, {"fn": "收尾", "rf": "第 54–56 行", "t": "Studying smart isn’t about spending more time at your desk—it’s about making your time count. Try these techniques and find what works best for you."}];
+var MINE=[{"id": "m1", "fn": "第一段：問題與理由", "en": "the problem", "ph": "第一句講清楚這個想法哪裡有問題，再寫一個理由或例子。"}, {"id": "m2", "fn": "第二段開頭：轉折與預告", "en": "the turn", "ph": "用一個轉折的字，並預告後面有方法。"}, {"id": "m3", "fn": "第二段：方法（至少兩個）", "en": "the methods", "ph": "每個方法寫：是什麼、怎麼做、為什麼有用。"}, {"id": "m4", "fn": "第二段結尾：回到開頭", "en": "the close", "ph": "用一句話收尾，要跟第一格的問題前後呼應。"}];
+var AI="我是台灣的高中生，正在準備學測英文作文。學測英文作文要分兩段、至少 120 個單詞，依內容、組織、文法句構、字彙拼字評分。下面是我列的中文大綱。題目是：許多同學相信「考前熬夜讀到最後一刻，成績一定會比較好」，請寫一篇短文，第一段說明這個想法有什麼問題，第二段提出至少兩個更好的方法，並說明每個方法要怎麼做、為什麼有用。文長至少 120 個單詞。\n\n請照以下規則給我意見：\n1. 先看第一格：我有沒有第一句就把問題講清楚，再用一個理由或例子說明為什麼是問題。\n2. 第二格有沒有一個轉折的字，讓讀者知道壞消息講完了、接下來是方法。\n3. 第三格的每一個方法，有沒有寫出：是什麼、怎麼做、為什麼有用。缺哪一樣，請指出來。\n4. 第四格有沒有跟第一格前後呼應，而不是另外說一件新的事。\n5. 不要幫我寫英文，不要幫我補內容，也不要給示範句或改寫。只指出哪一格不夠，用問題問我，讓我自己改。\n6. 請看我的大綱分成兩段以後，兩段的比例適不適當。\n7. 如果我之後請你直接寫作文，請提醒我先自己寫完再給你看。\n8. 說明用中文。";
+
+/* ── 畫圖 ── */
+var ROW=66, TOP=34, CW=160, XL=94, XR=326;
+function cellOf(id){ for(var i=0;i<CELLS.length;i++) if(CELLS[i].id===id) return CELLS[i]; return null; }
+function count(side){ var n=0; for(var i=0;i<CELLS.length;i++) if(CELLS[i].side===side) n++; return n; }
+function place(){
+  var P={}, flip=ST.sw===3, mx=Math.max(count("L"),count("R")), seen={L:0,R:0}, i;
+  for(i=0;i<CELLS.length;i++){
+    var c=CELLS[i], side=c.side, n=count(side), k=seen[side]++;
+    var off=(mx-n)*ROW/2;
+    var onLeft=(side==="L")!==flip;
+    P[c.id]=[onLeft?XL:XR, TOP+off+k*ROW];
+  }
+  return P;
+}
+function drawFig(){
+  var sw=ST.sw||0, flip=sw===3, P=place(), mx=Math.max(count("L"),count("R"));
+  var zh=mx*ROW+6, H=TOP+zh+22, mid=25+zh/2;
+  var cut=sw===1?CFG.cut1:(sw===2?CFG.cut2:"");
+  var s='<svg viewBox="0 0 420 '+H+'" role="img" aria-label="'+esc(CFG.aria)+'">';
+  s+='<text class="zl '+(flip?"r":"l")+'" x="'+XL+'" y="17" text-anchor="middle">'+esc(flip?CFG.zr:CFG.zl)+'</text>';
+  s+='<text class="zl '+(flip?"l":"r")+'" x="'+XR+'" y="17" text-anchor="middle">'+esc(flip?CFG.zl:CFG.zr)+'</text>';
+  s+='<rect class="zone" x="6" y="25" width="176" height="'+zh+'" rx="8"/>';
+  s+='<rect class="zone" x="238" y="25" width="176" height="'+zh+'" rx="8"/>';
+  s+='<path class="arr" d="M186 '+mid+' L232 '+mid+'"/><path class="arr" d="M226 '+(mid-6)+' L233 '+mid+' L226 '+(mid+6)+'"/>';
+  s+='<text class="pivot" x="210" y="'+(mid-11)+'" text-anchor="middle" style="font-size:10.5px">'+esc(CFG.pivot)+'</text>';
+  s+='<text class="pn" x="210" y="'+(mid+20)+'" text-anchor="middle">'+esc(CFG.pline)+'</text>';
+  for(var i=0;i<CELLS.length;i++){
+    var c=CELLS[i], p=P[c.id], x=p[0], y=p[1];
+    var cls="bx"+(ST.put[c.id]?" on":"")+(c.id===cut?" cut":"")+(flip?" sw":"");
+    s+='<g class="'+cls+'" data-id="'+c.id+'" tabindex="0" role="button">';
+    s+='<rect x="'+(x-CW/2)+'" y="'+y+'" width="'+CW+'" height="54" rx="6"/>';
+    s+='<text class="fn" x="'+x+'" y="'+(y+18)+'" text-anchor="middle">'+esc(c.fn)+'</text>';
+    s+='<text class="en" x="'+x+'" y="'+(y+32)+'" text-anchor="middle">'+esc(c.en)+'</text>';
+    s+='<text class="rf" x="'+x+'" y="'+(y+46)+'" text-anchor="middle">'+(c.id===cut?"拿掉了":(ST.put[c.id]?esc(c.rf):"放句卡"))+'</text>';
+    s+='</g>';
+  }
+  if(sw===2) s+='<text class="okk" x="414" y="'+(H-7)+'" text-anchor="end">拿掉之後照樣成立</text>';
+  if(sw===1) s+='<text class="warn" x="414" y="'+(H-7)+'" text-anchor="end">'+esc(CFG.w1)+'</text>';
+  if(sw===3) s+='<text class="warn" x="414" y="'+(H-7)+'" text-anchor="end">'+esc(CFG.w3)+'</text>';
+  s+='</svg>';
+  $("fig").innerHTML=s;
+}
+
+var pick=null;
+function drawPool(){
+  var h="";
+  for(var i=0;i<SENTS.length;i++)
+    h+='<button data-i="'+i+'" class="'+(ST.put[SENTS[i].id]?"gone":"")+'">'+esc(SENTS[i].t)+'</button>';
+  $("pool").innerHTML=h;
+}
+function done1(){ var n=0; for(var k in ST.put) if(ST.put[k]) n++; return n; }
+function first1(){ var n=0; for(var k in ST.first) if(ST.first[k]) n++; return n; }
+function showSrc(){
+  if($("src6").innerHTML) return;
+  var h="";
+  for(var i=0;i<SRCQ.length;i++)
+    h+='<div class="pair"><span class="t">'+esc(SRCQ[i].fn)+'　'+esc(SRCQ[i].rf)+'</span>'+esc(SRCQ[i].t)+'</div>';
+  $("src6").innerHTML=h;
+}
+function after1(){
+  if($("n1")) $("n1").textContent=first1();
+  if(done1()===CELLS.length){
+    $("h1").innerHTML=CFG.full+"第一次就放對 <em id=\"n1\">"+first1()+"</em> / "+CELLS.length;
+    $("a1").hidden=false; $("g1").hidden=false; showSrc();
+  }
+}
+function show(id){
+  var c=cellOf(id),i; if(!c) return;
+  var gs=$("fig").querySelectorAll(".bx");
+  for(i=0;i<gs.length;i++) gs[i].classList.toggle("sel", gs[i].dataset.id===id);
+  $("pk").textContent=c.fn+"　"+(ST.put[id]?c.rf:"還沒放");
+  $("pq").textContent=ST.put[id]||"這一格還空著。";
+}
+function aim(on){
+  var gs=$("fig").querySelectorAll(".bx");
+  for(var i=0;i<gs.length;i++) if(!gs[i].classList.contains("on")) gs[i].classList.toggle("aim",on);
+}
+$("pool").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var bs=$("pool").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove("pick");
+  b.classList.add("pick"); pick=+b.dataset.i; aim(true);
+});
+function hit(g){
+  var id=g.dataset.id;
+  if(pick===null || ST.put[id]){ show(id); return; }
+  var s=SENTS[pick];
+  if(NOFIT[s.id]){
+    ST.miss[id]=1; save();
+    $("pk").textContent="這一張沒有位置";
+    $("pq").textContent=NOFIT[s.id];
+    return;
+  }
+  if(s.id!==id){ ST.miss[id]=1; save(); toast("這一格要的不是這一張"); return; }
+  if(!ST.miss[id]) ST.first[id]=1;
+  ST.put[id]=s.t; save(); pick=null;
+  drawFig(); drawPool(); aim(false); show(id); after1();
+}
+$("fig").addEventListener("click",function(e){ var g=e.target.closest(".bx"); if(g) hit(g); });
+$("fig").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var g=e.target.closest(".bx"); if(g){ e.preventDefault(); hit(g); }
+});
+$("g1").addEventListener("click",function(){
+  if(ST.step<2) ST.step=2; save();
+  $("s2").hidden=false; $("s2").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ── 第二步：拿掉與對調 ── */
+function tried(){ return !!(ST.tr[1]&&ST.tr[2]&&ST.tr[3]); }
+function paintSw(){
+  drawFig();
+  var bs=$("swbar").querySelectorAll("button[data-s]");
+  for(var i=0;i<bs.length;i++) bs[i].disabled=!!ST.sw;
+  $("undo").hidden=!ST.sw;
+  var h,k,list,n=0;
+  for(k=1;k<=3;k++) if(ST.tr[k]) n++;
+  if(!ST.sw){
+    if(tried()) h="換回來了。三種都試過了，看下面的題目。";
+    else if(n) h="換回來了。已經試過 "+n+" 種，再試其他的。";
+    else h=({6:"六",8:"八"}[CELLS.length]||CELLS.length)+"格照原來的位置排著。任選一種試試看。";
+    $("swh").textContent=h;
+  } else {
+    if(ST.sw===2){ h="拿掉之後，文章還是成立：<ul class=\"ok\">"; list=SAFE2; }
+    else { h=(ST.sw===1?"拿掉這一格，就不成立了：":"兩邊一對調，就不成立了：")+"<ul>"; list=WARN[ST.sw]; }
+    for(k=0;k<list.length;k++) h+="<li>"+esc(list[k])+"</li>";
+    $("swh").innerHTML=h+"</ul>";
+  }
+  if(tried()) $("q2box").hidden=false;
+}
+$("swbar").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-s]"); if(!b||ST.sw) return;
+  ST.sw=+b.dataset.s; ST.tr[ST.sw]=1; save(); paintSw();
+});
+$("undo").addEventListener("click",function(){ ST.sw=0; save(); paintSw(); });
+function settle2(){
+  var bs=$("q2").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+  $("a2").hidden=false; $("g2").hidden=false;
+}
+$("q2").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||ST.q2) return;
+  ST.q2=b.dataset.ok?1:2; save(); settle2();
+});
+$("g2").addEventListener("click",function(){
+  if(ST.step<3) ST.step=3; save();
+  paintCode(); $("s3").hidden=false;
+  $("s3").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ── 第三步 ── */
+function drawMine(){
+  var h="";
+  for(var i=0;i<MINE.length;i++){
+    var m=MINE[i];
+    h+='<div class="cell"><span class="fn">'+esc(m.fn)+'<em>'+esc(m.en)+'</em></span>'+
+       '<textarea id="'+m.id+'" aria-label="'+esc(m.fn)+'" rows="2" placeholder="'+esc(m.ph)+'"></textarea></div>';
+  }
+  $("mine").innerHTML=h;
+  for(var j=0;j<MINE.length;j++){
+    var el=$(MINE[j].id);
+    if(ST.mine[MINE[j].id]) el.value=ST.mine[MINE[j].id];
+    el.addEventListener("input",function(){ ST.mine[this.id]=this.value; save(); });
+  }
+  $("aib").textContent=AI;
+}
+function mkCode(){
+  var f=first1(), m=0, w=0, i;
+  for(var k in ST.miss) if(ST.miss[k]) m++;
+  for(i=0;i<MINE.length;i++){ var el=$(MINE[i].id); if(el&&el.value.trim()) w++; }
+  var seed=(f*31 + m*7 + w*13 + (ST.q2===1?5:0) + 12*211 + 2*101 + 1777) % 46656;
+  return "12-U2 "+f+"/"+CELLS.length+" 大綱"+w+"/4 "+("000"+seed.toString(36).toUpperCase()).slice(-3);
+}
+function paintCode(){ $("cv").textContent=mkCode(); }
+$("rfb").addEventListener("click",paintCode);
+function copy(t){
+  function fb(){
+    var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); toast("已複製"); }catch(e){ toast("複製失敗，請手動選取"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(function(){ toast("已複製"); },fb);
+  else fb();
+}
+$("cc").addEventListener("click",function(){ copy(mkCode()); });
+$("sv").addEventListener("click",function(){
+  for(var i=0;i<MINE.length;i++) ST.mine[MINE[i].id]=$(MINE[i].id).value;
+  save(); toast("已存在這台裝置的瀏覽器裡");
+});
+$("cp").addEventListener("click",function(){
+  var t=AI+"\n\n【我的大綱】\n";
+  for(var i=0;i<MINE.length;i++) t+=MINE[i].fn+"："+($(MINE[i].id).value||"（空白）")+"\n";
+  copy(t);
+});
+
+/* ── 預覽 ── */
+function previewAll(){
+  PREVIEW=true; $("pv").hidden=false;
+  for(var i=0;i<SENTS.length;i++) if(!NOFIT[SENTS[i].id]){ ST.put[SENTS[i].id]=SENTS[i].t; ST.first[SENTS[i].id]=1; }
+  drawPool(); drawMine(); after1();
+  $("s2").hidden=false; ST.sw=0; ST.tr={1:1,2:1,3:1}; paintSw(); $("swh").textContent="預覽：三種都可以試。"; ST.q2=1; settle2();
+  $("s3").hidden=false; paintCode();
+}
+
+/* ── 接回進度 ── */
+$("rst").addEventListener("click",function(){
+  try{ localStorage.removeItem(KEY); }catch(e){} location.reload();
+});
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load();
+  if(v && typeof v==="object" && !Array.isArray(v)){
+    ST=v;
+    if(!ST.put) ST.put={};
+    if(!ST.first) ST.first={};
+    if(!ST.miss) ST.miss={};
+    if(!ST.mine) ST.mine={};
+    if(!ST.tr) ST.tr={};
+    if(!ST.step) ST.step=1;
+    if(!ST.sw) ST.sw=0;
+  }
+  drawPool(); drawMine(); paintSw();
+  if(done1()||ST.step>1) $("rs").hidden=false;
+  if(ST.step>=2) $("s2").hidden=false;
+  if(ST.q2) settle2();
+  if(ST.step>=3){ $("s3").hidden=false; paintCode(); }
+  after1();
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>
