@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>描述：一個主題，四個例子｜Biomimicry: How Nature Inspires New Technology</title>
+<meta name="description" content="科學家遇到難題，為什麼會去看大自然？這一頁教你認出描述的結構，還有貫穿全文的兩條詞彙線索：新發現怎麼接成下一句的開頭，以及 this、these 加名詞怎麼把前面一整件事包起來。">
+<meta property="og:title" content="描述：一個主題，四個例子｜Biomimicry: How Nature Inspires New Technology">
+<meta property="og:description" content="一個主張，四個例子：從魔鬼氈到壁虎，看作者怎麼用例子說明主題。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vground-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ad-x3d5059-fg);font-size:.95rem}
+.src{font-size:.8rem;color:var(--ad-vmuted-fg);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.step{border-top:1px solid var(--ad-vline-border);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--ad-vmuted-fg);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--ad-vteal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border:1px solid var(--exam)}
+.tag.b{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ad-vteal-border)}
+.opts button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--ad-vteal-border);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border);color:var(--ad-vink-fg)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--ad-vmuted-fg);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--ad-xfff-bg);border-left:3px solid var(--ad-vteal-border);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.said b{color:var(--ad-vink-fg);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ad-vink-bg);color:var(--ad-onflip-fg);border:1px solid var(--ad-vink-border);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.go[hidden]{display:none}
+
+/* 第一步的可點標記 */
+.lead{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--ad-xfff-bg);color:var(--ad-vexam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--ad-vmuted-fg);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--ad-vexam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ad-x3d5059-fg);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--ad-vmuted-fg);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ad-vground-bg);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ad-vink-fg);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--ad-vgen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--ad-vmuted-fg);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ad-x3d5059-fg);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:#fff;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:11px;fill:var(--ad-vink-fg);font-weight:600}
+.node tspan.n,.node text.n{font-size:9px;font-weight:400;fill:var(--ad-vmuted-fg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--ad-vexam-fg);stroke-width:3}
+.node.on text{fill:var(--ad-vexam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--ad-vexam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.endlab.l{fill:var(--ad-vteal-fg)}
+.endlab.r{fill:var(--ad-vgen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--ad-vexamsoft-bg);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ad-x3d5059-fg);line-height:1.7}
+.daybreak b{display:block;color:var(--ad-vexam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ad-vink-bg);border-color:var(--ad-vink-border);color:var(--ad-onflip-fg)}
+.modes button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.text{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--ad-vmuted-fg);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--ad-vexamsoft-bg)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--ad-vexam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"]{background:none;box-shadow:none}
+.text.off-gen m[data-kind="gen"]{background:none;box-shadow:none}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border)}
+.panel .k.g{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+.panel .k.e{color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ad-vink-fg);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--ad-vmuted-fg);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ad-x3d5059-fg);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ad-x3d5059-fg)}
+.recall b{color:var(--ad-vink-fg)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 抽句題 */
+.gap{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--ad-vgen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--ad-vteal-border);color:var(--ad-vink-fg);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--ad-vtealsoft-bg);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--ad-vmuted-fg);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--ad-vteal-border)}
+.picks button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border)}
+.picks button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.why{font-size:.86rem;color:var(--ad-x3d5059-fg);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--ad-vteal-fg)}
+.series{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ad-x3d5059-fg)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--ad-vteal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--ad-vmuted-fg);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 本單元：放射狀網狀圖與第三步的歸格卡片 */
+.fig .lab{font-family:var(--sans);font-size:10px;fill:var(--ad-x3d5059-fg)}
+.fig .lab.s{font-size:9px;fill:var(--ad-vmuted-fg)}
+.fig .spoke{stroke:var(--line);stroke-width:2;fill:none}
+.fig .node.hub rect{stroke:var(--ad-vmuted-fg)}
+.fig .node.hub.on rect{stroke:var(--ad-vexam-fg)}
+.yn{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;font-size:.9rem;color:var(--ad-vink-fg);font-weight:600}
+.yn button{font:inherit;font-weight:400;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.18rem .75rem;cursor:pointer}
+.yn button:hover{border-color:var(--ad-vteal-border)}
+.yn button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard.open .yn{display:none}
+.qcard .bd .vd{display:block;font-weight:600;margin-bottom:.15rem}
+.qcard .bd .vd.ok{color:var(--ad-vteal-fg)}
+.qcard .bd .vd.ng{color:var(--ad-vexam-fg)}
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+.fig .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .zl{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.fig .zl.l{fill:var(--ad-vteal-fg)}
+.fig .zl.r{fill:var(--ad-vgen-fg)}
+.fig .arr{stroke:var(--ad-vmuted-fg);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fig .pivot{font-family:var(--serif);font-style:italic;font-size:11.5px;fill:var(--ad-vexam-fg)}
+.fig .pn{font-family:var(--sans);font-size:9px;fill:var(--ad-vmuted-fg)}
+
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-onflip-fg:#ffffff;--ad-vexam-bg:var(--exam);--ad-vexam-border:var(--exam);--ad-vexam-fg:var(--exam);--ad-vexamsoft-bg:var(--exam-soft);--ad-vexamsoft-fg:var(--exam-soft);--ad-vgen-bg:var(--gen);--ad-vgen-border:var(--gen);--ad-vgen-fg:var(--gen);--ad-vgensoft-bg:var(--gen-soft);--ad-vground-bg:var(--ground);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vline-border:var(--line);--ad-vline-fg:var(--line);--ad-vmuted-border:var(--muted);--ad-vmuted-fg:var(--muted);--ad-vteal-bg:var(--teal);--ad-vteal-border:var(--teal);--ad-vteal-fg:var(--teal);--ad-vtealsoft-bg:var(--teal-soft);--ad-x3d5059-fg:#3d5059;--ad-x8a8278-fg:#8a8278;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#fff;--ad-xfff-fg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-onflip-fg:#16201F;--ad-vexam-bg:#b4661c;--ad-vexam-border:#b4661c;--ad-vexam-fg:#E7CAAF;--ad-vexamsoft-bg:#2D2821;--ad-vexamsoft-fg:#fdf4e7;--ad-vgen-bg:#4a6a90;--ad-vgen-border:#4a6a90;--ad-vgen-fg:#BBC7D6;--ad-vgensoft-bg:#1E2227;--ad-vground-bg:#1F2020;--ad-vink-bg:#E6EBEE;--ad-vink-border:#E9EFF2;--ad-vink-fg:#E9EFF2;--ad-vline-border:#3F4747;--ad-vline-fg:#cdd6d6;--ad-vmuted-border:#77878d;--ad-vmuted-fg:#BAC0C2;--ad-vteal-bg:#1f6f6a;--ad-vteal-border:#CDEAE9;--ad-vteal-fg:#CDEAE9;--ad-vtealsoft-bg:#1D2524;--ad-x3d5059-fg:#D4DBDF;--ad-x8a8278-fg:#C2BFBB;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#2D2A25;--ad-xfff-fg:#ffffff;color-scheme:dark}
+}
+
+.text.off-sub m.lit[data-kind="sub"],.text.off-gen m.lit[data-kind="gen"]{background:none;box-shadow:none;color:inherit}
+.panel{max-height:45vh;overflow:auto}
+.node rect,.node circle,.node path.bx{fill:var(--ad-xfff-bg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--ad-vexamsoft-bg)}
+.yn button{min-height:40px;padding:.4rem .9rem}
+.fig .spoke{stroke:var(--line);stroke-width:2;fill:none}
+.fig .node.hub rect{stroke:var(--ad-vmuted-fg)}
+.fig .node.hub.on rect{stroke:var(--ad-vexam-fg)}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>描述：一個主題，四個例子</h1>
+<p class="lede">科學家和工程師遇到難題的時候，會先去看大自然怎麼解決。這篇文章用四個例子說明這件事：魔鬼氈、子彈列車、荷葉、壁虎。四個例子之間沒有誰造成誰，每一個都在證明同一個主張。這是說明文五種基本結構裡的<b>描述</b>，跟十月號第七、十一單元，還有十一月號第二、第三單元同一種結構。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 4（pp. 18–19）　Biomimicry: How Nature Inspires New Technology　全文 56 行　12/7 讀第 1–31 行，12/8 讀第 32–56 行</p>
+
+<!-- ═══ 第一步 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>先說做法，再取名字，再說理由<span class="tag">上層：組織方式</span></h2>
+  <p>描述的文章，開頭要先讓讀者知道這一篇在談什麼主題。這篇的前九行做了三件事：說科學家遇到難題會向大自然找點子、替這個做法取名字、說明為什麼值得這樣做。<b>點三個有底色的地方</b>。</p>
+  <div class="lead" id="ld">
+    <c tabindex="0" role="button" data-t="t">Sometimes, when scientists and engineers face a difficult challenge, they look to nature for ideas.</c> <c tabindex="0" role="button" data-t="p">This practice is known as biomimicry.</c> <c tabindex="0" role="button" data-t="r">Over millions of years, living things have developed countless ways to survive, move, and adapt to their environments. By studying these adaptations, humans can find new solutions to technical problems.</c>
+  </div>
+  <p class="score" id="sc" aria-live="polite">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>第 3 到 4 行的 <q>This practice is known as biomimicry</q> 在全文裡負責什麼？</b></p>
+    <div class="opts" id="q1">
+      <button>指出工程師遇到的難題是什麼，後面的例子各解決一個</button>
+      <button data-ok="1">替前一句說的做法取一個名稱，後面的例子都屬於它</button>
+      <button>交代這種做法從什麼時候開始，後面的例子照年代排</button>
+      <button>說明生物怎麼適應環境，後面的例子都來自這些適應</button>
+    </div>
+    <div class="said e" id="a1" hidden>
+      <b>替前一句說的做法取一個名稱，後面的例子都屬於它。</b>第 1 到 3 行說科學家和工程師遇到難題時，會向大自然找點子；第 3 到 4 行用 is known as 替這個做法取名字：biomimicry。這是定義框（九月號教過的舊工具）：先描述一樣東西，再用 is known as 告訴你它叫什麼。有了名字，後面四個例子才有一個共同的名稱可以歸屬。第 4 到 9 行再補上理由和主張：生物經過很長的時間，發展出各種生存的辦法，研究這些辦法，人類就能找到新的解答。三處合起來，是這一篇的開頭：做法、名字、為什麼。
+      <br><br>
+      <b>biomimicry 這個名字，也是整篇主題的名稱：</b>後面的例子都屬於它。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「說明生物怎麼適應環境，後面的例子都來自這些適應」——<b>這個最容易選</b>，因為第 5 到 7 行確實寫了 living things have developed countless ways to survive, move, and adapt，意思貼近，課文裡也找得到。可是那是下一句的內容，不是第 3 到 4 行這一句；這一句只做一件事：給前面說的做法取名字。這是把下一句的功能搬到這一句，歸屬錯。
+      <br><br>
+      「指出工程師遇到的難題是什麼，後面的例子各解決一個」——第 2 行有 face a difficult challenge，課文裡找得到。可是那是前一句的內容，不是第 3 到 4 行這一句負責的事；這一句只給前面說的做法取名字。這是把前一句的功能搬過來，歸屬錯。
+      <br><br>
+      「交代這種做法從什麼時候開始，後面的例子照年代排」——第 10 行的 In 1941、第 21 行的 Decades later 看起來像在排年代。可是第 3 到 4 行這一句沒有任何時間，也沒有 First、Then 這類排先後的字。這是把兩個例子才有的時間，說成全篇的排法，範圍錯。這一個靠讀懂這一句就排除得掉。
+    </div>
+    <button class="go" id="g1" hidden>整篇怎麼排？</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>一個主題，分成四個例子<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先回答：<b>這篇文章的推進方式，最接近下列哪一種？</b></p>
+  <div class="opts" id="q2">
+    <button>依照年代先後，說明仿生學怎麼一步一步發展起來</button>
+    <button>先提出一個大難題，再說明工程師怎麼一步一步把它解決</button>
+    <button>拿四種生物互相比較，說明哪一種最能啟發新技術</button>
+    <button data-ok="1">先提出一個主題，再用四個例子說明大自然怎麼啟發技術</button>
+  </div>
+  <div class="said e" id="a2" hidden>
+    <b>先提出一個主題，再用四個例子說明大自然怎麼啟發技術。</b>這是說明文五種基本結構裡的<b>描述</b>（description）：一個主題，加上它的例子、特徵或各個面向。主題是第 1 到 9 行的「向大自然找點子」，後面四個例子各管一段：魔鬼氈（第 10 到 20 行）、子彈列車（第 21 到 31 行）、荷葉（第 32 到 40 行）、壁虎（第 41 到 49 行）。第 50 到 56 行回到主題收尾。四個例子之間沒有誰造成誰。
+    <br><br>
+    <b>這一篇的主題有名字，開頭和結尾也互相呼應。</b>第 4 行的 biomimicry 是主題的名稱；第 7 到 9 行說研究生物的適應，人類就能找到新的解答，第 52 到 53 行又說 we can continue to find sustainable solutions，第 54 行的 As biomimicry shows 回到主題的名稱。作者從主張開始，也回到主張結束，中間四個例子就是在證明它。
+    <br><br>
+    <b>年代字和 also 只是把下一個例子接上來。</b>第 21 行的 Decades later、第 41 行的 also，只是在說「又來一個例子」，不是在說仿生學一步步發展；描述文的例子通常可以重排，不過作者常用這類字把它們接在一起。
+    <br><br>
+    <b>另外三個為什麼排除，每一個都是別種結構：</b>
+    <br><br>
+    「依照年代先後，說明仿生學怎麼一步一步發展起來」——這是<b>序列</b>，<b>這個最容易選</b>，因為第 10 行有 In 1941，第 21 行有 Decades later，第 41 行有 Modern robotics，看起來一路往後排。可是這些時間字只是把例子排開，作者沒有講仿生學怎麼發展出來；荷葉和壁虎兩個例子根本沒有年代，全文也沒有 First、Then、Next 這類排步驟的字。第 4 到 5 行的 Over millions of years 說的是生物，不是仿生學。這是範圍錯。
+    <br><br>
+    「先提出一個大難題，再說明工程師怎麼一步一步把它解決」——這是<b>問題與解決</b>。第 2 行有 face a difficult challenge，第 22 行有 faced a problem，第 25 行還有 Fortunately，看起來像有難題、有解法。可是第 2 行的 difficult challenge 沒有說是哪一個難題；四個例子裡，只有第二個明講了問題（第 22 到 24 行列車的噪音），魔鬼氈、荷葉、壁虎都是先看到自然的現象，再想到用途。Fortunately 只出現一次，是第二個例子自己的轉折。把一個例子裡的小結構放大成全篇，層級錯。
+    <br><br>
+    「拿四種生物互相比較，說明哪一種最能啟發新技術」——這是<b>比較對照</b>。第 54 到 55 行有 some of the best solutions，看起來像在選最好的。可是 some of the best 說的是自然界裡的解答整體，全文沒有任何一處說哪個例子比哪個好，也沒有把兩個例子放在一起比。這是範圍錯：把整體的 some of the best，說成例子之間在比高下。這一個靠讀懂整篇就排除得掉。
+    <br><br>
+    下面這張圖是描述文的標準組織圖：<b>放射狀網狀圖</b>，跟十月號第七、十一單元，還有十一月號第二、第三單元同一個形狀。中間是主題，周圍一個例子一格，最下面多一格收尾，用虛線回到中間。<b>點任一格</b>，第四步的課文對應行會亮起來（課文還沒打開的話，先把行號記住就好）。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <p class="nt" id="fn" hidden></p>
+  <button class="go" id="g2" hidden>把內容放回網狀圖</button>
+</section>
+
+<div class="daybreak" id="db" hidden>
+  <b>12/7 的部分做到這裡，12/8 從第 32 行開始</b>
+  第一步用的是 12/7 的第 1 到 31 行。第二步要先看整篇怎麼安排，所以會提到 12/8 的荷葉、壁虎和收尾，先看到不影響。第三步以後會用到整篇，包含 12/8 的第 32 到 56 行（荷葉、壁虎、收尾）。如果今天只讀到 12/7 的範圍，做到這裡可以先停，明天再從第三步接下去。
+</div>
+
+<!-- ═══ 第三步 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>把內容放回網狀圖<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定這篇是描述，不是在排時間先後，也不是在解決一個問題？<b>先找訊號詞，說出是哪一種結構，再把內容放進網狀圖，最後用一句話說出整篇。</b></p>
+  <p>訊號詞有兩種。第一種是主題的名稱：第 4 行的 biomimicry，整篇的例子都屬於它。第二種是引出例子的字：第 10 行的 One classic example，第 41 行的 also（「又一個」）。另外還要再確認一件事：例子之間沒有因果。1941、Decades later、Modern robotics 只是把四個例子排開，不是在說仿生學一步步發展。</p>
+  <p>有一個地方容易誤導：每個例子自己都有一點「看到自然、想到用途」的小流程，第二個例子還有 faced a problem（第 22 行）和 Fortunately（第 25 行）。那是例子裡面的小結構。看全篇這一層，作者沒有集中在一個問題上，也沒有一路往下推，而是一個主題、四個例子。</p>
+  <div class="recall">
+    <b>對照用：全文各段的開頭和收尾。</b>卡片沒有行號，要判斷位置的時候，拿這幾處對照。
+    <ul>
+      <li><b>主題：</b>第 3 到 4 行 <q>This practice is known as biomimicry</q></li>
+      <li><b>魔鬼氈：</b>第 10 行 <q>One classic example is Velcro.</q></li>
+      <li><b>子彈列車：</b>第 21 行 <q>Decades later, Japanese engineers</q></li>
+      <li><b>荷葉：</b>第 32 行 <q>Although it grows in muddy water, the lotus</q></li>
+      <li><b>壁虎：</b>第 41 行 <q>Modern robotics has also taken inspiration</q></li>
+      <li><b>收尾：</b>第 51 行 <q>However, by studying</q>，第 54 行 <q>As biomimicry shows</q></li>
+    </ul>
+  </div>
+  <p>下面八張卡片寫的是文章裡的內容，<b>都換過說法，也沒有行號</b>，前面有編號 [1] 到 [8]。每一張判斷一次：它屬於網狀圖的哪一格？點下去就定了，不能改。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3" aria-live="polite">已放 <em>0</em> / 8，第一次就放對 <em>0</em> 張</p>
+  <div class="said e" id="a3" hidden>
+    <b>八張都放回去了，這就是描述。</b>描述文裡的每一個細節，都歸在某一格；放不進任何一格的句子，就不是這篇在講的事。
+    <br><br>
+    <b>最容易放錯的，是意思很像的三張。</b>[2]（研究這些辦法，就有機會找到新解答）、[7]（從這些例子可以看出，最好的解答早就存在）和 [8]（所以繼續研究，就能找到永續的辦法）都在講「研究大自然就有辦法」。[2] 在開頭，是預告，後面還有四個例子等著證明；[7] 和 [8] 有「從這些例子可以看出」「所以」「繼續」這類回頭確認的字，位置在全文最後。<b>分格看的是這一段在全文的位置，和後面接什麼，不是看句子的意思像不像。</b>
+    <br><br>
+    <b>再注意一件事：四個例子之間沒有箭頭。</b>魔鬼氈沒有造成子彈列車，荷葉也沒有造成壁虎。第 21 行的 Decades later 和第 41 行的 also，只是把下一個例子接上來，不是在說仿生學一步步發展。
+    <br><br>
+    <b>考卷上怎麼考：</b>主旨題的誘答最常只寫其中一個例子（範圍錯），或者把甲例子的細節說成乙例子的（歸屬錯）。下面試一題摘要題。
+  </div>
+  <div id="q3w" hidden>
+    <p><b>哪一句最適合當這篇文章的一句話摘要？</b></p>
+    <div class="picks" id="q3">
+      <button>A Swiss engineer took his dog hunting in 1941 and later invented Velcro after he studied the burrs on its fur under a microscope.</button>
+      <button>Animals have learned to survive by copying the technology that humans have built and improved over millions of years.</button>
+      <button data-ok="1">Traits of plants and animals have inspired solutions to human engineering problems, as the four examples in this article show.</button>
+      <button>Engineers have redesigned bullet trains and made cleaner fabrics by studying how the lotus leaf keeps itself free of mud.</button>
+    </div>
+    <div class="said e" id="a3b" hidden>
+      <b>第三句。</b>它把主題和例子都收進一句話：Traits of plants and animals 對上第 5 到 7 行的 living things 和各種適應（刺果和荷葉是植物，翠鳥和壁虎是動物，所以不能只寫 animals）；inspired solutions to human engineering problems 對上第 8 到 9 行的 find new solutions to technical problems；the four examples in this article 對上全文的四個例子。它沒有照抄課文：adaptations 換成 traits，technical 換成 engineering；inspire、solutions、problems 這幾個字不好換，所以保留了（第 18 行、第 38 行的 Inspired、inspired，第 9 行的 solutions、problems）。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「A Swiss engineer took his dog hunting in 1941 …」——<b>這個最容易選</b>，因為它是第 10 到 20 行的內容，是全文第一個例子，細節具體，看起來最紮實。可是它只是四個例子裡的一個，而且只講到魔鬼氈的來源，代表不了整篇。這是範圍錯。
+      <br><br>
+      「Engineers have redesigned bullet trains and made cleaner fabrics by studying how the lotus leaf …」——這句把兩個例子混在一起：子彈列車的車頭，是參考翠鳥的喙（第 26 到 29 行）；荷葉啟發的是油漆、玻璃和布料（第 38 到 39 行）。選項把荷葉說成改車頭的靈感，把甲例子的來源放到乙例子身上，歸屬錯。
+      <br><br>
+      「Animals have learned to survive by copying the technology that humans have built …」——第 4 到 6 行確實寫了生物經過很長的時間發展出各種生存的辦法，Over millions of years 在課文裡找得到。可是第 7 到 9 行寫的是 humans 研究這些適應，不是動物模仿人類的技術。這是把方向弄反了，方向錯。這一個靠讀懂全篇的立場就排除得掉。
+    </div>
+  </div>
+  <button class="go" id="g3" hidden>看兩條詞彙線索</button>
+</section>
+
+<!-- ═══ 第四步 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>新發現放在句子後半，下一句馬上拿來當開頭<span class="tag b">下層：簡單線性推進</span></h2>
+  <p>這一篇有一個新工具，青色，還有一個舊工具再練一次，藍灰。兩條線都貫穿全文。</p>
+  <p><b>青色：簡單線性推進（新工具）。</b>捷克語言學家 Daneš 研究句子怎麼一句接一句。他沿用布拉格學派的分法，把每一句分成前半和後半：前半是這一句從它說起的東西（主位），後半是對它新說的內容（述位）。他在 1974 年的文章裡整理出幾種推進方式，其中最簡單的一種叫<b>簡單線性推進</b>（simple linear thematic progression，中文論文稱為「線性推進」）：上一句後半才剛說出來的新東西，下一句馬上拿來當開頭，像接力。課文裡標成青色的有五組：</p>
+  <p>第 13 到 15 行：後半才出現的 <q>burdock burrs stuck to his pants</q>，下一句就用 <q>Looking at the burrs</q> 開頭。第 16 到 18 行：<q>hundreds of tiny hooks</q>，下一句 <q>Inspired by these hooks</q>。第 22 到 23 行：<q>their high-speed bullet train</q>，下一句 <q>It created loud booms</q>，It 就是列車。第 28 到 29 行：上一句後半的 <q>redesigned the train’s nose</q>，下一句 <q>The new design</q> 換個說法接上。第 43 到 44 行：<q>millions of tiny hairs on their feet</q>，下一句 <q>These microscopic hairs</q>。魔鬼氈那一段的主詞一直是 he，接力的字放在句首的分詞片語裡（Looking at the burrs、Inspired by these hooks）。</p>
+  <p><b>為什麼要認得它？</b>讀的時候，這種推進方式讓你不容易迷路：不知道句子開頭在講什麼，先看上一句的主詞；接不上，再往上一句的後半找。做指涉題更有用：第 23 行的 It 指什麼？答案在上一句的後半，是 bullet train，不是 engineers，也不是 problem：能發出 loud booms 的是列車。另外，荷葉那一段的前三句沒有這種接力：第 34 行的 Scientists 和第 35 到 36 行的 Water droplets，都不是上一句後半的東西；第 36 行的 these bumps 雖然指回上一句的 bumps，但它不在句子開頭，所以不算這種推進方式；第 37 到 38 行靠的是概括名詞 this self-cleaning process，在下面的藍灰色說明。</p>
+  <p><b>藍灰：概括名詞（九月號第三、第四單元教過）。</b>用一個名詞把前面一句或一整件事包起來。課文裡標成藍灰的有四處：第 3 行的 <q>This practice</q> 包的是「遇到難題就向大自然找點子」；第 8 行的 <q>these adaptations</q> 包的是第 6 到 7 行的 countless ways to survive, move, and adapt；第 38 行的 <q>this self-cleaning process</q> 包的是整個「水珠滾落、帶走灰塵」的過程；第 47 行的 <q>this feature</q> 包的是壁虎腳上的細毛能黏住表面這個特色。看到 this、these 加名詞，先問：它包的是哪一件事？範圍有多大？</p>
+  <p>兩條線看的東西不同：青色看位置，是上一句後半的新東西，接到下一句的開頭；藍灰看用什麼字接，是用一個概括的名詞把前面的內容包起來。第 3、8、38 行兩樣都算，課文裡標成藍灰；第 29 行的 The new design 只接上一句後半的 redesigned the train’s nose，標成青色；第 47 行的 this feature 在句子後半，只算概括名詞。</p>
+  <p><b>點課文裡有底色的字</b>，同一條的字會一起亮起來。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">簡單線性推進（青）</button>
+    <button id="m2" aria-pressed="true">概括名詞（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是上一句後半的新東西，和下一句開頭接上它的字；藍灰是 this、these 加名詞，把前面一整件事包起來的字。</p>
+  </div>
+  <div class="recall">
+    <b>另外兩樣，前面單元教過，這篇自己確認得出來：</b>
+    <ul>
+      <li><b>定義框。</b>九月號教過。這一篇有三處：第 3 到 4 行 <q>This practice is known as biomimicry</q>、第 13 到 14 行 <q>tiny seed cases called burdock burrs</q>、第 37 行 <q>Known as the “lotus effect,”</q>。先描述一樣東西，再用 is known as、called 這類字告訴你它叫什麼。</li>
+      <li><b>換字與原字重複。</b>九月號第一單元起教過。同一件事換了說法再出現：第 2 行 difficult challenge，到第 9 行換成 technical problems，到第 54 行又換成 technical challenges。反過來，第 9 行和第 53 行的 solutions 是原字重複，前後呼應。另外，第 23 行 bullet train、第 28 行 the train’s nose、第 31 行 the train’s speed，train 一路重複，把好幾項資訊集中在同一樣東西上。</li>
+    </ul>
+  </div>
+  <p style="margin-top:1.1rem"><button class="go" id="g4">考卷怎麼考這種文章</button></p>
+</section>
+
+<!-- ═══ 第五步 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>作者為什麼舉這個例子<span class="tag">上層：考點</span></h2>
+  <p>描述的文章，每個例子都是用來支持主題的，考卷最常問「作者為什麼提到這個例子」。做法是先找這個例子屬於網狀圖的哪一格，再問它在這一格裡負責什麼：是證明主題，還是例子裡的一個細節。第 21 到 31 行在子彈列車那一格。</p>
+  <p>試一題：<b>作者在第 21 到 31 行寫子彈列車的車頭設計，目的是什麼？</b></p>
+  <div class="opts en" id="q5">
+    <button data-ok="1">To give a second example of a natural feature that helped solve an engineering problem</button>
+    <button>To show how Japanese engineers studied the hooks on burrs to improve their new train</button>
+    <button>To explain how kingfishers are able to dive into the water with almost no splash at all</button>
+    <button>To warn readers that high-speed trains use far too much energy to keep on running</button>
+  </div>
+  <div class="said e" id="a5" hidden>
+    <b>第一句。</b>先注意：它沒有照抄課文。a natural feature 換掉第 26 行的 kingfishers 和第 29 行的 pointed beak，solve an engineering problem 換掉第 22 行的 faced a problem 和第 28 行的 redesigned，a second example 是因為前面第 10 到 20 行已經有魔鬼氈。這一格是用第二個例子，證明第 7 到 9 行的主張。<b>另外三句反而滿是課文裡的字。</b>
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br><br>
+    「To explain how kingfishers are able to dive into the water with almost no splash at all」——<b>這個最容易選</b>，因為第 26 到 27 行的 how kingfishers dive smoothly into water with almost no splash 幾乎一字不差。可是翠鳥潛水只是中間的一步：作者說這件事，是為了接著說工程師把車頭改成像牠的喙（第 28 到 29 行），這一段要交代的是改造，不是翠鳥怎麼潛水。這是層級錯。
+    <br><br>
+    「To show how Japanese engineers studied the hooks on burrs to improve their new train」——第 21 行有 Japanese engineers，課文裡找得到。可是鉤子是第 15 到 17 行魔鬼氈的靈感來源，子彈列車參考的是翠鳥的喙（第 28 到 29 行）。這是把甲例子的來源放到乙例子身上，歸屬錯，看清楚各段在講什麼就排除得掉。
+    <br><br>
+    「To warn readers that high-speed trains use far too much energy to keep on running」——第 30 行有 lowered energy use。可是那是新設計帶來的好處，不是警告；列車原本的問題是噪音（第 23 行的 loud booms）。這是方向錯。
+  </div>
+  <button class="go" id="g5" hidden>最後一題</button>
+</section>
+
+<!-- ═══ 第六步 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第六步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構</b>題。下面把第 7 到 9 行那一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    Sometimes, when scientists and engineers face a difficult challenge, they look to nature for ideas. This practice is known as biomimicry. Over millions of years, living things have developed countless ways to survive, move, and adapt to their environments.
+    <span class="blank" id="bl">（空格）</span>
+    One classic example is Velcro. In 1941, Swiss engineer George de Mestral took his dog hunting.
+    <br><span class="lst">（中間省略其餘的例子）</span>
+    <span class="lst">（最後一段，前略）</span>
+    However, by studying nature’s remarkable adaptations, we can continue to find sustainable solutions to many of humanity’s technical challenges. As biomimicry shows, some of the best solutions are already written into the natural world—we just need to learn how to read them.
+  </div>
+  <div class="picks" id="q6">
+    <button>Known as the “lotus effect,” this process inspired engineers to make cleaner fabrics.</button>
+    <button data-ok="1">By studying these adaptations, humans can find new solutions to technical problems.</button>
+    <button>It’s easy to take the amazing abilities of living things around us for granted.</button>
+    <button>Fortunately, engineer Eiji Nakatsu noticed how kingfishers dive smoothly into water.</button>
+  </div>
+  <div class="said" id="a6" hidden>
+    <b>一個依據確認正解，三個依據排除誘答。</b>這四句單獨看都說得通，沒有一句本身是錯的。要排除，得靠位置和線索。
+    <br><br>
+    <b>先講一個例外。</b>前幾題的正解都換過說法，但<b>抽句題不一樣</b>：抽掉的那一句就是原文，所以正解一定是原文。這一題要靠的是誘答哪裡接不上，不是比對字面。
+    <br><br>
+    <b>一、總括全篇的主張，而且後面接得住。</b>空格前一句說生物發展出 countless ways to survive, move, and adapt，正解用 these adaptations 把它們包起來（概括名詞），再說明為什麼要研究：can find new solutions to technical problems。空格後面的 One classic example is Velcro 接住這個主張：classic example 是「這個主張的經典例子」，所以前面一定要先有一個可以被例子支持的主張。全文最後的 some of the best solutions，又用 solutions 前後呼應。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <br><br>
+    <b>二、指涉落空。</b>「Known as the “lotus effect,” this process …」要往前指一個已經講過的過程，空格前面還沒有任何跟清潔有關的內容；荷葉要到第 32 行才出現。放進空格，this process 找不到可以包的東西。
+    <br><br>
+    <b>三、位置。</b>「It’s easy to take the amazing abilities of living things around us for granted.」<b>這個最容易選</b>：它談的是 living things 的能力，跟空格前面的 living things 很接近。可是它是第 50 到 51 行，最後一段的開場，後面接 However，轉到「所以要研究它」。放進空格，後面的 One classic example 就找不到它要舉例說明的主張。
+    <br><br>
+    <b>四、前提落空。</b>「Fortunately, engineer Eiji Nakatsu noticed how kingfishers dive smoothly into water.」Fortunately 要先有一個難題才轉得過去。空格前面只泛泛提到 a difficult challenge，沒有說是哪一個具體的難題，這句放進去，Fortunately 的轉折沒有對象。
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的依據：有沒有總括全篇的主張、this 和 these 往前指的對象找不找得到、位置對不對、Fortunately 這類轉折有沒有對象，每一篇描述文都用得上。</p>
+</section>
+
+<!-- ═══ 第七步 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>描述的文章，開頭先給主題，再取名字。</b>這一篇第 1 到 3 行說科學家向大自然找點子，第 3 到 4 行用 is known as 取名 biomimicry，第 4 到 9 行說理由和主張。</li>
+    <li><b>驗證方法：看有沒有主題的名稱，各段是不是例子，例子之間有沒有因果。</b>四個例子都在證明同一個主張，沒有一個是另一個的原因，這就是描述，不是序列，也不是問題與解決。</li>
+    <li><b>別因為有年代，就讀成序列；別因為有 Fortunately，就讀成問題與解決。</b>In 1941、Decades later 只是把例子排開；Fortunately 是第二個例子裡的小轉折。</li>
+    <li><b>下層：簡單線性推進。</b>上一句後半才說出來的新東西，下一句馬上拿來當開頭。句子開頭的 It、he、these hooks，先看上一句的主詞，接不上，再往上一句的後半找；this、these 加上 practice、process 這類新換上的概括名詞，先問它包的是哪一件事。</li>
+    <li><b>抽句題先看空格缺的是什麼，再看後面接不接得住。</b>空格如果要放整篇的主張，要找有總括的那一句（these adaptations），後面的 One classic example 接得住，結尾的 solutions 前後呼應。誘答最常放的是一個例子裡的細節，或要往前指卻找不到對象的句子。</li>
+  </ol>
+  <p class="more"><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordwheel.html">單字輪：把字拆成部件來記 →</a></p>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var KEY="cohesion-202612-u4-v1";
+
+var PREVIEW=false;
+var ST={tags:{},rows:{},q1:0,q2:0,q3:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); var v=r?JSON.parse(r):null; return (v&&typeof v==="object")?v:null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+var TITLE="Biomimicry: How Nature Inspires New Technology";
+
+var LINES=[
+"Sometimes, when scientists and",
+"engineers face a difficult challenge, they",
+"look to nature for ideas. {This practice|c-gn|1}",
+"is known as biomimicry. Over millions",
+"of years, living things have developed",
+"countless ways to survive, move, and",
+"adapt to their environments. By studying",
+"{these adaptations|c-gn|2}, humans can find new",
+"solutions to technical problems.",
+"One classic example is Velcro. In 1941,",
+"Swiss engineer George de Mestral took",
+"his dog hunting. When he got home, he",
+"noticed tiny seed cases called burdock",
+"{burrs|c-lin|1} stuck to his pants and the dog’s fur.",
+"Looking at {the burrs|c-lin|1} under a microscope,",
+"he discovered hundreds of tiny {hooks|c-lin|2} that",
+"could catch on loops in fabric and fur.",
+"Inspired by {these hooks|c-lin|2}, he invented Velcro,",
+"which is now used to fasten everything",
+"from shoes to astronaut suits.",
+"Decades later, Japanese engineers",
+"faced a problem with their high-speed",
+"{bullet train|c-lin|3}. {It|c-lin|3} created loud booms when",
+"exiting tunnels due to sudden changes",
+"in air pressure. Fortunately, engineer Eiji",
+"Nakatsu noticed how kingfishers dive",
+"smoothly into water with almost no splash",
+"and {redesigned the train’s nose|c-lin|4} to resemble",
+"the bird’s pointed beak. {The new design|c-lin|4} not only",
+"reduced noise but also lowered energy use and",
+"increased the train’s speed.",
+"Although it grows in muddy water, the lotus",
+"plant somehow keeps its leaves remarkably clean.",
+"Scientists discovered that the leaves are covered in",
+"microscopic bumps coated with natural wax. Water",
+"droplets roll off these bumps so smoothly as to",
+"carry dirt and dust away. Known as the “lotus effect,”",
+"{this self-cleaning process|c-gn|3} has inspired engineers to",
+"create paints, glass, and fabrics that stay cleaner for",
+"longer and require less washing.",
+"Modern robotics has also taken inspiration",
+"from nature. Geckos can quickly run up smooth glass",
+"windows and across ceilings thanks to millions of",
+"tiny {hairs|c-lin|5} on their feet. {These microscopic hairs|c-lin|5}",
+"cling to surfaces through natural molecular",
+"forces, giving geckos a powerful grip. Scientists",
+"have copied {this feature|c-gn|4} to build climbing robots",
+"that can scale walls and assist with rescue",
+"operations and space missions.",
+"It’s easy to take the amazing abilities of living",
+"things around us for granted. However, by studying",
+"nature’s remarkable adaptations, we can continue to",
+"find sustainable solutions to many of humanity’s",
+"technical challenges. As biomimicry shows, some of",
+"the best solutions are already written into the natural",
+"world—we just need to learn how to read them."
+];
+var INDENT={1:1,10:1,21:1,32:1,41:1,50:1};
+var HEAD={};
+var SPLIT=32;
+var SPLIT_TEXT="以上是 12/7 的第 1–31 行。以下是 12/8 的第 32–56 行。";
+
+var CHAINS={
+ "c-lin":{k:"sub",n:"簡單線性推進（simple linear thematic progression），這一篇的新工具。出處：Daneš 1974。上一句後半才剛說出來的新東西，下一句馬上拿來當開頭，像接力。課文裡標成青色的有五組：第 13 到 15 行 burrs、第 16 到 18 行 hooks、第 22 到 23 行 bullet train 和 It、第 28 到 29 行 redesigned the train’s nose 和 The new design、第 43 到 44 行 hairs。不知道句子開頭在指什麼，先看上一句的主詞；接不上，再看上一句的後半。"},
+ "c-gn":{k:"gen",n:"概括名詞，九月號第三、第四單元教過。用一個名詞把前面一句或一整件事包起來：第 3 行 This practice 包的是「遇到難題就向大自然找點子」，第 8 行 these adaptations 包的是第 6 到 7 行的 countless ways to survive, move, and adapt，第 38 行 this self-cleaning process 包的是水珠滾落、帶走灰塵的整個過程，第 47 行 this feature 包的是壁虎腳上的細毛能黏住表面這個特色。看到 this、these 加名詞，先問：它包的是哪一件事？"}
+};
+var LB={sub:"簡單線性推進",gen:"概括名詞",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[
+ {nm:"主題",en:"biomimicry",lab:"第 1–9 行",a:1,b:9,
+  n:"第 1 到 9 行。科學家和工程師遇到難題時，會向大自然找點子（第 1 到 3 行）；這種做法叫 biomimicry（第 3 到 4 行）；生物經過很長的時間，發展出各種生存、移動和適應的辦法，研究這些辦法，人類就能替技術問題找到新的解答（第 4 到 9 行）。後面四個例子，都是在證明這個主張。"},
+ {nm:"魔鬼氈",en:"Velcro",a:10,b:20,
+  n:"第 10 到 20 行。第 10 行的 One classic example 帶出第一個例子：瑞士工程師 de Mestral 帶狗打獵，發現刺果黏在褲子和狗毛上，用顯微鏡看見很多小鉤子，因此發明了魔鬼氈。這一格自己有個小流程：觀察、發現、發明。"},
+ {nm:"子彈列車",en:"bullet train",a:21,b:31,
+  n:"第 21 到 31 行。第 21 行的 Decades later 接上第二個例子：日本子彈列車出隧道時會發出巨響，工程師 Nakatsu 看到翠鳥潛水幾乎不濺水花，把車頭改成像牠尖尖的喙，不但降低噪音，也省了能源、提高速度。第 25 行的 Fortunately 是這一格自己的轉折，不是全篇的轉折。12/7 讀到這裡為止。"},
+ {nm:"荷葉",en:"lotus effect",a:32,b:40,
+  n:"第 32 到 40 行。蓮花長在泥水裡，葉子卻很乾淨：葉面有微小的突起，上面有天然的蠟，水珠滾落時把灰塵一起帶走。這叫 lotus effect，已經啟發工程師做出更不容易髒、也不用常洗的油漆、玻璃和布料。12/8 從這一格開始。"},
+ {nm:"壁虎",en:"geckos",a:41,b:49,
+  n:"第 41 到 49 行。第 41 行的 also 表示這是又一個例子：壁虎腳上有幾百萬根微小的細毛，靠分子之間的作用力黏住表面，所以能在玻璃和天花板上快速爬行。科學家模仿這個特色，做出能爬牆的機器人，還能協助救援和太空任務。"},
+ {nm:"收尾",en:"the natural world",a:50,b:56,
+  n:"第 50 到 56 行。第 50 到 51 行說人們很容易把生物的驚人能力視為理所當然；第 51 行的 However 一轉，說研究大自然的適應方式，就能繼續替人類的技術難題找到永續的辦法。最後一句回到主題：最好的解答有些早就寫在自然界裡，只是我們要學會讀。"}
+];
+
+var SPOKES=["主題","魔鬼氈","子彈列車","荷葉","壁虎","收尾"];
+var SPN=["主題","魔鬼氈","子彈列車","荷葉","壁虎","收尾"];
+var ROWS=[
+ {f:"遇到難題的科學家和工程師，會向大自然找點子，這種做法有一個專門的名稱。",ans:0,
+  note:"第 2 到 4 行。<q>they look to nature for ideas. This practice is known as biomimicry</q>。這是全篇的主題，也是後面四個例子共同的名稱。"},
+ {f:"生物經過很長的時間，發展出各種生存的辦法；人類研究這些辦法，就有機會替技術上的問題找到新解答。",ans:0,
+  note:"第 4 到 9 行。這一張最容易放到「收尾」，因為最後一段也在說研究自然可以找到解決辦法。可是這一句是預告，說的是「有機會」，後面還有四個例子等著證明；結尾用 continue（第 52 行）這類字回頭確認。同一個想法，位置不同，功能就不同。"},
+ {f:"他用顯微鏡看，發現刺果上有很多小鉤子，能勾住布料和毛皮上的小圈。",ans:1,
+  note:"第 15 到 17 行。<q>he discovered hundreds of tiny hooks that could catch on loops in fabric and fur</q>。這是魔鬼氈的靈感來源，下一句的 Inspired by these hooks 就接著說發明。這一段從第 10 行的 One classic example 開始。"},
+ {f:"新的車頭設計不但降低噪音，還省了能源，速度也變快了。",ans:2,
+  note:"第 29 到 31 行。<q>The new design not only reduced noise but also lowered energy use and increased the train’s speed</q>。這一格從第 21 行的 Decades later 開始，講的是第二個例子的結果。"},
+ {f:"水珠從葉面滾下去，把灰塵一起帶走，工程師因此做出更不容易髒、也不用常洗的材料。",ans:3,
+  note:"第 35 到 40 行。<q>this self-cleaning process has inspired engineers to create paints, glass, and fabrics</q>。這一張的主角是荷葉，講的是自我清潔，不是小鉤子。分格看的是這一段在講哪一種生物。"},
+ {f:"這種細毛靠分子之間的作用力黏住表面，科學家模仿它，做出能爬牆的機器人。",ans:4,
+  note:"第 44 到 49 行。<q>Scientists have copied this feature to build climbing robots</q>。第 41 行的 also 說明這是又一個例子；這一格的重點，是科學家模仿壁虎的特色，做出機器人。"},
+ {f:"從這些例子可以看出，自然界裡有些最好的解答早就存在，只等我們學會怎麼解讀。",ans:5,
+  note:"第 54 到 56 行。<q>some of the best solutions are already written into the natural world</q>。這一張最容易放到「主題」，因為它也在講大自然的解答。可是「從這些例子可以看出」是回頭引用前面的四個例子（課文是第 54 行的 As biomimicry shows），位置在全文最後，功能是收住全文，不是預告。"},
+ {f:"所以只要繼續研究大自然的適應方式，我們就能替人類的技術難題找到永續的辦法。",ans:5,
+  note:"第 51 到 54 行。<q>by studying nature’s remarkable adaptations, we can continue to find sustainable solutions</q>。這一張跟第 4 到 9 行的預告意思很像，最容易放到「主題」。可是「所以」和「繼續」是回頭確認前面的四個例子，位置在全文最後，功能是收住全文，不是預告。"}
+];
+
+var TL={t:"做法",p:"命名",r:"理由與主張"};
+
+/* ---------- 通用：選擇題 ---------- */
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    settle(); ST[tag]=1; save();
+  });
+  return settle;
+}
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+/* ---------- 第一步 ---------- */
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+$("ld").addEventListener("click",function(e){
+  var c=e.target.closest("c"); if(!c) return;
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+});
+$("ld").addEventListener("keydown",function(e){ if(e.key!=="Enter"&&e.key!==" ") return; var c=e.target.closest&&e.target.closest("c"); if(c){ e.preventDefault(); c.click(); } });
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：放射狀網狀圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 0 420 330" role="group" aria-label="放射狀網狀圖：中間是主題 biomimicry，周圍四格是魔鬼氈、子彈列車、荷葉、壁虎四個例子，最下面一格是收尾，用虛線回到主題">';
+  var C={x:210,y:130};
+  var P=[[78,50],[342,50],[342,210],[78,210]];
+  var i,d,x,y;
+  for(i=0;i<4;i++) s+='<path class="spoke" d="M'+C.x+' '+C.y+' L'+P[i][0]+' '+P[i][1]+'"/>';
+  s+='<path class="arr" d="M210 266 L210 164" style="stroke-dasharray:5 4"/><path class="arr" d="M204 172 L210 164 L216 172"/>';
+  s+='<text class="pn" x="217" y="228" text-anchor="start">回到主題</text>';
+  d=NODES[0];
+  s+='<g class="node hub" data-i="0" tabindex="0" role="button">';
+  s+='<rect x="'+(C.x-65)+'" y="'+(C.y-30)+'" width="130" height="60" rx="8"/>';
+  s+='<text x="'+C.x+'" y="'+(C.y-9)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+  s+='<text class="n" x="'+C.x+'" y="'+(C.y+5)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+  s+='<text class="n" x="'+C.x+'" y="'+(C.y+19)+'" text-anchor="middle">'+esc(d.lab)+'</text>';
+  s+='</g>';
+  for(i=0;i<4;i++){
+    d=NODES[i+1]; x=P[i][0]; y=P[i][1];
+    s+='<g class="node" data-i="'+(i+1)+'" tabindex="0" role="button">';
+    s+='<rect x="'+(x-64)+'" y="'+(y-25)+'" width="128" height="50" rx="5"/>';
+    s+='<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+    s+='<text class="n" x="'+x+'" y="'+(y+7)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+    s+='<text class="n" x="'+x+'" y="'+(y+19)+'" text-anchor="middle">第 '+d.a+'–'+d.b+' 行</text>';
+    s+='</g>';
+  }
+  d=NODES[5];
+  s+='<g class="node" data-i="5" tabindex="0" role="button">';
+  s+='<rect x="122" y="267" width="176" height="46" rx="5"/>';
+  s+='<text x="210" y="283" text-anchor="middle">'+esc(d.nm)+'</text>';
+  s+='<text class="n" x="210" y="296" text-anchor="middle">'+esc(d.en)+'</text>';
+  s+='<text class="n" x="210" y="308" text-anchor="middle">第 '+d.a+'–'+d.b+' 行</text>';
+  s+='</g>';
+  s+='</svg><figcaption>中間是主題，周圍四格是四個例子，照課文出現的順序，從左上角順時針排。格子裡的英文是各格的關鍵詞：Velcro、bullet train、lotus effect、geckos。四個例子都用線接回中間，格子之間沒有箭頭：沒有哪一個例子造成另一個。最下面的虛線表示收尾回到主題：第 52 到 53 行的 we can continue to find sustainable solutions，呼應第 8 到 9 行的 find new solutions。點任一格，第四步的課文對應行會亮起來。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent=(i===0?"網狀圖的中心":"網狀圖的一格"); $("pk").className="k e";
+    $("pc").textContent=d.nm+"　"+d.en; $("pt").textContent=d.n; var fn=$("fn"); if(fn){fn.hidden=false; fn.textContent=d.nm+"："+d.n;}
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildRows);
+
+/* ---------- 第三步：把內容放回網狀圖 ---------- */
+var builtRows=false;
+function buildRows(){
+  if(builtRows) return; builtRows=true;
+  var h="";
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i], bt="";
+    for(var k=0;k<SPOKES.length;k++) bt+='<button data-i="'+i+'" data-v="'+k+'">'+SPOKES[k]+'</button>';
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">['+(i+1)+'] '+esc(r.f)+'</span></div>'+
+       '<span class="yn">屬於：'+bt+'</span>'+
+       '<span class="bd" id="bd'+i+'"></span></div>';
+  }
+  $("qs").innerHTML=h;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var i=b.dataset.i; if(isSet(ST.rows[i])) return;
+    ST.rows[i]=+b.dataset.v; save(); paintRows();
+  });
+  paintRows();
+}
+function isSet(v){ return typeof v==="number"&&v>=0&&v<SPOKES.length&&v%1===0; }
+function judged(){ var n=0; for(var i=0;i<ROWS.length;i++) if(isSet(ST.rows[i])) n++; return n; }
+function rightRows(){ var n=0; for(var i=0;i<ROWS.length;i++) if(ST.rows[i]===ROWS[i].ans) n++; return n; }
+function paintRows(){
+  for(var i=0;i<ROWS.length;i++){
+    var el=$("cd"+i); if(!el) continue;
+    var v=ST.rows[i], r=ROWS[i];
+    el.classList.toggle("open",isSet(v));
+    if(isSet(v)){
+      var ok=(v===r.ans);
+      var head= ok ? ("放對了：這一張屬於「"+SPN[r.ans]+"」那一格。") : ("再看一次：這一張其實屬於「"+SPN[r.ans]+"」，不是「"+SPN[v]+"」。");
+      $("bd"+i).innerHTML='<span class="vd '+(ok?"ok":"ng")+'">'+head+'</span>'+r.note;
+    }
+  }
+  $("sc3").innerHTML="已放 <em>"+judged()+"</em> / "+ROWS.length+"，第一次就放對 <em>"+rightRows()+"</em> 張";
+  if(judged()>=ROWS.length){ $("a3").hidden=false; $("q3w").hidden=false; }
+}
+var set3=quiz("q3","a3b","g3","q3");
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1&&!HEAD[n-1]?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+  var on0=$("fig").querySelector(".node.on");
+  if(on0){ var d0=NODES[+on0.dataset.i], rs=$("tx").querySelectorAll(".ln"); for(var q=0;q<rs.length;q++){ var n0=+rs[q].dataset.n; rs[q].classList.toggle("hl", n0>=d0.a&&n0<=d0.b); } }
+}
+function lightChain(id){
+  var fn0=$("fn"); if(fn0) fn0.hidden=true;
+  var ms=$("tx").querySelectorAll("m"), items={}, order=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id){
+      ms[i].classList.add("lit");
+      var key=ms[i].dataset.i;
+      if(!items[key]){ items[key]=[]; order.push(key); }
+      items[key].push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  var parts=[];
+  for(var o=0;o<order.length;o++) parts.push(esc(items[order[o]].join(c.k==="sub"?" \u2192 ":" ")));
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=parts.join('<i>\uff5c</i>');
+  $("pt").textContent=c.n;
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m.dataset.c); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m.dataset.c); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].textContent; $("bl").className="blank filled"; }
+  }
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：網址加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<ROWS.length;i++) ST.rows[i]=ROWS[i].ans;
+  buildRows(); set3();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.rows) ST.rows={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildRows(); if(ST.q3) set3(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:ST.step));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>
