@@ -105,6 +105,18 @@
   .wl-more{margin:8px 0 4px; background:none; border:none; padding:0; cursor:pointer; color:var(--ad-vcrimson-fg);
            text-decoration:underline; font:inherit; font-size:14px;}
   .wl .minor-btn{width:100%; margin-top:10px; flex:none;}
+  .lpick{margin:0 0 10px;} .lpick summary{cursor:pointer; font-size:15px; font-weight:700; padding:8px 0; list-style:revert;}
+  .lpick summary:focus-visible{outline:2px solid var(--crimson); outline-offset:2px;}
+  .fl-list li.co .g{padding-left:0;}
+  .fl-list{list-style:none; margin:0; padding:0;}
+  .fl-list li{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:8px 0; border-bottom:1px solid var(--ad-xEFE8D6-border); font-size:14.5px; line-height:1.6;}
+  .fl-list li.sec{display:block; margin-top:14px; padding:6px 10px; border:0; border-radius:6px; background:var(--ad-xF1EADA-bg); font-weight:700; font-size:14px;}
+  .fl-list .no{flex:0 0 2.9em; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px; color:var(--ad-x8a8278-fg);}
+  .fl-list .w{flex:1 1 0; min-width:0; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-weight:500; overflow-wrap:break-word;}
+  .fl-list .lv{margin-left:.5em; white-space:nowrap; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px; color:var(--ad-vinksoft-fg);}
+  .fl-list .g{flex:1 1 100%; padding-left:calc(2.9em + 8px); font-size:13.5px; color:var(--ad-vinksoft-fg);}
+  .fl-list li.sub .no{visibility:hidden;}
+  .fl-list li.sub .w{font-weight:400;}
   .hide{display:none !important;}
 
 /* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
@@ -247,6 +259,7 @@
       <p class="legend">★ 是 ALL+ 閱讀必考的五個單元，段考閱讀從這裡出。</p>
       <p class="legend">按鈕旁邊的數字，是這個範圍有幾張卡，一張卡拼一個單字或片語。衍生字（例如 theory 後面的 theoretical）也各有一張，所以張數會比單字片語表上的編號多。</p>
       <button class="big-btn" id="startBtn">開始練習</button>
+      <button class="minor-btn" id="listBtn" type="button" style="width:100%;margin-top:10px;flex:none;font-size:16px;font-weight:700;">看字表，點喇叭聽發音</button>
       <p class="stat" id="homeStat"></p>
       <div class="minor-row"><button class="minor-btn" id="statsBtn">練習紀錄</button><button class="minor-btn" id="clearBtn">清除我的進度</button></div>
       <p class="note" style="margin:14px 0 0;">看中文拼出英文。高二段考新增了手寫文意字彙的題型，單字要自己拼得出來才行。大小寫、標點、冠詞和 his／her 這類代名詞不列入計分，介系詞要求完全正確。字詞搭配卡住時，可以按「多給一點提示」，每按一次多看一個字母；用了提示才拼對的，沒有列入拼對的次數，過幾張會再出現一次。進度存在這台裝置裡，換手機不會跟著走。</p>
@@ -287,6 +300,15 @@
       <p class="note" id="doneNote"></p>
       <button class="big-btn" id="againBtn">再練一輪</button>
       <div class="minor-row"><button class="minor-btn" id="homeBtn">回到首頁</button><button class="minor-btn" id="doneStatsBtn">練習紀錄</button></div>
+    </div>
+  </section>
+
+  <section id="list" class="hide">
+    <div class="bar"><span id="listScope"></span><a href="#" id="listBack">回到首頁</a></div>
+    <div class="card">
+      <details id="listPick" class="lpick"><summary id="listPickSum">換範圍</summary><div id="listGroups"></div></details>
+      <p class="legend">單字後面括號裡的數字，是大考中心《高中英文參考詞彙表》的級別（第 1～6 級），「超」是詞彙表沒有收。點喇叭可以聽發音。</p>
+      <div id="listBox"></div>
     </div>
   </section>
 
@@ -351,7 +373,7 @@ var DATA = null;
       });
     }
     var lessons = q.c ? q.c.split(',').map(function(s){return s.trim().toUpperCase();}) : null;
-    return { nums: nums, lessons: lessons, title: q.t || '' };
+    return { nums: nums, lessons: lessons, title: q.t || '', view: q.v || '' };
   }
 
   function inRanges(n, rs){ for (var i=0;i<rs.length;i++) if (n>=rs[i][0] && n<=rs[i][1]) return true; return false; }
@@ -700,6 +722,74 @@ var DATA = null;
     renderHome();
   }
 
+  /* ---------- 看字表 ---------- */
+  function secTitle(sec){
+    if (/^L\d/.test(sec)) return '龍騰 ' + sec;
+    if (/^U\d/.test(sec)) return '核心字彙 ' + sec;
+    return 'ALL+ ' + sec;
+  }
+  function listRows(pool){
+    var h = '', lastSec = null, lastN = null;
+    pool.forEach(function (c) {
+      var r = rec(c), sec = (c.t === 'w') ? r.s : (r.l + '|c');
+      if (sec !== lastSec) {
+        h += '<li class="sec">' + esc(c.t === 'w' ? secTitle(r.s) : ('龍騰 ' + r.l + ' 字詞搭配')) + '</li>';
+        lastSec = sec; lastN = null;
+      }
+      var en = answerOf(c), no = '', sub = false, lv = '';
+      if (c.t === 'w') {
+        if (r.n === lastN) sub = true; else { no = '#' + r.n; lastN = r.n; }
+        if (r.v) lv = '（' + r.v + '）';
+      }
+      h += '<li' + (sub ? ' class="sub"' : (c.t === 'c' ? ' class="co"' : '')) + '>' + (c.t === 'w' ? '<span class="no">' + esc(no) + '</span>' : '') +
+        '<span class="w">' + esc(en) + (window.SPK ? SPK.html(en, true) : '') + (window.KK ? KK.html(en) : '') + (lv ? '<span class="lv">' + esc(lv) + '</span>' : '') + '</span>' +
+        '<span class="g">' + esc(promptOf(c)) + '</span></li>';
+    });
+    return h;
+  }
+  function listChips(){
+    var box = $('listGroups');
+    box.innerHTML = '';
+    var idx = 0;
+    SETS.groups.forEach(function (grp) {
+      var wrap = document.createElement('div');
+      wrap.className = 'grp';
+      var lbl = document.createElement('span');
+      lbl.className = 'glbl'; lbl.textContent = grp.label;
+      wrap.appendChild(lbl);
+      var row = document.createElement('div');
+      row.className = 'row';
+      grp.sets.forEach(function (s) {
+        var my = idx++;
+        var b = document.createElement('button');
+        b.className = 'chip'; b.type = 'button';
+        b.setAttribute('aria-pressed', my === sel ? 'true' : 'false');
+        b.innerHTML = esc(s.label) + '<span class="qty">' + poolOf(s).length + '</span>';
+        b.addEventListener('click', function () { sel = my; $('listPick').open = false; renderList(); window.scrollTo(0, 0); });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+      box.appendChild(wrap);
+    });
+  }
+  function renderList(){
+    listChips();
+    var s = SETS.flat[sel], pool = poolOf(s);
+    $('listScope').textContent = '範圍：' + s.g + '　' + s.label.replace('★','') + '　' + pool.length + ' 個字';
+    $('listPickSum').textContent = '換範圍（現在是 ' + s.label.replace('★','') + '）';
+    $('listBox').innerHTML = '<ul class="fl-list">' + listRows(pool) + '</ul>';
+  }
+  function openList(){
+    ['home','quiz','done','stats'].forEach(function (id) { $(id).classList.add('hide'); });
+    $('list').classList.remove('hide');
+    renderList();
+    // 音標表是非同步載入的；載好之後再畫一次，音標才會出現
+    if (window.KK && KK.ready && KK.ready.then) KK.ready.then(function () { if (!$('list').classList.contains('hide')) renderList(); });
+    window.scrollTo(0, 0);
+  }
+  $('listBtn').addEventListener('click', openList);
+  $('listBack').addEventListener('click', function(e){ e.preventDefault(); $('list').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); window.scrollTo(0,0); });
+
   /* ---------- 練習紀錄 ---------- */
   var LEVELS = [
     { key:'new',  name:'還沒練', ex:'這個範圍裡還沒練過的字',      color:'var(--rule)' },
@@ -802,8 +892,9 @@ var DATA = null;
     if (!confirm('確定要清除這台裝置上「'+EX.name+'」的練習進度嗎？清掉之後所有字都會變回沒練過。')) return;
     state={v:1,w:{}}; saveState(); renderHome();
   });
-  window.addEventListener('hashchange', function(){ var e=examFromHash(); if (e!==EX && CACHE[e.id]) { EX=e; applyExam(); return; } scope=parseScope(); SETS=makeSets(); sel=0;
-    $('stats').classList.add('hide'); $('quiz').classList.add('hide'); $('done').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); });
+  window.addEventListener('hashchange', function(){ var e=examFromHash(); if (e!==EX) { switchExam(e); return; } scope=parseScope(); SETS=makeSets(); sel=0;
+    $('stats').classList.add('hide'); $('quiz').classList.add('hide'); $('done').classList.add('hide'); $('list').classList.add('hide'); $('home').classList.remove('hide'); renderHome();
+    if (scope.view === 'list') openList(); });
 
   var CACHE = {};
   function examFromHash(){
@@ -829,6 +920,7 @@ var DATA = null;
     if (t) t.textContent=EX.title; if (u) u.textContent=EX.sub;
     state=loadState(); scope=parseScope(); SETS=makeSets(); sel=0;
     renderTabs(); renderHome();
+    if (scope.view === 'list') openList();
   }
   function switchExam(e){
     EX=e;
