@@ -7,7 +7,11 @@
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function html(text,base){
  base=base||'';
- return esc(text).replace(/(龍|乙115|乙|甲|核) ((?:B\d[LRU]\d+△?(?:、)?)+)/g,function(all,tag,codes){
+ var zs=function(t){return t.replace(/字識 (3&amp;4|5) (U[\d-]+(?:、U[\d-]+)*)/g,function(all,bk,codes){
+  var pg=bk==='5'?'zishi-5.html':'zishi-34.html',lab=bk==='5'?'《字識+》Level 5':'《字識+》Levels 3&amp;4';
+  return '字識 '+bk+' '+codes.split('、').map(function(c){var u=c.slice(1);return '<a class="tbl" href="'+base+pg+'#u'+u+'" title="到'+lab+' 單元 '+u+'">'+c+'</a>';}).join('、');
+ });};
+ return zs(esc(text)).replace(/(龍|乙115|乙|甲|核) ((?:B\d[LRU]\d+△?(?:、)?)+)/g,function(all,tag,codes){
   var out=codes.split('、').map(function(c){
    var m=/^B(\d)([LRU])(\d+)(△?)$/.exec(c);if(!m)return c;
    var b=+m[1],k=m[2],n=+m[3],href='',tip='';
