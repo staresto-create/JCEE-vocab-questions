@@ -168,7 +168,7 @@ function gj(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error(u +
 var LABELS = {"推薦甄選":"{y} 年學測","學測補考":"{y} 年學測補考"};
 var SITE = {catOrder:["1","2","3","4","5","6","phrase","unlisted"], catLabel:function(c){ return {"1":"第 1 級","2":"第 2 級","3":"第 3 級","4":"第 4 級","5":"第 5 級","6":"第 6 級","phrase":"片語（無級別）","unlisted":"無級別的單字"}[c]; }, load: function(){ return fetch("../data.js").then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(s){ var i = s.indexOf("["); var depth = 0, j = i, inStr = false, esc = false; for (; j < s.length; j++){ var ch = s[j]; if (inStr){ if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === "\"") inStr = false; continue; } if (ch === "\"") inStr = true; else if (ch === "[") depth++; else if (ch === "]"){ depth--; if (depth === 0) break; } } var d = JSON.parse(s.slice(i, j + 1)); return d.map(function(it){ var v = String((it.l || {})[it.a] || "").trim(); var m = /^([1-6])\*?$/.exec(v); var w = String((it.o || {})[it.a] || "").trim(); var lv = m ? m[1] : ((w.indexOf(" ") >= 0 || w.indexOf("-") >= 0) ? "phrase" : "unlisted"); var label = LABELS[it.t] ? LABELS[it.t].replace("{y}", it.y) : it.y + " 年" + it.t; return {exam:"", rowKey:it.y + "|" + it.t, rowLabel:label, rowOrd:it.y * 10 - ((it.t === "學測" || it.t === "推薦甄選") ? 0 : 5), rowHref:null, no:parseInt(it.q,10), grp:it.y + "|" + it.t, rate:num(it.accuracyRate), disc:num(it.discrimination), cats:[lv], tipCat:(m ? "答案：第 " + m[1] + " 級" : lv === "phrase" ? "答案是片語（無級別）" : "答案是無級別的單字"), href:"../#q-" + it.id, id:it.id}; }); }); }};
 
-var TIERS = [['hard','難：25% 以下'],['low','中：26–34%'],['mid','中：35–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊：鑑別度為負']];
+var TIERS = [['hard','難：25% 以下'],['low','中：26–34%'],['mid','中：35–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊（高分組反而答得差）']];
 function isNum(v){ return typeof v === 'number'; }
 function tierOf(it){ return baseTier(it); }
 function isSpecial(it){ return isNum(it.disc) && it.disc < 0; }
@@ -288,7 +288,7 @@ function renderRows(container, rows, sec){
       c.appendChild(el('span','p', isNum(it.rate) ? it.rate + '%' : '—'));
       var tip = r.label + ' 第 ' + it.no + ' 題 · ' + it.tipCat + ' · ' +
                 (isNum(it.rate) ? '答對率 ' + it.rate + '%' : '沒有官方答對率');
-      if (spc) tip += ' · 鑑別度為負';
+      if (spc) tip += ' · 特殊（高分組反而答得差）';
       if (isDone){ tip += ' · 你做過了'; var ck = el('span','ck','✓'); ck.setAttribute('aria-hidden','true'); c.appendChild(ck); }
       c.title = tip; c.setAttribute('aria-label', tip);
       grp.appendChild(c);
