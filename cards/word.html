@@ -261,7 +261,7 @@ function tbSec(key,typed){
   var legend='<details><summary>教材標記怎麼看</summary><p class="tnote">'+esc(PV.tb.legend({form:PV.tb.hasForm(rows)}))+'</p></details>';
   var hasTb=rows.some(function(r){return /(^|：)(龍|乙|甲)/.test(r);});
   if(!hasTb){
-    var miss=TB?((rows.length||!CV)?'龍騰、三民課本的單字表裡沒有查到這個字。'+(rows.length?'<br>':''):'龍騰、三民課本和《核心字彙》的單字表裡沒有查到這個字。'):'';
+    var miss=TB?((rows.length||!CV)?'龍騰、三民課本的單字表裡沒有查到這個字。'+(rows.length?'<br>':''):'龍騰、三民課本、《核心字彙》和《字識》的單字表裡沒有查到這個字。'):'';
     if(!miss&&!rows.length)return '';
     return h+'<p>'+miss+TBL.html(rows.join('；'),'../')+'</p>'+(rows.length?legend:'')+'</div>';
   }
@@ -317,7 +317,7 @@ function footprint(key,typed,e,parts){
   var items=refList(key,typed,e);
   if(items.length&&parts.ref){var a=items.filter(function(x){return x.k==='a';}).length;it.push(['fp-ref','出現過的題目 '+items.length+' 題'+(a?'，當過答案 '+a+' 次':'')]);}
   if(parts.tb){var rows=PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；'),tg=[];
-    if(/龍 B/.test(rows))tg.push('龍騰');if(/(乙|甲)\s?B|乙115/.test(rows))tg.push('三民');if(/核 B/.test(rows))tg.push('核心字彙');
+    if(/龍 B/.test(rows))tg.push('龍騰');if(/(乙|甲)\s?B|乙115/.test(rows))tg.push('三民');if(/核 B/.test(rows))tg.push('核心字彙');if(/字識 /.test(rows))tg.push('字識');
     if(tg.length)it.push(['fp-tb','教材：'+tg.join('、')]);}
   if(parts.ex)it.push(['fp-ex','例句與字詞搭配']);
   if(parts.poly)it.push(['fp-poly','一字多義']);
@@ -385,7 +385,7 @@ function search(raw,quiet){
   var lvn=(e&&!e.out)?e.lv:0;
   var P={freq:freqSec(key,typed,lvn),ref:refSec(key,typed,e),tb:tbSec(key,typed),ex:exSec(key,typed),poly:polySec(key,typed),conf:confSec(key,typed),root:rootSec(key,typed)};
   /* 「沒查到」的區塊也是一個區塊，但不算這個字有資料：只有真的有內容的才列進足跡 */
-  var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B/.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
+  var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B|字識 /.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
   h+=footprint(key,typed,e,has2);
   h+=tag(P.freq,'fp-freq')+tag(P.ref,'fp-ref')+tag(P.tb,'fp-tb')+tag(P.ex,'fp-ex')+tag(P.poly,'fp-poly')+tag(P.conf,'fp-conf')+tag(P.root,'fp-root');
   h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">單字分級查詢</a></p></div>';

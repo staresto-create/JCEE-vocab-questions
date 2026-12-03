@@ -196,13 +196,14 @@ function tbKeys(e){var ks=[e.key].concat(Object.keys(e.forms||{})),o=[],seen={};
 /* 教材標記（簡式）：圖例說明一次，每個字只列編號。龍＝龍騰、乙＝三民乙版、乙115＝三民乙版 115 改版、甲＝三民甲版、核＝核心字彙；
    編號後面有 △ 表示列在 Words for Recognition。單字卡、貼上文章查單字與各題庫的生字表都用這一組寫法（PV.tb）。 */
 function tbGather(keys,tb,cv){
-  var s=[],l=[],c=[];
+  var s=[],l=[],c=[],z=[];
   keys.forEach(function(k){
     k=String(k).toLowerCase();
+    if(cv&&cv.z&&cv.z[k])cv.z[k].forEach(function(x){if(z.indexOf(x)<0)z.push(x);});
     if(tb&&tb.w&&tb.w[k]){(tb.w[k].s||[]).forEach(function(x){s.push(x);});(tb.w[k].l||[]).forEach(function(x){l.push(x);});}
     if(cv&&cv.w&&cv.w[k])cv.w[k].forEach(function(x){if(c.indexOf(x)<0)c.push(x);});
   });
-  return {s:s,l:l,c:c};
+  return {s:s,l:l,c:c,z:z};
 }
 function tbCodes(items){
   var seen={},order=[];
@@ -226,6 +227,11 @@ function tbLine1(k,tb,cv){
   var cc=[];g.c.forEach(function(t){var m=/^L(\d+)U(\d+)$/.exec(t);var q=m?'B'+m[1]+'U'+m[2]:t;if(cc.indexOf(q)<0)cc.push(q);});
   cc.sort(function(x,y){var a=/^B(\d+)U(\d+)$/.exec(x),b=/^B(\d+)U(\d+)$/.exec(y);return a&&b?(a[1]-b[1])||(a[2]-b[2]):0;});
   if(cc.length)out.push('核 '+cc.join('、'));
+  [['34','3&4'],['5','5']].forEach(function(bk){
+    var us=g.z.filter(function(t){return t.split(':')[0]===bk[0];}).map(function(t){return t.split(':')[1];});
+    us.sort(function(a,b){var x=a.split('-').map(Number),y=b.split('-').map(Number);return (x[0]-y[0])||((x[1]||0)-(y[1]||0));});
+    if(us.length)out.push('字識 '+bk[1]+' U'+us.join('、U'));
+  });
   return out.join('　');
 }
 /* keys[0] 是要查的字（生字表列出的原形）。課本或核心字彙收的是其他字形時（fortunately 之於 fortunate），
@@ -244,7 +250,7 @@ function tbLine(keys,tb,cv){
   return out;
 }
 function tbLegend(opt){
-  return '教材標記：龍＝龍騰、乙＝三民乙版、乙115＝三民乙版 115 改版、甲＝三民甲版、核＝《核心字彙》。B 後面是冊數，L 是 Lesson，R 是 Review，U 是 Unit，例如龍 B2L5 是龍騰第 2 冊 Lesson 5，龍 B3R2 是龍騰第 3 冊 Review 2，乙 B1U3 是三民乙版第 1 冊 Unit 3；核 B3U12 是《核心字彙》第 3 冊 Unit 12。編號後面有 △ 的，列在 Words for Recognition；沒有 △ 的，列在 Words for Production，或是那本書的單字表沒有分這兩類（例如《核心字彙》）。'+((opt&&opt.form)?'標記前面寫著另一個字（例如 fortunately：龍 B1L1），表示課本或《核心字彙》收錄的是那個字形。大考中心詞彙表沒有另外列出這個字形，所以一併列在原字這裡。':'')+((opt&&opt.none)?'沒有教材標記的字，表示龍騰、三民課本和《核心字彙》都沒有收錄。':'');
+  return '教材標記：龍＝龍騰、乙＝三民乙版、乙115＝三民乙版 115 改版、甲＝三民甲版、核＝《核心字彙》、字識＝《英文字彙字識+》。B 後面是冊數，L 是 Lesson，R 是 Review，U 是 Unit，例如龍 B2L5 是龍騰第 2 冊 Lesson 5，龍 B3R2 是龍騰第 3 冊 Review 2，乙 B1U3 是三民乙版第 1 冊 Unit 3；核 B3U12 是《核心字彙》第 3 冊 Unit 12。字識 3&4 U3-2 是《英文字彙字識+ Levels 3&4》第 3 章第 2 單元，字識 5 U3-1 是《英文字彙字識+ Level 5》第 3 章第 1 單元。編號後面有 △ 的，列在 Words for Recognition；沒有 △ 的，列在 Words for Production，或是那本書的單字表沒有分這兩類（例如《核心字彙》）。'+((opt&&opt.form)?'標記前面寫著另一個字（例如 fortunately：龍 B1L1），表示課本、《核心字彙》或《字識》收錄的是那個字形。大考中心詞彙表沒有另外列出這個字形，所以一併列在原字這裡。':'')+((opt&&opt.none)?'沒有教材標記的字，表示龍騰、三民課本、《核心字彙》和《字識》都沒有收錄。':'');
 }
 function tbRows(e){return tbLine(tbKeys(e),TB,CV);}
 function camUrl(w){return 'https://dictionary.cambridge.org/us/search/direct/?datasetsearch=english-chinese-traditional&q='+encodeURIComponent(w);}
