@@ -135,7 +135,7 @@ function render(){
   const d=D[ex][s];if(!d||!d.t.length)return;
   const rows=d.t.filter(t=>s!=='閱讀測驗'||t[1]>=10).slice().sort((a,b)=>((a[1]<10)-(b[1]<10))||a[2]-b[2]);
   j+='<li><a href="#s'+i+'">'+s+'</a></li>';
-  h+='<h2 id="s'+i+'">'+s+'<small>平均 '+d.m.toFixed(1)+'%・'+d.n+' 題</small></h2>'+yearBars(d)+'<h3 class="yh">各類題型（由答對率低到高）<small>題數不到 10 題的排在最後</small></h3><div class="card"><div class="leg" style="margin:10px 0 0">'+LEG+'</div>'+rows.map(t=>row(t,d.m)).join('')+'</div>'+yearTbl(rows,s);
+  h+='<h2 id="s'+i+'">'+s+'<small>平均 '+d.m.toFixed(1)+'%・'+d.n+' 題</small></h2>'+yearBars(d)+'<h3 class="yh">各類題型（由答對率低到高）<small>題數不到 10 題的列在最後</small></h3><div class="card"><div class="leg" style="margin:10px 0 0">'+LEG+'</div>'+rows.map(t=>row(t,d.m)).join('')+'</div>'+yearTbl(rows,s);
  });
  if(ex!=='指考'){
   const MX=[['111',46],['112',38],['113',57],['114',55],['115',55]];

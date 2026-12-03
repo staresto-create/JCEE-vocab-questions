@@ -500,7 +500,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的全部題目印成一張考卷，不含答案、解析、選項中譯和單字分級。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card" id="u-start">
       <p class="home-lead">今天，先寫一回。</p>
-      <p class="home-desc">不用設定，按下去就開始。題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（81–90 年聯考、93 年補救考試、98 年施測的指考參考試卷、109 年補考，共 141 題）排在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p>
+      <p class="home-desc">不用設定，按下去就開始。題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（81–90 年聯考、93 年補救考試、98 年施測的指考參考試卷、109 年補考，共 141 題）列在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p>
       <div class="field" style="margin:0 0 12px;">
         <label id="topNLab">每回題數</label>
         <div class="seg" role="radiogroup" aria-labelledby="topNLab">
@@ -535,7 +535,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
           <label class="seg-opt"><input type="radio" name="orderSel" value="rand"><span>隨機</span></label>
         </div>
       </div>
-      <div class="diff-note" id="orderNote"><b>由易到難</b>會先出全體考生答對率最高的題目，再依序出比較難的；<b>由難到易</b>則反過來。這兩種順序都會先出你<b>還沒做過</b>的題目（作答過就算做過，答錯也算），所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。答對率相同時，年度較新的排前面；沒有官方答對率的題目排在最後。答對率是各年當屆考生的結果，不同年度只能大致比較。至於<b>隨機</b>，是從符合條件的題目裡任意抽題，做過的題目也可能再出現。</div>
+      <div class="diff-note" id="orderNote"><b>由易到難</b>會先出全體考生答對率最高的題目，再依序出比較難的；<b>由難到易</b>則反過來。這兩種順序都會先出你<b>還沒做過</b>的題目（作答過就算做過，答錯也算），所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。答對率相同時，年度較新的排前面；沒有官方答對率的題目列在最後。答對率是各年當屆考生的結果，不同年度只能大致比較。至於<b>隨機</b>，是從符合條件的題目裡任意抽題，做過的題目也可能再出現。</div>
       <div class="row">
         <div class="field">
           <label>起始年份</label>
@@ -1011,7 +1011,7 @@ function pickRangeIds(pool, n, mode, commit){
     note = '（還沒做過的只剩 '+fresh.length+' 題，不夠的從做過的題目補上）';
   }
   const nr = noRateCount(picked);
-  if(nr) note += '；其中 '+nr+' 題沒有官方答對率，照年份由新到舊排在最後';
+  if(nr) note += '；其中 '+nr+' 題沒有官方答對率，照年份由新到舊列在最後';
   return {ids: picked.map(q=>q.id), note: note};
 }
 function updatePoolInfo(){
@@ -1438,7 +1438,7 @@ function resultProgressText(){
   lines.push(head + (session.poolLabel||'這個範圍的題目') + '，你做過 ' + N + '／' + pool.length + ' 題。');
   if(session.wrongIds.length) lines.push('這一回錯的 '+session.wrongIds.length+' 題，已放進錯題本，可以隨時複習。');
   const nr = noRateCount(session.list.map(id=>byId(id)).filter(Boolean));
-  if((mode==='asc' || mode==='desc') && nr && !session.isRetry) lines.push('這一回有 '+nr+' 題沒有官方答對率，所以排在最後。');
+  if((mode==='asc' || mode==='desc') && nr && !session.isRetry) lines.push('這一回有 '+nr+' 題沒有官方答對率，所以列在最後。');
   return lines.join('\n');
 }
 function finishQuiz(){
