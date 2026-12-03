@@ -111,12 +111,27 @@
   @media (max-width:600px){.cat-chip{padding:11px 12px;}}
   .cat-chip .chip-count{font-size:11.5px; color:var(--ink-soft); opacity:.7;}
   .cat-chip.on .chip-count{color:inherit;}
-  .diff-hint{font-size:12.5px; font-weight:400; color:var(--ink-soft); margin-left:6px; text-transform:none; letter-spacing:0;}
+  .diff-hint{font-size:12.5px; font-weight:400; color:var(--ink-soft); text-transform:none; letter-spacing:0;}
   .diff-note{
     font-size:11.5px; color:var(--ink-soft); line-height:1.8; margin:10px 0 4px;
     padding:10px 12px; background:var(--tint-warm2); border-radius:3px; border:1px solid var(--rule);
   }
   .diff-note a{color:var(--sage); text-decoration:underline;}
+  /* 出題順序：三選一的按鈕列（真的 radio，鍵盤與螢幕報讀軟體都能用） */
+  .seg{display:flex; border:1.5px solid var(--rule); border-radius:14px; overflow:hidden; background:var(--surface);}
+  .seg-opt{flex:1; position:relative; cursor:pointer; user-select:none;}
+  .seg-opt + .seg-opt{border-left:1.5px solid var(--rule);}
+  .seg-opt input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer;}
+  .seg-opt span{display:flex; align-items:center; justify-content:center; min-height:46px; padding:6px 4px; font-size:14px; color:var(--ink-soft); font-family:'Noto Sans TC',sans-serif; text-align:center;}
+  .seg-opt input:checked + span{background:var(--tint-sage); color:var(--sage); font-weight:700;}
+  .seg-opt input:focus-visible + span{outline:3px solid var(--gold); outline-offset:-3px;}
+  .alt-row{display:flex; gap:8px; margin-top:10px;}
+  .alt-row .ghost-btn{flex:1; font-size:14px; padding:12px 8px;}
+  .result-prog{text-align:center; font-size:14px; color:var(--ink); margin:10px 0 0; line-height:1.8; white-space:pre-line;}
+  .field .seg-opt{margin:0;}
+  .btn-hint{font-size:12.5px; color:var(--ink-soft); margin:8px 0 0; line-height:1.7;}
+  .result-actions .ghost-btn,#retryWrongBtn{font-size:16px; padding:12px 8px;}
+  @media (forced-colors:active){ .seg-opt input:checked + span{outline:2px solid Highlight; outline-offset:-4px;} .seg-opt input:focus-visible + span{outline:3px dashed CanvasText; outline-offset:-2px;} }
   .sec-title::after{content:""; flex:1; height:1px; background:var(--rule);}
   .ghost-btn{
     cursor:pointer; background:transparent; border:1.5px solid var(--ink);
@@ -495,6 +510,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .printBtn:hover{background:rgba(174,54,38,.1);}
 .printSub{font-size:13px;line-height:1.6;opacity:.85;}
 .printMobile{flex:0 0 100%;font-size:12.5px;line-height:1.7;opacity:.8;}
+.printMobile summary{cursor:pointer;min-height:24px;}
+.quizHome{font:inherit;display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;padding:0;border:0;background:transparent;font-size:14px;font-weight:700;color:var(--crimson);text-decoration:none;cursor:pointer;}
+.quizHome:hover{text-decoration:underline;text-underline-offset:3px;}
+@media print{.quizHome{display:none !important;}}
 @media print{.printBar{display:none !important;}}
 </style>
 <style id="ans-screen-css">
@@ -553,11 +572,25 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <div id="home">
   <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../howto.html">怎麼使用這個題庫</a><a href="../find.html">找功能</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-range">依範圍練習</a><a href="#u-mock">歷屆試題</a><a href="map/">題目地圖</a><a href="#u-list">單字清單</a><a href="#skelCard">讀句子的第一步</a></div></nav>
     <div data-start-here></div>
-    <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的全部題目印成一張考卷，不含答案、解析、選項中譯和單字分級。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card" id="u-start">
-      <p class="home-lead">今天，先寫十題。</p>
-      <p class="home-desc">不用設定，按下去就開始。每題附句子與選項中譯、選項單字分級（大考中心六級），並收錄<b>大考中心公布的官方逐題答對率</b>，讓你看到當年全體考生答對的比例。部分題目另有深入解析。</p>
-      <button class="big-btn" onclick="startQuiz(randomTen())">立即開始 · 隨機 10 題</button>
+      <p class="home-lead">今天，先寫一回。</p>
+      <p class="home-desc">不用設定，按下去就開始。題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（83–90 年學測與 91、92 年補考）排在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p>
+      <div class="field" style="margin:0 0 12px;">
+        <label id="topNLab">每回題數</label>
+        <div class="seg" role="radiogroup" aria-labelledby="topNLab">
+          <label class="seg-opt"><input type="radio" name="topN" value="5"><span>5 題</span></label>
+          <label class="seg-opt"><input type="radio" name="topN" value="10" checked><span>10 題</span></label>
+          <label class="seg-opt"><input type="radio" name="topN" value="20"><span>20 題</span></label>
+          <label class="seg-opt"><input type="radio" name="topN" value="30"><span>30 題</span></label>
+        </div>
+      </div>
+      <button class="big-btn" onclick="startOrdered('asc')">立即開始 · 由易到難 <span class="topNn">10</span> 題</button>
+      <div class="alt-row">
+        <button class="ghost-btn" onclick="startOrdered('desc')">由難到易 <span class="topNn">10</span> 題</button>
+        <button class="ghost-btn" onclick="startOrdered('rand')">隨機 <span class="topNn">10</span> 題</button>
+      </div>
+      <p class="btn-hint">由難到易適合想挑戰的人；隨機是任意抽題。</p>
+      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、難易度、答案的級別？</b><a href="#u-range" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「依範圍練習」設定 ↓</a></p>
       <div id="progressHost"></div>
       <a class="map-entry" href="map/">
         <span class="me-title">題目地圖：500 題依答對率排成<span style="white-space:nowrap">一張圖 →</span></span>
@@ -565,6 +598,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       </a>
     </div>
 
+    <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的全部題目印成一張考卷，不含答案、解析、選項中譯和單字分級。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card" style="padding:24px 26px;">
       <div class="sk-title">本題庫多做的一件事：字詞搭配</div>
       <div class="home-desc" style="margin-bottom:14px;">大考中心考試說明把詞彙題的測驗目標寫成「構詞、語意、<b>字詞搭配</b>（collocation）的理解與運用能力」——三個考點之一，卻是課堂上最少單獨教到的一個。<b>最近三年，每年學測詞彙題答對率最低的那一題都是搭配題。</b></div>
@@ -593,13 +627,22 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <div class="card" style="padding:24px 26px;">
       <div class="goWrap">
       <div class="sec-title" id="u-range">依範圍練習</div>
+      <div class="field" style="margin-top:14px;">
+        <label id="orderLab">出題順序</label>
+        <div class="seg" role="radiogroup" aria-labelledby="orderLab">
+          <label class="seg-opt"><input type="radio" name="orderSel" value="asc" checked><span>由易到難</span></label>
+          <label class="seg-opt"><input type="radio" name="orderSel" value="desc"><span>由難到易</span></label>
+          <label class="seg-opt"><input type="radio" name="orderSel" value="rand"><span>隨機</span></label>
+        </div>
+      </div>
+      <div class="diff-note" id="orderNote"><b>由易到難</b>會先出全體考生答對率最高的題目，再依序出比較難的；<b>由難到易</b>則反過來。這兩種順序都會先出你<b>還沒做過</b>的題目（作答過就算做過，答錯也算），所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。答對率相同時，年度較新的排前面；沒有官方答對率的題目排在最後。答對率是各年當屆考生的結果，不同年度只能大致比較。至於<b>隨機</b>，是從符合條件的題目裡任意抽題，做過的題目也可能再出現。</div>
       <div class="row">
         <div class="field">
-          <label>年份（起）</label>
+          <label>起始年份</label>
           <select id="yFrom"></select>
         </div>
         <div class="field">
-          <label>年份（迄）</label>
+          <label>結束年份</label>
           <select id="yTo"></select>
         </div>
         <div class="field">
@@ -607,7 +650,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
           <input type="number" id="numQ" value="10" min="1" max="60">
         </div>
       </div>
-      <div class="sec-title">依難易度篩選<span class="diff-hint">（選填，可複選，跟上方範圍條件一起套用；不選則不限難易度）</span></div>
+      <div class="sec-title">依難易度篩選</div>
+      <p class="diff-hint" style="margin:0 0 8px;">選填，可複選，跟上方範圍條件一起套用；不選則不限難易度。</p>
       <div class="cat-grid" id="diffGrid"></div>
       <div class="diff-note">
         <b>難易度</b>依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）；大考中心公布的答對率都是整數。切點取 25% 與 75%，是因為四選一的題目就算完全用猜的，期望答對率也有 25%；答對率在這條線以下，代表全體考生平均答對的比例，不高於四選一全用猜的期望值；75% 則取對稱的另一端。大考中心沒有公布分級的切點百分比，官方評述各年試題時用的是「難、中偏難、中偏易、易」四級用語，和本題庫的三級不是同一套，不要互相對照。<br>
@@ -749,7 +793,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <!-- QUIZ -->
   <a class="backMap noPrint" id="backMap" href="map/?back" hidden>← 回題目地圖</a>
   <div id="quiz">
-    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="printSet()">🖨️ 列印成考卷</button><span class="printSub" id="printSub">空白試卷，不含答案、解析和提示</span><div class="printMobile">手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</div></div>
+    <button type="button" class="quizHome noPrint" onclick="goHome(); scrollToStart();">← 回詞彙題首頁</button>
+    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="printSet()">🖨️ 列印成考卷</button><span class="printSub" id="printSub">空白試卷，不含答案、解析和提示</span><details class="printMobile"><summary>手機按了沒反應？</summary>手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</details></div>
     <div class="quiz-meta">
       <span id="quizModeLabel"></span>
       <span id="quizProgress"></span>
@@ -794,8 +839,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <div class="result-score" id="resultScore">0<span> / 0</span></div>
       <div class="result-sub" id="resultSub"></div>
       <div id="wrongListWrap"></div>
+      <p class="result-prog" id="resultProg"></p>
+      <button class="big-btn" id="nextRoundBtn" style="display:none; width:100%; margin-top:16px;" onclick="if(session && session.next) session.next()">接著練下一回</button>
       <div class="result-actions">
-        <button class="ghost-btn" onclick="goHome()" style="flex:1;">回首頁</button>
+        <button class="ghost-btn" onclick="goHome(); scrollToStart();" style="flex:1;">← 回詞彙題首頁</button>
         <button class="big-btn" style="flex:1;" id="retryWrongBtn" onclick="retryWrongFromResult()">只練這回錯題</button>
       </div>
     </div>
@@ -914,6 +961,7 @@ function initHome(){
     mockYear.appendChild(new Option(c.y+'年 '+c.t, c.y+'|'+c.t));
   });
   mockYear.value = combos[0].y+'|'+combos[0].t;   // 預設最新年度
+  initTopN();
   buildDiffChips();
   buildLevelChips();
   initPoolInfo();
@@ -963,7 +1011,7 @@ function getDiffTier(q){
 }
 let selectedDiffs = new Set();
 function buildDiffChips(){
-  const labels = {hard:'難（25% 以下）', mid:'中（26–75%）', easy:'易（76% 以上）', special:'特殊：鑑別度為負'};
+  const labels = {hard:'難（25% 以下）', mid:'中（26–75%）', easy:'易（76% 以上）', special:'特殊（高分組反而答得差）'};
   const counts = {hard:0, mid:0, easy:0, special:0};
   QUESTIONS.forEach(q => { const t = getDiffTier(q); if(t) counts[t]++; if(isSpecialQ(q)) counts.special++; });
   const grid = document.getElementById('diffGrid');
@@ -1006,7 +1054,6 @@ function toggleLevel(el){
   updatePoolInfo();
 }
 
-function randomTen(){ return shuffle(QUESTIONS).slice(0,10).map(q=>q.id); }
 
 /* 範圍練習的題目池：年份範圍＋難易度＋級別 */
 function rangePool(){
@@ -1019,6 +1066,66 @@ function rangePool(){
 /* 題數防呆（2026-11-24）：勾了難易度或級別、符合的題目又不超過 60 題時，題數自動改成全部（例如「難」有幾題就練幾題）；
    學生自己改過題數，就照學生填的。按鈕上方隨時顯示「符合條件共幾題、這一回練幾題」。 */
 let numQTouched = false;
+/* 出題順序（2026-12-03）：由易到難／由難到易依全體考生答對率排序，從沒做過的題目開始出；沒有答對率的排最後。
+   做過的紀錄用站上共用的 SCProgress（localStorage）；瀏覽器擋住儲存時，另外在這一次開啟頁面期間記在記憶體裡，
+   這樣同一次使用中，下一回仍然會接著往下走，不會每回都從頭開始。 */
+const LS_ORDER = 'gswVocabOrder', LS_LAP = 'gswVocabLap';
+const memDone = {};
+let storageOK = true; try{ localStorage.setItem('__gsw','1'); localStorage.removeItem('__gsw'); }catch(e){ storageOK = false; }
+function getOrderMode(){
+  const r = document.querySelector('input[name="orderSel"]:checked');
+  return r && (r.value==='desc' || r.value==='rand') ? r.value : 'asc';
+}
+function orderName(mode){ return mode==='desc' ? '由難到易' : mode==='rand' ? '隨機' : '由易到難'; }
+function sortByDifficulty(pool, mode){
+  const dir = mode==='desc' ? 1 : -1;   // 由易到難＝答對率高的在前
+  return [...pool].sort((a,b)=>{
+    const ra = typeof a.accuracyRate==='number', rb = typeof b.accuracyRate==='number';
+    if(ra !== rb) return ra ? -1 : 1;                       // 沒有答對率的永遠排最後
+    if(ra && a.accuracyRate !== b.accuracyRate) return dir*(a.accuracyRate - b.accuracyRate);
+    return b.y - a.y || a.q - b.q;                          // 同答對率：年度新→舊，再依題號
+  });
+}
+function doneIdMap(){
+  let m = {}; try{ if(window.SCProgress) m = SCProgress.doneMap('vocab-gsat') || {}; }catch(e){}
+  return storageOK ? m : Object.assign({}, m, memDone);   // 只有瀏覽器擋住儲存時，才用記憶體備援（避免「清除進度」後還殘留）
+}
+/* 全部做過之後再練第二輪：用一個游標記到哪裡，讓每回都往下走，不會永遠停在最前面十題 */
+const lapMem = {};
+function lapKeyOf(sorted, mode){ return mode+'|'+sorted.length+'|'+sorted[0].id+'|'+sorted[sorted.length-1].id; }
+function readLap(key){
+  if(key in lapMem) return lapMem[key];
+  try{ const o = JSON.parse(localStorage.getItem(LS_LAP)||'{}'); return +o[key] || 0; }catch(e){ return 0; }
+}
+function writeLap(key, v){
+  lapMem[key] = v;
+  try{ const o = JSON.parse(localStorage.getItem(LS_LAP)||'{}'); o[key] = v; localStorage.setItem(LS_LAP, JSON.stringify(o)); }catch(e){}
+}
+function pickFresh(fresh, n, mode){ return fresh.slice(0, n); }
+function noRateCount(list){ return list.filter(q => typeof q.accuracyRate !== 'number').length; }
+/* 這一回要練的題目；commit 為 true（真的開始練）才會推進第二輪的游標，只是預覽字樣時不推進 */
+function pickRangeIds(pool, n, mode, commit){
+  mode = mode || getOrderMode();
+  if(!pool.length) return {ids: [], note: ''};
+  if(mode==='rand') return {ids: shuffle(pool).slice(0,n).map(q=>q.id), note: pool.length<=n ? '（全部，順序打亂）' : '（隨機抽出）'};
+  const sorted = sortByDifficulty(pool, mode), done = doneIdMap();
+  const fresh = sorted.filter(q=>!done[q.id]);
+  let picked = pickFresh(fresh, n, mode), note = '（'+orderName(mode)+'，從還沒做過的題目開始）';
+  if(fresh.length === 0){
+    const key = lapKeyOf(sorted, mode), start = readLap(key) % sorted.length;
+    picked = []; for(let i=0; i<Math.min(n, sorted.length); i++) picked.push(sorted[(start+i) % sorted.length]);
+    if(commit) writeLap(key, (start + picked.length) % sorted.length);
+    note = '（這個範圍的題目你都做過了，現在再練一輪，順序一樣是'+orderName(mode)+'）';
+  } else if(picked.length < n){
+    const used = new Set(picked.map(q=>q.id)), fill = sorted.filter(q=>!used.has(q.id)).slice(0, n-picked.length);
+    fill.forEach(q=>picked.push(q));
+    if(commit && fill.length){ const key = lapKeyOf(sorted, mode); writeLap(key, (sorted.indexOf(fill[fill.length-1]) + 1) % sorted.length); }
+    note = '（還沒做過的只剩 '+fresh.length+' 題，不夠的從做過的題目補上）';
+  }
+  const nr = noRateCount(picked);
+  if(nr) note += '；其中 '+nr+' 題沒有官方答對率，照年份由新到舊排在最後';
+  return {ids: picked.map(q=>q.id), note: note};
+}
 function updatePoolInfo(){
   const inp = document.getElementById('numQ'), info = document.getElementById('poolInfo');
   if(!inp || !info) return;
@@ -1028,13 +1135,18 @@ function updatePoolInfo(){
   const n = Math.max(1, Math.min(60, +inp.value || 10));
   if(pool.length === 0){ info.textContent = '目前的條件沒有符合的題目，請放寬條件。'; return; }
   const m = Math.min(n, pool.length);
-  info.textContent = '符合條件共 ' + pool.length + ' 題，這一回練 ' + m + ' 題' + (m === pool.length ? '（全部，順序打亂）' : '（隨機抽出）');
+  const r = pickRangeIds(pool, m);
+  const done = doneIdMap(), doneN = pool.filter(q=>done[q.id]).length;
+  info.textContent = '符合條件共 ' + pool.length + ' 題，你做過 ' + doneN + ' 題；這一回練 ' + r.ids.length + ' 題' + r.note;
 }
 function initPoolInfo(){
   const inp = document.getElementById('numQ');
   inp.oninput = () => { numQTouched = true; updatePoolInfo(); };
   document.getElementById('yFrom').onchange = updatePoolInfo;
   document.getElementById('yTo').onchange = updatePoolInfo;
+  const radios = document.querySelectorAll('input[name="orderSel"]');
+  try{ const saved = localStorage.getItem(LS_ORDER); radios.forEach(r=>{ if(r.value===saved) r.checked = true; }); }catch(e){}
+  radios.forEach(r=>{ r.onchange = () => { try{ localStorage.setItem(LS_ORDER, getOrderMode()); }catch(e){} updatePoolInfo(); }; });
   updatePoolInfo();
 }
 
@@ -1044,7 +1156,29 @@ function startRangePractice(){
   const n = Math.max(1, Math.min(60, +document.getElementById('numQ').value || 10));
   const pool = rangePool();
   if(pool.length === 0){ alert('這個範圍或難易度篩選條件下沒有題目'); return; }
-  startQuiz(shuffle(pool).slice(0,n).map(q=>q.id), '範圍練習 '+Math.min(yFrom,yTo)+'–'+Math.max(yFrom,yTo)+'年');
+  const mode = getOrderMode();
+  const ids = pickRangeIds(pool, Math.min(n, pool.length), mode, true).ids;
+  startQuiz(ids, '範圍練習 '+Math.min(yFrom,yTo)+'–'+Math.max(yFrom,yTo)+'年'+(mode==='rand'?'':'（'+orderName(mode)+'）'));
+  session.next = startRangePractice; session.nextLabel = mode==='rand' ? '再練一回（隨機）' : '接著練下一回（'+orderName(mode)+'）';
+  session.poolFn = rangePool; session.orderMode = mode; session.poolLabel = '符合條件的題目';
+}
+/* 首頁最上面的三個按鈕：整個題庫（不受下方範圍、難易度條件影響），每回題數由學生選 */
+const LS_TOPN = 'gswVocabTopN';
+function getTopN(){ const r = document.querySelector('input[name="topN"]:checked'); const v = r ? +r.value : 10; return [5,10,20,30].includes(v) ? v : 10; }
+function syncTopN(){ const n = getTopN(); document.querySelectorAll('.topNn').forEach(e=>{ e.textContent = n; }); }
+function initTopN(){
+  const radios = document.querySelectorAll('input[name="topN"]');
+  try{ const saved = localStorage.getItem(LS_TOPN); radios.forEach(r=>{ if(r.value===saved) r.checked = true; }); }catch(e){}
+  radios.forEach(r=>{ r.onchange = () => { try{ localStorage.setItem(LS_TOPN, String(getTopN())); }catch(e){} syncTopN(); }; });
+  syncTopN();
+}
+function startOrdered(mode){
+  const n = getTopN();
+  if(mode==='rand'){ startQuiz(shuffle(QUESTIONS).slice(0,n).map(q=>q.id), '隨機 '+n+' 題'); session.next = () => startOrdered('rand'); session.nextLabel = '再練一回（隨機）'; session.poolFn = () => QUESTIONS; session.orderMode = 'rand'; session.poolLabel = '全部題目'; return; }
+  const ids = pickRangeIds(QUESTIONS, n, mode, true).ids;
+  startQuiz(ids, orderName(mode)+' '+n+' 題');
+  session.next = () => startOrdered(mode); session.nextLabel = '接著練下一回（'+orderName(mode)+'）';
+  session.poolFn = () => QUESTIONS; session.orderMode = mode; session.poolLabel = '全部題目';
 }
 
 function startMock(){
@@ -1064,7 +1198,9 @@ function reviewWrongBook(){
 
 function retryWrongFromResult(){
   if(session.wrongIds.length===0){ goHome(); return; }
+  const keep = {next:session.next, nextLabel:session.nextLabel, poolFn:session.poolFn, orderMode:session.orderMode, poolLabel:session.poolLabel};
   startQuiz(shuffle(session.wrongIds), '這一回錯題重練');
+  Object.assign(session, keep); session.isRetry = true;   /* 練完錯題，結果頁仍有「接著練下一回」 */
 }
 
 /* ---------- Quiz flow ---------- */
@@ -1094,6 +1230,7 @@ function startQuiz(ids, label){
   document.getElementById('home').style.display='none';
   document.getElementById('result').style.display='none';
   document.getElementById('quiz').style.display='block';
+  try{ if(history.state && history.state.quiz) history.replaceState({quiz:1}, ''); else history.pushState({quiz:1}, ''); }catch(e){}
   document.getElementById('quizModeLabel').textContent = session.mode;
   renderQuestion();
   buildPrintSheet();
@@ -1184,6 +1321,7 @@ function renderQuestion(){
   }
   if(!q){ alert('這回合的題目已不存在，回到首頁'); goHome(); return; }
   scrSaveQ(q);
+  session.shownAt = Date.now();   // 剛顯示的 0.5 秒內不收選項點擊：連按兩下開始鍵時，第二下不會變成替學生作答
   document.getElementById('quizProgress').textContent = (session.idx+1)+' / '+session.list.length;
   document.getElementById('progressFill').style.width = ((session.idx)/session.list.length*100)+'%';
   drawQSeg();
@@ -1246,9 +1384,11 @@ function drawQSeg(){
 function selectAnswer(letter, q){
   const opts = document.querySelectorAll('#qOptions .opt');
   if(opts[0].classList.contains('locked')) return; // already answered
+  if(Date.now() - (session.shownAt || 0) < 500) return;   // 剛顯示題目，視為誤觸
   opts.forEach(o=>{ o.classList.add('locked'); o.setAttribute('aria-disabled','true'); });
 
   try{ if(window.SCProgress) SCProgress.mark('vocab-gsat', q.id); }catch(e){}   // 完成度：作答就算做過
+  memDone[q.id] = 1;
   const correct = letter === q.a;
   opts.forEach((o,i)=>{
     const L = ['A','B','C','D'][i];
@@ -1471,9 +1611,32 @@ function quizTop(fresh){
   if(t) t.scrollIntoView({block:'start', behavior:'instant'});
 }
 
+function scrollToStart(){ const e = document.getElementById('u-start'); if(e) e.scrollIntoView({block:'start'}); }
+/* 結果頁的進度說明：先講目前這一段難易題做了幾題（有往前的感覺），再講全部；有錯題時提醒已放進錯題本 */
+function resultProgressText(){
+  const pool = session.poolFn(), done = doneIdMap(), lines = [];
+  const N = pool.filter(q=>done[q.id]).length, mode = session.orderMode;
+  const names = {easy:'易', mid:'中', hard:'難'};
+  let head = '';
+  if(mode==='asc' || mode==='desc'){
+    const order = mode==='asc' ? ['easy','mid','hard'] : ['hard','mid','easy'];
+    for(const t of order){
+      const g = pool.filter(q=>getDiffTier(q)===t);
+      if(!g.length) continue;
+      const d = g.filter(q=>done[q.id]).length;
+      if(d < g.length){ head = '難易度「'+names[t]+'」的題目，你做過 '+d+'／'+g.length+' 題；'; break; }
+    }
+  }
+  lines.push(head + (session.poolLabel||'這個範圍的題目') + '，你做過 ' + N + '／' + pool.length + ' 題。');
+  if(session.wrongIds.length) lines.push('這一回錯的 '+session.wrongIds.length+' 題，已放進錯題本，可以隨時複習。');
+  const nr = noRateCount(session.list.map(id=>byId(id)).filter(Boolean));
+  if((mode==='asc' || mode==='desc') && nr && !session.isRetry) lines.push('這一回有 '+nr+' 題沒有官方答對率，所以排在最後。');
+  return lines.join('\n');
+}
 function finishQuiz(){
   document.getElementById('quiz').style.display='none';
   document.getElementById('result').style.display='block';
+  try{ window.scrollTo(0,0); }catch(e){}   // 一進結果頁就先看到分數
   const total = session.list.length;
   document.getElementById('resultScore').innerHTML = session.correctCount + '<span> / '+total+'</span>';
   document.getElementById('resultSub').textContent = session.mode + ' · 你的答對率 ' + Math.round(session.correctCount/total*100) + '%';
@@ -1488,6 +1651,13 @@ function finishQuiz(){
     }).join('');
   }
 
+  const nb = document.getElementById('nextRoundBtn'), rp = document.getElementById('resultProg');
+  if(session.next && session.poolFn){
+    nb.style.display = 'block'; nb.textContent = session.nextLabel || '接著練下一回';
+    nb.className = session.wrongIds.length ? 'ghost-btn' : 'big-btn';   // 有錯題時，「只練這回錯題」才是主要按鈕
+    nb.style.width = '100%';
+    try{ rp.textContent = resultProgressText(); }catch(e){ rp.textContent = ''; }
+  } else { nb.style.display = 'none'; rp.textContent = ''; }
   const retryBtn = document.getElementById('retryWrongBtn');
   retryBtn.style.display = session.wrongIds.length ? 'block' : 'none';
 
@@ -1496,7 +1666,19 @@ function finishQuiz(){
   renderHistory();
 }
 
+let skipPop = false;
+try{ history.scrollRestoration = 'manual'; }catch(e){}
+/* 手機返回鍵：在做題或結果畫面時，回到首頁，而不是直接離開這一頁 */
+window.addEventListener('popstate', function(){
+  if(skipPop){ skipPop = false; try{ scrollToStart(); }catch(e){} return; }
+  const home = document.getElementById('home');
+  if(home && home.style.display !== 'none') return;
+  const bm = document.getElementById('backMap');
+  if(bm && !bm.hidden){ if(/\/map\//.test(document.referrer)) history.back(); else location.replace(bm.href); return; }
+  goHome(); scrollToStart();
+});
 function goHome(){
+  try{ if(history.state && history.state.quiz){ skipPop = true; history.back(); } }catch(e){}
   try{ sessionStorage.removeItem('jgFromMap'); sessionStorage.removeItem('jgMapState'); }catch(e){}
   var bm = document.getElementById('backMap'); if(bm) bm.hidden = true; var bme = document.getElementById('backMapEnd'); if(bme) bme.hidden = true;
   document.getElementById('printSheet').innerHTML=''; document.body.classList.remove('hasSheet');
@@ -1507,6 +1689,7 @@ function goHome(){
   renderWrongBook();
   renderHistory();
   renderProgress();
+  try{ updatePoolInfo(); }catch(e){}
 }
 
 /* refs 深連結入口：只讀 hash、不寫 hash，站內操作與既有分享網址都不受影響。
@@ -1565,6 +1748,8 @@ initHome();
 if(startFromSetHash() || startFromHash()){ try{ if(/^#(q-|set)/.test(location.hash || '')) quizTop(true); }catch(e){} }
 /* 從題目地圖點進來（地圖會留一個一次性的記號）才顯示「← 回題目地圖」；記號讀到就清掉 */
 try{ var fm = sessionStorage.getItem('jgFromMap'); sessionStorage.removeItem('jgFromMap'); if(fm && /^#q-/.test(location.hash || '')){ var bm0 = document.getElementById('backMap'); if(bm0) bm0.hidden = false; var bm1 = document.getElementById('backMapEnd'); if(bm1) bm1.hidden = false; quizTop(true); } }catch(e){}
+/* 做題中重新整理後，瀏覽紀錄還標著做題、畫面卻在首頁：清掉那一筆，返回鍵才不會第一次沒反應 */
+try{ var hh0 = document.getElementById('home'); if(history.state && history.state.quiz && hh0 && hh0.style.display !== 'none'){ skipPop = true; history.back(); } }catch(e){}
 </script>
 <script>
 /* 單元列：連到收合區塊的錨點會先展開；「↑ 單元列」在單元列捲出畫面後才出現 */
