@@ -224,7 +224,7 @@
   .explain .zh{font-size:15px; line-height:1.8; margin-bottom:14px; color:var(--ink);}
   .explain .zh::before{content:"譯　"; color:var(--crimson); font-family:'Noto Serif TC',serif; font-weight:700;}
   .gloss-line{
-    display:grid; grid-template-columns:22px 122px 150px 44px 1fr; gap:10px; align-items:baseline;
+    display:grid; grid-template-columns:22px 122px 150px 44px 1fr auto; gap:10px; align-items:baseline;
     font-size:13px; padding:6px 0; font-family:'Times New Roman',Times,'Liberation Serif','Noto Serif','Noto Sans TC',sans-serif;
   }
   .gloss-line > span{min-width:0;}
@@ -235,6 +235,9 @@
   .gloss-line .g-pron .kkp i{display:block; margin-left:0;}
   .gloss-line .g-level{font-family:'IBM Plex Mono','Noto Sans TC',monospace; color:var(--gold); font-size:12px;}
   .gloss-line .g-zh{color:var(--ink-soft); font-family:'Noto Sans TC',sans-serif; overflow-wrap:anywhere;}
+  .gloss-line .g-add{align-self:center; justify-self:end;}
+  .mw-ask{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px; padding:10px 12px; border:1px dashed var(--rule); border-radius:6px; font-size:13.5px; line-height:1.6;}
+  .mw-ask > span{flex:1 1 14rem; min-width:0;}
   .level-note .ln-p{margin:0 0 6px;}
   .level-note .ln-p:last-child{margin-bottom:0;}
   .level-note{margin-top:14px; padding-top:10px; border-top:1px dashed var(--rule); font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
@@ -332,7 +335,7 @@
     .gloss-line{
       grid-template-columns:18px 1fr auto; gap:2px 8px; font-size:12px; padding:8px 0;
       grid-template-areas:"letter word level"
-                          ".      pron pron"
+                          ".      pron add"
                           ".      zh   zh";
     }
     .gloss-line > span:first-child{grid-area:letter;}
@@ -340,6 +343,7 @@
     .gloss-line .g-level{grid-area:level;}
     .gloss-line .g-pron{grid-area:pron;}
     .gloss-line .g-zh{grid-area:zh;}
+    .gloss-line .g-add{grid-area:add;}
     .result-score{font-size:40px;}
   }
 
@@ -784,6 +788,12 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     </div>
 
     <div class="card" style="padding:24px 26px;">
+      <div class="sec-title">我的單字本</div>
+      <p id="mwHomeLine" style="margin:0;line-height:1.7;"></p>
+      <a class="ghost-btn" href="../mywords.html" style="display:block;text-align:center;text-decoration:none;margin-top:14px;">看我的單字本</a>
+    </div>
+
+    <div class="card" style="padding:24px 26px;">
       <div class="sec-title">學習歷程</div>
       <div id="historyBox"></div>
       <button class="ghost-btn" style="margin-top:12px;" onclick="if(confirm('確定要清除學習歷程統計嗎？此動作無法復原（錯題本不會被清除）。')){clearMyHistory();location.reload();}">清除學習歷程統計</button>
@@ -862,6 +872,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </div>
 
 <script src="../speaker.js"></script>
+<script src="../mywords.js"></script>
+<script>(function(){function u(){var el=document.getElementById('mwHomeLine');if(!el||!window.MW)return;var n=MW.count();el.textContent=n?('單字本裡有 '+n+' 個單字。'):'答完詞彙題之後，按選項旁邊的「＋單字本」，就能把不熟的單字加入單字本。';}u();document.addEventListener('mw:change',u);window.addEventListener('pageshow',u);})();</script>
 <script src="../kk.js"></script>
 <script src="data.js"></script>
 <script>
@@ -1416,8 +1428,17 @@ function selectAnswer(letter, q){
       '<span>'+L+'</span><span class="g-word">'+q.o[L]+SPK.html(q.o[L])+'</span>'+
       '<span class="g-pron">'+(window.KK ? KK.html(q.o[L]) : '')+'</span>'+
       '<span class="g-level">'+(q.l[L] ? '['+q.l[L]+']' : '') +'</span>'+
-      '<span class="g-zh">'+(q.g[L] || '（查無中譯）')+'</span></div>';
+      '<span class="g-zh">'+(q.g[L] || '（查無中譯）')+'</span>'+
+      '<span class="g-add">'+(window.MW ? MW.btn(q.o[L], q.id) : '')+'</span></div>';
   }).join('');
+  /* 答錯時，一鍵把答案和自己選的那個放進單字本（不是四個全收） */
+  { const oldAsk = document.getElementById('mwAsk'); if(oldAsk) oldAsk.remove();
+    if(!correct && window.MW && q.o[q.a] && q.o[letter]){
+      const pair = [q.o[q.a], q.o[letter]];
+      const eh = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      gloss.insertAdjacentHTML('beforebegin', '<div id="mwAsk" class="mw-ask"><span>要不要把答案 <b>'+eh(pair[0])+'</b> 和你選的 <b>'+eh(pair[1])+'</b> 一起加入單字本？</span>'+MW.setBtn(pair, q.id, '一起加入')+'</div>');
+    }
+  }
 
   document.getElementById('qReportId').textContent = '題目編號：'+q.id+'（已自動幫你填到回報表單裡）';
   document.getElementById('reportLink').href =

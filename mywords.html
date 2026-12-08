@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的單字本：你自己挑的單字，答完詞彙題就能加入｜高中英文自學題庫</title>
+<meta name="description" content="答完詞彙題之後，按「＋單字本」，單字就會加入單字本：可以聽發音，看音標、中文和原題的句子，進單字記憶卡複習，也能複製到 Quizlet、Anki。單字本只存在這台裝置的這個瀏覽器，不用登入。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="高中英文自學題庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="我的單字本：你自己挑的單字">
+<meta property="og:description" content="答完詞彙題之後，按「＋單字本」，單字就會加入單字本，再用單字記憶卡複習。單字本只存在這台裝置的這個瀏覽器，不用登入。">
+<meta property="og:url" content="https://staresto-create.github.io/JCEE-vocab-questions/mywords.html">
+<meta property="og:image" content="https://staresto-create.github.io/JCEE-vocab-questions/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#F6F1E4; --paper-card:#FFFDF7; --ink:#221F1A; --ink-soft:#5B5648; --rule:#DCD3BB;
+  --crimson:#AE3626; --crimson-soft:#D8C6BE; --sage:#3E6E52; --sage-soft:#CBD9C9; --gold:#A9812E; --gold-soft:#EFE3C4;
+  --serif:"Times New Roman",Times,"Liberation Serif","Noto Serif","PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,"Noto Sans TC",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vpaper-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:48rem;margin:0 auto;padding:1.4rem 1rem 4rem}
+header.top{border-bottom:3px double var(--ad-vink-border);padding-bottom:.6rem;margin-bottom:1.2rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.25;margin:0}
+.sub{font-family:var(--mono);font-size:.75rem;color:var(--ad-vinksoft-fg);margin-top:.2rem}
+.card{background:var(--ad-vpapercard-bg);border:1px solid var(--ad-vrule-border);border-radius:3px;padding:1rem 1rem 1.1rem;margin:0 0 1.4rem;
+  box-shadow:0 1px 0 rgba(34,31,26,.06),0 8px 24px rgba(34,31,26,.08)}
+.lede{font-size:.95rem;margin:0 0 .8rem}
+a{color:var(--ad-vcrimson-fg)}
+summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ad-vcrimson-border);outline-offset:2px}
+.sbox{display:flex;gap:.5rem}
+.sbox input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:.55rem .7rem;border:2px solid var(--ad-vink-border);border-radius:.4rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg)}
+.b{font:inherit;font-size:1rem;font-weight:600;padding:.55rem 1.1rem;border:2px solid var(--ad-vcrimson-border);border-radius:.4rem;background:var(--ad-vcrimson-border);color:#fff;cursor:pointer}
+.b:disabled{opacity:.55;cursor:default}
+.tries{margin:.7rem 0 0;font-size:.9rem;color:var(--ad-vinksoft-fg)}
+.chip{font:inherit;font-size:.9rem;padding:.35rem .8rem;margin:0 .3rem .2rem 0;border:1px solid var(--ad-vrule-border);border-radius:999px;background:var(--ad-vpapercard-bg);color:var(--ad-vcrimson-fg);cursor:pointer}
+.card.compact .lede,.card.compact .tries{display:none}
+.status{margin:.6rem 0 0;font-size:.88rem;color:var(--ad-vinksoft-fg)}
+.hw{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
+.hw .w{word-break:break-all;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.2}
+.hw .p{font-size:.9rem;color:var(--ad-vinksoft-fg)}
+.mwRow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.5rem 0 .2rem}.mwHint{font-size:.85rem;color:var(--ad-vinksoft-fg)}
+.zh{font-size:1.05rem;margin:.3rem 0 .5rem}
+.bds{display:flex;flex-wrap:wrap;gap:.35rem}
+.bd{display:inline-block;font-size:.8rem;line-height:1.3;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--ad-vinksoft-fg);color:var(--ad-vink-fg);background:var(--ad-vpapercard-bg);white-space:nowrap}
+.bd-c{border-color:var(--ad-vcrimson-border);color:var(--ad-vcrimson-fg);font-weight:700}
+.bd-g1{border-color:var(--ad-vsage-border);color:var(--ad-vsage-fg);font-weight:700}
+.bd-g2{border-color:var(--ad-vgold-border);color:var(--ad-vink-fg);font-weight:700}
+.bd-g3{border-color:var(--ad-vcrimson-border);color:var(--ad-vcrimson-fg);font-weight:700}
+.bd-t{border-color:var(--ad-vgold-border);color:var(--ad-vink-fg);font-weight:700}
+.bd-no{border-style:dotted;color:var(--ad-vinksoft-fg)}
+.sec{border-top:1px solid var(--ad-vrule-border);margin-top:.9rem;padding-top:.7rem}
+.sec h3{font-family:var(--serif);font-size:1.02rem;font-weight:600;margin:0 0 .3rem}
+.sec p{margin:.3rem 0 0;font-size:.92rem}
+.big{font-size:1rem}
+.big b{font-size:1.25rem;color:var(--ad-vcrimson-fg)}
+.meter{height:.6rem;margin:.45rem 0 .2rem;background:var(--ad-vrule-border);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ad-vsage-border)}
+.tnote{font-size:.82rem;color:var(--ad-vinksoft-fg);margin:.35rem 0 0}
+.refs{margin-top:.4rem;line-height:2}
+.refs a{display:inline-block;font-size:.84rem;line-height:1.5;padding:.38rem .6rem;margin:0 .3rem .2rem 0;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:3px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none}
+.refs a .k{font-weight:700}
+.refs a.ans{border-color:var(--ad-vsage-border)}
+.rl{font-size:.82rem;color:var(--ad-vinksoft-fg);margin:.5rem 0 0}
+dl.kv{margin:.2rem 0 0;font-size:.92rem}
+dl.kv dt{font-size:.8rem;color:var(--ad-vinksoft-fg);margin-top:.45rem}
+dl.kv dd{margin:0}
+.ex .en{margin:.1rem 0 0;font-size:.98rem}
+.ex .en b{background:var(--ad-vgoldsoft-bg)}
+.ex .cz{margin:.1rem 0 0;font-size:.9rem;color:var(--ad-vinksoft-fg)}
+ul.co{margin:.3rem 0 0;padding-left:1.2rem;font-size:.92rem}
+ul.co .cz{color:var(--ad-vinksoft-fg);margin-left:.3rem}
+.empty{color:var(--ad-vinksoft-fg);padding:.4rem 0}
+.notice{margin:.7rem 0 0;padding:.5rem .7rem;border-left:3px solid var(--ad-vgold-border);background:var(--ad-vgoldsoft-bg);font-size:.88rem}
+footer.foot{margin-top:2.4rem;padding-top:.9rem;border-top:1px solid var(--ad-vrule-border);font-size:.8rem;color:var(--ad-vinksoft-fg);line-height:1.9}
+footer.foot a{color:var(--ad-vcrimson-fg)}
+@media (max-width:400px){.card{padding:.8rem .7rem .9rem}.hw .w{font-size:1.7rem}}
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-vcrimson-border:var(--crimson);--ad-vcrimson-fg:var(--crimson);--ad-vcrimsonsoft-bg:var(--crimson-soft);--ad-vcrimsonsoft-border:var(--crimson-soft);--ad-vgold-border:var(--gold);--ad-vgoldsoft-bg:var(--gold-soft);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vinksoft-fg:var(--ink-soft);--ad-vpaper-bg:var(--paper);--ad-vpapercard-bg:var(--paper-card);--ad-vpapercard-fg:var(--paper-card);--ad-vrule-border:var(--rule);--ad-vsage-border:var(--sage);--ad-vsage-fg:var(--sage);--ad-vsagesoft-bg:var(--sage-soft);--ad-x7A5B18-fg:#7A5B18;--ad-x8a8278-fg:#8a8278;--ad-xE7B5AA-bg:#E7B5AA;--ad-xF1F5EE-bg:#F1F5EE;--ad-xF3D9A4-bg:#F3D9A4;--ad-xF7ECE8-bg:#F7ECE8;--ad-xfff-bg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-vcrimson-border:#ae3626;--ad-vcrimson-fg:#E4B6B0;--ad-vcrimsonsoft-bg:#271D19;--ad-vcrimsonsoft-border:#4F413A;--ad-vgold-border:#a9812e;--ad-vgoldsoft-bg:#352E1D;--ad-vink-bg:#EEEDEC;--ad-vink-border:#F2F0EE;--ad-vink-fg:#F2F0EE;--ad-vinksoft-fg:#DAD8D3;--ad-vpaper-bg:#1B1916;--ad-vpapercard-bg:#26231F;--ad-vpapercard-fg:#fffdf7;--ad-vrule-border:#514A37;--ad-vsage-border:#CBDDD2;--ad-vsage-fg:#CBDDD2;--ad-vsagesoft-bg:#1A2219;--ad-x7A5B18-fg:#EDE1C8;--ad-x8a8278-fg:#C2BFBB;--ad-xE7B5AA-bg:#3C211B;--ad-xF1F5EE-bg:#212320;--ad-xF3D9A4-bg:#483A1D;--ad-xF7ECE8-bg:#282220;--ad-xfff-bg:#2D2A25;color-scheme:dark}
+}
+
+/* fold-cue 2026-10-25：全站可展開的區塊統一提示。標題右側一律是「＋ 展開」，展開後變「－ 收合」；舊的箭頭與各式提示字樣一併取代。 */
+details:not(.sh) > summary{list-style:none; cursor:pointer; position:relative; padding-right:92px !important;}
+details:not(.sh) > summary::-webkit-details-marker{display:none;}
+details:not(.sh) > summary::marker{content:"";}
+details:not(.sh) > summary *::before, details:not(.sh) > summary *::after, details:not(.sh) > summary::before{content:none !important;}
+details:not(.sh) > summary::after{content:"＋ 展開" !important; display:block !important; position:absolute !important; right:10px !important; top:50% !important; transform:translateY(-50%) !important; margin:0 !important; padding:2px 10px !important; border:1px solid currentColor !important; border-radius:999px !important; background:transparent !important; color:inherit !important; opacity:.85; font:400 12.5px/1.5 "Noto Sans TC",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none !important; white-space:nowrap !important; text-decoration:none !important; width:auto !important; height:auto !important;}
+details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
+@media print{details:not(.sh) > summary::after{display:none !important;}}
+
+.btnl{display:flex;align-items:center;min-height:44px;margin:.4rem 0 0;padding:.4rem .8rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:3px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none;font-size:.92rem;line-height:1.4}
+.sgs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0}
+.sgs a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:999px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none;font-size:1rem}
+.tbl{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px 0}
+.fp{margin:.8rem 0 .2rem;padding:.7rem .9rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:6px;background:var(--ad-xF7ECE8-bg)}.fp .fpt{margin:0;font-weight:700;line-height:1.5}.fp .fps{margin:.15rem 0 0;font-size:.88rem;opacity:.85}.fpl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}.fpl button,.fpl a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.95rem;text-decoration:none;cursor:pointer}.fpl button:hover,.fpl a:hover{text-decoration:underline;text-underline-offset:3px}.fpl button:focus-visible,.fpl a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.fp{display:none}}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+<script src="resbar.js"></script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<style>
+.mwSum{font-size:1.02rem;margin:0 0 .5rem}
+.mwSum b{font-size:1.3rem;color:var(--ad-vcrimson-fg)}
+.mwActs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
+.mwActs[hidden]{display:none}
+.mwActs a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:#fff}
+.mwActs a.b.off{opacity:.45;pointer-events:none}
+.mwWarn{margin:.7rem 0 0;padding:.6rem .8rem;border:1px solid var(--ad-vgold-border);border-radius:6px;background:var(--ad-vgoldsoft-bg,#EFE3C4);font-size:.92rem}
+.mwTools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:0 0 .6rem;font-size:.92rem}
+.mwTools select{font:inherit;font-size:.95rem;padding:.35rem .5rem;min-height:40px;border:1px solid var(--ad-vink-border);border-radius:.4rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg)}
+.mwList{list-style:none;margin:0;padding:0}
+.mwItem{padding:.8rem 0;border-top:1px solid var(--ad-vrule-border)}
+.mwItem:first-child{border-top:0}
+.mwHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
+.mwW{font-family:var(--serif);font-size:1.35rem;font-weight:600;overflow-wrap:anywhere}
+.mwLv{font-family:var(--mono);font-size:.82rem;color:var(--ad-vgold-border)}
+.mwZh{margin:.15rem 0 0;font-size:1rem}
+.mwTags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 0}
+.mwTag{font-size:.78rem;line-height:1.3;padding:.08rem .5rem;border:1px solid var(--ad-vinksoft-fg);border-radius:999px;color:var(--ad-vinksoft-fg)}
+.mwEx{margin:.45rem 0 0}
+.mwEx > summary{min-height:40px;display:flex;align-items:center;font-size:.92rem;font-weight:600}
+.mwEx .sent{margin:.2rem 0 0;font-family:var(--serif);font-size:1rem;line-height:1.7}
+.mwEx mark{background:var(--ad-vgoldsoft-bg,#EFE3C4);color:inherit;font-weight:700;padding:0 .15em;border-radius:2px}
+.mwEx .src{margin:.3rem 0 0;font-size:.85rem;color:var(--ad-vinksoft-fg)}
+.mwRow2{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:.3rem 0 0;font-size:.9rem}
+.mwRow2 a,.mwEx .src a{color:var(--ad-vcrimson-fg);display:inline-flex;align-items:center;min-height:40px}
+.mwRm{font:inherit;font-size:.9rem;min-height:40px;padding:0 .9rem;border:1px solid var(--ad-vinksoft-fg);border-radius:6px;background:transparent;color:var(--ad-vink-fg);cursor:pointer}
+.mwEmpty h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 .4rem}
+.mwEmpty ol{margin:.4rem 0 0;padding-left:1.3rem}
+.mwEmpty li{margin:.3rem 0}
+@media print{.mwActs,.mwTools,.mwRm,.veBar,#bk{display:none!important}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <h1>我的單字本</h1>
+    <div class="sub">答完詞彙題之後，或是在查單字頁，按「＋單字本」，就能把單字加入單字本</div>
+<script src="tb-link.js"></script><script>try{RES.auto("none")}catch(e){}</script>
+  </header>
+
+  <section class="card" id="sumCard" aria-live="polite">
+    <p class="mwSum" id="sumLine">載入中…</p>
+    <div class="mwActs"><a class="b off" id="goStudy" href="cards/#mine=1">開始複習</a></div>
+    <p class="tnote">單字本的複習進度和「單字記憶卡」共用：同一個單字不管在哪裡答對，下次複習的日期都會一起往後延。至於錯題本，記的是做錯的題目；單字本記的則是你自己想背的單字，兩者分開存放。</p>
+    <p class="mwWarn" id="blockWarn" hidden>這個瀏覽器不讓網頁儲存資料，所以單字本只在這一頁有效，關掉就會消失。如果你開的是無痕視窗，改用一般視窗開啟，單字本就能保存。</p>
+  </section>
+
+  <section class="card" id="listCard" hidden>
+    <div class="mwTools">
+      <label for="sort">排列方式</label>
+      <select id="sort" aria-label="單字本的排列方式">
+        <option value="new">最近加入的在前面</option>
+        <option value="lv">級別由低到高</option>
+        <option value="az">字母順序</option>
+      </select>
+    </div>
+    <ul class="mwList" id="list"></ul>
+  </section>
+
+  <section class="card mwEmpty" id="emptyCard" hidden>
+    <h2>單字本還是空的</h2>
+    <p>做詞彙題時，答完就可以把不熟的單字加入單字本：</p>
+    <ol>
+      <li>到<a href="gsat/">學測詞彙題</a>或<a href="zhikao/">指考詞彙題</a>做題。</li>
+      <li>答完一題，每個選項旁邊都會出現「＋單字本」，按一下就加入，再按一下就移除。</li>
+      <li>如果答錯，頁面會問你要不要把答案和你選的選項一起加入。</li>
+    </ol>
+    <p class="tnote">也可以到<a href="cards/word.html">查單字</a>，查到單字後按「＋單字本」。</p>
+  </section>
+
+  <section class="card" id="bk" hidden>
+    <h2 style="font-family:var(--serif);font-size:1.1rem;margin:0 0 .3rem">匯出與備份</h2>
+    <div id="veBox"></div><p class="tnote" id="veNote" hidden></p>
+    <p class="tnote">單字本只存在這台裝置的這個瀏覽器。換手機或清除瀏覽資料之前，先到<a href="backup.html">備份進度</a>產生備份代碼，到新裝置貼上，就能接著用。</p>
+  </section>
+
+  <footer class="foot" id="foot">
+    <a href="./">回題庫首頁</a>　·　<a href="cards/">單字記憶卡</a>　·　<a href="cards/word.html">查單字</a>　·　<a href="weakness.html">我的待加強題型</a>　·　<a href="backup.html">備份進度</a>　·　<a href="find.html">找功能</a>
+  <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>，免費資源，請勿販售。</p>
+  </footer>
+</div>
+
+<script src="speaker.js"></script>
+<script src="mywords.js"></script>
+<script src="kk.js"></script>
+<script src="vocab-export.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var D=null,Q=null,W=null;
+var STORE='jcee_cards_v1';
+
+function today(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function cardState(){try{var s=JSON.parse(localStorage.getItem(STORE));if(s&&s.v===1&&s.w&&typeof s.w==='object')return s.w}catch(e){}return {}}
+
+/* 句首的選項是大寫（Occasionally），記憶卡的鍵是小寫，所以先比原字，再比小寫 */
+var HO=Object.prototype.hasOwnProperty;
+function keyOf(w){if(HO.call(W,w))return w;return MW.lemma(w,function(k){return HO.call(W,k)})}
+function optLetter(q,w){
+  var L=null,lw=String(w).toLowerCase();
+  ['A','B','C','D'].forEach(function(x){if(q&&q.o&&q.o[x]&&String(q.o[x]).toLowerCase()===lw)L=x});
+  return L;
+}
+/* 這個單字要顯示哪一題的原句：優先用加進來的那一題；沒有的話，用歷屆詞彙題中它當答案的第一題 */
+function pickOcc(w,qid,e){
+  var oc=e&&e.oc?e.oc:[],i;
+  if(qid&&HO.call(Q,qid)){var L=optLetter(Q[qid],w);if(L)return [qid,L]}
+  for(i=0;i<oc.length;i++){if(Q[oc[i][0]]&&Q[oc[i][0]].a===oc[i][1])return oc[i]}
+  return oc.length?oc[0]:null;
+}
+var POSRE=/^(?:(?:[a-z]+\.(?:\/[a-z]+\.)*|片語)\s*)+/;
+/* 中文釋義：用被挑出的那一題裡這個選項的釋義（自帶詞性）；課本字沒有題目時用課本中文，不另配詞性 */
+function glossOf(it){
+  var e=it.e,occ=it.occ,g='',q;
+  if(e&&e.tbo&&e.zh)return {pos:'',zh:e.zh};
+  if(occ){q=Q[occ[0]];g=(q.gs&&q.gs[occ[1]])||(q.g&&q.g[occ[1]])||''}
+  if(g){
+    var m=POSRE.exec(g),pos=m?m[0].replace(/\s+$/,''):'',zh=g.slice(m?m[0].length:0);
+    if(pos==='片語')pos='';
+    if(!pos&&e&&e.pos&&e.pos!=='片語')pos=e.pos;
+    /* 釋義裡還有別的詞性（例如「n. 回想；n. 記憶力」）時，整段照原樣顯示 */
+    if(/[；;]\s*(?:[a-z]+\.|片語)/.test(zh))return {pos:'',zh:g.replace(/^片語\s*/,'')};
+    return {pos:pos,zh:zh};
+  }
+  return {pos:(e&&e.pos&&e.pos!=='片語')?e.pos:'',zh:''};
+}
+function levelText(e){
+  if(!e)return '';
+  if(e.kd==='片語')return '片語';
+  if(e.kd==='超綱')return '詞彙表以外';
+  if(e.kd==='衍生'&&e.fam&&e.lv)return '第 '+e.lv+' 級 · 源自 '+e.fam;
+  return e.lv?'第 '+e.lv+' 級':'';
+}
+function sentenceHtml(q,w,L){
+  var s=String(q.s||''),ans=q.o&&q.a?q.o[q.a]:'';
+  if(/@@/.test(s)){
+    /* 85、86 學測的同義題：題幹用 @@ 標出要換掉的字 */
+    var t=esc(s).replace(/@@(.+?)@@/g,'<u>$1</u>');
+    return t+'<br><span class="tnote">'+(L===q.a?'畫底線的單字，可以換成 <b lang="en">'+esc(w)+'</b>。':'你加入的單字在這一題是誘答，當年的答案是 <b lang="en">'+esc(ans)+'</b>。')+'</span>';
+  }
+  if(L===q.a){
+    var ww=w;if(/^\s*_/.test(s)&&ww)ww=ww.charAt(0).toUpperCase()+ww.slice(1);
+    return esc(s).replace(/_{2,}/,'<mark lang="en">'+esc(ww)+'</mark>');
+  }
+  return esc(s)+'<br><span class="tnote">你加入的單字在這一題是誘答，當年的答案是 <b lang="en">'+esc(ans)+'</b>。</span>';
+}
+function linkOf(q){return (q.st==='gsat'?'gsat/':'zhikao/')+'#q-'+encodeURIComponent(q.id||'')}
+
+function build(){
+  var items=MW.list().map(function(x,i){
+    var k=keyOf(x.w),e=k?W[k]:null,occ=pickOcc(x.w,x.q,e);
+    return {w:x.w,k:k,t:x.t,i:i,e:e,occ:occ,lv:e&&+e.lv?+e.lv:(e&&e.kd==='片語'?7:(e?8:9))};
+  });
+  var mode=$('sort').value;
+  items.sort(function(a,b){
+    if(mode==='az')return a.w.toLowerCase()<b.w.toLowerCase()?-1:1;
+    if(mode==='lv')return (a.lv-b.lv)||(b.t-a.t);
+    return b.t-a.t;
+  });
+  return items;
+}
+function itemHtml(it){
+  var sw=it.k||it.w,w=String(it.w).toLowerCase(),e=it.e,occ=it.occ,h='<li class="mwItem" data-w="'+esc(it.w)+'">';
+  h+='<div class="mwHead"><span class="mwW" lang="en">'+esc(w)+'</span>'+(window.SPK?(SPK.html(w,true)||''):'')+(window.KK?KK.html(w):'');
+  var lt=levelText(e);if(lt)h+='<span class="mwLv">'+esc(lt)+'</span>';
+  h+='</div>';
+  var g=glossOf(it);
+  if(it.k&&e&&e.c&&it.k!==String(it.w).toLowerCase()){h+='<p class="tnote" style="margin:.15rem 0 0">這是變化形，複習時算在 <b lang="en">'+esc(it.k)+'</b>。</p>'}
+  if(g.zh){h+='<p class="mwZh">'+esc((g.pos?g.pos+' ':'')+g.zh)+'</p>'}
+  if(!e||!e.c){h+='<p class="mwZh tnote">這個單字不在單字記憶卡裡，所以不能用記憶卡複習，只能在這一頁查看。</p>'}
+  if(e&&e.oc){
+    var ans=false,dis=false;e.oc.forEach(function(o){var q=Q[o[0]];if(!q)return;if(q.a===o[1])ans=true;else dis=true});
+    var tg='';if(ans)tg+='<span class="mwTag">當過答案</span>';if(dis)tg+='<span class="mwTag">當過誘答</span>';
+    if(tg)h+='<div class="mwTags">'+tg+'</div>';
+  }
+  if(occ&&Q[occ[0]]){
+    var q=Q[occ[0]];
+    h+='<details class="mwEx"><summary>看原句</summary><p class="sent" lang="en">'+sentenceHtml(q,sw,occ[1])+'</p>'+
+       '<p class="src">'+(/^\d/.test(String(q.t||''))?'':esc(q.y)+' ')+esc(q.t||'')+'詞彙題第 '+esc(q.n)+' 題　<a href="'+linkOf(Object.assign({id:occ[0]},q))+'">回到這一題</a></p></details>';
+  }
+  h+='<div class="mwRow2"><a href="cards/word.html#w='+encodeURIComponent(w)+'">查單字</a><button type="button" class="mwRm" data-rm="'+esc(it.w)+'" aria-label="把 '+esc(w)+' 從單字本移除">移除</button></div>';
+  return h+'</li>';
+}
+
+function summary(items){
+  var n=items.length,st=cardState(),t=today(),due=0,fresh=0,inDeck=0;
+  var seenK={};
+  items.forEach(function(it){
+    if(!(it.e&&it.e.c)||seenK[it.k])return;
+    seenK[it.k]=1;
+    inDeck++;
+    var s=st[it.k];
+    if(!s)fresh++;else if(s.d<=t)due++;
+  });
+  var outN=items.filter(function(it){return !(it.e&&it.e.c)}).length;
+  var line;
+  if(!n)line='單字本還是空的。';
+  else if(!inDeck)line='單字本裡有 <b>'+n+'</b> 個單字，都不在單字記憶卡裡，所以不能用記憶卡複習，只能在這一頁查看。';
+  else if(due+fresh===0)line='單字本裡有 <b>'+n+'</b> 個單字，今天沒有到期的單字。';
+  else line='單字本裡有 <b>'+n+'</b> 個單字，還有 <b>'+(due+fresh)+'</b> 個單字要複習<span class="tnote" style="display:inline">（今天到期 '+due+' 個單字，還沒開始的有 '+fresh+' 個單字）。</span>';
+  if(n&&inDeck&&outN)line+='<span class="tnote" style="display:block">其中 '+inDeck+' 個可以用單字記憶卡複習，另外 '+outN+' 個不在記憶卡裡，只能在這一頁查看。</span>';
+  $('sumLine').innerHTML=line;
+  var go=$('goStudy');
+  go.parentNode.hidden=!n||!inDeck;
+  var can=!!(inDeck&&(due+fresh));
+  go.classList.toggle('off',!can);
+  go.textContent=(inDeck&&!can)?'今天沒有要複習的單字':'開始複習';
+  go.setAttribute('aria-disabled',can?'false':'true');
+  go.tabIndex=can?0:-1;
+}
+function render(){
+  if(!D)return;
+  var items=build();
+  summary(items);
+  $('list').innerHTML=items.map(function(it){try{return itemHtml(it)}catch(e){return ''}}).join('');
+  var has=items.length>0;
+  $('listCard').hidden=!has;$('emptyCard').hidden=has;$('bk').hidden=!has;
+  var okLS=true;try{localStorage.setItem('__mwt','1');localStorage.removeItem('__mwt')}catch(e){okLS=false}
+  $('blockWarn').hidden=okLS&&!MW.isBlocked();
+  $('sumCard').hidden=!has&&$('blockWarn').hidden;
+  if(has&&window.VE&&!$('veBox').firstChild){
+    VE.mount($('veBox'),function(){
+      return build().map(function(it){var g=glossOf(it);return {w:String(it.w).toLowerCase(),d:(g.pos?g.pos+' ':'')+g.zh}});
+    },{scope:'單字本裡的全部單字',file:'my_words'});
+  }
+  var noZh=items.filter(function(it){return !glossOf(it).zh}).length;
+  var vn=$('veNote');vn.hidden=!noZh;vn.textContent=noZh?'有 '+noZh+' 個單字沒有中文意思，匯出時不會放進去。':'';
+}
+$('sort').addEventListener('change',render);
+$('list').addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-rm]');
+  if(!b)return;
+  var all=document.querySelectorAll('.mwRm'),idx=Array.prototype.indexOf.call(all,b);
+  MW.removeWithUndo([b.getAttribute('data-rm')]);
+  var now=document.querySelectorAll('.mwRm'),nx=now[idx]||now[idx-1]||document.querySelector('.mwUndo')||$('sort');
+  if(nx&&nx.focus)nx.focus();
+});
+document.addEventListener('mw:change',render);
+
+(window.KK&&KK.ready?KK.ready:Promise.resolve()).then(function(){return fetch('cards/cards_data.json')}).then(function(r){
+  if(!r.ok)throw 0;return r.json();
+}).then(function(d){D=d;Q=d.q;W=d.w;render()}).catch(function(err){try{console.error(err)}catch(x){}
+  $('sumLine').textContent='資料載入失敗，請重新整理頁面試試。';
+});
+})();
+</script>
+<script src="backbar.js" defer></script>
+</body>
+</html>

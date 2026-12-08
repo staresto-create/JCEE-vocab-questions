@@ -43,6 +43,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{o
 .hw{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
 .hw .w{word-break:break-all;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.2}
 .hw .p{font-size:.9rem;color:var(--ad-vinksoft-fg)}
+.mwRow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.5rem 0 .2rem}.mwHint{font-size:.85rem;color:var(--ad-vinksoft-fg)}
 .zh{font-size:1.05rem;margin:.3rem 0 .5rem}
 .bds{display:flex;flex-wrap:wrap;gap:.35rem}
 .bd{display:inline-block;font-size:.8rem;line-height:1.3;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--ad-vinksoft-fg);color:var(--ad-vink-fg);background:var(--ad-vpapercard-bg);white-space:nowrap}
@@ -135,6 +136,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </div>
 
 <script src="../speaker.js"></script>
+<script src="../mywords.js"></script>
 <script src="../kk.js"></script>
 <script src="../passage-vocab.js?v=20261129a"></script>
 <script>
@@ -366,7 +368,8 @@ function search(raw,quiet){
   var der=!!(e&&typed!==key&&isDer(typed,key)),hw=der?typed:key;
   var head='<div class="hw"><span class="w" lang="en">'+esc(hw)+'</span>'+
     (window.SPK?(SPK.html(hw,true)||''):'')+(window.KK?KK.html(hw):'')+
-    (e&&!e.out&&e.pos&&!der?'<span class="p">'+esc(e.pos)+'</span>':'')+'</div>';
+    (e&&!e.out&&e.pos&&!der?'<span class="p">'+esc(e.pos)+'</span>':'')+'</div>'+
+    (window.MW?'<div class="mwRow">'+MW.btn(hw,'')+'<span class="mwHint">加入之後，可以在<a href="../mywords.html">我的單字本</a>查看、複習。</span></div>':'');
   if(e&&typed!==key)head+=der?'<p class="tnote">大考詞彙表沒有單獨列 <b lang="en">'+esc(typed)+'</b>，依詞彙表編輯原則算到 <b lang="en">'+esc(key)+'</b>；下面的級別、份數和題目，是 <b lang="en">'+esc(key)+'</b> 的資料。</p>':'<p class="tnote">你輸入的是 <b lang="en">'+esc(typed)+'</b>，查的是原形 <b lang="en">'+esc(key)+'</b>。</p>';
   var g=der?'':(e?PV.glossOf(e):'');
   if(der&&WLOK&&has.call(window.WL.zc,typed)){var z0=window.WL.zc[typed];g=(z0[0]?z0[0]+' ':'')+z0[1];}

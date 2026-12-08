@@ -107,7 +107,8 @@
   }
 
   function hetHtml(word) {
-    var v = HET[normw(word)];
+    var hk = normw(word);
+    var v = Object.prototype.hasOwnProperty.call(HET, hk) ? HET[hk] : null;  // constructor、toString 這類字不能取到物件內建的東西
     if (!v || !HET_SPK) return '';
     return '<span class="spkset">' + v.map(function (x) {
       var say = esc(x.say);

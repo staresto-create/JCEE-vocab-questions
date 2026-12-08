@@ -531,6 +531,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 
 </div>
 <script src="../speaker.js"></script>
+<script src="../mywords.js"></script>
 <script src="../kk.js"></script>
 <script src="../vocab-export.js"></script>
 <script>
@@ -681,18 +682,21 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     // 單字卡：n=3 表示只出在範圍內出現 3 次以上的字（答案和誘答都算，一題算一次）
     var mn = (p.n && /^[2-9]$/.test(p.n)) ? +p.n : 1;
     var tb = p.tb === '3';               // 只出課本三版皆有的字（龍騰、三民乙版含 115 改、三民舊版）
+    var mine = p.mine === '1';           // 我的單字本：只出學生自己按「＋單字本」加進來的字，和單字卡共用同一份複習進度
+    if (mine) { deck = 'w'; y0 = 1; y1 = 999; st = 'both'; lv = null; mn = 1; tb = false; gs = null; view = 0; }
     if (deck === 'po' && lv) { lv.p = false; lv.x = false; if (!Object.keys(lv.n).length) lv = null; }
 
     return {
       y0: y0, y1: y1, st: st, lv: lv, mn: mn, tb: tb,
-      deck: deck, gs: gs, view: view, kind: kind,
+      deck: deck, gs: gs, view: view, kind: kind, mine: mine,
       label: p.t || '',
       free: p.mode === 'free',
-      custom: !!(p.y || p.st || p.lv || p.g || p.n || p.tb)
+      custom: !!(p.y || p.st || p.lv || p.g || p.n || p.tb || mine)
     };
   }
 
   function scopeText() {
+    if (scope.mine) return '我的單字本';
     if (isCF()) {
       var gl = cfGroups(scope.kind);
       var ns = gl.filter(function (g) { return !scope.gs || scope.gs[gnum(g)]; }).map(gnum);
@@ -773,8 +777,21 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     if (w.kd === '超綱') return !!lv.x;
     return !!(w.lv && lv.n[+w.lv]);
   }
+  /* 我的單字本裡「記憶卡有這個字」的字，新加的排前面；片語、文法題選項等記憶卡沒有的字，只能在單字本頁看 */
+  function mineKeys() {
+    var out = [];
+    if (!window.MW) return out;
+    MW.list().reverse().forEach(function (x) {
+      /* 句首的選項是大寫（Occasionally），記憶卡的鍵是小寫，所以先比原字，再比小寫 */
+      var HO = Object.prototype.hasOwnProperty, lw = x.w.toLowerCase();
+      var k = HO.call(W, x.w) ? x.w : MW.lemma(x.w, function (z) { return HO.call(W, z); });
+      if (k && W[k].c && out.indexOf(k) < 0) out.push(k);
+    });
+    return out;
+  }
   function buildPool(sc) {
     sc = sc || scope;
+    if (sc.mine) return mineKeys();
     if (sc.deck === 'cf') {
       // 照組號排：組號本來就是依組內的字出現過的題數排的
       return cfGroups(sc.kind || 'sp').filter(function (g) { return (!sc.gs || sc.gs[gnum(g)]) && cfVariants(g).length; })
@@ -1743,6 +1760,18 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     var box = $('rangeRow');
     if (!box) return;
     box.innerHTML = '';
+    if (scope.mine) {
+      box.appendChild(document.createTextNode('想看整份清單、移除單字或備份，可以到'));
+      var ml = document.createElement('a');
+      ml.className = 'rg'; ml.setAttribute('href', '../mywords.html'); ml.textContent = '我的單字本';
+      box.appendChild(ml);
+      box.appendChild(document.createTextNode('。想練全部的單字，可以回到'));
+      var mh = document.createElement('a');
+      mh.className = 'rg'; mh.setAttribute('href', './'); mh.textContent = '單字記憶卡首頁';
+      box.appendChild(mh);
+      box.appendChild(document.createTextNode('。'));
+      return;
+    }
     if (isCF()) {
       var onSn = scope.kind === 'sn';
       var kinds = [{ label: '拼字相近', hash: '#deck=cf', on: !onSn, n: CF ? CF.g.length : 0 },
@@ -1837,7 +1866,17 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       localStorage.setItem('jcee_cards_sum_v1', JSON.stringify({ day: t, due: due, learned: learned }));
     } catch (e) { /* 略過 */ }
   }
+  /* 別的分頁加入或移除單字後，單字本範圍的首頁數字跟著更新 */
+  document.addEventListener('mw:change', function () {
+    try { if (scope && scope.mine && !$('home').classList.contains('hide')) renderHome(); } catch (e) { /* 略過 */ }
+  });
   function renderHome() {
+    /* 單字本範圍：不顯示「依模考級分」，也不放「清除我的進度」（它會清掉整副單字卡共用的進度） */
+    (function () {
+      var m = !!(scope && scope.mine);
+      var h = document.querySelector('[data-start-here]'); if (h) h.hidden = m;
+      var r = document.getElementById('resetBtn'); if (r) r.hidden = m;
+    })();
     var pool = buildPool();
     var t = today(), due = 0, fresh = 0, learned = 0;
     pool.forEach(function (k) {
@@ -1848,7 +1887,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     });
     writeSum();
     $('scopeLine').textContent = (scope.label ? scope.label + '　·　' : '') + scopeText() +
-      '　·　' + pool.length + (isCF() ? ' 組' : ' 字');
+      '　·　' + pool.length + (isCF() ? ' 組' : (scope.mine ? ' 個單字' : ' 字'));
 
     /* 匯出到 Quizlet、Anki：單字、一字多義兩副卡；易混淆字組是一組一組的，不匯出 */
     if (isCF()) { $('veBox').innerHTML = ''; }
@@ -1879,6 +1918,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       $('homeLead').textContent = '容易搞混的字，一組一組記';
       $('homeDesc').textContent = '每一組都是拼法或字根相近、或是唸法相同，容易搞混的字，其中不少就是大考拿來當誘答的字。' +
         '每次從一組裡挑一個字考，答完可以看整組怎麼分。答對的組往後推，答錯的當場再來一次。';
+    } else if (scope.mine) {
+      $('homeLead').textContent = '你自己挑的單字';
+      $('homeDesc').textContent = '這裡的單字，是你做詞彙題或查單字時按「＋單字本」加入的。複習進度和「單字記憶卡」共用：同一個單字不管在哪裡答對，下次複習的日期都會一起往後延；如果答錯，當場再練一次。';
     } else {
       $('homeLead').textContent = '用出現過的字複習，不是背字典';
       $('homeDesc').textContent = '每一張卡片的字都真的在學測或指考詞彙題出現過，四個選項也是當年那一題的四個，三個錯的就是當年那三個。' +
@@ -1894,12 +1936,20 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       h += '，沒開始過的還有 ' + cnt(fresh) + '。';
       h += '<br>累計已經看過 ' + cnt(learned) + '。';
     }
+    if (scope.mine) {
+      var mc = window.MW ? MW.count() : 0, outside = window.MW ? MW.list().filter(function (x) { var HO = Object.prototype.hasOwnProperty, k = HO.call(W, x.w) ? x.w : MW.lemma(x.w, function (z) { return HO.call(W, z); }); return !(k && W[k].c); }).length : 0;
+      if (!mc) h = '單字本還是空的。答完詞彙題之後，按選項旁邊的「＋單字本」，就能把不熟的單字加入單字本。';
+      else if (!pool.length) h = '單字本裡的單字都不在記憶卡裡，所以不能用記憶卡複習，只能在<a href="../mywords.html" style="color:inherit;text-decoration:underline;font-weight:600">我的單字本</a>查看。';
+      else if (!learned) h = '單字本裡可以複習的有 <b>' + pool.length + '</b> 個單字，全部還沒開始。';
+      else h = '今天到期 <b>' + due + '</b> 個單字，還沒開始的有 <b>' + fresh + '</b> 個單字。<br>單字本裡累計已經看過 <b>' + learned + '</b> 個單字。';
+      if (mc && outside > 0 && pool.length) h += '<br>另外 <b>' + outside + '</b> 個單字不在記憶卡裡（例如第 1、2 級的基本單字和部分片語），只能在<a href="../mywords.html" style="color:inherit;text-decoration:underline;font-weight:600">我的單字本</a>查看。';
+    }
     $('homeStat').innerHTML = h;
     renderRecap();
     renderPlanLine();
     renderRanges();
     $('startBtn').disabled = pool.length === 0;
-    $('startBtn').textContent = pool.length === 0 ? (isCF() ? '這個範圍沒有字組' : '這個範圍沒有字') : '開始複習';
+    $('startBtn').textContent = pool.length === 0 ? (isCF() ? '這個範圍沒有字組' : scope.mine ? '單字本裡還沒有可複習的單字' : '這個範圍沒有字') : '開始複習';
     hide('quiz'); hide('done'); hide('stats'); hide('plan'); hide('gview'); hide('loading'); show('home');
   }
 
@@ -2180,7 +2230,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     subOpen();
     var pool = buildPool();
     $('statsScope').textContent = (scope.label ? scope.label + '　·　' : '') + scopeText() +
-      '　·　' + pool.length + (isCF() ? ' 組' : ' 字');
+      '　·　' + pool.length + (isCF() ? ' 組' : (scope.mine ? ' 個單字' : ' 字'));
     $('todayTitle').textContent = '今天做過的' + unitWord();
     $('todayDesc').textContent = '列出今天在「開始複習」裡答過的' + unitWord() + '，右邊是最後一次的結果。自由練習不會列進來。';
     $('distDesc').textContent = '熟悉度是依你答對、答錯的紀錄算出來的，不必自己評分。點任何一級，可以看那一級有哪些' +

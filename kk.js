@@ -42,7 +42,10 @@
   /* 合併寫法（例如 refine（ment））查不到時，用括號前的單字的音標 */
   function look(word) {
     var k = String(word == null ? '' : word).trim().toLowerCase();
-    return MAP[k] || (k.indexOf('（') > 0 ? MAP[k.slice(0, k.indexOf('（'))] : '') || '';
+    var HO = Object.prototype.hasOwnProperty;  // constructor、toString 這類字不能取到物件內建的東西
+    if (HO.call(MAP, k)) return MAP[k];
+    var j = k.indexOf('（');
+    return (j > 0 && HO.call(MAP, k.slice(0, j))) ? MAP[k.slice(0, j)] : '';
   }
   function html(word) {
     var raw = look(word);

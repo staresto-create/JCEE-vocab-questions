@@ -46,11 +46,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 <body>
 <main>
 <h1>備份進度、換手機</h1>
-<p class="lead">你的做題進度、錯題本和標記不會的單字，都只存在這支手機的這個瀏覽器裡，換手機、換瀏覽器或清除瀏覽資料之後就會不見。換之前先在這裡產生備份代碼，換好之後貼上，就能接著練。不用登入，資料也不會傳到任何地方。</p>
+<p class="lead">你的做題進度、錯題本、標記不會的單字和我的單字本，都只存在這台裝置的這個瀏覽器裡，換手機、換瀏覽器或清除瀏覽資料之後就會不見。換之前先在這裡產生備份代碼，換好之後貼上，就能接著練。不用登入，資料也不會傳到任何地方。</p>
 
 <section class="card" aria-labelledby="hEx">
 <h2 id="hEx">(1) 備份：產生代碼</h2>
-<p class="few">備份的內容有：各題庫做過的題、錯題本與練習紀錄、標記不會的單字。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
+<p class="few">備份的內容有：各題庫做過的題、錯題本與練習紀錄、標記不會的單字、我的單字本。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
 <div class="acts"><button type="button" class="go" id="btnMake">產生備份代碼</button></div>
 <div id="exMsg" role="status" aria-live="polite"></div>
 <div id="exBox" hidden>
@@ -72,15 +72,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 </div>
 <div id="imMsg" role="status" aria-live="polite"></div>
 <div id="imBox" hidden>
-<label class="opt"><input type="radio" name="mode" value="merge" checked><span><b>合併（建議）</b><small>保留這支手機已有的紀錄，再加上代碼裡的。做過的題與錯題本取兩邊的聯集。</small></span></label>
-<label class="opt"><input type="radio" name="mode" value="replace"><span><b>取代</b><small>以代碼為準，這支手機上同一類的紀錄會被蓋掉。</small></span></label>
-<div class="acts"><button type="button" class="go" id="btnImport">還原到這支手機</button></div>
+<label class="opt"><input type="radio" name="mode" value="merge" checked><span><b>合併（建議）</b><small>保留這台裝置已有的紀錄，再加上代碼裡的。做過的題與錯題本取兩邊的聯集。</small></span></label>
+<label class="opt"><input type="radio" name="mode" value="replace"><span><b>取代</b><small>以代碼為準，這台裝置上同一類的紀錄會被蓋掉。</small></span></label>
+<div class="acts"><button type="button" class="go" id="btnImport">還原到這台裝置</button></div>
 </div>
 </section>
 
 <details class="card">
 <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">常見問題（點開看）</summary>
-<p class="few"><b>代碼裡有我的個資嗎？</b>沒有。只有題目編號、錯題編號和你標記的單字，沒有姓名、帳號或位置。</p>
+<p class="few"><b>代碼裡有我的個資嗎？</b>沒有。只有題目編號、錯題編號，以及你標記的單字和加入單字本的單字，沒有姓名、帳號或位置。</p>
 <p class="few"><b>代碼會過期嗎？</b>不會，但它只是備份當下的樣子。備份之後做的題不在裡面，要重新產生。</p>
 <p class="few"><b>兩支手機都在用怎麼辦？</b>選「合併」，兩邊的紀錄會疊在一起。</p>
 <p class="few"><b>清除瀏覽資料或無痕視窗？</b>清除之前請先備份。無痕視窗關掉就不留紀錄，備份與還原在無痕視窗內也可能無法使用。</p>
@@ -93,7 +93,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 'use strict';
 /* 備份代碼格式：SCB2.<壓縮後 base64url>.<檢查碼>（瀏覽器不支援壓縮時用 SCB1，內容不壓縮）。
    內容 {v:1, t:備份時間, d:{儲存鍵:字串值}}。只備份學習紀錄，不備份外觀偏好與測試用的鍵。 */
-var SKIP={'rt_t':1,'wl_t':1,'scProgressHomeOpen':1,'cvTheme':1,'ww-wheel':1,'ww-range':1,'jcee_liaison_vol':1};
+var SKIP={'mywordsNoteV1':1,'rt_t':1,'wl_t':1,'scProgressHomeOpen':1,'cvTheme':1,'ww-wheel':1,'ww-range':1,'jcee_liaison_vol':1};
 var NAMES={'vocab-gsat':'學測單字','vocab-zhikao':'指考單字','gsat-cloze':'學測克漏字','zhikao-cloze':'指考克漏字','passage':'文意選填','discourse':'篇章結構','reading':'閱讀測驗','mixed':'混合題','vocab-translate':'中譯英','idiom-bank':'片語'};
 var LIM={keys:200,val:600000,total:2000000};
 function $(i){return document.getElementById(i)}
@@ -123,7 +123,8 @@ function summarize(d){
   if(w)L.push('錯題本：'+w+' 題');
   var h=parse(d.gswVocabHistory||'');if(Array.isArray(h)&&h.length)L.push('練習紀錄：'+h.length+' 筆');
   var f=parse(d.rt_flag||'');if(f&&typeof f==='object'){var c=Object.keys(f).length;if(c)L.push('標記不會的單字：'+c+' 個')}
-  var other=Object.keys(d).filter(function(k){return ['scProgressV1','gswVocabWrongBook','translate_wrongbook_v1','gswVocabHistory','rt_flag','rt_seen','rt_opt','scResumeV1'].indexOf(k)<0}).length;
+  var mw=parse(d.mywordsV1||'');if(mw&&Array.isArray(mw.w)&&mw.w.length)L.push('我的單字本：'+mw.w.length+' 個單字');
+  var other=Object.keys(d).filter(function(k){return ['mywordsV1','scProgressV1','gswVocabWrongBook','translate_wrongbook_v1','gswVocabHistory','rt_flag','rt_seen','rt_opt','scResumeV1'].indexOf(k)<0}).length;
   if(other)L.push('其他各題庫的練習紀錄：'+other+' 項');
   return L;
 }
@@ -154,6 +155,8 @@ function union(a,b){var seen={},r=[];(a||[]).concat(b||[]).forEach(function(x){v
 function mergeVal(k,local,inc){
   var a=parse(local),b=parse(inc);
   if(k==='scProgressV1'&&a&&b&&a.s&&b.s){var s={};Object.keys(a.s).concat(Object.keys(b.s)).forEach(function(x){s[x]=union(a.s[x],b.s[x]).slice(0,5000)});return JSON.stringify({v:1,s:s})}
+  if(k==='mywordsV1'&&b&&Array.isArray(b.w)&&!(a&&Array.isArray(a.w)))return inc;
+  if(k==='mywordsV1'&&a&&b&&Array.isArray(a.w)&&Array.isArray(b.w)){var seen={},r=[];a.w.concat(b.w).forEach(function(x){var lk=x&&typeof x.w==='string'?x.w.toLowerCase():'';if(lk&&!seen[lk]){seen[lk]=1;r.push(x)}});r.sort(function(x,y){return (x.t||0)-(y.t||0)});return JSON.stringify({v:1,w:r.slice(-3000)})}
   if(Array.isArray(a)&&Array.isArray(b)){var u=union(b,a);return JSON.stringify(k==='gswVocabHistory'?u.slice(0,60):u)}
   if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)&&(k==='rt_flag'||k==='rt_seen')){var o={};Object.keys(a).forEach(function(x){o[x]=a[x]});Object.keys(b).forEach(function(x){o[x]=b[x]});return JSON.stringify(o)}
   return local;
@@ -210,7 +213,7 @@ $('btnCheck').onclick=function(){
 $('btnImport').onclick=function(){
   if(!pending)return;
   var mode=(document.querySelector('input[name=mode]:checked')||{}).value||'merge';
-  if(mode==='replace'&&!confirm('「取代」會蓋掉這支手機上同一類的紀錄，確定要繼續嗎？'))return;
+  if(mode==='replace'&&!confirm('「取代」會蓋掉這台裝置上同一類的紀錄，確定要繼續嗎？'))return;
   try{var n=applyImport(pending.d,mode);pending=null;$('imBox').hidden=true;
     msg('imMsg','ok','還原完成，更新了 '+n+' 項紀錄。回到<a href="./" style="color:var(--link-crimson);font-weight:700">題庫首頁</a>，進度總表就會看到。')}
   catch(e){msg('imMsg','bad','還原時出了問題，可能是這個瀏覽器的儲存空間不夠。已經寫入的部分不會復原，請重新檢查後再試一次。')}
