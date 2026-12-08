@@ -140,7 +140,45 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .mwEmpty h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 .4rem}
 .mwEmpty ol{margin:.4rem 0 0;padding-left:1.3rem}
 .mwEmpty li{margin:.3rem 0}
-@media print{.mwActs,.mwTools,.mwRm,.veBar,#bk{display:none!important}}
+@media print{.mwActs,.mwTools,.mwRm,.veBar,#bk,#prCard{display:none!important}}
+.mwOpt[hidden]{display:none}
+.mwH2{font-family:var(--serif);font-size:1.15rem;margin:0 0 .4rem}
+.mwFs{border:0;margin:.9rem 0 0;padding:0;min-width:0}
+.mwFs legend{padding:0;margin:0 0 .15rem;font-weight:700;font-size:.95rem}
+.mwOpt{display:flex;align-items:flex-start;gap:.6rem;min-height:44px;padding:.4rem 0;font-size:.95rem;line-height:1.55;cursor:pointer}
+.mwOpt input[type=radio],.mwOpt input[type=checkbox]{flex:none;width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--ad-vcrimson-border)}
+.mwOpt input:focus-visible{outline:2px solid var(--ad-vcrimson-border);outline-offset:2px}
+.mwNum{width:5.2rem;min-height:44px;font:inherit;font-size:1rem;padding:.2rem .5rem;margin:0 .25rem;border:1px solid var(--ad-vink-border);border-radius:.4rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg)}
+#bPrintMw:disabled{opacity:.45;cursor:default}
+#mwPr{display:none}
+@media screen and (prefers-color-scheme:dark){.mwOpt input[type=radio],.mwOpt input[type=checkbox]{accent-color:var(--ad-vcrimson-fg)}}
+@media print{
+ body.mwPrinting>*:not(#mwPr){display:none!important}
+ body.mwPrinting{background:#fff!important}
+ body.mwPrinting::after{color:#e4e4e4!important}
+ body.mwPrinting #mwPr{display:block;color:#000;font-family:var(--sans);font-size:10.5pt;line-height:1.35}
+ #mwPr .ph{margin:0 0 4mm;padding-bottom:2.5mm;border-bottom:1.2pt solid #000}
+ #mwPr .ph h1{font-size:17pt;margin:0 0 1mm;line-height:1.25}
+ #mwPr .ph p{margin:0;font-size:9.5pt;line-height:1.5}
+ #mwPr .ph .nm{margin-top:2.5mm;font-size:10.5pt}
+ #mwPr table{width:100%;border-collapse:collapse;table-layout:fixed}
+ #mwPr thead{display:table-header-group}
+ #mwPr tr{break-inside:avoid;page-break-inside:avoid}
+ #mwPr th{font-size:9pt;font-weight:700;text-align:left;padding:0 1.5mm 1.5mm;border-bottom:1pt solid #000}
+ #mwPr td{padding:1.1mm 1.5mm;border-bottom:.5pt solid #888;vertical-align:middle;overflow-wrap:anywhere}
+ #mwPr.blank td{padding:2.4mm 1.5mm}
+ #mwPr .no{text-align:right;color:#444;font-size:9pt}
+ #mwPr td.w b{font-size:11.5pt;font-family:var(--serif)}
+ #mwPr td.w i{font-style:normal;font-size:8.5pt;color:#444;margin-left:1.5mm}
+ #mwPr td.lv{font-size:8.5pt;color:#444}
+ #mwPr td.ck,#mwPr th.ck{text-align:center}
+ #mwPr .bx{display:inline-block;width:4.2mm;height:4.2mm;border:.8pt solid #000;vertical-align:middle}
+ #mwPr .ansp{break-before:page;page-break-before:always}
+ #mwPr .ansp .cols{column-count:2;column-gap:10mm;font-size:9.5pt;line-height:1.4}
+ #mwPr .ansp .pe{break-inside:avoid;padding:1.2mm 0;border-bottom:.5pt dotted #888}
+ #mwPr .ansp .pe b{font-family:var(--serif);font-size:10pt}
+ #mwPr .ansp .pe i{font-style:normal;color:#444;font-size:8.5pt;margin:0 1mm}
+}
 </style>
 <div class="wrap">
   <header class="top">
@@ -168,6 +206,29 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <ul class="mwList" id="list"></ul>
   </section>
 
+  <section class="card" id="prCard" hidden>
+    <h2 class="mwH2">印出來複習</h2>
+    <p class="lede" style="text-wrap:balance">不想一直看螢幕的時候，可以把單字本印在 A4 紙上，用手寫來複習。</p>
+    <fieldset class="mwFs"><legend>印哪一種</legend>
+      <label class="mwOpt"><input type="radio" name="prVer" value="full" checked><span><b>完整版</b>：單字、音標、中文意思和級別都印出來</span></label>
+      <label class="mwOpt"><input type="radio" name="prVer" value="zh"><span><b>中文留白</b>：紙上只印單字，中文意思那一欄是空白的，自己寫</span></label>
+      <label class="mwOpt"><input type="radio" name="prVer" value="en"><span><b>英文留白</b>：紙上只印中文意思，單字那一欄是空白的，自己寫（沒有中文意思的單字不會印）</span></label>
+    </fieldset>
+    <fieldset class="mwFs"><legend>印哪些單字</legend>
+      <p class="tnote" style="margin:0">印出來的順序，和單字清單上方的「排列方式」一樣（目前是「<span id="prSortName"></span>」）。分幾次印的話，排列方式不要改，編號才接得上。</p>
+      <label class="mwOpt"><input type="radio" name="prRng" value="all" checked><span>單字本裡的全部單字（<span id="prAllN">0</span> 個）</span></label>
+      <label class="mwOpt"><input type="radio" name="prRng" value="part"><span>只印第<input class="mwNum" id="prA" type="number" inputmode="numeric" min="1" value="1" aria-label="從第幾個單字開始">到第<input class="mwNum" id="prB" type="number" inputmode="numeric" min="1" value="1" aria-label="到第幾個單字為止">個</span></label>
+    </fieldset>
+    <fieldset class="mwFs"><legend>怎麼印</legend>
+      <label class="mwOpt"><input type="radio" name="prSide" value="s" checked><span><b>單面列印</b>：每一頁的左邊都留 2.2 公分空白，方便打洞或裝訂</span></label>
+      <label class="mwOpt"><input type="radio" name="prSide" value="d"><span><b>雙面列印</b>：正反兩面的空白都留在同一側，打洞時不會打到字（要在列印視窗裡，把印表機也設成雙面）</span></label>
+    </fieldset>
+    <label class="mwOpt" id="prAnsW" hidden><input type="checkbox" id="prAns" checked><span>最後附解答頁（印出單字、音標和中文意思）</span></label>
+    <div class="mwActs"><button type="button" class="b" id="bPrintMw">列印</button></div>
+    <p class="tnote" id="prInfo" aria-live="polite"></p>
+    <p class="tnote">左邊的空白可以直接打洞，放進活頁夾，也可以用釘書機釘起來。每個單字前面都有編號，紙張散掉了也能照編號排回去。如果按了列印沒反應，請改用 Chrome 或 Safari 開啟這一頁。</p>
+  </section>
+
   <section class="card mwEmpty" id="emptyCard" hidden>
     <h2>單字本還是空的</h2>
     <p>做詞彙題時，答完就可以把不熟的單字加入單字本：</p>
@@ -190,6 +251,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>，免費資源，請勿販售。</p>
   </footer>
 </div>
+
+<div id="mwPr" aria-hidden="true"></div>
 
 <script src="speaker.js"></script>
 <script src="mywords.js"></script>
@@ -327,7 +390,7 @@ function render(){
   summary(items);
   $('list').innerHTML=items.map(function(it){try{return itemHtml(it)}catch(e){return ''}}).join('');
   var has=items.length>0;
-  $('listCard').hidden=!has;$('emptyCard').hidden=has;$('bk').hidden=!has;
+  $('listCard').hidden=!has;$('emptyCard').hidden=has;$('bk').hidden=!has;$('prCard').hidden=!has;
   var okLS=true;try{localStorage.setItem('__mwt','1');localStorage.removeItem('__mwt')}catch(e){okLS=false}
   $('blockWarn').hidden=okLS&&!MW.isBlocked();
   $('sumCard').hidden=!has&&$('blockWarn').hidden;
@@ -338,7 +401,102 @@ function render(){
   }
   var noZh=items.filter(function(it){return !glossOf(it).zh}).length;
   var vn=$('veNote');vn.hidden=!noZh;vn.textContent=noZh?'有 '+noZh+' 個單字沒有中文意思，匯出時不會放進去。':'';
+  refreshPrint(items);
 }
+
+/* ===== 列印版：由瀏覽器直接產生，不另外做 PDF ===== */
+var PRN={full:33,blank:25,first:4,ans:58};
+function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+function lvShort(e){if(!e)return '';if(e.kd==='片語')return '片語';if(e.kd==='超綱')return '詞彙表以外';return e.lv?'第 '+e.lv+' 級':''}
+function kkTxt(w){try{if(!window.KK||!KK.parts)return '';var p=KK.parts(w);if(!p||!p.length)return '';return p.map(function(x){return (x.lab?x.lab+' ':'')+'['+x.kk+']'}).join(' ')}catch(e){return ''}}
+function prRange(n){
+  if(radio('prRng')!=='part')return {a:1,b:n,ok:n>0};
+  var a=parseInt($('prA').value,10),b=parseInt($('prB').value,10);
+  return {a:a,b:b,ok:a>=1&&b>=a&&b<=n};
+}
+function prRows(items){
+  var n=items.length,r=prRange(n);
+  if(!r.ok)return {rows:[],r:r};
+  var rows=items.slice(r.a-1,r.b).map(function(it,i){
+    var g=glossOf(it),w=String(it.w).toLowerCase();
+    return {no:r.a+i,w:w,kk:kkTxt(w),z:(g.pos?g.pos+' ':'')+g.zh,lv:lvShort(it.e)};
+  });
+  if(radio('prVer')==='en')rows=rows.filter(function(x){return x.z});
+  return {rows:rows,r:r};
+}
+function refreshPrint(items){
+  if(!$('prCard')||$('prCard').hidden)return;
+  items=items||build();
+  var n=items.length;$('prAllN').textContent=n;
+  $('prA').max=n;$('prB').max=n;if(!$('prB').dataset.t)$('prB').value=n;
+  var v=radio('prVer'),blank=v!=='full';
+  $('prAnsW').hidden=!blank;$('prSortName').textContent=$('sort').options[$('sort').selectedIndex].text;
+  var pr=prRows(items),btn=$('bPrintMw'),info=$('prInfo');
+  if(!pr.r.ok){
+    btn.disabled=true;btn.textContent='列印';
+    info.textContent='請輸入 1 到 '+n+' 之間的數字，而且開始的編號不能比結束的編號大。';return;
+  }
+  var c=pr.rows.length;
+  if(!c){btn.disabled=true;btn.textContent='列印';info.textContent='這個範圍裡的單字都沒有中文意思，沒辦法印「英文留白」。請換一個範圍，或改印「完整版」「中文留白」。';return;}
+  var per=blank?PRN.blank:PRN.full,pg=Math.max(1,Math.ceil((c+PRN.first)/per));
+  if(blank&&$('prAns').checked)pg+=Math.max(1,Math.ceil(c/PRN.ans));
+  var sheets=radio('prSide')==='d'?Math.ceil(pg/2):pg;
+  btn.disabled=false;btn.textContent='列印（約 '+pg+' 頁）';
+  var t='會印出 '+c+' 個單字，約 '+pg+' 頁'+(radio('prSide')==='d'?'，用 '+sheets+' 張紙':'')+'。';
+  if(v==='en'){var skip=(pr.r.b-pr.r.a+1)-c;if(skip>0)t+='另外有 '+skip+' 個單字沒有中文意思，所以沒有印。'}
+  if(pg>60)t+='頁數很多，可以選「只印第 _ 到第 _ 個」，分幾次印。';
+  info.textContent=t;
+}
+function pageCss(side){
+  var foot='@bottom-center{content:counter(page);font:8.5pt sans-serif;color:#555}';
+  if(side==='d')return '@page{size:A4 portrait;margin:12mm 12mm 14mm 22mm;'+foot+'}@page:left{margin-left:12mm;margin-right:22mm}';
+  return '@page{size:A4 portrait;margin:12mm 12mm 14mm 22mm;'+foot+'}';
+}
+var armed=false;
+function endPrint(){
+  document.body.classList.remove('mwPrinting');
+  var s=$('mwPageCss');if(s)s.parentNode.removeChild(s);
+  $('mwPr').innerHTML='';$('mwPr').className='';
+}
+function doPrint(){
+  endPrint();
+  var items=build(),pr=prRows(items),rows=pr.rows;
+  if(!pr.r.ok||!rows.length)return;
+  var v=radio('prVer'),blank=v!=='full',d=new Date();
+  var name={full:'完整版',zh:'中文留白',en:'英文留白'}[v],ansOn=blank&&$('prAns').checked;
+  var h='<div class="ph"><h1>我的單字本</h1><p>'+name+'　共 '+rows.length+' 個單字'+(radio('prRng')==='part'?'（第 '+pr.r.a+' 到第 '+pr.r.b+' 個）':'')+'　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 列印</p>'+
+    '<p>'+(v==='full'?'會了的單字，在「會了」欄的方框打勾。':(v==='zh'?'在「中文意思」欄寫出意思':'在「單字」欄寫出單字，中文意思可能不只對應一個單字')+(ansOn?'，寫完對照最後的解答頁':'，寫完回到網站上的單字本對照')+'；會了的單字，在「會了」欄打勾。')+'</p>'+(v==='en'&&rows.length<pr.r.b-pr.r.a+1?'<p>沒有中文意思的單字沒有印，所以編號會跳號。</p>':'')+
+    '<p class="nm">姓名：＿＿＿＿＿＿＿＿＿＿</p></div>';
+  h+='<table><colgroup><col style="width:10mm"><col style="width:66mm"><col><col style="width:20mm"><col style="width:11mm"></colgroup>'+
+     '<thead><tr><th class="no" style="text-align:right">編號</th><th>單字</th><th>中文意思</th><th>級別</th><th class="ck">會了</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h+='<tr><td class="no">'+r.no+'</td><td class="w">'+(v==='en'?'':'<b lang="en">'+esc(r.w)+'</b>'+(r.kk?'<i>'+esc(r.kk)+'</i>':''))+'</td>'+
+       '<td class="z">'+(v==='zh'?'':esc(r.z))+'</td><td class="lv">'+esc(r.lv)+'</td><td class="ck"><span class="bx"></span></td></tr>';
+  });
+  h+='</tbody></table>';
+  if(blank&&$('prAns').checked){
+    h+='<div class="ansp"><div class="ph"><h1>解答</h1><p>'+name+'　編號 '+rows[0].no+' 到 '+rows[rows.length-1].no+'</p></div><div class="cols">'+
+       rows.map(function(r){return '<div class="pe">'+r.no+'. <b lang="en">'+esc(r.w)+'</b>'+(r.kk?'<i>'+esc(r.kk)+'</i>':'')+esc(r.z)+'</div>'}).join('')+'</div></div>';
+  }
+  var box=$('mwPr');box.className=blank?'blank':'';box.innerHTML=h;
+  var st=document.createElement('style');st.id='mwPageCss';st.textContent=pageCss(radio('prSide'));document.head.appendChild(st);
+  document.body.classList.add('mwPrinting');
+  armed=true;
+  window.print();
+}
+$('bPrintMw').addEventListener('click',doPrint);
+window.addEventListener('beforeprint',function(){if(!armed)endPrint()});
+window.addEventListener('afterprint',function(){armed=false});
+$('prCard').addEventListener('change',function(ev){
+  var t=ev.target;
+  if(t.id==='prA'||t.id==='prB'){document.querySelector('input[name="prRng"][value="part"]').checked=true}
+  refreshPrint();
+});
+$('prCard').addEventListener('input',function(ev){
+  var t=ev.target;
+  if(t.id==='prA'||t.id==='prB'){if(t.id==='prB')t.dataset.t='1';document.querySelector('input[name="prRng"][value="part"]').checked=true;refreshPrint()}
+});
+
 $('sort').addEventListener('change',render);
 $('list').addEventListener('click',function(ev){
   var b=ev.target.closest&&ev.target.closest('[data-rm]');
