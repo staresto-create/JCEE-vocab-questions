@@ -155,12 +155,13 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{
  body.mwPrinting>*:not(#mwPr){display:none!important}
  body.mwPrinting{background:#fff!important}
- body.mwPrinting::after{color:#e4e4e4!important}
+ body.mwPrinting::after{display:none!important}
  body.mwPrinting #mwPr{display:block;color:#000;font-family:var(--sans);font-size:10.5pt;line-height:1.35}
  #mwPr .ph{margin:0 0 4mm;padding-bottom:2.5mm;border-bottom:1.2pt solid #000}
  #mwPr .ph h1{font-size:17pt;margin:0 0 1mm;line-height:1.25}
  #mwPr .ph p{margin:0;font-size:9.5pt;line-height:1.5}
- #mwPr .ph .nm{margin-top:2.5mm;font-size:10.5pt}
+ #mwPr .ph .nm{margin-top:2.5mm;font-size:10.5pt;display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+ #mwPr .ph .lic{font-size:7.5pt;color:#666;text-align:right}
  #mwPr table{width:100%;border-collapse:collapse;table-layout:fixed}
  #mwPr thead{display:table-header-group}
  #mwPr tr{break-inside:avoid;page-break-inside:avoid}
@@ -448,7 +449,7 @@ function refreshPrint(items){
   info.textContent=t;
 }
 function pageCss(side){
-  var foot='@bottom-center{content:counter(page);font:8.5pt sans-serif;color:#555}';
+  var foot='@bottom-center{content:"高中英文題庫　staresto-create.github.io/JCEE-vocab-questions　免費資源，請勿販售";font:7.5pt sans-serif;color:#666}@bottom-right{content:counter(page);font:8.5pt sans-serif;color:#555}';
   if(side==='d')return '@page{size:A4 portrait;margin:12mm 12mm 14mm 22mm;'+foot+'}@page:left{margin-left:12mm;margin-right:22mm}';
   return '@page{size:A4 portrait;margin:12mm 12mm 14mm 22mm;'+foot+'}';
 }
@@ -466,7 +467,7 @@ function doPrint(){
   var name={full:'完整版',zh:'中文留白',en:'英文留白'}[v],ansOn=blank&&$('prAns').checked;
   var h='<div class="ph"><h1>我的單字本</h1><p>'+name+'　共 '+rows.length+' 個單字'+(radio('prRng')==='part'?'（第 '+pr.r.a+' 到第 '+pr.r.b+' 個）':'')+'　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 列印</p>'+
     '<p>'+(v==='full'?'會了的單字，在「會了」欄的方框打勾。':(v==='zh'?'在「中文意思」欄寫出意思':'在「單字」欄寫出單字，中文意思可能不只對應一個單字')+(ansOn?'，寫完對照最後的解答頁':'，寫完回到網站上的單字本對照')+'；會了的單字，在「會了」欄打勾。')+'</p>'+(v==='en'&&rows.length<pr.r.b-pr.r.a+1?'<p>沒有中文意思的單字沒有印，所以編號會跳號。</p>':'')+
-    '<p class="nm">姓名：＿＿＿＿＿＿＿＿＿＿</p></div>';
+    '<p class="nm"><span>姓名：＿＿＿＿＿＿＿＿＿＿</span><span class="lic">高中英文題庫　staresto-create.github.io/JCEE-vocab-questions　免費資源，請勿販售</span></p></div>';
   h+='<table><colgroup><col style="width:10mm"><col style="width:66mm"><col><col style="width:20mm"><col style="width:11mm"></colgroup>'+
      '<thead><tr><th class="no" style="text-align:right">編號</th><th>單字</th><th>中文意思</th><th>級別</th><th class="ck">會了</th></tr></thead><tbody>';
   rows.forEach(function(r){
