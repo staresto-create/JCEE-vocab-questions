@@ -659,6 +659,38 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         btns[i].addEventListener('click', function(){ show(this.getAttribute('data-t')); });
       }
       show(/android/i.test(navigator.userAgent) ? 'and' : 'ios');
+
+      /* 展開規則：從單字本、記憶卡的提示連過來（網址帶 #hs-card）就展開；
+         第一次來的人展開一次；之後記住學生自己按的展開或收合。已經從主畫面圖示開啟的人不需要這張卡，維持收合。 */
+      var KEY = 'hsCardV1';
+      function rd(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+      function wr(v){ try{ localStorage.setItem(KEY, v); return true; }catch(e){ return false; } }
+      var standalone = false;
+      try{ standalone = !!(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }catch(e){}
+      var desktop = false;
+      try{ desktop = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches); }catch(e){}
+      var fromLink = location.hash === '#hs-card';
+      var saved = rd();
+      var open = false;
+      if(!standalone){
+        if(saved === '1') open = true;
+        else if(saved === null && !desktop && wr('seen')) open = true;   /* 第一次：寫得進去才展開，寫不進去就維持收合，免得每次都展開 */
+      }
+      if(fromLink) open = true;
+      var skip = 0;   /* 程式自己展開時也會觸發 toggle，那一次不算學生的選擇 */
+      if(open && !card.open){ skip = 1; card.open = true; }
+      card.addEventListener('toggle', function(){ if(skip){ skip = 0; return; } wr(card.open ? '1' : '0'); });
+      if(fromLink){
+        var y0 = null;
+        var go = function(){
+          if(y0 !== null && Math.abs((window.pageYOffset||0) - y0) > 4) return;   /* 學生已經自己往下滑，就不要再拉回來 */
+          try{ card.scrollIntoView({block:'start'}); }catch(e){ card.scrollIntoView(); }
+          y0 = window.pageYOffset || 0;
+        };
+        setTimeout(go, 0);
+        window.addEventListener('load', function(){ setTimeout(go, 60); });
+        try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}   /* 拿掉 #hs-card，重新整理時才會照學生自己的收合選擇 */
+      }
     })();
     </script>
     <section class="today3" id="today3" aria-labelledby="t3h" hidden>
@@ -826,8 +858,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <div class="hl-c"><div class="t"><span aria-hidden="true">🧾</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/gap-words.html">課本沒收、學測常出現的單字</a><span class="n">606 字</span><span class="hl-tag">NEW</span></div><div class="d">龍騰、三民課本的單字表都沒有收，但歷屆學測試卷出現過的單字，依出現的試卷份數排列。可以設定至少出現在幾份試卷，預設列出 5 份以上的單字，已會的單字可以收起來。</div></div>
 <div class="hl-c"><div class="t"><span aria-hidden="true">📝</span><a href="https://staresto-create.github.io/essay-prompts/samples/">作文佳作：分析與練習</a><span class="hl-tag">NEW</span><span class="n">已完成 66 篇</span></div><div class="d">大考中心公布的作文佳作，逐篇看段落架構、單字級別（附 KK 音標和發音）、句型範本，最後自己寫一段，請 AI 幫忙檢查。</div></div></div><details class="hl-more fnmore"><summary>還有 14 項功能</summary><div class="hl-grid"><div class="hl-c"><div class="t"><span aria-hidden="true">🔎</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/type-rate.html">各大題的題型答對率</a><span class="hl-tag">NEW</span><span class="n">5 個大題</span></div><div class="d">每個大題裡哪一類題型較容易答錯，可比較不同年度與不同題型。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">📘</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/core-vocab-3.html">歷屆試題中的《核心字彙》</a><span class="hl-tag">NEW</span><span class="n">第 3–6 冊</span></div><div class="d">《核心字彙》各單元的字，在大考詞彙題中的出現情形。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">📙</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/zishi-34.html">歷屆試題中的《字識+》</a><span class="hl-tag">NEW</span><span class="n">3,016 字</span></div><div class="d">《字識+》各章各單元的字，在大考詞彙題中的出現情形（Levels 3&amp;4、Level 5 各一頁）。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🖱️</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/passage-click.html">短文點選填空</a><span class="hl-tag">NEW</span><span class="n">22 篇</span></div><div class="d">代名詞、轉折詞和被省略的地方挖成空格，答完說明每個選項的對錯。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🌳</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/roots/tree.html">字根樹</a><span class="hl-tag">NEW</span><span class="n">3,155 個單字</span></div><div class="d">把《高中英文參考詞彙表》裡拆得出字根的單字，依字根畫成樹，同一個字根的單字一起看、一起記；當過歷屆詞彙題答案的單字會標出來，也能標記自己不會的單字。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🎯</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/roots/drill.html">字根大量練習</a><span class="hl-tag">NEW</span><span class="n">3,155 個單字</span></div><div class="d">同一個字根的單字，整個家族一起背、一起練。另有 791 題讀句子、選單字的題目，形式比照學測詞彙題。英檢各級和多益補充字表，也各有練習範圍。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🏷️</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordlist.html">單字旁的「當過答案」「當過誘答」</a><span class="hl-tag">NEW</span><span class="n">843 題</span></div><div class="d">課本字彙、單字總表、單字分級查詢、多益單字這幾頁，都在單字旁標出這個單字當過學測、指考詞彙題的答案或誘答，並列出是哪幾題。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🔤</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordlevel.html">單字分級查詢</a><span class="n">約 8,000 字</span></div><div class="d">輸入單字或中文意思，就能查到這個單字在大考詞彙表是第幾級、屬於英檢哪一級、在不在多益補充字表。貼上一段英文，還會列出不在大考詞彙表內的單字。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">↔️</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/antonyms.html">反義字</a><span class="n">361 組</span></div><div class="d">意思相反的字成對背，附級別、音標、喇叭和中文，可複製到 Quizlet、下載 Anki 檔。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🤝</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/synonyms.html">同義字</a><span class="n">625 組</span></div><div class="d">意思相近的字成對背，每組寫出用法差別，附級別、音標、喇叭和中文，可複製到 Quizlet、下載 Anki 檔。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🖍️</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/mark.html">貼上文章查單字</a></div><div class="d">貼上文章或圖片，標出《高中英文參考詞彙表》的級別，可以列印成生字表。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🧠</span><a href="#adapt">改編練習</a><span class="n">138 組</span></div><div class="d">仿學測命題的混合題、篇章結構、文意選填、克漏字、中譯英，附逐題解析。</div></div><div class="hl-c"><div class="t"><span aria-hidden="true">🎧</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/listening/">英聽練習</a><span class="n">13 份</span></div><div class="d">大考中心公布的六卷附逐字稿與解析，另有自編的英聽模擬練習 1 到 7。</div></div><div class="hl-c wide"><div class="t"><span aria-hidden="true">🌱</span><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordlist.html">背單字</a><span class="n">單字總表 7,986 字</span></div><p>大考詞彙表、英檢補強清單、多益補充字表合成一份，標出級別，附音標、詞性和中文；可匯入 Quizlet、Anki，<a href="https://staresto-create.github.io/JCEE-vocab-questions/quizlet-anki.html">作法看說明頁</a>。</p></div></div></details></section>
     <aside class="newstrip" aria-label="最新上線">
-      <div class="newstrip-h"><span class="spot-tag">最新上線</span><span id="lastUpd">最近一次更新：2026 年 12 月 8 日</span></div>
+      <div class="newstrip-h"><span class="spot-tag">最新上線</span><span id="lastUpd">最近一次更新：2026 年 12 月 9 日</span></div>
       <ul>
+        <li><span class="nd">12/09</span><span class="nb">🖨️ <a href="https://staresto-create.github.io/JCEE-vocab-questions/mywords.html">我的單字本：可以印成紙本，用手寫複習</a><span class="nx">單面、雙面都能印，也能只印其中一段。想默寫的話，可以只印單字或只印中文意思，另一欄留白自己寫。每個單字都有編號，左邊也留了打洞、裝訂的空間。</span></span></li>
         <li><span class="nd">12/08</span><span class="nb">📒 <a href="https://staresto-create.github.io/JCEE-vocab-questions/mywords.html">我的單字本</a><span class="nx">做詞彙題時遇到不熟的單字，想留著之後再背，不用另外抄。把單字加入自己的單字本，就能連同原題的句子一起看，也能用單字記憶卡複習。</span></span></li>
         <li><span class="nd">12/06</span><span class="nb">✍️ <a href="https://staresto-create.github.io/essay-prompts/samples/">作文佳作：新增三個區塊</a><span class="nx">110 至 115 年學測及 110 年指考的作文佳作分析頁，每一篇都多了「動筆前先想一想」、段落架構圖和寫作技巧。黃色、藍色標出可以換成自己內容的地方，紅色標出評語頁列出的原文錯誤。</span></span></li>
         <li><span class="nd">12/06</span><span class="nb">📚 <a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/gap-words.html">課本沒收、學測常出現的單字</a><span class="nx">龍騰、三民課本的單字表都沒有收，但歷屆學測試卷出現過的單字，依出現的試卷份數排列，可以設定至少出現在幾份試卷。龍騰、三民課本單字表的單字旁，也標出出現在幾份學測試卷。</span></span></li>
@@ -1466,6 +1499,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     </div>
     <div class="rec-count" aria-live="polite"></div>
     <div class="rec-list">
+    <details class="rec-item" data-cat="word" data-kind="tool" data-d="2026-12-09" open>
+      <summary class="rec-sum"><span class="rec-emoji">🖨️</span><span class="rec-main"><span class="rec-name">我的單字本：可以印成紙本，用手寫複習 <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">單字</span><span class="rec-kind k-tool">新工具</span></span></span><span class="rec-side"><span class="rec-date">12/09</span><span class="rec-tog"></span></span></summary>
+      <div class="rec-body"><p><b>不想一直看螢幕的時候：</b>我的單字本可以整份印成紙本，單面、雙面都能印。單字多的話，也可以只印第幾個到第幾個，分幾次印。可以印完整版（單字、音標、中文意思、級別），也可以只印單字或只印中文意思，另一欄留白自己寫；選留白版的話，最後還可以附解答頁，寫完自己對。</p><p><b>紙張散了也排得回來：</b>每個單字都有編號，照編號就能排回原來的順序。左邊留了 2.2 公分的空白，打洞或用釘書機釘起來，都不會壓到字。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/mywords.html">我的單字本</a> →</p></div>
+    </details>
     <details class="rec-item" data-cat="word" data-kind="tool" data-d="2026-12-08" open>
       <summary class="rec-sum"><span class="rec-emoji">📒</span><span class="rec-main"><span class="rec-name">我的單字本：不熟的單字不用另外抄 <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">背單字</span><span class="rec-kind k-tool">新工具</span></span></span><span class="rec-side"><span class="rec-date">12/08</span><span class="rec-tog"></span></span></summary>
       <div class="rec-body"><p><b>做詞彙題時遇到不熟的單字，想留著之後再背：</b>可以加入自己的單字本。單字本裡有發音、音標、中文，還有這個單字出現的原題句子，可以回到那一題再看一次。</p><p><b>也能用單字記憶卡複習：</b>單字本裡的單字可以進單字記憶卡，複習進度和單字記憶卡共用。想用別的軟體背，也能複製到 Quizlet，或下載 Anki 檔。</p><p>單字本只存在這台裝置的這個瀏覽器，不用登入。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/mywords.html">我的單字本</a> →</p></div>
