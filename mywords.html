@@ -119,6 +119,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .mwActs a.b.off{opacity:.45;pointer-events:none}
 .mwWarn{margin:.7rem 0 0;padding:.6rem .8rem;border:1px solid var(--ad-vgold-border);border-radius:6px;background:var(--ad-vgoldsoft-bg,#EFE3C4);font-size:.92rem}
 .mwTools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:0 0 .6rem;font-size:.92rem}
+.mwShuf{font:inherit;font-size:.95rem;padding:.35rem .8rem;min-height:40px;border:1px solid var(--ad-vink-border);border-radius:.4rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg);cursor:pointer}
 .mwTools select{font:inherit;font-size:.95rem;padding:.35rem .5rem;min-height:40px;border:1px solid var(--ad-vink-border);border-radius:.4rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg)}
 .mwList{list-style:none;margin:0;padding:0}
 .mwItem{padding:.8rem 0;border-top:1px solid var(--ad-vrule-border)}
@@ -202,7 +203,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <option value="new">最近加入的在前面</option>
         <option value="lv">級別由低到高</option>
         <option value="az">字母順序</option>
+        <option value="rnd">隨機排列</option>
       </select>
+      <button type="button" class="mwShuf" id="reShuf" hidden>重新排列</button>
     </div>
     <ul class="mwList" id="list"></ul>
   </section>
@@ -216,7 +219,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <label class="mwOpt"><input type="radio" name="prVer" value="en"><span><b>英文留白</b>：紙上只印中文意思，單字那一欄是空白的，自己寫（沒有中文意思的單字不會印）</span></label>
     </fieldset>
     <fieldset class="mwFs"><legend>印哪些單字</legend>
-      <p class="tnote" style="margin:0">印出來的順序，和單字清單上方的「排列方式」一樣（目前是「<span id="prSortName"></span>」）。分幾次印的話，排列方式和「只印還沒背熟的單字」都不要改；如果勾了「只印還沒背熟的單字」，兩次列印之間最好先不要用單字記憶卡複習，編號才接得上。</p>
+      <p class="tnote" style="margin:0">印出來的順序，和單字清單上方的「排列方式」一樣（目前是「<span id="prSortName"></span>」）。分幾次印的話，排列方式和「只印還沒背熟的單字」都不要改。選了「隨機排列」的話，每次打開這一頁，順序都會不一樣，所以請在同一次打開時全部印完，中間也不要按「重新排列」，不然編號會接不上。如果勾了「只印還沒背熟的單字」，兩次列印之間最好先不要用單字記憶卡複習，編號才接得上。</p>
       <label class="mwOpt"><input type="checkbox" id="prNoFirm"><span><b>只印還沒背熟的單字</b>：在單字記憶卡裡，熟悉度已經到「很熟」（要隔三週以上才會再出現）的單字不印；熟悉度還沒到「很熟」的單字，以及還沒看過、不在單字記憶卡裡的單字，都會印</span></label>
       <label class="mwOpt"><input type="radio" name="prRng" value="all" checked><span><span id="prAllT">單字本裡的全部單字</span>（<span id="prAllN">0</span> 個）</span></label>
       <label class="mwOpt"><input type="radio" name="prRng" value="part"><span>只印第<input class="mwNum" id="prA" type="number" inputmode="numeric" min="1" value="1" aria-label="從第幾個單字開始">到第<input class="mwNum" id="prB" type="number" inputmode="numeric" min="1" value="1" aria-label="到第幾個單字為止">個</span></label>
@@ -324,6 +327,14 @@ function sentenceHtml(q,w,L){
 }
 function linkOf(q){return (q.st==='gsat'?'gsat/':'zhikao/')+'#q-'+encodeURIComponent(q.id||'')}
 
+var SEED=0;
+function hashW(w){
+  var h=2166136261^SEED,t=String(w).toLowerCase();
+  for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
+  h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;
+  return h>>>0;
+}
+function newSeed(){SEED=(Math.random()*4294967295)>>>0||1}
 function build(){
   var items=MW.list().map(function(x,i){
     var k=keyOf(x.w),e=k?W[k]:null,occ=pickOcc(x.w,x.q,e);
@@ -332,6 +343,7 @@ function build(){
   var mode=$('sort').value;
   items.sort(function(a,b){
     if(mode==='az')return a.w.toLowerCase()<b.w.toLowerCase()?-1:1;
+    if(mode==='rnd')return (hashW(a.w)-hashW(b.w))||(a.w<b.w?-1:1);
     if(mode==='lv')return (a.lv-b.lv)||(b.t-a.t);
     return b.t-a.t;
   });
@@ -518,7 +530,15 @@ $('prCard').addEventListener('input',function(ev){
   if(t.id==='prA'||t.id==='prB'){if(t.id==='prB')t.dataset.t='1';document.querySelector('input[name="prRng"][value="part"]').checked=true;refreshPrint()}
 });
 
-$('sort').addEventListener('change',render);
+$('sort').addEventListener('change',function(){
+  if($('sort').value==='rnd')newSeed();
+  $('reShuf').hidden=$('sort').value!=='rnd';
+  render();
+});
+$('reShuf').addEventListener('click',function(){
+  var before=$('list').textContent;
+  for(var i=0;i<6;i++){newSeed();render();if($('list').textContent!==before)break}
+});
 $('list').addEventListener('click',function(ev){
   var b=ev.target.closest&&ev.target.closest('[data-rm]');
   if(!b)return;
@@ -531,7 +551,7 @@ document.addEventListener('mw:change',render);
 
 (window.KK&&KK.ready?KK.ready:Promise.resolve()).then(function(){return fetch('cards/cards_data.json')}).then(function(r){
   if(!r.ok)throw 0;return r.json();
-}).then(function(d){D=d;Q=d.q;W=d.w;render()}).catch(function(err){try{console.error(err)}catch(x){}
+}).then(function(d){D=d;Q=d.q;W=d.w;if($('sort').value==='rnd')newSeed();$('reShuf').hidden=$('sort').value!=='rnd';render()}).catch(function(err){try{console.error(err)}catch(x){}
   $('sumLine').textContent='資料載入失敗，請重新整理頁面試試。';
 });
 })();
