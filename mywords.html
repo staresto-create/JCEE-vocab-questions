@@ -216,8 +216,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <label class="mwOpt"><input type="radio" name="prVer" value="en"><span><b>英文留白</b>：紙上只印中文意思，單字那一欄是空白的，自己寫（沒有中文意思的單字不會印）</span></label>
     </fieldset>
     <fieldset class="mwFs"><legend>印哪些單字</legend>
-      <p class="tnote" style="margin:0">印出來的順序，和單字清單上方的「排列方式」一樣（目前是「<span id="prSortName"></span>」）。分幾次印的話，排列方式不要改，編號才接得上。</p>
-      <label class="mwOpt"><input type="radio" name="prRng" value="all" checked><span>單字本裡的全部單字（<span id="prAllN">0</span> 個）</span></label>
+      <p class="tnote" style="margin:0">印出來的順序，和單字清單上方的「排列方式」一樣（目前是「<span id="prSortName"></span>」）。分幾次印的話，排列方式和「只印還沒背熟的單字」都不要改；如果勾了「只印還沒背熟的單字」，兩次列印之間最好先不要用單字記憶卡複習，編號才接得上。</p>
+      <label class="mwOpt"><input type="checkbox" id="prNoFirm"><span><b>只印還沒背熟的單字</b>：在單字記憶卡裡，熟悉度已經到「很熟」（要隔三週以上才會再出現）的單字不印；熟悉度還沒到「很熟」的單字，以及還沒看過、不在單字記憶卡裡的單字，都會印</span></label>
+      <label class="mwOpt"><input type="radio" name="prRng" value="all" checked><span><span id="prAllT">單字本裡的全部單字</span>（<span id="prAllN">0</span> 個）</span></label>
       <label class="mwOpt"><input type="radio" name="prRng" value="part"><span>只印第<input class="mwNum" id="prA" type="number" inputmode="numeric" min="1" value="1" aria-label="從第幾個單字開始">到第<input class="mwNum" id="prB" type="number" inputmode="numeric" min="1" value="1" aria-label="到第幾個單字為止">個</span></label>
     </fieldset>
     <fieldset class="mwFs"><legend>怎麼印</legend>
@@ -415,6 +416,19 @@ function prRange(n){
   var a=parseInt($('prA').value,10),b=parseInt($('prB').value,10);
   return {a:a,b:b,ok:a>=1&&b>=a&&b<=n};
 }
+/* 「很熟」的定義和單字記憶卡的統計一致：連續答對三次以上，而且下次複習要隔 21 天以上 */
+function isFirm(it,st){
+  if(!(it.e&&it.e.c))return false;
+  var s=st[it.k];
+  return !!(s&&s.r>2&&(s.i||0)>=21);
+}
+function prPool(items){
+  var on=$('prNoFirm')&&$('prNoFirm').checked;
+  if(!on)return {items:items,skip:0};
+  var st=cardState();
+  var keep=items.filter(function(it){return !isFirm(it,st)});
+  return {items:keep,skip:items.length-keep.length};
+}
 function prRows(items){
   var n=items.length,r=prRange(n);
   if(!r.ok)return {rows:[],r:r};
@@ -427,12 +441,17 @@ function prRows(items){
 }
 function refreshPrint(items){
   if(!$('prCard')||$('prCard').hidden)return;
-  items=items||build();
+  var pool=prPool(items||build());items=pool.items;
   var n=items.length;$('prAllN').textContent=n;
+  $('prAllT').textContent=$('prNoFirm').checked?'全部還沒背熟的單字':'單字本裡的全部單字';
   $('prA').max=n;$('prB').max=n;if(!$('prB').dataset.t)$('prB').value=n;
   var v=radio('prVer'),blank=v!=='full';
   $('prAnsW').hidden=!blank;$('prSortName').textContent=$('sort').options[$('sort').selectedIndex].text;
   var pr=prRows(items),btn=$('bPrintMw'),info=$('prInfo');
+  if(!n){
+    btn.disabled=true;btn.textContent='列印';
+    info.textContent='單字本裡的單字在單字記憶卡裡都已經「很熟」，沒有需要印的單字。想全部印出來，可以取消勾選「只印還沒背熟的單字」。';return;
+  }
   if(!pr.r.ok){
     btn.disabled=true;btn.textContent='列印';
     info.textContent='請輸入 1 到 '+n+' 之間的數字，而且開始的編號不能比結束的編號大。';return;
@@ -444,6 +463,7 @@ function refreshPrint(items){
   var sheets=radio('prSide')==='d'?Math.ceil(pg/2):pg;
   btn.disabled=false;btn.textContent='列印（約 '+pg+' 頁）';
   var t='會印出 '+c+' 個單字，約 '+pg+' 頁'+(radio('prSide')==='d'?'，用 '+sheets+' 張紙':'')+'。';
+  if($('prNoFirm').checked)t+=pool.skip?'另外有 '+pool.skip+' 個單字在單字記憶卡裡已經「很熟」，所以沒有印。':'單字本裡的單字目前都還沒到「很熟」，所以和沒有勾選的時候一樣。';
   if(v==='en'){var skip=(pr.r.b-pr.r.a+1)-c;if(skip>0)t+='另外有 '+skip+' 個單字沒有中文意思，所以沒有印。'}
   if(pg>60)t+='頁數很多，可以選「只印第 _ 到第 _ 個」，分幾次印。';
   info.textContent=t;
@@ -461,11 +481,11 @@ function endPrint(){
 }
 function doPrint(){
   endPrint();
-  var items=build(),pr=prRows(items),rows=pr.rows;
-  if(!pr.r.ok||!rows.length)return;
+  var items=prPool(build()).items,pr=prRows(items),rows=pr.rows;
+  if(!items.length||!pr.r.ok||!rows.length)return;
   var v=radio('prVer'),blank=v!=='full',d=new Date();
   var name={full:'完整版',zh:'中文留白',en:'英文留白'}[v],ansOn=blank&&$('prAns').checked;
-  var h='<div class="ph"><h1>我的單字本</h1><p>'+name+'　共 '+rows.length+' 個單字'+(radio('prRng')==='part'?'（第 '+pr.r.a+' 到第 '+pr.r.b+' 個）':'')+'　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 列印</p>'+
+  var h='<div class="ph"><h1>我的單字本</h1><p>'+name+'　共 '+rows.length+' 個單字'+($('prNoFirm').checked?'（只印還沒背熟的）':'')+(radio('prRng')==='part'?'（第 '+pr.r.a+' 到第 '+pr.r.b+' 個）':'')+'　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 列印</p>'+
     '<p>'+(v==='full'?'會了的單字，在「會了」欄的方框打勾。':(v==='zh'?'在「中文意思」欄寫出意思':'在「單字」欄寫出單字，中文意思可能不只對應一個單字')+(ansOn?'，寫完對照最後的解答頁':'，寫完回到網站上的單字本對照')+'；會了的單字，在「會了」欄打勾。')+'</p>'+(v==='en'&&rows.length<pr.r.b-pr.r.a+1?'<p>沒有中文意思的單字沒有印，所以編號會跳號。</p>':'')+
     '<p class="nm"><span>姓名：＿＿＿＿＿＿＿＿＿＿</span><span class="lic">高中英文題庫　staresto-create.github.io/JCEE-vocab-questions　免費資源，請勿販售</span></p></div>';
   h+='<table><colgroup><col style="width:10mm"><col style="width:66mm"><col><col style="width:20mm"><col style="width:11mm"></colgroup>'+
