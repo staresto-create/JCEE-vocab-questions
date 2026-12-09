@@ -115,6 +115,7 @@
   .fl-list .w{flex:1 1 0; min-width:0; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-weight:500; overflow-wrap:break-word;}
   .fl-list .lv{margin-left:.5em; white-space:nowrap; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px; color:var(--ad-vinksoft-fg);}
   .fl-list .g{flex:1 1 100%; padding-left:calc(2.9em + 8px); font-size:13.5px; color:var(--ad-vinksoft-fg);}
+  .fl-list .bd{margin-left:.5em; padding:0 6px; border:1px solid currentColor; border-radius:999px; font:400 11.5px/1.6 'Noto Sans TC',system-ui,sans-serif; color:var(--ad-vinksoft-fg); white-space:nowrap;}
   .fl-list li.sub .no{visibility:hidden;}
   .fl-list li.sub .w{font-weight:400;}
   .more-list{list-style:none; margin:10px 0 0; padding:0;}
@@ -267,7 +268,7 @@
       <p class="note">選一個範圍開始。答對的會往後推，答錯的當場再來。</p>
       <div id="setGroups"></div>
       <p class="legend">★ 是 ALL+ 閱讀必考的五個單元，段考閱讀從這裡出。</p>
-      <p class="legend">按鈕旁邊的數字，是這個範圍有幾張卡，一張卡拼一個單字或片語。衍生字（例如 theory 後面的 theoretical）也各有一張，所以張數會比單字片語表上的編號多。</p>
+      <p class="legend">按鈕旁邊的數字，是這個範圍有幾張卡，一張卡拼一個單字或片語。衍生字（例如 theory 後面的 theoretical）也各有一張，所以張數會比單字片語表上的編號多。核心字彙的張數，依上面選的「主要字彙／粗體字／全部」計算。</p>
       <button class="big-btn" id="startBtn">開始練習</button>
       <p class="stat" id="homeStat"></p>
       <div class="minor-row"><button class="minor-btn" id="statsBtn">練習紀錄</button><button class="minor-btn" id="clearBtn">清除我的進度</button></div>
@@ -326,6 +327,7 @@
   <section id="list" class="hide">
     <div class="bar"><span id="listScope"></span><a href="#" id="listBack">回到首頁</a></div>
     <div class="card">
+      <div id="listCore"></div>
       <details id="listPick" class="lpick"><summary id="listPickSum">換範圍</summary><div id="listGroups"></div></details>
       <p class="legend">單字後面括號裡的數字，是大考中心《高中英文參考詞彙表》的級別（第 1～6 級），「超」是詞彙表沒有收。點喇叭可以聽發音。</p>
       <div id="listBox"></div>
@@ -363,6 +365,31 @@ var DATA = null;
   // GAP_OK[已答對次數] → 隔幾張再出現。
   var GAP_OK = [8, 20], GAP_MISS = 4;
   var state = null, session = null, scope = null;
+  // 核心字彙要練哪些字：1＝有編號的主要字彙，2＝再加課本印粗體的字（段考範圍），3＝全部（含其他衍生字、近義字、反義字）
+  var CORE_KEY = 'zz_corelevel_v1', coreLv = 2;
+  try { var cl = parseInt(localStorage.getItem(CORE_KEY), 10); if (cl >= 1 && cl <= 3) coreLv = cl; } catch (e) {}
+  function keepW(w){ return !(w.t && /^U/.test(w.s) && w.t > coreLv); }
+  function hasLevels(){ return !!(DATA && DATA.w && DATA.w.some(function (w) { return w.t; })); }
+  var CORE_OPTS = [[1, '主要字彙'], [2, '主要字彙＋粗體字'], [3, '全部']];
+  function coreRow(onPick){
+    var wrap = document.createElement('div');
+    var row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '6px';
+    CORE_OPTS.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button'; b.textContent = o[1];
+      b.setAttribute('aria-pressed', coreLv === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        coreLv = o[0]; try { localStorage.setItem(CORE_KEY, String(coreLv)); } catch (e) {}
+        onPick();
+      });
+      row.appendChild(b);
+    });
+    wrap.appendChild(row);
+    var p = document.createElement('p'); p.className = 'legend'; p.style.marginBottom = '8px';
+    p.innerHTML = '• <b>主要字彙</b>：單字片語表上有號碼的字。<br>• <b>粗體字</b>：課本把衍生字印成粗體的字。也是期末考範圍，要一起背，所以預設一起練。<br>• <b>全部</b>：再加上其他衍生字、近義字和反義字，這些是學測單字範圍，建議盡量背背看。';
+    wrap.appendChild(p);
+    return wrap;
+  }
 
   function $(id){ return document.getElementById(id); }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
@@ -469,8 +496,8 @@ var DATA = null;
 
   function poolOf(set){
     var out = [];
-    if (set.secs) DATA.w.forEach(function (w, i) { if (set.secs.indexOf(w.s) >= 0) out.push({t:'w', i:i}); });
-    if (set.nums) DATA.w.forEach(function (w, i) { if (inRanges(w.n, set.nums)) out.push({t:'w', i:i}); });
+    if (set.secs) DATA.w.forEach(function (w, i) { if (keepW(w) && set.secs.indexOf(w.s) >= 0) out.push({t:'w', i:i}); });
+    if (set.nums) DATA.w.forEach(function (w, i) { if (keepW(w) && inRanges(w.n, set.nums)) out.push({t:'w', i:i}); });
     if (set.lessons) DATA.c.forEach(function (c, i) { if (set.lessons.indexOf(c.l) >= 0) out.push({t:'c', i:i}); });
     return out;
   }
@@ -566,6 +593,7 @@ var DATA = null;
       var lbl = document.createElement('span');
       lbl.className = 'glbl'; lbl.textContent = grp.label;
       wrap.appendChild(lbl);
+      if (grp.label === '核心字彙' && hasLevels()) wrap.appendChild(coreRow(renderHome));
       var row = document.createElement('div');
       row.className = 'row';
       grp.sets.forEach(function (s) {
@@ -761,8 +789,9 @@ var DATA = null;
         if (r.n === lastN) sub = true; else { no = '#' + r.n; lastN = r.n; }
         if (r.v) lv = '（' + r.v + '）';
       }
+      var bd = (c.t === 'w' && r.t === 2) ? '<span class="bd">粗體</span>' : '';
       h += '<li' + (sub ? ' class="sub"' : (c.t === 'c' ? ' class="co"' : '')) + '>' + (c.t === 'w' ? '<span class="no">' + esc(no) + '</span>' : '') +
-        '<span class="w">' + esc(en) + (window.SPK ? SPK.html(en, true) : '') + (window.KK ? KK.html(en) : '') + (lv ? '<span class="lv">' + esc(lv) + '</span>' : '') + '</span>' +
+        '<span class="w">' + esc(en) + (window.SPK ? SPK.html(en, true) : '') + (window.KK ? KK.html(en) : '') + (lv ? '<span class="lv">' + esc(lv) + '</span>' : '') + bd + '</span>' +
         '<span class="g">' + esc(promptOf(c)) + '</span></li>';
     });
     return h;
@@ -793,6 +822,8 @@ var DATA = null;
     });
   }
   function renderList(){
+    var lc = $('listCore'); lc.innerHTML = '';
+    if (hasLevels()) { var cr = coreRow(renderList); var lb = document.createElement('span'); lb.className = 'glbl'; lb.textContent = '核心字彙要看哪些'; lc.appendChild(lb); lc.appendChild(cr); }
     listChips();
     var s = SETS.flat[sel], pool = poolOf(s);
     $('listScope').textContent = '範圍：' + s.g + '　' + s.label.replace('★','') + '　' + pool.length + ' 個字';
