@@ -140,12 +140,18 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   </header>
 
   <p class="lede" id="lede">83 到 115 學年度學測 35 份試卷，文章、題目和選項全部算進來，看每個字出現在幾份試卷、一共出現幾次，再依大考中心《高中英文參考詞彙表》分級。</p>
-  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#h-cum">各級占多少</a><a href="#h-dist">出現在幾份試卷</a><a href="#tools">逐字清單</a></div></nav>
+  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#h-cum">各級占多少</a><a href="#h-win">近十年比較</a><a href="#h-dist">出現在幾份試卷</a><a href="#tools">逐字清單</a></div></nav>
 
   <section class="card" aria-labelledby="h-cum">
     <h2 id="h-cum">各級的字在試卷用字裡占多少</h2>
     <div class="tbl-wrap"><table class="cum" id="cumTable"></table></div>
     <p class="tnote" id="cumNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-win">
+    <h2 id="h-win">近十年：106–110 和 111–115 各出現多少字</h2>
+    <div class="tbl-wrap"><table class="cum" id="winTable"></table></div>
+    <p class="tnote" id="winNote"></p>
   </section>
 
   <section class="card" aria-labelledby="h-dist">
@@ -215,6 +221,7 @@ function buildTables(){
   });
   h+='<tr class="total"><td>詞彙表沒收錄的字</td><td></td><td>'+D.oov.toFixed(1)+'%</td></tr></tbody>';
   $('#cumTable').innerHTML=h;
+  buildWin();
   $('#cumNote').textContent='一級字就占了試卷用字的四分之三，一到四級合計 '+D.cov[3].cum.toFixed(1)+'%，一到六級合計 '+D.cov[5].cum.toFixed(1)+'%。這是字次的比例，分母是扣掉專有名詞以後的 '+fmt(D.den)+' 個字次；the、of、is 這類一級字每份試卷都出現很多次，所以比例很高。五、六級和詞彙表沒收錄的字合起來比例雖然低，卻常常是讀懂一句話、選對一個答案的關鍵。';
   var t='<thead><tr><th>級別</th><th>出現過／詞條</th><th>10 份以上</th><th>5 份以上</th><th>只出現 1 份</th></tr></thead><tbody>';
   D.dist.forEach(function(x){
@@ -292,6 +299,34 @@ function render(){
   }
 }
 
+/* 近十年前後五年：只看學測正式考試，年份取「；」前面那一段（補考不算） */
+function yrSet(str){
+  var m=String(str).split('；')[0],set={};
+  m.split('、').forEach(function(seg){
+    var a=seg.match(/^(\d+)(?:[–-](\d+))?$/);if(!a)return;
+    var x=+a[1],y=a[2]?+a[2]:x;for(var i=x;i<=y;i++)set[i]=1;
+  });
+  return set;
+}
+function buildWin(){
+  var T={};
+  for(var L=2;L<=6;L++)T[L]={o:0,n:0,both:0,u:0};
+  D.rows.forEach(function(r){
+    var L=r[1];if(!(L>=2&&L<=6))return;
+    var ys=yrSet(r[5]),o=false,n=false,i;
+    for(i=106;i<=110;i++)if(ys[i])o=true;
+    for(i=111;i<=115;i++)if(ys[i])n=true;
+    var t=T[L];if(o)t.o++;if(n)t.n++;if(o&&n)t.both++;if(o||n)t.u++;
+  });
+  var h='<thead><tr><th>級別</th><th>106–110</th><th>111–115</th><th>兩段都出現</th><th>十年合計</th></tr></thead><tbody>',sum={o:0,n:0,both:0,u:0};
+  for(var L=2;L<=6;L++){
+    var t=T[L];sum.o+=t.o;sum.n+=t.n;sum.both+=t.both;sum.u+=t.u;
+    h+='<tr><td>第 '+L+' 級</td><td>'+t.o+'</td><td>'+t.n+'</td><td>'+t.both+'（'+Math.round(t.both*100/t.u)+'%）</td><td>'+t.u+'</td></tr>';
+  }
+  h+='<tr class="hi"><td>第 2–6 級</td><td>'+sum.o+'</td><td>'+sum.n+'</td><td>'+sum.both+'（'+Math.round(sum.both*100/sum.u)+'%）</td><td>'+sum.u+'</td></tr>';
+  $('#winTable').innerHTML=h+'</tbody>';
+  $('#winNote').textContent='單位是「個字」，只算學測正式考試。同一個字如果兩段都出現，十年合計只算一次，所以合計不是前兩欄相加。括號裡的百分比，是兩段都出現的字占十年合計的比例。例如第 5 級十年合計 '+T[5].u+' 個字，其中 '+T[5].both+' 個在前後兩個五年都出現過。第 1 級字太常見，這個表沒有列。';
+}
 KK.ready.then(function(){return fetch('freq_data.json');}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
   D=d;
   $('#scopeText').textContent='範圍是 83 到 115 學年度的學測正式考試，加上 91、92 年補考，一共 '+d.papers+' 份試卷。參考試卷和試辦考試沒有正式施測，內容也和正式考試重複，所以不算。每一份試卷都算了詞彙、克漏字、文意選填、篇章結構、閱讀測驗、混合題的文章、題目和選項，一共 '+fmt(d.ntok)+' 個字次；翻譯題的參考答案是本題庫寫的，作文題目以中文為主，英聽沒有公布逐字稿，這三種都沒有算。';

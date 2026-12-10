@@ -113,6 +113,14 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <style>
 .mwSum{font-size:1.02rem;margin:0 0 .5rem}
 .mwSum b{font-size:1.3rem;color:var(--ad-vcrimson-fg)}
+.lvH{font-family:var(--serif);font-size:1rem;font-weight:600;margin:.8rem 0 .3rem}
+.lvL{list-style:none;margin:0;padding:0}
+.lvL li{display:grid;grid-template-columns:4.3rem 1fr;gap:.2rem .6rem;align-items:center;padding:.3rem 0;border-bottom:1px dotted var(--ad-vrule-border)}
+.lvL .lvN{font-weight:600;font-size:.92rem}
+.lvL .lvT{height:.7rem;border-radius:999px;background:var(--ad-vrule-border);overflow:hidden}
+.lvL .lvT i{display:block;height:100%;background:var(--ad-vsage-border)}
+.lvL .lvX{grid-column:1/-1;font-size:.82rem;color:var(--ad-vinksoft-fg);margin:0 0 .1rem}
+.lvL .lvX b{color:var(--ad-vink-fg)}
 .mwActs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
 .mwActs[hidden]{display:none}
 .mwActs a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:#fff}
@@ -189,8 +197,13 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="tb-link.js"></script><script>try{RES.auto("none")}catch(e){}</script>
   </header>
 
-  <section class="card" id="sumCard" aria-live="polite">
-    <p class="mwSum" id="sumLine">載入中…</p>
+  <section class="card" id="sumCard">
+    <p class="mwSum" id="sumLine" aria-live="polite">載入中…</p>
+    <div id="lvBox" hidden>
+      <h2 class="lvH">各級的熟悉度</h2>
+      <ul class="lvL" id="lvList"></ul>
+      <p class="tnote" id="lvNote"></p>
+    </div>
     <div class="mwActs"><a class="b off" id="goStudy" href="cards/#mine=1">開始複習</a></div>
     <p class="tnote">單字本的複習進度和「單字記憶卡」共用：同一個單字不管在哪裡答對，下次複習的日期都會一起往後延。至於錯題本，記的是做錯的題目；單字本記的則是你自己想背的單字，兩者分開存放。</p>
     <p class="mwWarn" id="blockWarn" hidden>這個瀏覽器不讓網頁儲存資料，所以單字本只在這一頁有效，關掉就會消失。如果你開的是無痕視窗，改用一般視窗開啟，單字本就能保存。</p>
@@ -390,6 +403,7 @@ function summary(items){
   else line='單字本裡有 <b>'+n+'</b> 個單字，還有 <b>'+(due+fresh)+'</b> 個單字要複習<span class="tnote" style="display:inline">（今天到期 '+due+' 個單字，還沒開始的有 '+fresh+' 個單字）。</span>';
   if(n&&inDeck&&outN)line+='<span class="tnote" style="display:block">其中 '+inDeck+' 個可以用單字記憶卡複習，另外 '+outN+' 個不在記憶卡裡，只能在這一頁查看。</span>';
   $('sumLine').innerHTML=line;
+  levelBars(items);
   var go=$('goStudy');
   go.parentNode.hidden=!n||!inDeck;
   var can=!!(inDeck&&(due+fresh));
@@ -397,6 +411,27 @@ function summary(items){
   go.textContent=(inDeck&&!can)?'今天沒有要複習的單字':'開始複習';
   go.setAttribute('aria-disabled',can?'false':'true');
   go.tabIndex=can?0:-1;
+}
+/* 各級熟悉度：第 1 至 6 級各收了幾個單字，其中「很熟」的有幾個（定義見 isFirm） */
+function levelBars(items){
+  var box=$('lvBox'),ul=$('lvList');if(!box||!ul)return;
+  var st=cardState(),tot=[0,0,0,0,0,0,0],firm=[0,0,0,0,0,0,0],any=0,seen={};
+  items.forEach(function(it){
+    if(!(it.e&&it.e.c))return;
+    var L=it.lv;if(!(L>=1&&L<=6))return;
+    var key=it.k||it.w;if(seen[key])return;seen[key]=1;
+    tot[L]++;any++;if(isFirm(it,st))firm[L]++;
+  });
+  box.hidden=!any;if(!any)return;
+  var h='';
+  for(var L=1;L<=6;L++){
+    if(!tot[L])continue;
+    var pct=Math.round(firm[L]*100/tot[L]);
+    h+='<li><span class="lvN">第 '+L+' 級</span><span class="lvT" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'
+      +'<span class="lvX">收了 <b>'+tot[L]+'</b> 個單字，其中很熟的有 <b>'+firm[L]+'</b> 個（'+pct+'%）</span></li>';
+  }
+  ul.innerHTML=h;
+  $('lvNote').textContent='「很熟」是指在單字記憶卡裡連續答對三次以上，而且下次複習要隔三週以上。這裡只算單字記憶卡裡有級別的單字；片語和詞彙表以外的單字沒有級別，所以沒有列。還沒用記憶卡複習過的單字，算在「收了」的數目裡，但還不算很熟。';
 }
 function render(){
   if(!D)return;
