@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>描述｜Seville: A City of Many Stories</title>
+<meta name="description" content="三個看起來毫不相干的景點，怎麼變成同一個主題？這一頁教你認出描述類的文章，還有把同類東西排成同一個形狀的平行結構。">
+<meta property="og:title" content="描述｜Seville: A City of Many Stories">
+<meta property="og:description" content="王宮、廣場、佛朗明哥，看起來毫不相干，作者卻能把它們串成一篇。先找主題，再數例子，最後把例子對調看看。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:#3d5059;font-size:.95rem}
+.src{font-size:.8rem;color:var(--muted);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--teal);background:var(--teal-soft);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--exam);background:var(--exam-soft);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.step{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--teal)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--exam);background:var(--exam-soft);border:1px solid var(--exam)}
+.tag.b{color:var(--gen);background:var(--gen-soft);border-color:var(--gen)}
+
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--teal)}
+.opts button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+
+.said{background:#fff;border-left:3px solid var(--teal);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:#3d5059}
+.said b{color:var(--ink);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.go[hidden]{display:none}
+
+.lead{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--exam-soft);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:#fff;color:var(--exam);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--muted);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--exam);font-weight:600}
+
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:#fff;color:var(--ink);border:1px solid var(--line);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:#3d5059;line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--muted);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ground);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ink);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--gen)}
+.qcard .r .v em{font-style:normal;color:var(--muted);font-size:.82rem;margin-left:.3rem}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:#3d5059;margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:#fff;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:11px;fill:var(--ink);font-weight:600}
+.node tspan.n,.node text.n{font-size:9px;font-weight:400;fill:var(--muted)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--exam);stroke-width:3}
+.node.on text{fill:var(--exam)}
+.node.on tspan.n,.node.on text.n{fill:var(--exam)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+
+.daybreak{border:1px dashed var(--exam);background:var(--exam-soft);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:#3d5059;line-height:1.7}
+.daybreak b{display:block;color:var(--exam);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.modes button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.text{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--muted);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--exam-soft)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--exam);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--teal-soft);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--gen-soft);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"]{background:none;box-shadow:none}
+.text.off-gen m[data-kind="gen"]{background:none;box-shadow:none}
+
+.panel{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal)}
+.panel .k.g{color:var(--gen);background:var(--gen-soft);border-color:var(--gen)}
+.panel .k.e{color:var(--exam);background:var(--exam-soft);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--muted);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:#3d5059;margin:0}
+
+.recall{background:#fff;border:1px solid var(--line);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:#3d5059}
+.recall b{color:var(--ink)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+.gap{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--gen);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--teal);color:var(--ink);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--teal-soft);border-radius:.2rem;padding:0 .25rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--teal)}
+.picks button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal)}
+.picks button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.why{font-size:.86rem;color:#3d5059;margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+.close{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:#3d5059}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--teal)}
+.series{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:#3d5059}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--teal);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>描述：一個主題，三個例子</h1>
+<p class="lede">電視影集的場景、一座大教堂、街頭的佛朗明哥，這三樣看起來毫不相干，作者卻把它們寫成同一篇。這一頁教你認出<b>描述類的文章</b>：先擺出一個主題，再用幾個例子一個一個說明它。另外也練一個新工具：看作者怎麼把同類的東西排成同一個形狀。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 9（pp. 40–41）　Seville: A City of Many Stories　全文 56 行　12/17 讀第 1–25 行，12/18 讀第 26–56 行</p>
+
+<!-- ═══ 第一步 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>先說出讀者心裡的疑問<span class="tag">上層：組織方式</span></h2>
+  <p>描述類的文章常常先擺出幾樣看起來很分散的東西，再用一句話說明它們其實是同一個主題的不同面。下面是第 1 到 8 行，<b>點三個有底色的地方</b>。</p>
+  <div class="lead" id="ld">
+    Imagine walking through a city that feels like a scene from a fantasy film. In Seville, Spain, you can visit a palace featured in Game of Thrones. You can also admire a giant cathedral built on the site of an ancient mosque or hear the sounds of flamenco echoing through the streets. <c data-t="a">At first, these attractions may seem unrelated.</c> <c data-t="b">Together, however,</c> <c data-t="c">they reveal how different cultures have shaped the city over the centuries.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>作者為什麼特地寫 <q>At first, these attractions may seem unrelated</q>？</b></p>
+    <div class="opts" id="q1">
+      <button>因為作者要說明這幾個景點是在同一個年代蓋成的</button>
+      <button>因為作者要說《權力遊戲》的取景地跟其他景點無關</button>
+      <button data-ok="1">因為作者先說出讀者的疑問，再說明它們的共通點</button>
+      <button>因為這三個景點來源不同，所以作者只談其中一個</button>
+    </div>
+    <div class="said e" id="a1" hidden>
+      <b>因為作者先說出讀者的疑問，再說明它們的共通點。</b>王宮、大教堂、佛朗明哥擺在一起，讀者第一個反應多半是「這幾樣有什麼關係？」作者先把這個疑問說出口（<q>may seem unrelated</q>），再用 <q>Together, however,</q> 轉過來，最後一句 <q>they reveal how different cultures have shaped the city</q> 就是全篇的主張。
+      <br><br>
+      三個標記各做一件事：<b>看似無關</b>是讀者的疑問，<b>however</b> 是轉折，最後一句是<b>全篇主張</b>。後面所有的例子，都是在回答這個主張。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「在同一個年代蓋成的」——<b>剛好講反了。</b>第 9 到 10 行說的是兩千多年的影響，第 17 行是十世紀，第 31 到 32 行是 1929 年，年代跨得很開，這正是「不同文化」的意思。
+      <br><br>
+      「《權力遊戲》的取景地跟其他景點無關」——<b>這個最容易選。</b>第 3 行確實有 <q>Game of Thrones</q>，unrelated 看起來也像在說它格格不入。但 unrelated 說的是<b>全部的景點</b>，不是單單挑出電影那一個；而且這句話後面馬上用 however 轉回來，作者要的是「其實有關係」。
+      <br><br>
+      「只談其中一個」——文章從第 15 行到第 56 行談了王宮、西班牙廣場、佛朗明哥三個例子，沒有任何一個被丟掉。
+    </div>
+    <button class="go" id="g1" hidden>那整篇的骨架長什麼樣？</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>主題在中間，例子在四周<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先回答：<b>這篇文章的推進方式，最接近下列哪一種？</b></p>
+  <div class="opts" id="q2">
+    <button>先交代一座城市的歷史，再照年代說明每個時期的變化</button>
+    <button data-ok="1">先抓住一個主題，再用幾個並列的例子輪流說明它</button>
+    <button>先指出一個現象，再一路追問造成這個現象的原因</button>
+    <button>先提出兩種文化，再比較它們各有哪些優點和缺點</button>
+  </div>
+  <div class="said e" id="a2" hidden>
+    <b>先抓住主題，再用並列的例子說明。</b>第 7 到 8 行把主題放出來，之後第 15 行的 <q>One great example</q>、第 30 行的 <q>a prime example</q>、第 40 到 42 行的 <q>not only through architecture but also through flamenco</q>，各引進一個例子：王宮、西班牙廣場、佛朗明哥。三個例子各自完整，彼此之間沒有誰造成誰。
+    <br><br>
+    <b>另外三個為什麼排除，每一個都是前面教過的別種結構：</b>
+    <br><br>
+    「照年代說明每個時期的變化」——這是<b>時間序</b>。文章裡確實有年代（第 17 行的十世紀、第 31 到 32 行的 1929 年），<b>所以這個最容易選</b>。但年代只是例子裡的細節；三個例子沒有按先後排列，也沒有 then、later 這類字在推進。<b>判斷是不是時間序，要看把兩段對調後意思會不會亂。</b>這篇對調不會亂，第三步會試給你看。
+    <br><br>
+    「一路追問造成這個現象的原因」——這是<b>因果</b>。第 12 行有 Consequently，看起來像因果，但它只出現在第 9 到 14 行這一小段，後面的例子沒有任何一個是前一個造成的。<b>一小段用了因果，不等於整篇是因果鏈。</b>
+    <br><br>
+    「比較它們各有哪些優點和缺點」——這是<b>比較對照</b>。第 22 到 23 行的 <q>combines Islamic designs with European architecture</q> 確實同時有兩種文化，但那是把它們<b>融合</b>，不是拿來比；文章也沒有評斷誰比較好。
+    <br><br>
+    下面這張圖就是描述類文章的骨架：中間是主題，四周是支撐它的各個部分。<b>點任一格</b>，第四步的課文對應行會亮起來（課文還沒打開的話，先把行號記住就好）。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <button class="go" id="g2" hidden>怎麼驗證它是描述？</button>
+</section>
+
+<!-- ═══ 分日分隔框 ═══ -->
+<div class="daybreak" id="db" hidden>
+  <b>12/18 的範圍從這裡開始：第 26–56 行</b>
+  第一、二步用的是 12/17 的第 1–25 行（開場、歷史背景、王宮這個例子）。第三步以後會用到整篇，包含 12/18 的第 26–56 行（西班牙廣場、佛朗明哥、結語）。如果你今天讀的是 12/17，做到這裡可以先停，明天再接下去。（第二步的圖已經畫出整篇的骨架，先看到不影響。）
+</div>
+
+<!-- ═══ 第三步 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>找主題、數例子、再對調<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定一篇文章是描述，不是別種結構？<b>先找主題，再數有幾個並列的部分，最後把兩個部分對調，看意思會不會亂。</b>先自己想，再依序打開下面五張卡片。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3">已看 <em>0</em> / <em id="sc3n">0</em></p>
+  <div class="said e" id="a3" hidden>
+    <b>主題找得到、例子數得出來、對調也不亂，這就是描述。</b>
+    <br><br>
+    <b>怎麼認出一篇是描述：</b>每個部分都在回答同一個主題，而且把兩個部分對調，意思不變。時間序一對調，先後就亂了；因果一對調，原因和結果就倒過來了。<b>能對調，是描述最好用的測試。</b>
+    <br><br>
+    <b>考卷上怎麼考：</b>描述類的文章，主旨題的正解一定要罩得住所有的部分；細節題則是針對其中一個例子問，答案就在那一個例子裡。
+  </div>
+  <button class="go" id="g3" hidden>看作者怎麼排這些例子</button>
+</section>
+
+<!-- ═══ 第四步 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>同類的東西，排成同一個形狀<span class="tag b">下層：平行結構</span></h2>
+  <p>描述類的文章一直在<b>列舉同類的東西</b>，所以特別愛用<b>平行結構</b>：把同一類的項目，用同一種詞性、同一種句型排在一起。Purdue OWL 的說法是：用同樣的字詞模式，表示這幾個想法一樣重要。這是這一期新的工具。</p>
+  <p>它跟前面教過的連接標記不一樣：連接標記看的是 and、or 這個<b>連接字</b>，平行結構看的是 and <b>兩邊長得一不一樣</b>。</p>
+  <p><b>點課文裡有底色的字</b>，同一條的字會一起亮起來。青色是平行結構，藍灰色是景點的換字，兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">平行結構（青）</button>
+    <button id="m2" aria-pressed="true">景點的換字（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是並列的同類項目，藍灰色是同一類景點的不同叫法。</p>
+  </div>
+  <div class="recall">
+    <b>另外兩樣，前面單元教過，這篇自己確認得出來：</b>
+    <ul>
+      <li><b>原字重複。</b>shape 出現三次：第 8 行的 shaped、第 29 行和第 56 行的 shape。cultural identity 也一樣：第 13 行、第 29 行的 identity、第 40 行。首尾就是靠這兩組重複的字呼應起來。</li>
+      <li><b>對比標記與對立配對。</b>第 11 到 12 行是 wiping out 對 adapted，第 27 到 28 行是 ancient buildings 對 newer landmarks，第 52 到 54 行是 isn’t confined to museums 對 lives on in the city’s buildings。作者每次都先講舊的、被限制的那一邊，再轉到活的那一邊。</li>
+    </ul>
+  </div>
+  <p style="margin-top:1.1rem"><button class="go" id="g4">考卷怎麼考描述</button></p>
+</section>
+
+<!-- ═══ 第五步 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>描述題的兩個陷阱<span class="tag">上層：考點</span></h2>
+  <p>描述類文章的題目，誘答常出在兩個地方：</p>
+  <p><b>一、拿一個例子當全篇主旨。</b>三個例子都是真的，但只有主題句罩得住全部。主旨題的正解一定要涵蓋所有的部分。</p>
+  <p><b>二、把例子裡的小細節放大成結論。</b>年代、電影取景這些，都只是某一個例子裡的事。</p>
+  <p>試一題：<b>Which of the following best expresses the main idea of the passage?</b></p>
+  <div class="opts en" id="q5">
+    <button>The Real Alcázar was changed from a Muslim fortress into a royal residence.</button>
+    <button>Visitors should see Seville’s film locations before its older cultural monuments.</button>
+    <button>Flamenco has spread beyond Andalusia to become Spain’s most famous art form.</button>
+    <button data-ok="1">Seville’s palaces, plazas, and music show the lasting marks of many peoples.</button>
+  </div>
+  <div class="said e" id="a5" hidden>
+    <b>第四句。</b>先注意：<b>它一個字都沒有照抄課文。</b><q>show the lasting marks of many peoples</q> 是把第 7 到 8 行 <q>reveal how different cultures have shaped the city</q> 換了說法，<q>palaces, plazas, and music</q> 則把三個例子壓成一組平行的名詞。<b>另外三句反而都用了課文裡的字。</b>
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br><br>
+    <q>The Real Alcázar was changed from a Muslim fortress into a royal residence.</q>——這是第 16 到 18 行的事實，<b>也是最容易選的一個</b>，因為每個字都對。但它只講第一個例子，罩不住西班牙廣場和佛朗明哥。<b>範圍太小。</b>
+    <br><br>
+    <q>Visitors should see Seville’s film locations before its older cultural monuments.</q>——電影只是例子裡的小細節（第 3 行、第 25 行、第 38 到 39 行各出現一次），文章從頭到尾沒有給遊客任何參觀順序的建議。<b>把細節當成主旨。</b>
+    <br><br>
+    <q>Flamenco has spread beyond Andalusia to become Spain’s most famous art form.</q>——第 42 到 43 行只說 <q>one of Spain’s best-known art forms</q>，是「之一」，不是「最」；也沒有說它傳到安達盧西亞以外。<b>把「之一」改成「最」，層級就錯了。</b>
+  </div>
+  <button class="go" id="g5" hidden>最後一題</button>
+</section>
+
+<!-- ═══ 第六步 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第六步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構</b>題。下面把第 26 到 27 行那一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    Today, the palace remains both a royal residence and a popular filming location.
+    <span class="blank" id="bl">（空格）</span> It also appears in newer landmarks and traditional arts that continue to shape the city’s identity.
+  </div>
+  <div class="picks" id="q6">
+    <button data-ok="1">Seville’s cultural story isn’t found only in ancient buildings.</button>
+    <button>Today, the Real Alcázar is one of Seville’s most popular film sets.</button>
+    <button>Many southern Spanish cities share Roman, Islamic, and Christian influences.</button>
+    <button>Seville’s whole cultural story ends with the Real Alcázar.</button>
+  </div>
+  <div class="said" id="a6" hidden>
+    <b>四個線索同時指向同一句。</b>這四句單獨看都說得通，沒有一句本身是錯的。要排除，得靠位置和線索。
+    <br><br>
+    <b>先講一個例外。</b>前面說大考的正解通常是改寫，但<b>抽句題不一樣</b>：被抽掉的就是原文那一句，所以正解一定是原文。這一題要靠的是誘答哪裡接不上，不是比對字面。
+    <br><br>
+    <b>一、It 和 also 找不找得到前面的內容。</b>下一句開頭是 <q>It also appears in</q>。It 要指一個能「出現在新地標和傳統藝術裡」的東西，also 則要求前面已經說過「出現在別的地方」。正解的 <q>Seville’s cultural story</q> 正好是 It，<q>ancient buildings</q> 正好是 also 要對照的「另一個地方」。<b>四句裡只有它兩個都接得住。</b>
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <br><br>
+    <b>二、方向。</b><q>ends with the Real Alcázar</q> 說文化故事到王宮就結束，但下一句偏偏說它 also 出現在新地標裡。<b>前一句把範圍關死，後一句又打開，方向互相打架。</b>
+    <br><br>
+    <b>三、歸屬。</b>這一句是第 24 到 25 行已經說過的事（王宮是熱門的拍攝地），<b>重複前一句</b>；而且 It 一旦指王宮，王宮並不是 newer landmarks，下一句就接不下去。<b>這個最容易選</b>，因為它跟前一句講的是同一個地方，讀起來最順。
+    <br><br>
+    <b>四、範圍。</b>這一句把範圍放大成南部的許多城市，但下一句要的是 <q>the city</q>，也就是塞維亞。第 9 到 10 行的 <q>Roman, Islamic, and Christian</q> 雖然出現過，但那是在講塞維亞自己。
+    <br><br>
+    再補一條詞彙鏈：正解的 <q>cultural story</q> 接得回下一句 <q>cultural identity</q> 的主題，<q>ancient buildings</q> 和 <q>newer landmarks</q> 則是一組新舊對立。
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的四個線索，每一篇描述文都有。</p>
+</section>
+
+<!-- ═══ 第七步 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>描述文常常先說出讀者的疑問。</b>開頭擺出幾樣看起來分散的東西，再用 however 這類轉折，說它們其實是同一個主題。</li>
+    <li><b>驗證方法：找主題、數例子、對調。</b>每個部分都在回答同一個主題，而且對調之後意思不變，就是描述。</li>
+    <li><b>一小段的字，不等於整篇的骨架。</b>文章裡有年代、有 Consequently，不代表它是時間序或因果。看整篇的骨架，要靠對調來測。</li>
+    <li><b>看到 and 或逗號，先看兩邊長得一不一樣。</b>詞性和句型一樣就是平行結構；描述文一次列出好幾樣東西，所以最常用。做選擇題時，空格要跟前面的項目詞性一樣。</li>
+    <li><b>主旨題的正解要罩得住所有的部分。</b>只講一個例子，或只講一個小細節的，一定是誘答。</li>
+  </ol>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+</nav>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var KEY="cohesion-202612-u9-v1";
+
+var PREVIEW=false;
+var ST={tags:{},cards:{},q1:0,q2:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+var TITLE="Seville: A City of Many Stories";
+
+var LINES=[
+"Imagine walking through a city that feels like a",
+"scene from a fantasy film. In Seville, Spain, you can",
+"visit a palace featured in Game of Thrones. You can also",
+"admire a giant cathedral built on the site of an ancient",
+"mosque or hear the sounds of flamenco echoing",
+"through the streets. At first, these {attractions|c-old|1} may seem",
+"unrelated. Together, however, they reveal how different",
+"cultures have shaped the city over the centuries.",
+"Located in southern Spain, Seville reflects more than",
+"2,000 years of {Roman, Islamic, and Christian|c-par|1} influence.",
+"Instead of wiping out the past, new rulers often adapted",
+"{earlier buildings and artistic traditions|c-par|2}. Consequently,",
+"the city developed a unique cultural identity that’s still",
+"visible today.",
+"One great {example|c-old|2} is the Real Alcázar, a royal palace",
+"with a {long and complex|c-par|3} history. It began as a Muslim",
+"fortress in the 10th century before becoming a royal",
+"residence after Christians took control of the city.",
+"Despite being Christian, King Pedro I admired Islamic art",
+"and invited Muslim craftsmen to decorate",
+"the palace. Their work helped create the",
+"Mudéjar style, which combines Islamic",
+"designs with European architecture.",
+"Today, the palace remains {both a royal|c-par|4}",
+"{residence and a popular filming location|c-par|4}.",
+"Seville’s cultural story isn’t found only",
+"in ancient buildings. It also appears in",
+"newer {landmarks|c-old|3} and traditional arts",
+"that continue to shape the city’s identity.",
+"The Plaza de España is a prime {example|c-old|4}.",
+"Built for the Ibero-American Exposition in",
+"1929, it celebrated Spain’s ties with Latin",
+"America. Its {curved design and colorful|c-par|5}",
+"{tilework|c-par|5}, which portrays different regions",
+"of Spain, have made it one of the city’s most",
+"{recognizable sights|c-old|5}. Like the nearby Seville",
+"Cathedral, it remains one of Seville’s most",
+"popular {landmarks|c-old|6} and has appeared in",
+"several major films.",
+"Seville’s cultural identity is expressed {not|c-par|6}",
+"{only through architecture but also through|c-par|6}",
+"{flamenco|c-par|6}, one of Spain’s best-known art",
+"forms. Originating in Andalusia, flamenco",
+"developed through the influence of different",
+"communities, including, most notably, the",
+"Romani people. It combines {passionate|c-par|7}",
+"{singing, expressive dancing, and powerful|c-par|7}",
+"{guitar music|c-par|7}. The neighborhood of Triana",
+"became one of flamenco’s most important",
+"centers, where performers passed their",
+"skills from one generation to the next.",
+"In Seville, history isn’t confined to",
+"{museums or old monuments|c-par|8}. It lives on",
+"in {the city’s buildings, music, and traditions|c-par|9},",
+"showing how centuries of cultural exchange",
+"continue to shape everyday life."
+];
+var INDENT={1:1,9:1,15:1,26:1,40:1,52:1};
+var HEAD={};
+var SPLIT=26;
+var SPLIT_TEXT="以上是 12/17 的第 1–25 行。以下是 12/18 的第 26–56 行。";
+
+var CHAINS={
+ "c-par":{k:"sub",n:"平行結構：同一類的項目，用同一種詞性、同一種句型並列。這一篇有 9 組，從第 10 行一路排到第 54 行。注意第 40 到 42 行的 not only…but also：兩邊都是 through 加名詞（architecture、flamenco），才叫平行。描述文一次要擺出好幾樣東西，形狀排得一樣，讀者才看得出它們是同一類，也才知道這一串是在列舉。最後一組（第 54 行）把全篇收成 buildings, music, and traditions，對應前面的建築、音樂和傳統。"},
+ "c-old":{k:"gen",n:"景點的換字：作者一直換說法稱呼同一類東西。第 6 行是 attractions，第 15 行和第 30 行是 example，第 28 行和第 38 行是 landmarks，第 36 行是 sights。換字讓每個例子都能重新被介紹，又不必一直重複同一個字；而且它們都屬於「景點」這個大類，讀者因此知道這些例子是同一件事。這跟前面教過的換字、概括名詞是同一種。"}
+};
+var LB={sub:"平行結構",gen:"景點的換字",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+/* 圖表節點：x、y 是左上角，w、h 是寬高 */
+var NODES=[
+ {nm:"全篇主張",a:7,b:8,n:"第 7 到 8 行。Together, however, they reveal how different cultures have shaped the city：主題放在最中間，其他每一格都在回答它。",x:155,y:98,w:130,h:46},
+ {nm:"開場",a:1,b:6,n:"第 1 到 6 行。先擺出王宮、大教堂、佛朗明哥，再說這些景點看似無關，是讀者心裡的疑問。",x:16,y:14,w:108,h:44},
+ {nm:"歷史背景",a:9,b:14,n:"第 9 到 14 行。羅馬、伊斯蘭、基督教三種文化的影響，造出塞維亞獨特的文化身分，這一小段用了 Consequently。",x:166,y:14,w:108,h:44},
+ {nm:"例子一：王宮",a:15,b:25,n:"第 15 到 25 行。One great example 引進 Real Alcázar：從穆斯林要塞變成王宮，Mudéjar 風格融合伊斯蘭與歐洲。",x:316,y:14,w:108,h:44},
+ {nm:"例子二：廣場",a:26,b:39,n:"第 26 到 39 行。第 26 到 29 行先轉向新地標和傳統藝術，再用 a prime example 引進 Plaza de España。",x:16,y:196,w:108,h:44},
+ {nm:"例子三：藝術",a:40,b:51,n:"第 40 到 51 行。not only…but also 把話題從建築轉到佛朗明哥：不同社群共同孕育，技藝代代相傳。",x:166,y:196,w:108,h:44},
+ {nm:"結語",a:52,b:56,n:"第 52 到 56 行。It lives on 把前面的例子收攏，continue to shape 回到第 8 行的 shaped，首尾呼應。",x:316,y:196,w:108,h:44}
+];
+
+var CARDS=[
+ {q:"第一步：全篇的主題是什麼？在哪一句？",
+  a:"第 7 到 8 行的 Together, however, they reveal how different cultures have shaped the city over the centuries. 主題是「不同的文化怎麼塑造了這座城市」。",rf:"第 7–8 行",a2:7,b2:8},
+ {q:"第二步：作者用什麼字把三個例子引進來？",
+  rows:[{k:"例子一",v:"One great example is the Real Alcázar（王宮）",em:"第 15 行"},
+        {k:"例子二",v:"The Plaza de España is a prime example（西班牙廣場）",em:"第 30 行"},
+        {k:"例子三",v:"expressed not only through architecture but also through flamenco（佛朗明哥）",em:"第 40–42 行"}],
+  a2:15,b2:42},
+ {q:"第三步：三個例子各自在說明主題的哪一面？",
+  rows:[{k:"王宮",v:"伊斯蘭與歐洲的建築融合成 Mudéjar 風格",em:"第 22–23 行"},
+        {k:"廣場",v:"紀念西班牙與拉丁美洲的聯繫，磁磚畫出西班牙各地區",em:"第 31–35 行"},
+        {k:"佛朗明哥",v:"不同的社群（尤其是羅姆人）共同孕育，技藝代代相傳",em:"第 43–51 行"}],
+  a2:22,b2:51},
+ {q:"第四步：把例子二和例子三對調，意思會亂嗎？",
+  a:"不會亂。三個例子是並列的，對調以後，只有第 28 行 newer landmarks and traditional arts 的順序要跟著改，其他意思都不變。如果是時間序，對調兩段就會把先後弄反，意思就亂了。",rf:"第 26–51 行",a2:26,b2:51},
+ {q:"第五步：用一句話寫出摘要",
+  sw:"Seville’s palaces, plazas, and flamenco all show how different cultures have shaped the city.",
+  a:"摘要要包含主題（不同的文化塑造了這座城市），再把三個例子壓成一組並列的名詞。這一句自己也用了平行結構：palaces, plazas, and flamenco，三個都是名詞。",rf:"對應第 7–8 行",a2:7,b2:8}
+];
+
+var TL={a:"看似無關",b:"轉折",c:"全篇主張"};
+
+/* ---------- 通用：選擇題 ---------- */
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    settle(); ST[tag]=1; save();
+  });
+  return settle;
+}
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+/* ---------- 第一步 ---------- */
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+$("ld").addEventListener("click",function(e){
+  var c=e.target.closest("c"); if(!c) return;
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+});
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：放射狀圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 0 440 256" role="img" aria-label="描述類文章的放射狀圖，中間是全篇主張，四周是開場、歷史背景、三個例子和結語">';
+  var c=NODES[0], cx=c.x+c.w/2, cy=c.y+c.h/2, i, d;
+  for(i=1;i<NODES.length;i++){
+    d=NODES[i];
+    s+='<path class="guide" d="M'+cx+' '+cy+' L'+(d.x+d.w/2)+' '+(d.y+d.h/2)+'"/>';
+  }
+  for(i=0;i<NODES.length;i++){
+    d=NODES[i];
+    s+='<g class="node" data-i="'+i+'" tabindex="0" role="button">';
+    s+='<rect x="'+d.x+'" y="'+d.y+'" width="'+d.w+'" height="'+d.h+'" rx="6"/>';
+    s+='<text x="'+(d.x+d.w/2)+'" y="'+(d.y+d.h/2-2)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+    s+='<text x="'+(d.x+d.w/2)+'" y="'+(d.y+d.h/2+12)+'" text-anchor="middle"><tspan class="n">第 '+d.a+"–"+d.b+' 行</tspan></text>';
+    s+='</g>';
+  }
+  s+='</svg><figcaption>中間是全篇主張，四周是回答這個主張的各個部分。描述的骨架像一朵花：主題在中心，例子是花瓣，花瓣可以互換位置。點任一格，課文對應行會亮起來。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent="結構的一格"; $("pk").className="k e";
+    $("pc").textContent=d.nm; $("pt").textContent=d.n;
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); if($("db")) $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildCards);
+
+/* ---------- 第三步：卡片 ---------- */
+var builtCards=false;
+function buildCards(){
+  if(builtCards) return; builtCards=true;
+  var h="";
+  for(var i=0;i<CARDS.length;i++){
+    var c=CARDS[i], bd="";
+    if(c.sw) bd+='<span class="sw">'+esc(c.sw)+'</span>';
+    if(c.rows){
+      for(var r=0;r<c.rows.length;r++){
+        var row=c.rows[r];
+        bd+='<div class="r"><span class="k">'+esc(row.k)+'</span><span class="v">'+esc(row.v)+
+            (row.em?'<em>'+esc(row.em)+'</em>':'')+'</span></div>';
+      }
+    } else {
+      bd+=esc(c.a)+(c.rf?'<span class="rf">'+esc(c.rf)+'</span>':'');
+    }
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(c.q)+'</span>'+
+       '<button data-i="'+i+'">看答案</button></div><div class="bd">'+bd+'</div></div>';
+  }
+  $("qs").innerHTML=h;
+  $("sc3n").textContent=CARDS.length;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    ST.cards[b.dataset.i]=1; save(); paintCards();
+  });
+  paintCards();
+}
+function openedCards(){ var n=0; for(var k in ST.cards) if(ST.cards[k]) n++; return n; }
+function paintCards(){
+  for(var i=0;i<CARDS.length;i++){ var el=$("cd"+i); if(el) el.classList.toggle("open",!!ST.cards[i]); }
+  var sc=$("sc3");
+  sc.innerHTML=sc.innerHTML.replace(/<em>\d+<\/em>/, "<em>"+openedCards()+"</em>");
+  if(openedCards()>=CARDS.length){ $("a3").hidden=false; $("g3").hidden=false; }
+}
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+}
+function lightChain(id){
+  var ms=$("tx").querySelectorAll("m"), items={}, order=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id){
+      ms[i].classList.add("lit");
+      var key=ms[i].dataset.i;
+      if(!items[key]){ items[key]=[]; order.push(key); }
+      items[key].push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  var parts=[];
+  for(var o=0;o<order.length;o++) parts.push(esc(items[order[o]].join(" ")));
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=parts.join('<i>→</i>');
+  $("pt").textContent=c.n;
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m.dataset.c); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m.dataset.c); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步：抽句題 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].textContent; $("bl").className="blank filled"; }
+  }
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：檔名後面加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<CARDS.length;i++) ST.cards[i]=1;
+  buildCards();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.cards) ST.cards={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildCards(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:ST.step));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+</body>
+</html>
