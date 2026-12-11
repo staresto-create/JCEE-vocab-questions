@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>描述：一隻野貓，五個面向｜Pallas’s Cat: The Wild Cat Behind the Grumpy Face</title>
+<meta name="description" content="一臉不高興的兔猻，其實是一隻適應嚴寒、善於隱蔽、靠耐心獵食的野貓。這一頁教你認出一個主題分成五個面向的描述結構，還有作者怎麼讓同一個主位在一句接一句裡重複。">
+<meta property="og:title" content="描述：一隻野貓，五個面向｜Pallas’s Cat: The Wild Cat Behind the Grumpy Face">
+<meta property="og:description" content="整篇都在講同一隻貓：二十四句裡有十八句的主位離不開這隻貓。先找小標題，再看主位怎麼一再回到同一個對象。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-vground-bg);color:var(--ad-vink-fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ad-x3d5059-fg);font-size:.95rem}
+.src{font-size:.8rem;color:var(--ad-vmuted-fg);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.step{border-top:1px solid var(--ad-vline-border);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--ad-vmuted-fg);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--ad-vteal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border:1px solid var(--exam)}
+.tag.b{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ad-vteal-border)}
+.opts button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--ad-vteal-border);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border);color:var(--ad-vink-fg)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--ad-vmuted-fg);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--ad-xfff-bg);border-left:3px solid var(--ad-vteal-border);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.said b{color:var(--ad-vink-fg);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ad-vink-bg);color:var(--ad-onflip-fg);border:1px solid var(--ad-vink-border);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.go[hidden]{display:none}
+
+/* 第一步的可點標記 */
+.lead{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--ad-xfff-bg);color:var(--ad-vexam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--ad-vmuted-fg);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--ad-vexam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ad-x3d5059-fg);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--ad-vmuted-fg);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ad-vground-bg);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ad-vink-fg);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--ad-vgen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--ad-vmuted-fg);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ad-x3d5059-fg);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:#fff;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:11px;fill:var(--ad-vink-fg);font-weight:600}
+.node tspan.n,.node text.n{font-size:9px;font-weight:400;fill:var(--ad-vmuted-fg)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--ad-vexam-fg);stroke-width:3}
+.node.on text{fill:var(--ad-vexam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--ad-vexam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:10.5px;font-weight:600}
+.endlab.l{fill:var(--ad-vteal-fg)}
+.endlab.r{fill:var(--ad-vgen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--ad-vexamsoft-bg);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ad-x3d5059-fg);line-height:1.7}
+.daybreak b{display:block;color:var(--ad-vexam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ad-vink-bg);border-color:var(--ad-vink-border);color:var(--ad-onflip-fg)}
+.modes button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.text{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--ad-vmuted-fg);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--ad-vexamsoft-bg)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--ad-vexam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"]{background:none;box-shadow:none}
+.text.off-gen m[data-kind="gen"]{background:none;box-shadow:none}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--ad-vteal-fg);background:var(--ad-vtealsoft-bg);border:1px solid var(--ad-vteal-border)}
+.panel .k.g{color:var(--ad-vgen-fg);background:var(--ad-vgensoft-bg);border-color:var(--gen)}
+.panel .k.e{color:var(--ad-vexam-fg);background:var(--ad-vexamsoft-bg);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ad-vink-fg);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--ad-vmuted-fg);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ad-x3d5059-fg);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ad-x3d5059-fg)}
+.recall b{color:var(--ad-vink-fg)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 抽句題 */
+.gap{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--ad-vgen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--ad-vteal-border);color:var(--ad-vink-fg);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--ad-vtealsoft-bg);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--ad-vmuted-fg);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--ad-vteal-border)}
+.picks button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--ad-vtealsoft-bg);border-color:var(--ad-vteal-border)}
+.picks button[data-state="wrong"]{background:var(--ad-vground-bg);color:var(--ad-vmuted-fg)}
+.why{font-size:.86rem;color:var(--ad-x3d5059-fg);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ad-x3d5059-fg)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--ad-vteal-fg)}
+.series{border-top:1px solid var(--ad-vline-border);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ad-x3d5059-fg)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--ad-vteal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--ad-vmuted-fg);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 本單元：放射狀網狀圖與第三步的歸格卡片 */
+.fig .lab{font-family:var(--sans);font-size:10px;fill:var(--ad-x3d5059-fg)}
+.fig .lab.s{font-size:9px;fill:var(--ad-vmuted-fg)}
+.fig .spoke{stroke:var(--line);stroke-width:2;fill:none}
+.fig .node.hub rect{stroke:var(--ad-vmuted-fg)}
+.fig .node.hub.on rect{stroke:var(--ad-vexam-fg)}
+.yn{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;font-size:.9rem;color:var(--ad-vink-fg);font-weight:600}
+.yn button{font:inherit;font-weight:400;font-size:.82rem;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vline-border);border-radius:.25rem;padding:.18rem .75rem;cursor:pointer}
+.yn button:hover{border-color:var(--ad-vteal-border)}
+.yn button:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
+.qcard.open .yn{display:none}
+.qcard .bd .vd{display:block;font-weight:600;margin-bottom:.15rem}
+.qcard .bd .vd.ok{color:var(--ad-vteal-fg)}
+.qcard .bd .vd.ng{color:var(--ad-vexam-fg)}
+.qcard .bd q{quotes:none;font-family:var(--serif)}
+#q3w[hidden]{display:none}
+
+/* 深色模式（2026-10-22）：淺色數值與原本相同；只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響。 */
+:root{--ad-onflip-fg:#ffffff;--ad-vexam-bg:var(--exam);--ad-vexam-border:var(--exam);--ad-vexam-fg:var(--exam);--ad-vexamsoft-bg:var(--exam-soft);--ad-vexamsoft-fg:var(--exam-soft);--ad-vgen-bg:var(--gen);--ad-vgen-border:var(--gen);--ad-vgen-fg:var(--gen);--ad-vgensoft-bg:var(--gen-soft);--ad-vground-bg:var(--ground);--ad-vink-bg:var(--ink);--ad-vink-border:var(--ink);--ad-vink-fg:var(--ink);--ad-vline-border:var(--line);--ad-vline-fg:var(--line);--ad-vmuted-border:var(--muted);--ad-vmuted-fg:var(--muted);--ad-vteal-bg:var(--teal);--ad-vteal-border:var(--teal);--ad-vteal-fg:var(--teal);--ad-vtealsoft-bg:var(--teal-soft);--ad-x3d5059-fg:#3d5059;--ad-x8a8278-fg:#8a8278;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#fff;--ad-xfff-fg:#fff;color-scheme:light}
+@media screen and (prefers-color-scheme: dark){
+ :root{--ad-onflip-fg:#16201F;--ad-vexam-bg:#b4661c;--ad-vexam-border:#b4661c;--ad-vexam-fg:#E7CAAF;--ad-vexamsoft-bg:#2D2821;--ad-vexamsoft-fg:#fdf4e7;--ad-vgen-bg:#4a6a90;--ad-vgen-border:#4a6a90;--ad-vgen-fg:#BBC7D6;--ad-vgensoft-bg:#1E2227;--ad-vground-bg:#1F2020;--ad-vink-bg:#E6EBEE;--ad-vink-border:#E9EFF2;--ad-vink-fg:#E9EFF2;--ad-vline-border:#3F4747;--ad-vline-fg:#cdd6d6;--ad-vmuted-border:#77878d;--ad-vmuted-fg:#BAC0C2;--ad-vteal-bg:#1f6f6a;--ad-vteal-border:#CDEAE9;--ad-vteal-fg:#CDEAE9;--ad-vtealsoft-bg:#1D2524;--ad-x3d5059-fg:#D4DBDF;--ad-x8a8278-fg:#C2BFBB;--ad-xdfeceb-fg:#dfeceb;--ad-xfff-bg:#2D2A25;--ad-xfff-fg:#ffffff;color-scheme:dark}
+}
+
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>描述：一隻野貓，五個面向</h1>
+<p class="lede">兔猻因為那張「一臉不高興」的臉在網路上走紅，這篇文章卻告訴你：那張臉只是文章的引子，真正的兔猻是一隻適應嚴寒、善於隱蔽、靠耐心獵食的野貓，如今還面臨人類帶來的威脅。這是說明文五種基本結構裡的<b>描述</b>，跟十月號第十一單元一樣有小標題，跟十一月號第二單元一樣只寫一隻動物。這一頁也練一個新工具：作者怎麼讓<b>同一個主位</b>一句接一句重複，把五個面向都拉回同一隻貓。頁面上標著「上層」的，是整篇文章怎麼組織；標著「下層」的，是句子裡的語言線索。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 10（pp. 44–45）　Pallas’s Cat: The Wild Cat Behind the Grumpy Face　全文 55 行　12/21 讀第 1–29 行，12/22 讀第 30–55 行</p>
+
+<!-- ═══ 第一步 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>先提出問題，再把主角介紹給你<span class="tag">上層：組織方式</span></h2>
+  <p>描述文的開頭要先讓讀者願意往下讀，再把這一篇的主角交代清楚。下面是第 1 到 9 行，<b>點三個有底色的地方</b>。</p>
+  <div class="lead" id="ld">
+    <c data-t="t">Have you ever seen a cat that looks permanently annoyed?</c> With its round face and serious expression, the Pallas’s cat has become a favorite on social media. Yet <c data-t="p">this “grumpy-looking” animal is far from an ordinary house cat</c>. <c data-t="r">Also called the manul, it’s a small, solitary wild cat native to the cold, high-altitude steppes and rocky deserts of Central Asia.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>第 4 到 6 行的 <q>this “grumpy-looking” animal is far from an ordinary house cat</q> 這句話，在全文裡負責什麼？</b></p>
+    <div class="opts" id="q1">
+      <button>說明兔猻為什麼會在社群媒體上受到歡迎</button>
+      <button>比較野貓和家貓在外形與體型上的差異</button>
+      <button data-ok="1">預告後文要談兔猻身為野貓的各個面向</button>
+      <button>提醒讀者兔猻的處境已經出現嚴重威脅</button>
+    </div>
+    <div class="said e" id="a1" hidden>
+      <b>預告後文要談兔猻身為野生動物的各個面向。</b>第 4 到 6 行先說兔猻不是一般的家貓，第 6 到 9 行馬上交代兔猻是什麼：一隻住在寒冷、高海拔草原和岩石荒漠的獨居野貓。後面五節就是分頭把「野貓」這兩個字講開：怎麼禦寒、怎麼隱身、為什麼不像家貓、怎麼獵食，最後是人類帶來的威脅。
+      <br><br>
+      三個標記各做一件事：<b>提問</b>是第 1 到 2 行那個問句，引起讀者的興趣；<b>主張</b>是第 4 到 6 行，全篇的立場；<b>定義</b>是第 6 到 9 行，交代主角的名字、大小、習性和棲地。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「說明兔猻為什麼會在社群媒體上受到歡迎」——<b>這個最容易選</b>，因為前一句（第 3 到 4 行）剛寫過 <q>a favorite on social media</q>，位置又緊貼在這句話前面。可是那一句只是交代兔猻為什麼走紅（圓臉和嚴肅的表情），而第 4 到 6 行的 Yet 已經把方向轉向「牠其實是野生動物」；後面五節也沒有任何一節在談走紅。
+      <br><br>
+      「比較野貓和家貓在外形與體型上的差異」——文章描述兔猻自己的大小和外形，只用到 small（第 7 行）和 plump（第 13 行）；沒有一處拿兔猻的大小去跟家貓比。
+      <br><br>
+      「提醒讀者兔猻的處境已經出現嚴重威脅」——<b>範圍錯。</b>威脅是最後一節的內容，從第 46 行的小標題 Facing New Challenges 才開始；而且第 51 到 52 行寫的是 <q>currently listed as Least Concern</q>，這一句也沒有說處境已經嚴重。這一個靠讀懂第 4 到 6 行在說什麼，就排除得掉。
+    </div>
+    <button class="go" id="g1" hidden>整篇怎麼排？</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>觀察整篇的組織方式<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先回答：<b>這篇文章的推進方式，最接近下列哪一種？</b></p>
+  <div class="opts" id="q2">
+    <button>拿兔猻跟家貓比較，找出相同與不同</button>
+    <button>依時間先後，說明兔猻從幼貓長成獵手的過程</button>
+    <button>先指出兔猻面臨的威脅，再說明怎麼解決</button>
+    <button data-ok="1">先提出一個主題，再分節說明兔猻的五個面向</button>
+  </div>
+  <div class="said e" id="a2" hidden>
+    <b>先提出一個主題，再分節說明兔猻的五個面向。</b>這是說明文五種基本結構裡的<b>描述</b>（description）：一個主題，加上它的幾個部分、特徵或例子。主題是第 3 行起的 the Pallas’s cat，後面五節各管一個面向，每一節的小標題直接報出名字：Built for the Cold（第 10 行）、A Hidden Hunter（第 21 行）、Wild Through and Through（第 30 行）、A Slow but Skillful Hunter（第 38 行）、Facing New Challenges（第 46 行）。
+    <br><br>
+    <b>跟前面兩篇動物描述文比，這一篇兩樣都有，也有一樣沒有。</b>十一月號第二單元寫的也是一隻動物，可是沒有小標題，要靠每一段的第一句認出新的面向；這一篇有小標題，認起來容易得多。十月號第十一單元也有小標題，可是它的開頭先列出要講哪幾種紀錄；這一篇的開頭沒有預告項目，只有一個問句、一句主張和一句定義。
+    <br><br>
+    <b>五節的第一句，也各自報出這一節的面向：</b>第 11 到 12 行 <q>Life on the open steppes is harsh</q>（嚴寒的環境）、第 22 到 23 行 <q>notoriously difficult to study</q>（很難研究）、第 31 到 32 行 <q>has never been domesticated</q>（從沒被馴化）、第 40 行 <q>depends on patience</q>（靠耐心）、第 47 到 48 行 <q>still faces growing threats</q>（仍面臨威脅）。
+    <br><br>
+    <b>五節能不能對調？</b>前四節大致可以：每一節都是兔猻的另一個面向，沒有誰造成誰。最後一節放在最後最自然：第 47 行 <q>Despite its physical resilience</q> 要回頭接前面講過的毛皮和身體，第 53 行的 Therefore 又用保育收束全文。
+    <br><br>
+    <b>另外三個為什麼排除，每一個都是別種結構：</b>
+    <br><br>
+    「拿兔猻跟家貓比較」——這是<b>比較對照</b>，<b>這個最容易選</b>，因為文章裡真的有好幾處拿家貓當參照：第 31 行 <q>Although it looks like a fluffy house cat</q>、第 33 到 34 行 <q>Nor does it sound like a typical house cat</q>。可是這些比較只是其中一兩句，比的方向也不同（外表、叫聲）；與家貓對照只是一個面向的寫法，不是全文的組織方式；另外第 39 行的 Unlike 比的是別的掠食者，不是家貓。
+    <br><br>
+    「依時間先後，說明兔猻從幼貓長成獵手」——這是<b>序列</b>。全文不是照時間先後排的：看不到幼貓，也沒有 first、then、after；currently（第 51 行）和 future（第 52 到 53 行）只是談現在與將來的情況。
+    <br><br>
+    「先指出威脅，再說明怎麼解決」——這是<b>問題與解決</b>。威脅只在最後一節（第 46 到 55 行）出現，前面四節都不是在談問題；而且最後一句只說 conservation efforts and public awareness are important（第 53 到 55 行），沒有說出任何具體的辦法。
+    <br><br>
+    下面這張圖是描述文的標準組織圖：<b>放射狀網狀圖</b>，跟十月號第七、十一單元、十一月號第二單元同一個形狀。中間是主題，周圍一個面向一格，格子之間不畫箭頭。<b>點任一格</b>，第四步的課文對應行會亮起來（課文還沒打開的話，先把行號記住就好）。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <button class="go" id="g2" hidden>把內容放回網狀圖</button>
+</section>
+
+<div class="daybreak" id="db" hidden>
+  <b>12/22 的範圍從這裡開始：第 30–55 行</b>
+  第一、二步用的是 12/21 的第 1–29 行（引子、禦寒、隱身）。第三步以後會用到整篇，包含 12/22 的第 30–55 行（野性、獵食、威脅）。如果你今天是 12/21，做到這裡可以先停，明天再接下去。（第二步的說明和圖已經提到後面三格，先看到不影響。）
+</div>
+
+<!-- ═══ 第三步 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>把內容放回網狀圖<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定這篇是描述，不是在比較或講過程？<b>先找訊號詞，說出是哪一種結構，再把內容放進網狀圖，最後用一句話說出整篇。</b></p>
+  <p>訊號詞有三種，你在前兩步都看過：主題名詞，從第 3 行的 the Pallas’s cat 一路換說法換到第 54 到 55 行的 this unique wild cat；五個小標題，各報一個面向；還有每一節的第一句，用 harsh、difficult to study、never been domesticated、patience、threats 這些字宣布這一節要講什麼。三種湊起來，結構就是描述。</p>
+  <p>下面六張卡片寫的是文章提到的細節，<b>都換過說法，也沒有行號</b>。每一張判斷一次：它屬於網狀圖的哪一格？點下去就定了，不能改。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3">已放 <em>0</em> / 6，第一次就放對 <em>0</em> 張</p>
+  <div class="said e" id="a3" hidden>
+    <b>六張都放得回去：每一張都能依它所在的小節，分到一格。這就是描述。</b>描述文的細節通常能歸到某一個面向底下。
+    <br><br>
+    <b>最容易放錯的，是「腿短」那一張。</b>short legs 在文章裡出現兩次：第 17 到 18 行是在說短腿幫忙保暖（禦寒），第 41 行是在說短腿讓兔猻跑不快，所以只能悄悄靠近（獵食）。<b>分格看的是這一節的小標題宣布了什麼，不是看句子裡有沒有同一個字。</b>「齧齒動物」那一張也一樣：rodent 在第 44 行是兔猻的食物，在第 50 行又是人類毒殺的對象，要看它在哪一節。
+    <br><br>
+    <b>再注意一件事：五格之間沒有箭頭。</b>五個面向沒有誰造成誰。不過第 27 行的 Because of this 提醒你，同一節裡的句子之間，也會用 Because of this 這類字接起來。
+    <br><br>
+    <b>考卷上怎麼考：</b>主旨題的誘答常只寫其中一格，或者把開頭的引子當成整篇。下面試一題摘要題。
+  </div>
+  <div id="q3w" hidden>
+    <p><b>哪一句最適合當這篇文章的一句話摘要？</b></p>
+    <div class="picks" id="q3">
+      <button>The Pallas’s cat looks permanently annoyed, and that grumpy face has made it a favorite on social media.</button>
+      <button data-ok="1">Though it looks like a house cat, this wild cat survives the cold, hides well, hunts patiently, and now faces threats from people.</button>
+      <button>People are the main reason the Pallas’s cat is hard to study, because human activities keep forcing the animal to hide.</button>
+      <button>Because its short legs make it a poor runner, the Pallas’s cat avoids hunting and survives only by hiding in the cold open steppes of Central Asia.</button>
+    </div>
+    <div class="said e" id="a3b" hidden>
+      <b>第二句。</b>它把五格收進一句話：survives the cold 是第一格，hides well 是第二格，this wild cat 對上第三格，hunts patiently 是第四格，now faces threats from people 是第五格；前半句的 looks like a house cat 對上第 31 行的 <q>looks like a fluffy house cat</q>。它也沒有照抄課文：第 31 到 32 行的 <q>has never been domesticated</q> 換成 this wild cat，第 40 行的 depends on patience 換成 hunts patiently。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br><br>
+      「The Pallas’s cat looks permanently annoyed, and that grumpy face …」——<b>這個最容易選</b>，因為它幾乎是第 1 到 4 行的原意，句子完整，又有 grumpy、social media 這些醒目的字。可是它只收了開頭的引子，後面五節完全沒有進來，<b>層級錯</b>：把全文的入口當成整篇。
+      <br><br>
+      「People are the main reason the Pallas’s cat is hard to study …」——第 22 到 26 行寫的難研究原因，是兔猻獨居、躲人、毛色跟岩石草地混在一起（<q>lives alone, avoids people</q>、<q>pale fur blends almost perfectly</q>）；人類活動出現在第 48 到 51 行，是對兔猻的威脅，不是兔猻難研究的原因。<b>歸屬錯。</b>
+      <br><br>
+      「Because its short legs make it a poor runner, the Pallas’s cat avoids hunting …」——第 41 到 42 行的原文是 <q>it quietly sneaks toward small animals and launches surprise attacks</q>：腿短所以改用偷襲，不是放棄獵食。<b>方向錯。</b>這一個靠讀懂第 38 到 45 行就排除得掉。
+    </div>
+  </div>
+  <button class="go" id="g3" hidden>看兩條詞彙線索</button>
+</section>
+
+<!-- ═══ 第四步 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>一個主位，一路回到同一隻貓<span class="tag b">下層：恆定主位與回指概括</span></h2>
+  <p>這一頁有一個新工具，也有一個舊工具再練一次。</p>
+  <p><b>青色：恆定主位（新工具）。</b>出處是 Daneš（1974）整理的主位推進（thematic progression）分類，其中一種叫恆定主位（constant theme）。這裡的「主位」指一句話一開頭交代「這句在講誰」的部分，通常就是主詞。為了方便練習，這一頁只看主要子句的主詞，句首的 Although、Unlike 這類副詞子句和前置片語不算。恆定主位的意思是：同一個主位在好幾句裡一再出現，每一句只換新的資訊。這篇二十四句裡，有十八句的主位離不開同一隻貓：十五句直接就是這隻貓（the Pallas’s cat、this “grumpy-looking” animal、it），另外三句是 Its 加上這隻貓的腿、毛皮或獵物，Its 仍指這隻貓，嚴格來說是從同一個主題衍生出來的主位，這一頁也算進來。作者還把「同一隻貓」換了三種寫法來避免重複：原字重複（the Pallas’s cat）、代名詞（it、its）、換字（this animal）。</p>
+  <p><b>跟十二月號第四單元的簡單線性推進正好相反。</b>簡單線性推進是接力：上一句提供的新資訊，變成下一句談論的主位。恆定主位則是每一句都從同一個起點出發，帶出不同的新資訊。描述文的每一節都在講同一個對象的另一個面向，所以常出現恆定主位。</p>
+  <p><b>主位換掉的地方，多半是作者換了敘述的角度。</b>二十四句裡有六句的主位不是貓：第 1 行的 you（開場的問句）、第 11 行的 Life on the open steppes（進入禦寒那一節，先交代環境）、第 27 行的 researchers、第 48 行的 Human activities、第 52 行的 these threats、第 53 到 54 行的 conservation efforts and public awareness。最後三處都集中在最後一節，剛好是文章從描述兔猻轉到談威脅與保育的地方。</p>
+  <p><b>藍灰：回指與概括（舊工具）。</b>九月號教過的幾個指涉工具，這篇一次練：回指整件事、上義詞、概括名詞。第 48 行的 threats 是先提出概括名詞、再列出細節，第 52 行的 these threats 才是回頭指；第 47 行的 physical resilience 把前文（尤其第一節）的毛皮、短腿、保暖收成一個名詞。</p>
+  <p><b>點課文裡有底色的字</b>，同一條的字會一起亮起來。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">恆定主位（青）</button>
+    <button id="m2" aria-pressed="true">回指與概括（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是每一句開頭都在講同一隻貓的主位，藍灰是往回指、把前面收成一個詞的字。</p>
+  </div>
+  <div class="recall">
+    <b>另外三樣，前面單元教過，這篇自己確認得出來：</b>
+    <ul>
+      <li><b>換字與原字重複。</b>九月號第一單元練過。the Pallas’s cat 出現在第 3、13、22、31、40、47 行，作者每一節的第一句幾乎都用原字，再換成 it 或 this animal 往下接；cat 這個字從頭到尾反覆出現。</li>
+      <li><b>讓步與對比標記。</b>十月號第三單元和九月號第八單元練過。第 31 行 Although、第 33 行 Nor、第 34 行 Instead、第 39 行 Unlike、第 47 行 Despite、第 51 行 Although：這些詞各有作用：Although、Despite 是讓步，Nor 是補充否定，Instead 是改用別的說法，Unlike 是跟別的掠食者對比；整體都在支持「不是一般家貓」這個主張。</li>
+      <li><b>上義詞與下義詞。</b>九月號第二單元教過。第 26 行的 the animal、第 51 行的 the species，都是 the Pallas’s cat 的上義說法；第 43 到 44 行的 these animals 則把 pikas、voles、mice 收成一個詞。</li>
+    </ul>
+  </div>
+  <p style="margin-top:1.1rem"><button class="go" id="g4">考卷怎麼考這種文章</button></p>
+</section>
+
+<!-- ═══ 第五步 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>細節題常見的字詞變化<span class="tag">上層：考點</span></h2>
+  <p>描述文的主旨題，常見的陷阱是一格冒充整篇，第三步已經試過。另一個考點在細節題：每一格底下都是細節，命題時常改動的，是三種字：</p>
+  <p><b>一、分類與等級的字。</b>第 51 到 52 行 <q>currently listed as Least Concern</q>：Least Concern 是「無危」，在國際自然保護聯盟（IUCN）的等級裡，它是風險最低的一級，不在「受威脅」那一組裡。選項寫成 endangered，等級就差了好幾級。</p>
+  <p><b>二、否定。</b>第 31 到 32 行的 <q>has never been domesticated</q>、第 33 到 34 行的 <q>does not meow</q>。選項常把否定拿掉，或換成相反的說法。</p>
+  <p><b>三、程度、範圍與可能性的字。</b>第 16 行 <q>thickest coat of any cat species</q> 是最高級，範圍是所有貓科；第 25 行的 almost perfectly、第 28 行的 heavily 是程度；第 42 到 43 行的 main prey 是「主要的」，不是「唯一的」；第 52 行的 could affect 是「可能影響」，不是已經影響。</p>
+  <p>試一題：<b>根據全文，下列哪一項敘述正確？</b></p>
+  <div class="opts en" id="q5">
+    <button data-ok="1">The Pallas’s cat looks plump because of its dense coat, not because of extra fat.</button>
+    <button>The Pallas’s cat is listed as endangered, so its numbers are already falling quickly.</button>
+    <button>The Pallas’s cat meows like a house cat, though its voice is deeper and rougher.</button>
+    <button>The Pallas’s cat catches small animals by chasing them across wide stretches of land.</button>
+  </div>
+  <div class="said e" id="a5" hidden>
+    <b>第一句。</b>先注意：它沒有照抄課文。第 13 到 15 行的 <q>due to its extremely thick fur rather than body fat</q> 換成 dense coat 和 extra fat，意思一樣。<b>另外三句則都沿用了課文裡的字。</b>正解可能用同義改寫，誘答也可能沿用課文的字；重點是意思有沒有跟課文一致，不是看字面像不像。
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br><br>
+    「listed as endangered, so its numbers are already falling quickly」——<b>這個最難排除</b>，因為整篇最後一節都在談威脅和保育，第 51 行也真的有 listed。可是第 51 到 52 行寫的是 <q>currently listed as Least Concern</q>，是風險最低的一級，不是 endangered。
+    <br><br>
+    「meows like a house cat, though its voice is deeper and rougher」——第 35 行確實有 <q>deep growls</q>，聽起來像較低沉的叫聲。可是第 33 到 34 行已經寫了 <q>it does not meow</q>；低吼是兔猻發出的別種聲音，不是比較低沉的喵。
+    <br><br>
+    「catches small animals by chasing them across wide stretches of land」——第 39 到 40 行的 <q>predators that chase their prey over long distances</q> 說的是別的掠食者，用 Unlike 帶出來，正是要跟兔猻對比；兔猻是 <q>depends on patience</q>。這一個靠讀懂 Unlike 就排除得掉。
+  </div>
+  <button class="go" id="g5" hidden>最後一題</button>
+</section>
+
+<!-- ═══ 第六步 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第六步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構</b>題。下面把第 33 到 34 行那一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    Although it looks like a fluffy house cat, the Pallas’s cat has never been domesticated. It is highly territorial and spends its life in the wild.
+    <br>
+    <span class="blank" id="bl">（空格）</span> Instead, it makes unusual noises such as high-pitched chirps, deep growls, and short barking yelps, especially when it feels excited or threatened.
+  </div>
+  <div class="picks" id="q6">
+    <button>Because of this, researchers rely heavily on motion-activated cameras to observe its secretive behavior.</button>
+    <button>Despite its physical resilience, the cat still faces threats.</button>
+    <button data-ok="1">Nor does it sound like a typical house cat, as it does not meow.</button>
+    <button>Unlike predators that chase their prey over long distances, the Pallas’s cat depends on patience.</button>
+  </div>
+  <div class="said" id="a6" hidden>
+    <b>四個線索同時指向同一句。</b>這四句單獨看都說得通，沒有一句本身是錯的。要排除，得靠位置和線索。
+    <br><br>
+    <b>先講一個例外。</b>前面說正解可能用同義改寫，但<b>抽句題不一樣</b>：抽掉的那一句就是原文，所以正解一定是原文。這一題要靠的是誘答哪裡接不上，不是比對字面。
+    <br><br>
+    <b>一、Instead 要有一個被反對的東西。</b>空格後面是 <q>Instead, it makes unusual noises</q>，Instead 的意思是「不是前面那樣，而是這樣」，所以前面要有一個可以被取代的情況，這裡就是「不喵」。空格這一句的 <q>it does not meow</q> 正好是被反對的那一邊；後面的 unusual noises 再把「不是喵，那是什麼聲音」列出來。
+    <br><br>
+    <b>二、Nor 延續前面較早出現的否定，sound 對上 looks。</b>第 31 到 32 行先說 <q>looks like a fluffy house cat</q>，卻 <q>has never been domesticated</q>，是否定的意思；中間隔了一句 It is highly territorial…，Nor 再把那個否定延伸一次：外表像家貓，聲音也不像。look 和 sound 是同一個比較的兩個面向。
+    <br><br>
+    <b>三、這一節的小標題是 Wild Through and Through。</b>第 30 到 37 行每一句都在證明兔猻是野的：沒被馴化、有地盤、住在野外、叫聲不像家貓。空格這一句補上的是另一個證據：叫聲。
+    <br><br>
+    <b>四、主位接得上。</b>空格前一句的主位是 It（第 32 行），空格這一句 Nor does it 的主位仍是 it，後面 Instead, it 又接一次：同一個主位連續出現，第四步的恆定主位在這裡看得最清楚。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <br><br>
+    「Because of this, researchers rely heavily on motion-activated cameras …」——<b>這個最容易選</b>，因為 Because of this 看起來可以接在 spends its life in the wild 後面，cameras 也跟「野外」搭得上。可是它是第 27 到 29 行的原句，主位是 researchers，不是 it；放在這裡，後面的 Instead, it makes unusual noises 前面就沒有任何一句否定的話可以反對。
+    <br><br>
+    「Despite its physical resilience …」——這句改寫自第 47 行。physical resilience 指的是前文（尤其第一節）講的毛皮和身體特徵，空格前面講的是沒被馴化、有地盤，而且談威脅也接不上後面的 Instead, it makes unusual noises，resilience 在這裡沒有剛講過的內容可以指。
+    <br><br>
+    「Unlike predators that chase their prey …」——這句是第 39 到 40 行的原句，宣布的是下一節 A Slow but Skillful Hunter 的內容。這一節在講野性，不是在講怎麼獵食；Unlike 後面談的也是獵食，跟後面的 unusual noises 接不上。
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的線索：前後文的呼應、否定與 Instead 的搭配、指涉的對象、一節的歸屬，是讀描述文時可以留意的常見線索。</p>
+</section>
+
+<!-- ═══ 第七步 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>描述文的開頭不一定預告項目。</b>這一篇的前九行只做三件事：提出一個問句、下一個主張、給一個定義；五個面向靠小標題和每一節的第一句認出來：harsh（第 11 行）、difficult to study（第 22 到 23 行）、never been domesticated（第 31 到 32 行）、depends on patience（第 40 行）、still faces growing threats（第 47 到 48 行）。</li>
+    <li><b>驗證方法：把內容放回網狀圖。</b>找出訊號詞，說出是描述，中間寫主題、周圍一個面向一格，再用一句話把五格都收進去。一句摘要如果只裝得下開頭那張臉，就是層級錯；如果只裝得下其中一格，就是範圍錯。</li>
+    <li><b>下層新工具：恆定主位。</b>同一個主位在好幾句裡重複，每一句只換新資訊。這篇二十四句裡有十八句的主位離不開這隻貓。主位換掉（researchers、Human activities、these threats），多半是作者換了敘述的角度。</li>
+    <li><b>細節題常見的字詞變化。</b>Least Concern 改成 endangered、does not meow 改成 meows、depends on patience 改成 chases。選項改動了等級、否定或程度的字，就要檢查意思有沒有跟著變。</li>
+    <li><b>抽句題看否定與主位。</b>Instead 前面要有否定句，Nor 前面要有否定句；候選句的主位要跟前後文接得上。正解是原文，誘答往往是別一節的原句。</li>
+  </ol>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+</nav>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var KEY="cohesion-202612-u10-v1";
+
+var PREVIEW=false;
+var ST={tags:{},rows:{},q1:0,q2:0,q3:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+var TITLE="Pallas’s Cat: The Wild Cat Behind the Grumpy Face";
+
+var LINES=["Have you ever seen a cat that looks", "permanently annoyed? With its round", "face and serious expression, {the Pallas’s cat|c-th|1}", "has become a favorite on social media. Yet", "{this “grumpy-looking” animal|c-th|2} is far from an", "ordinary house cat. Also called the manul,", "{it|c-th|3}’s a small, solitary wild cat native to the", "cold, high-altitude steppes and rocky", "deserts of Central Asia.", "Built for the Cold", "Life on the open steppes is harsh,", "marked by freezing winters and bitter", "winds. {The Pallas’s cat|c-th|4} may look plump,", "but {this|c-gn|1} is due to its extremely thick fur", "rather than body fat. In fact, {it|c-th|5} has the", "thickest coat of any cat species, which", "keeps it warm in extreme cold. {Its short|c-th|6}", "{legs, sturdy body, and low-set ears|c-th|6} also", "minimize heat loss and allow it to move", "quietly while staying close to the ground.", "A Hidden Hunter", "{The Pallas’s cat|c-th|7} is notoriously difficult", "to study. {It|c-th|8} lives alone, avoids people, and", "travels across a large home range. {Its pale|c-th|9}", "{fur|c-th|9} blends almost perfectly with rocks", "and dry grass, making {the animal|c-gn|2} difficult", "to detect. {Because of this|c-gn|3}, researchers rely", "heavily on motion-activated cameras to", "observe its secretive behavior.", "Wild Through and Through", "Although it looks like a fluffy house cat, {the Pallas’s|c-th|10}", "{cat|c-th|10} has never been domesticated. {It|c-th|11} is highly territorial", "and spends its life in the wild. Nor does {it|c-th|12} sound like a", "typical house cat, as it does not meow. Instead, {it|c-th|13} makes", "unusual noises such as high-pitched chirps, deep growls,", "and short barking yelps, especially when it feels excited or", "threatened.", "A Slow but Skillful Hunter", "Unlike predators that chase their prey over long", "distances, {the Pallas’s cat|c-th|14} depends on patience. Because its", "short legs make it a poor runner, {it|c-th|15} quietly sneaks toward", "small animals and launches surprise attacks. {Its main|c-th|16}", "{prey|c-th|16} include pikas, voles, and mice. By feeding on {these|c-gn|4}", "{animals|c-gn|4}, {it|c-th|17} helps keep local rodent populations under", "control while securing its own survival.", "Facing New Challenges", "Despite its {physical resilience|c-gn|5}, {the Pallas’s cat|c-th|18} still", "faces growing {threats|c-gn|6} from people. Human activities", "damage its habitat, reduce its food supply through", "rodent poisoning, and sometimes lead to accidental", "trapping. Although {the species|c-gn|7} is currently listed as Least", "Concern, {these threats|c-gn|8} could affect its population in the", "future. Therefore, continued conservation efforts and", "public awareness are important to protect {this unique|c-gn|9}", "{wild cat|c-gn|9} and the environments where it lives."];
+var INDENT={1:1,11:1,22:1,31:1,39:1,47:1};
+var HEAD={10:1,21:1,30:1,38:1,46:1};
+var SPLIT=30;
+var SPLIT_TEXT="以上是 12/21 的第 1–29 行。以下是 12/22 的第 30–55 行。";
+
+var CHAINS={"c-th": {"k": "sub", "n": "恆定主位，十八處，新工具，出處是 Daneš（1974）主位推進分類裡的 constant theme。這一頁用「主位」指一句話一開頭交代「這句在講誰」的部分，通常就是主詞。作者讓同一個主位在好幾句裡一再出現，每一句只換新資訊。這篇二十四句裡，有十八句的主位離不開這隻貓：十五句直接是這隻貓，寫法換了三種，原字重複（the Pallas’s cat）、代名詞（it）、換字（this “grumpy-looking” animal）；三句是 Its 加上這隻貓的腿、毛皮、獵物（第 17 到 18 行、第 24 到 25 行、第 42 到 43 行），Its 仍然指這隻貓。主位不是貓的有六句：第 1 行 you、第 11 行 Life on the open steppes、第 27 行 researchers、第 48 行 Human activities、第 52 行 these threats、第 53 到 54 行 conservation efforts and public awareness。最後三處都在最後一節，剛好是文章從描述兔猻轉到談威脅與保育的地方：主位一換，讀者就知道作者換了敘述的角度。抽句題也常用到：候選句的主位如果離開了這隻貓，多半不是放在這一節的句子。"}, "c-gn": {"k": "gen", "n": "回指與概括，九處，舊工具，九月號教過。第 14 行的 this 回指「看起來圓滾滾」這件事（回指整件事，九月號第一、四單元）。第 26 行的 the animal 和第 51 行的 the species，都是 the Pallas’s cat 的上義說法（上義詞與下義詞，九月號第二、三單元）。第 27 行的 Because of this 回指前面整段「很難研究」的原因（第 22 到 26 行）。第 43 到 44 行的 these animals 把 pikas, voles, and mice 收成一個詞；第 47 行的 physical resilience 把前文（尤其第一節）講的毛皮、短腿、保暖收成一個名詞；第 48 行的 threats 是先提出概括名詞再列細節（向後），第 52 行的 these threats 才把第 48 到 51 行列的三件事收起來（向前）（概括名詞，九月號第三、四單元）。第 54 到 55 行的 this unique wild cat 是全篇最後一次換字，把講了五節的貓收進一個名詞片語。第 5 行的 this “grumpy-looking” animal 是同一種手法，不過它同時是第三句的主位，所以標在青色。"}};
+var LB={sub:"恆定主位",gen:"回指與概括",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[{"nm": "兔猻", "en": "the Pallas’s cat", "a": 1, "b": 9, "n": "第 1 到 9 行。這是引子，不算五格之一：先問一個問句，再下主張（far from an ordinary house cat），最後交代這隻貓是什麼、住在哪裡。後面五格就是在把「野貓」這兩個字講開。"}, {"nm": "禦寒", "en": "Built for the Cold", "a": 10, "b": 20, "n": "第 10 到 20 行。從 Life on the open steppes is harsh 開頭：兔猻看起來圓滾滾，其實是因為毛皮特別厚，不是脂肪；而且是所有貓科裡最厚的。短腿、結實的身體、位置很低的耳朵，也都幫忙減少熱量散失，讓兔猻貼近地面安靜移動。"}, {"nm": "隱身", "en": "A Hidden Hunter", "a": 21, "b": 29, "n": "第 21 到 29 行。從 notoriously difficult to study 開頭：兔猻獨居、躲人、活動範圍很大，淡色的毛皮跟岩石和乾草幾乎融在一起，很難發現。所以研究人員只好靠動作感應相機，來觀察兔猻的行為。"}, {"nm": "野性", "en": "Wild Through and Through", "a": 30, "b": 37, "n": "第 30 到 37 行。從 never been domesticated 開頭：外表像毛茸茸的家貓，卻從沒被馴化，有地盤意識，一輩子住在野外；叫聲也不像家貓，不會喵，而是高亢的啁啾、低沉的吼聲和短促的吠叫。第二天從這一格開始。"}, {"nm": "獵食", "en": "A Slow but Skillful Hunter", "a": 38, "b": 45, "n": "第 38 到 45 行。從 Unlike predators that chase … 開頭：兔猻不追逐，靠耐心；腿短跑不快，所以悄悄靠近小動物，再發動突襲。主要獵物是鼠兔、田鼠和老鼠，這樣也幫忙控制當地齧齒動物的數量，同時保住自己的生存。"}, {"nm": "威脅", "en": "Facing New Challenges", "a": 46, "b": 55, "n": "第 46 到 55 行。從 Despite its physical resilience 開頭：人類破壞棲地、毒殺齧齒動物讓食物變少，還可能使兔猻意外受困於陷阱。目前雖然列為 Least Concern，這些威脅將來仍可能影響族群數量，所以持續的保育努力與大眾的認識很重要。"}];
+
+var SPOKES=["禦寒", "隱身", "野性", "獵食", "威脅"];
+var ROWS=[{"f": "兔猻看起來圓滾滾，是因為毛皮特別厚，不是因為脂肪多。", "ans": 0, "note": "第 13 到 15 行。<q>The Pallas’s cat may look plump, but this is due to its extremely thick fur rather than body fat</q>。這一節的小標題是 Built for the Cold，毛皮厚度是禦寒的第一個證據。"}, {"f": "研究人員高度仰賴自動感應的相機，來觀察兔猻的行為。", "ans": 1, "note": "第 27 到 29 行。<q>researchers rely heavily on motion-activated cameras to observe its secretive behavior</q>。這一張容易放到最後的「威脅」，因為句子裡有人類活動的影子；可是它前面的 Because of this 接的是第 22 到 26 行的「很難研究」，屬於 A Hidden Hunter。"}, {"f": "兔猻不會像一般的貓那樣喵喵叫，而是發出高音的啁啾和低沉的吼聲。", "ans": 2, "note": "第 33 到 36 行。<q>Nor does it sound like a typical house cat, as it does not meow</q>，接著 Instead 列出 chirps、growls 和 yelps。這一節的小標題是 Wild Through and Through，叫聲是證明兔猻不是家貓的證據之一。"}, {"f": "因為腿短，兔猻跑不快，所以先悄悄靠近小動物，再突然發動攻擊。", "ans": 3, "note": "第 40 到 42 行。<q>Because its short legs make it a poor runner, it quietly sneaks toward small animals and launches surprise attacks</q>。這一張最容易放錯，因為 short legs 在第 17 到 18 行也出現過，只是那裡說的是短腿幫忙保暖，屬於「禦寒」。分格看的是這一節的小標題 A Slow but Skillful Hunter 宣布了什麼，不是看句子裡有沒有同一個字。"}, {"f": "兔猻吃田鼠和鼠兔，也讓當地齧齒動物的數量維持在可控制的範圍。", "ans": 3, "note": "第 42 到 45 行。<q>Its main prey include pikas, voles, and mice. By feeding on these animals, it helps keep local rodent populations under control</q>。這一張也容易放錯：第 50 行的 rodent poisoning 也有 rodent，可是那裡的 rodent 是被人毒殺的對象，屬於「威脅」；這一張講的是兔猻吃什麼，屬於獵食。"}, {"f": "人類破壞兔猻的棲地，又毒殺齧齒動物使食物變少，還可能使兔猻意外受困於陷阱。", "ans": 4, "note": "第 48 到 51 行。<q>Human activities damage its habitat, reduce its food supply through rodent poisoning, and sometimes lead to accidental trapping</q>。這一格從第 46 行的小標題 Facing New Challenges 開始，講的是人類帶來的威脅。"}];
+
+var TL={t:"提問",p:"主張",r:"定義"};
+
+/* ---------- 通用：選擇題 ---------- */
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    settle(); ST[tag]=1; save();
+  });
+  return settle;
+}
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+/* ---------- 第一步 ---------- */
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+$("ld").addEventListener("click",function(e){
+  var c=e.target.closest("c"); if(!c) return;
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+});
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：放射狀網狀圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 0 450 300" role="img" aria-label="放射狀網狀圖：中間是兔猻，周圍五格是禦寒、隱身、野性、獵食、威脅">';
+  var C={x:225,y:150};
+  var P=[[225,40],[372,112],[322,250],[128,250],[78,112]];
+  var i,d,x,y;
+  for(i=0;i<5;i++) s+='<path class="spoke" d="M'+C.x+' '+C.y+' L'+P[i][0]+' '+P[i][1]+'"/>';
+  d=NODES[0];
+  s+='<g class="node hub" data-i="0" tabindex="0" role="button">';
+  s+='<rect x="'+(C.x-66)+'" y="'+(C.y-29)+'" width="132" height="58" rx="8"/>';
+  s+='<text x="'+C.x+'" y="'+(C.y-9)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+  s+='<text class="n" x="'+C.x+'" y="'+(C.y+5)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+  s+='<text class="n" x="'+C.x+'" y="'+(C.y+19)+'" text-anchor="middle">第 '+d.a+'–'+d.b+' 行</text>';
+  s+='</g>';
+  for(i=0;i<5;i++){
+    d=NODES[i+1]; x=P[i][0]; y=P[i][1];
+    s+='<g class="node" data-i="'+(i+1)+'" tabindex="0" role="button">';
+    s+='<rect x="'+(x-70)+'" y="'+(y-24)+'" width="140" height="48" rx="5"/>';
+    s+='<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+    s+='<text class="n" x="'+x+'" y="'+(y+7)+'" text-anchor="middle">'+esc(d.en)+'</text>';
+    s+='<text class="n" x="'+x+'" y="'+(y+19)+'" text-anchor="middle">第 '+d.a+'–'+d.b+' 行</text>';
+    s+='</g>';
+  }
+  s+='</svg><figcaption>中間是主題，周圍五格是五個面向，照課文出現的順序順時針排。格子裡的英文，是每一節的小標題。格子和中間之間只有線，沒有箭頭：五個面向沒有誰造成誰，不過最後一格要回頭接前面的特徵，放在最後最自然。點任一格，第四步的課文對應行會亮起來。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent=(i===0?"網狀圖的中心":"網狀圖的一格"); $("pk").className="k e";
+    $("pc").textContent=d.nm+"　"+d.en; $("pt").textContent=d.n;
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildRows);
+
+/* ---------- 第三步：把內容放回網狀圖 ---------- */
+var builtRows=false;
+function buildRows(){
+  if(builtRows) return; builtRows=true;
+  var h="";
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i], bt="";
+    for(var k=0;k<SPOKES.length;k++) bt+='<button data-i="'+i+'" data-v="'+k+'">'+SPOKES[k]+'</button>';
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(r.f)+'</span></div>'+
+       '<span class="yn">屬於：'+bt+'</span>'+
+       '<span class="bd" id="bd'+i+'"></span></div>';
+  }
+  $("qs").innerHTML=h;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var i=b.dataset.i; if(ST.rows[i]!==undefined&&ST.rows[i]!==null) return;
+    ST.rows[i]=+b.dataset.v; save(); paintRows();
+  });
+  paintRows();
+}
+function isSet(v){ return typeof v==="number"; }
+function judged(){ var n=0; for(var i=0;i<ROWS.length;i++) if(isSet(ST.rows[i])) n++; return n; }
+function rightRows(){ var n=0; for(var i=0;i<ROWS.length;i++) if(ST.rows[i]===ROWS[i].ans) n++; return n; }
+function paintRows(){
+  for(var i=0;i<ROWS.length;i++){
+    var el=$("cd"+i); if(!el) continue;
+    var v=ST.rows[i], r=ROWS[i];
+    el.classList.toggle("open",isSet(v));
+    if(isSet(v)){
+      var ok=(v===r.ans);
+      var head= ok ? ("放對了：這一張屬於「"+SPOKES[r.ans]+"」那一格。") : ("再看一次：這一張其實屬於「"+SPOKES[r.ans]+"」，不是「"+SPOKES[v]+"」。");
+      $("bd"+i).innerHTML='<span class="vd '+(ok?"ok":"ng")+'">'+head+'</span>'+r.note;
+    }
+  }
+  $("sc3").innerHTML="已放 <em>"+judged()+"</em> / "+ROWS.length+"，第一次就放對 <em>"+rightRows()+"</em> 張";
+  if(judged()>=ROWS.length){ $("a3").hidden=false; $("q3w").hidden=false; }
+}
+var set3=quiz("q3","a3b","g3","q3");
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1&&!HEAD[n-1]?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+}
+function lightChain(id){
+  var ms=$("tx").querySelectorAll("m"), items={}, order=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id){
+      ms[i].classList.add("lit");
+      var key=ms[i].dataset.i;
+      if(!items[key]){ items[key]=[]; order.push(key); }
+      items[key].push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  var parts=[];
+  for(var o=0;o<order.length;o++) parts.push(esc(items[order[o]].join(" ")));
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=parts.join('<i>\u2192</i>');
+  $("pt").textContent=c.n;
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m.dataset.c); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m.dataset.c); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].textContent; $("bl").className="blank filled"; }
+  }
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：網址加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<ROWS.length;i++) ST.rows[i]=ROWS[i].ans;
+  buildRows(); set3();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.rows) ST.rows={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildRows(); if(ST.q3) set3(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:ST.step));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>
