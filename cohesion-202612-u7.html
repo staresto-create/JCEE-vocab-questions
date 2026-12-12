@@ -75,6 +75,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
 
 .opts button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
 .opts button.mine,.picks button.mine{border-color:var(--ink);border-width:2px}
+.whyfold{margin:.6rem 0}
+.whyfold>summary{cursor:pointer;font-weight:600;min-height:2.75rem;display:flex;align-items:center;font-family:var(--sans)}
 .opts button.badpick,.picks button.badpick{border-color:#b3261e}
 .opts button.badpick .me,.picks button.badpick .me{color:#b3261e}
 .picks button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
@@ -1024,6 +1026,31 @@ function previewAll(){
 /* ---------- 接回上次的進度 ---------- */
 $("rst").addEventListener("click",wipe);
 $("rst2").addEventListener("click",wipe);
+function foldWhy(){
+  var open=/(^|[?&])all(=|&|$)/.test(location.search);
+  var bs=document.querySelectorAll(".said b");
+  for(var i=0;i<bs.length;i++){
+    var b=bs[i];
+    if(b.textContent.indexOf("另外三個為什麼排除")!==0||b.closest("details")) continue;
+    var par=b.parentNode, nodes=[], n=b.nextSibling;
+    while(n){
+      if(n.nodeType===1&&n.tagName==="BR"){
+        var m=n.nextSibling; while(m&&m.nodeType===3&&!m.textContent.trim()) m=m.nextSibling;
+        if(m&&m.nodeType===1&&m.tagName==="BR") break;
+      }
+      nodes.push(n);
+      if(n.nodeType===1&&n.tagName==="UL") break;
+      n=n.nextSibling;
+    }
+    var d=document.createElement("details"); d.className="whyfold"; if(open) d.open=true;
+    var s=document.createElement("summary");
+    s.textContent="另外三個為什麼排除（點開來看）";
+    d.appendChild(s);
+    par.insertBefore(d,b); par.removeChild(b);
+    for(var k=0;k<nodes.length;k++) d.appendChild(nodes[k]);
+  }
+}
+foldWhy();
 (function restore(){
   if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
   var v=load(); if(!v) return;
