@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多方觀點｜Should Public Trash Bins Stay or Go?</title>
+<meta name="description" content="一篇論說文讓八個人各自發表意見。學會先找出每個人的立場，再看誰先讓步、後反駁。">
+<meta property="og:title" content="多方觀點｜Should Public Trash Bins Stay or Go?">
+<meta property="og:description" content="看懂每個人的立場，篇章結構題就有線索了。先讓步、再反駁的人，重點在反駁那一半。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --card:#fff; --ink2:#3d5059; --onink:#fff; --teal-fg:#1f6f6a; --exam-fg:#b4661c; --gen-fg:#4a6a90; --ad-x8a8278-fg:#8a8278;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ink2);font-size:.95rem}
+.src{font-size:.8rem;color:var(--muted);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--teal-fg);background:var(--teal-soft);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--exam-fg);background:var(--exam-soft);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.step{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--teal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--exam-fg);background:var(--exam-soft);border:1px solid var(--exam)}
+.tag.b{color:var(--gen-fg);background:var(--gen-soft);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--teal)}
+.opts button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--card);border-left:3px solid var(--teal);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ink2)}
+.said b{color:var(--ink);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ink);color:var(--onink);border:1px solid var(--ink);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.go[hidden]{display:none}.opts button .no{font-family:var(--sans);font-size:.8rem;color:var(--ink2);margin-right:.2rem}.go:disabled{opacity:.45;cursor:not-allowed}
+.sum{font-family:var(--serif);font-size:1rem;line-height:2.1;background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.7rem .9rem;margin:.2rem 0 .6rem}
+.sum input{font:inherit;font-family:var(--serif);width:7.4rem;color:var(--ink);background:var(--card);border:0;border-bottom:2px solid var(--ink2);padding:.05rem .25rem;text-align:center;border-radius:0}
+.sum input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sum input.ok{border-bottom-color:var(--teal);background:var(--teal-soft)}
+.sum input.no{border-bottom-color:var(--exam);background:var(--exam-soft)}
+.sum .nm{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--ink2);margin-right:.15rem}
+.mmsg{font-size:.9rem;color:var(--ink2);margin:.1rem 0 .6rem;min-height:1.2rem}
+.mrow{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.opts button.sel{border-color:var(--ink);border-width:2px;background:var(--teal-soft)}
+.opts button .tk{display:inline-block;width:1.1rem;font-family:var(--sans)}
+.opts button[data-state="miss"]{border-color:var(--exam);border-style:dashed;color:var(--ink)}
+.opts button[data-state="bad"]{background:var(--ground);color:var(--muted);text-decoration:line-through}
+
+.opts button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
+.opts button.mine,.picks button.mine{border-color:var(--ink);border-width:2px}
+.picks button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
+.said ul{margin:.3rem 0 0;padding-left:1.1rem}
+.said li{margin-bottom:.3rem}
+.qcard .ip{margin-top:.45rem}
+.qcard .ip textarea{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--line);border-radius:.3rem;padding:.4rem .55rem;resize:vertical;min-height:3.2rem}
+.qcard.open .ip{display:none}
+.fnote{font-size:.88rem;color:var(--ink2);margin:.2rem .3rem .6rem;min-height:1.4rem}
+.oplist{margin:.2rem 0 .9rem;padding-left:1.1rem;font-size:.93rem;line-height:1.7}
+.oplist li{margin-bottom:.3rem;font-family:var(--serif)}
+.oplist li b{font-family:var(--sans)}
+.cls{display:flex;flex-direction:column;gap:.55rem;margin:0 0 .8rem}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.6rem .85rem}
+.crow .ct{font-size:.93rem;line-height:1.65}
+.crow .ct b{font-family:var(--serif);font-size:1rem}
+.crow .ct .ln2{font-size:.82rem;color:var(--muted);margin-left:.4rem}
+.crow .ct .en{display:block;font-family:var(--serif);font-size:.97rem;color:var(--ink);margin-top:.12rem}
+.crow .cb{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.crow .cb button{font:inherit;font-size:.86rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.3rem .75rem;cursor:pointer}
+.crow .cb button:hover{border-color:var(--teal)}
+.crow .cb button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.crow .cb button[data-state="right"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.crow .cb button[data-state="wrong"]{background:var(--ground);color:var(--muted);text-decoration:line-through}
+.crow .cb button[disabled]{cursor:default}
+.crow .cw{font-size:.86rem;color:var(--ink2);margin:.4rem 0 0}
+.crow .cw[hidden]{display:none}
+.zh{color:var(--muted);font-family:var(--sans);font-size:.85rem}
+.def{font-size:.88rem;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.5rem .7rem}
+.recall summary{cursor:pointer}
+@media(max-width:34rem){.panel{max-height:26vh}}
+.restart{font:inherit;font-size:.82rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.2rem .7rem;cursor:pointer;margin-top:.6rem}
+
+/* 第一步的可點標記 */
+.lead{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--exam-soft);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--card);color:var(--exam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--muted);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--exam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ink2);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--muted);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ground);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ink);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--gen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--muted);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ink2);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:var(--card);stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:13px;fill:var(--ink);font-weight:600}
+.node tspan.n,.node text.n{font-size:11px;font-weight:400;fill:var(--muted)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--exam);stroke-width:3}
+.node.on text{fill:var(--exam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--exam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:12px;font-weight:600}
+.endlab.l{fill:var(--teal-fg)}
+.endlab.r{fill:var(--gen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--exam-soft);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ink2);line-height:1.7}
+.daybreak b{display:block;color:var(--exam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.modes button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.text{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.76rem;color:var(--muted);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--exam-soft)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--exam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--teal-soft);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--gen-soft);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"],.text.off-sub m.lit[data-kind="sub"]{background:none;box-shadow:none;color:inherit;cursor:text}
+.text.off-gen m[data-kind="gen"],.text.off-gen m.lit[data-kind="gen"]{background:none;box-shadow:none;color:inherit;cursor:text}
+.text m:focus-visible,.lead c:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.node:focus-visible rect,.node:focus-visible path.bx{stroke:var(--teal);stroke-width:3}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;max-height:38vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.8rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--teal-fg);background:var(--teal-soft);border:1px solid var(--teal)}
+.panel .k.g{color:var(--gen-fg);background:var(--gen-soft);border-color:var(--gen)}
+.panel .k.e{color:var(--exam-fg);background:var(--exam-soft);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--muted);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ink2);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ink2)}
+.recall b{color:var(--ink)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 篇章結構題 */
+.gap{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--gen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--teal);color:var(--ink);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--teal-soft);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--teal)}
+.picks button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal)}
+.picks button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.why{font-size:.86rem;color:var(--ink2);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ink2)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--teal-fg)}
+.series{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ink2)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--teal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 手機：可點的字多留一點點擊範圍；行號放大 */
+.text m{padding:.22rem .12rem}
+.ln>i{font-size:.78rem}
+/* 深色模式：只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響 */
+@media screen and (prefers-color-scheme: dark){
+ :root{--ground:#1F2020;--ink:#E9EFF2;--muted:#BAC0C2;--line:#3F4747;--teal-soft:#1D2524;--exam-soft:#2D2821;--gen-soft:#1E2227;--card:#2A2C2C;--ink2:#D4DBDF;--onink:#16201F;--teal-fg:#CDEAE9;--exam-fg:#E7CAAF;--gen-fg:#BBC7D6;--ad-x8a8278-fg:#C2BFBB;color-scheme:dark}
+}
+.lead c{margin-right:.3rem}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>多方觀點的讀法</h1>
+<p class="lede">有些文章不替你下結論，而是讓好幾個人各自發表意見。看懂每個人的立場，你就能把一場爭論讀成一張圖，篇章結構題（考卷把一句話拿掉，要你選回去）也有線索可以找。<br>名詞說明：「上層」指整篇文章怎麼排；「下層」指句子和句子之間怎麼接起來（用哪些字、什麼句型）。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 7（pp. 32–33）　Should Public Trash Bins Stay or Go?　全文 61 行　12/14 讀第 1–34 行，12/15 讀第 35–61 行</p>
+
+<!-- ═══ 第一步：開場的功能 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>開場在做什麼<span class="tag">上層：組織方式</span></h2>
+  <p>這一篇的開場沒有人表態。請點下面有底色的三處，每點一處，會標出它在開場裡做什麼。</p>
+  <div class="lead" id="ld">
+    <c data-t="a">Public trash bins are a common sight on city streets, providing pedestrians with a convenient way to dispose of small items.</c> <c data-t="b">However, some people misuse them as dumping spots for household garbage, causing overflows, unpleasant odors, and pest problems.</c> <c data-t="c">Removing public bins may seem like a solution, but it could also create new challenges, as indicated in some of the opinions presented below.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>這段開場在全文裡的功能是什麼？</b></p>
+    <div class="opts" id="q1">
+      <button>先替撤除公共垃圾桶辯護，再說明其他意見為什麼不對</button>
+      <button data-ok="1">先交代這個爭議的背景與問題，再預告下面有不同意見</button>
+      <button>先介紹每位發言者的身分，再說明他們各自的立場</button>
+      <button>先列舉垃圾桶造成的氣味與蟲害，再說明清潔人員的負擔</button>
+    </div>
+    <div class="said e" id="a1" aria-live="polite" hidden>
+      <b>先交代背景與問題，再預告不同意見。</b>第 1–3 行說公共垃圾桶平常的用途，第 4–7 行說有人把它當成亂丟家庭垃圾的地方，第 7–10 行說撤桶看起來像辦法，卻可能帶來新的麻煩，後面還有不同的意見。三處合起來，是「先說明爭議，再預告下面是各方的看法」。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br>「替撤桶辯護」排除：第 7–9 行 Removing public bins may seem like a solution, but it could also create new challenges，說撤桶看起來像辦法，卻可能帶來新的麻煩，這句不是在替撤桶說話。
+      <br>「介紹發言者身分」排除：第 1–10 行沒有出現任何發言者，第一個名字 Debbie 要到第 11 行才出現。這一個最容易選，因為第 10 行寫了 opinions presented below，看起來像在介紹後面的人。
+      <br>「氣味蟲害與清潔人員」排除：第 6–7 行的氣味與蟲害，只是開場裡的一個細節；清潔人員要到第 35–37 行 Hannah 發言時才出現，開場完全沒有提到。
+    </div>
+    <button class="go" id="g1" hidden>下一步</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步：這種組織方式長什麼樣 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>開場之後的八段發言<span class="tag">上層：怎麼認出來</span></h2>
+  <p>開場之後，是八個人輪流發言。先看每個人的第一句（括號是行號）：</p>
+  <ul class="oplist" id="op">
+    <li><b>Debbie</b>（第 11–12 行）I support removing public trash bins. <span class="zh">（我支持撤掉公共垃圾桶。）</span></li>
+    <li><b>Dylan</b>（第 18–21 行）Public trash bins shouldn’t be removed because people obviously still need somewhere to throw away their waste. <span class="zh">（垃圾桶不該撤，因為大家還是需要地方丟垃圾。）</span></li>
+    <li><b>Ellie</b>（第 25–27 行）Getting rid of trash bins doesn’t seem like the right approach. <span class="zh">（撤掉垃圾桶似乎不是正確的做法。）</span></li>
+    <li><b>Hannah</b>（第 35–36 行）We should also consider sanitation workers. <span class="zh">（我們也應該替清潔人員想一想。）</span></li>
+    <li><b>Matthew</b>（第 40–41 行）Removing bins might actually encourage people to take their waste home. <span class="zh">（撤桶說不定會讓大家把垃圾帶回家。）</span></li>
+    <li><b>Phoebe</b>（第 46–48 行）I understand why some people support removing bins, but I worry about the resulting inconvenience. <span class="zh">（我理解為什麼有人支持撤桶，但我擔心隨之而來的不便。）</span></li>
+    <li><b>Grant</b>（第 51–52 行）A redesigned waste system could offer a better answer. <span class="zh">（重新設計的垃圾處理系統，可能是更好的答案。）</span></li>
+    <li><b>Grace</b>（第 57 行）Education is crucial. <span class="zh">（教育很關鍵。）</span></li>
+  </ul>
+  <p><b>這八個人的發言，彼此是什麼關係？</b></p>
+  <div class="opts" id="q2">
+    <button>八個人依發言先後，各說明處理垃圾的一個步驟</button>
+    <button>八個人一環扣一環，前一人的結果成為後一人的原因</button>
+    <button data-ok="1">八個人各自對撤桶表態，也有人提出別的辦法來解決</button>
+    <button>八個人各自介紹自己的工作，再說明工作和垃圾桶的關係</button>
+  </div>
+  <div class="said e" id="a2" aria-live="polite" hidden>
+    <b>各自對撤桶表態。</b>八個人的發言，多半在第一、二句就表明自己的看法：I support、shouldn’t be removed、doesn’t seem like the right approach……幾乎沒有一句在替前一個人把話接下去，也沒有照先後順序說明步驟。這種讓幾個立場不同的人輪流發言、不替你下結論的寫法，在論說文裡叫<b>多方觀點</b>。
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br>「依先後說明步驟」排除：八句開頭都是各自的看法，沒有一句在交代「第一步、第二步」。
+    <br>「一環扣一環」排除：八個人的第一句大多沒有接著上一個人說下去，例如第 18 行 Dylan 開頭談的是垃圾桶不該撤，不是接著 Debbie 的話；Hannah 的 also 和 Phoebe 的 some people 雖然提到別人，也是在表達自己的看法。因果只出現在單一個人的發言裡，例如第 21–23 行 Without trash bins, some might simply leave garbage…。
+    <br>「介紹自己的工作」排除：只有 Hannah 在第 35–36 行提到清潔人員，而且是替清潔人員說話，不是在介紹自己的工作。這一個最容易選，因為 Hannah 真的提到了一種職業。
+    <br><br>
+    整篇分成兩個部分：<b>議題說明</b>（第 1–10 行），以及後面八個人的發言（第 11–61 行）。這八個人各自站在哪一邊，第三步再來分。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <p class="fnote" id="fn" aria-live="polite"></p>
+  <button class="go" id="g2" hidden>下一步：怎麼驗證</button>
+</section>
+
+<!-- ═══ 分日分隔框 ═══ -->
+<div class="daybreak" id="db" hidden>
+  <b>12/15 的範圍從這裡開始：第 35–61 行</b>
+  第一、二步用的是 12/14 的第 1–34 行；第二步列出的 Hannah、Matthew、Phoebe、Grant、Grace 五個人的第一句，是提前讀的，為了讓你看清全部的立場。如果今天的進度只到 12/14，做到這裡可以先停，明天再接下去。
+</div>
+
+<!-- ═══ 第三步：專屬的驗證方法 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>把八個人分成三組<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定一篇是多方觀點？<b>找出每個人表明立場的那一句，再把八個人分成三組。</b>替每個人選一組，選錯可以再選，分數只算第一次。</p>
+  <p class="def"><b>贊成撤桶</b>：明白說要撤掉或減少垃圾桶。<b>反對撤桶</b>：明白說不該撤，或擔心撤桶的後果；就算後面也提出別的辦法，立場仍然是反對。<b>第三條路</b>：沒有明白說要撤或不撤，而是提出別的辦法。</p>
+  <div class="cls" id="cls"></div>
+  <p class="score" id="scc">第一次就選對 <em>0</em> / 8</p>
+  <div class="said e" id="a3" aria-live="polite" hidden>
+    <b>八個人分成三組：贊成撤桶三人（Debbie、Hannah、Matthew），反對撤桶三人（Dylan、Ellie、Phoebe），第三條路兩人（Grant、Grace）。</b>讀多方觀點，先抓每個人的立場，再看他用什麼理由支持。第三條路的兩個人各提一種：Grant 智慧垃圾桶，Grace 教育。
+    <br><br>
+    <b>怎麼認出一篇是多方觀點：</b>先說明一個有爭議的議題，接著是一排立場不同的發言，多半在第一、二句就表明立場，作者本人不下結論。
+    <br><br>
+    <b>最容易看錯的是 Ellie 和 Phoebe：</b>Ellie 最後說該防止濫用，看起來像在提辦法，容易被歸到第三條路；其實她一開始就說撤桶不對，中間只是讓步（承認還是有人亂丟），防止濫用是在垃圾桶留下來的前提下怎麼改善，所以她站在反對撤桶這一邊。雜誌混合題第 2 題問的是「哪些人提出了撤桶以外的辦法」，Ellie 也算在內，因為她主張改成防止濫用；那一題問的是「有沒有提出辦法」，這一步分的是「對撤桶的立場」，兩題問的不一樣，分組結果不同並不矛盾。Phoebe 先讓步，再說自己反對。「讓步」是什麼，第四步會教。
+    <br><br>
+    <b>考卷上怎麼考：</b>常問「某個人的立場」，也會把某個人發言裡的一句抽掉，要你選回去（第五到七步會練）。
+  </div>
+  <div id="s3b" hidden>
+    <p>最後，<b>用這個結構寫一句摘要</b>，例如「針對 ___，有人 ___，有人 ___，也有人 ___」。</p>
+    <div class="qs" id="qs"></div>
+    <p class="score" id="sc3" hidden>已看 <em>0</em> / <em id="sc3n">0</em></p>
+  </div>
+  <button class="go" id="g3" hidden>下一步：課文裡的線索</button>
+</section>
+
+<!-- ═══ 第四步：課文與線索鏈 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>讓步與反駁、換字<span class="tag b">下層：讓步與反駁（新）</span></h2>
+  <p>這一篇有兩個工具。新工具是<b>讓步與反駁</b>（concession and refutation，青色）：發言的人先承認對方說得有道理（讓步），再用 but、Instead of… 這類字或句型轉到自己的看法（反駁）。所以<b>重點多半在轉折之後</b>。yet 也是轉折，但有時還在讓步裡面，課文裡 Ellie 那一句就是例子。舊工具是<b>換字</b>（藍灰色，前面單元教過）：同一件事，作者換不同的字說，避免同一個詞一直出現。</p>
+  <p><b>點課文裡有底色的字</b>，和它同一組的字會一起亮起來，下方面板會說明這一組在做什麼。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">顯示／隱藏：讓步與反駁（青）</button>
+    <button id="m2" aria-pressed="true">顯示／隱藏：換字（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點課文裡有底色的字，或上面圖裡的一格</div>
+    <p class="nt" id="pt">青色是讓步與反駁（這一篇的新工具），藍灰色是換字（舊工具再練一次）。</p>
+  </div>
+  <details class="recall"><summary><b>備忘：前面單元教過的另外兩樣工具，這篇也找得到（沒做過前面單元也沒關係，點開看）</b></summary>
+    <ul>
+      <li><b>概括名詞（用一個名詞把前面整件事概括起來）。</b>第 43 行的 This shift 把前面「垃圾桶變少，人們更小心」這件事概括成一個名詞；第 55 行的 Such technology 把智慧垃圾桶的功能概括起來。</li>
+      <li><b>連接標記（but、also 這類連接前後句的字）。</b>第 37–38 行的 especially when 點出清潔人員負擔最重的情況，not to mention 再替 Hannah 補上一個理由（引來更多老鼠）；第 44 行的 also 又替 Matthew 補上第二個好處。</li>
+    </ul>
+  </details>
+  <p class="src" style="margin-top:.9rem">讓步與反駁的教學出處：Duke 等人的《Integrated Skills: Academic Writing with Sources》第 5.10 節（Opposing Viewpoints）、Gavilan College 寫作課程第 6.6 節（Finding Counterarguments）。</p>
+  <p style="margin-top:.6rem"><button class="go" id="g4">下一步：考卷怎麼考</button></p>
+</section>
+
+<!-- ═══ 第五步：考卷怎麼考 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>考卷怎麼考多方觀點<span class="tag">上層：考點</span></h2>
+  <p>這種文章的題目集中在兩種：一種問<b>某個人的立場</b>，要你看出他最後支持哪一邊；另一種把某個人發言裡的一句抽掉，要你選回去。第一種的陷阱常常是：發言的人先讓步，選項卻把讓步的那一半當成他的立場。</p>
+  <p>試一題：<b>Which of the following best describes Ellie’s view on public trash bins?</b></p>
+  <div class="opts en" id="q5">
+    <button data-ok="1">She admits some people misuse bins but thinks cities should keep them and stop the misuse.</button>
+    <button>She admits the warning signs have not worked but thinks removing bins is the only option left.</button>
+    <button>She thinks cities should remove the bins and let people take their waste home instead.</button>
+    <button>She thinks the bins should stay because people still need somewhere to throw away their waste.</button>
+  </div>
+  <div class="said e" id="a5" aria-live="polite" hidden>
+    <b>She admits some people misuse bins but thinks cities should keep them and stop the misuse.</b>前半句對應第 27–30 行的讓步：There’s no denying that… yet some people still break the rules，承認還是有人亂丟；後半句對應第 25–27 行她的立場（撤桶不是正確的做法）；第 30–34 行的 <q>cities should focus on preventing people from misusing them</q> 則是她提出的做法。答案把原文換了說法，沒有照抄；大考的答案常把原文換句話說，跟原文字面一模一樣的選項要特別小心。
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br>「警告牌沒用，只好撤桶」排除：前半句大致對，第 29–30 行 yet some people still break the rules，警告牌雖然有，還是有人亂丟；但後半句錯了，她在第 25–27 行說撤桶不是正確的做法。這一個最容易選，因為前半句和答案一樣，也是先承認、再轉折。
+    <br>「撤桶、把垃圾帶回家」排除：這是 Matthew 在第 40–41 行的看法；Ellie 在第 25–27 行說撤桶不是正確的做法。
+    <br>「垃圾桶該留，因為大家需要地方丟垃圾」排除：這是 Dylan 在第 19–21 行的理由；Ellie 在第 25–34 行談的是防止濫用，沒有說過這個理由。這一個也容易選，因為立場和 Ellie 一樣是保留垃圾桶，錯在理由放錯人。
+  </div>
+  <button class="go" id="g5" hidden>下一步：抓出全文重點</button>
+</section>
+
+<!-- ═══ 第六步：摘要與多選 ═══ -->
+<section class="step" id="sm" hidden>
+  <p class="stepno">第六步</p>
+  <h2>抓出全文重點<span class="tag">考點：混合題</span></h2>
+  <p>考卷上的<b>混合題</b>不只選答案，還要你把文章的重點抓出來。下面兩題都用這一篇的內容：第一題從文章找單詞，視句子需要<b>改字形</b>再填入；第二題是<b>多選</b>，每個選項都要自己判斷。</p>
+  <p><b>第一題：</b>下面的摘要把正反兩方的重點濃縮成一句話。請從文章裡找出兩個單詞，分別填入空格；每格只填一個單詞，並依句子需要改成適當的字形（時態、單複數、詞類都可能要變）。</p>
+  <div class="sum">
+    Some people want public trash bins removed because the bins have been <span class="nm">(1)</span><input id="m1a" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第一格"> by people who throw household garbage into them, but others worry that removing the bins would leave people on the go with nowhere to put their trash, which would make the city more <span class="nm">(2)</span><input id="m1b" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第二格"> for residents and visitors.
+  </div>
+  <div class="mrow"><button class="go" id="mchk">檢查</button><button class="go" id="mshow" hidden>看答案</button></div>
+  <p class="mmsg" id="mmsg" aria-live="polite"></p>
+  <div class="said" id="am1" aria-live="polite" hidden>
+    <b>答案：(1) misused　(2) inconvenient</b>
+    <br><br>
+    <b>(1) misused。</b>第 4–5 行 <q>some people misuse them as dumping spots for household garbage</q>：作者說有些人濫用垃圾桶，把它當成丟家庭垃圾的地方。空格前面是 have been，要接過去分詞，所以把 misuse 改成 misused。摘要寫的 throw household garbage into them，對應第 5 行的 household garbage；對照這一處，就知道這一格要的是「被濫用」。
+    <br><br>
+    <b>(2) inconvenient。</b>第 47–48 行 <q>the resulting inconvenience</q>，第 48–50 行說外出的人找不到地方丟垃圾，城市對居民和遊客都變得不方便。空格前面是 more，後面接 for，要的是形容詞，所以改用同一字根的形容詞 inconvenient。
+    <br><br>
+    <b>這一句分成兩半：</b>前一半是贊成撤桶的理由（濫用），後一半是反對撤桶的擔憂（不便）。
+  </div>
+  <p><b>第二題：</b>下列哪些是文中<b>支持撤除</b>垃圾桶的人提到的理由？請選出所有正確的選項。</p>
+  <div class="opts en" id="mq2">
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(1)</b> The bins give people an easy place to get rid of large amounts of household waste.</button>
+    <button aria-pressed="false"><span class="tk"></span><b class="no">(2)</b> The bins cost cities too much money to keep clean.</button>
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(3)</b> Bins full of household garbage can bring more rats to the street.</button>
+    <button aria-pressed="false"><span class="tk"></span><b class="no">(4)</b> Without bins, some people might leave garbage near bus stops.</button>
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(5)</b> Having fewer bins could lead people to buy goods with less packaging.</button>
+  </div>
+  <div class="mrow"><button class="go" id="mok2" disabled>確定</button></div>
+  <div class="said" id="am2" aria-live="polite" hidden>
+    <p id="msc" style="margin:0 0 .5rem"></p>
+    <b>答案：第 1、3、5 句。</b>
+    <ul>
+      <li><b>第 1 句正確。</b>第 15–17 行 Debbie：撤掉之後，想丟大量垃圾的人就沒有這麼方便的選擇。選項把 discard large amounts of garbage 換成 get rid of large amounts of household waste。</li>
+      <li><b>第 2 句是無中生有。</b>全文沒有任何一個人提到經費。</li>
+      <li><b>第 3 句正確。</b>第 37–39 行 Hannah：桶裡裝滿家庭垃圾，會招來更多老鼠之類的害蟲。選項把 attracting more pests like rats 換成 bring more rats to the street。</li>
+      <li><b>第 4 句錯在張冠李戴。</b>第 21–23 行：這是反對撤桶的 Dylan 擔心的後果（沒有垃圾桶，有人會把垃圾留在公車站旁），不是支持撤桶的人提出的理由。</li>
+      <li><b>第 5 句正確。</b>第 43–45 行 Matthew：垃圾桶少了，人們可能選擇包裝較少的商品，藉此減少自己製造的垃圾。選項把 reduce the waste they produce by choosing products with less packaging 換成 buy goods with less packaging。</li>
+    </ul>
+  </div>
+  <button class="go" id="gm" hidden>下一步：篇章結構題</button>
+</section>
+
+<!-- ═══ 第七步：篇章結構題 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第七步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構題</b>。下面把 Grace 發言的第二句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    Grant: … Such technology could also yield data to help cities improve waste management.
+    <span class="lst">↓ 下一個人開始發言</span>
+    Grace: Education is crucial.
+    <span class="blank" id="bl">（空格）</span>
+    Cultivating that sense of responsibility might be a more effective solution than simply taking bins away, especially in the long run.
+  </div>
+  <div class="picks" id="q6">
+    <button>Too many public bins increase the workload of sanitation workers.</button>
+    <button data-ok="1">People need to realize that public facilities belong to everyone.</button>
+    <button>Smart bins could also help cities find where dumping happens.</button>
+    <button>In some areas, fewer public bins have led to less litter.</button>
+  </div>
+  <div class="said" id="a6" aria-live="polite" hidden>
+    <b>答案是第 2 個選項（由上往下數）。</b>三個誘答多半用原文裡的字，要靠位置和線索才排除得掉。
+    <br><br>
+    <b>先講一個例外。</b>前面說大考的答案常把原文換句話說，但<b>篇章結構題不一樣</b>：被抽掉的就是原文那一句，所以答案一定是原文。這一題要靠的是誘答哪裡接不上。
+    <br><br>
+    <b>概括名詞與呼應（支持答案）。</b>下一句的 that sense of responsibility 用 that 指回前面已經說過的「責任感」，前面一定要有一句把這種責任感講出來；People need to realize that public facilities belong to everyone，就是在說「公共設施是大家的」，正好是這份責任感的內容。第一句 Education is crucial 說教育很重要，這一句接著說要教大家什麼。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <ul>
+      <li><b>人物立場。</b>「智慧垃圾桶」排除：這是 Grant 在第 52–55 行提出的辦法；Grace 主張的是教育，放在她的發言裡，下一句的 that sense of responsibility 前面找不到責任感可以指。</li>
+      <li><b>前後邏輯。</b>「少放垃圾桶，垃圾反而變少」排除：這是贊成撤桶的 Matthew 的理由（第 41–42 行）。下一句說教育比「直接把垃圾桶撤掉」更有效，是把撤桶當成比較差的做法；前面若先替撤桶舉證，下一句就接不上。</li>
+      <li><b>內容對應。</b>「清潔人員的工作量」排除：這是 Hannah 的理由（第 36–37 行），談的是清潔工作的負擔，和責任感無關；下一句的 that sense of responsibility 一樣找不到指涉。這一個最容易選，因為它也是在說垃圾桶造成的問題，看起來和「責任」有一點關係。</li>
+    </ul>
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的四種線索（概括名詞與呼應、人物立場、前後邏輯、內容對應），在其他篇章結構題也用得上。</p>
+</section>
+
+<!-- ═══ 收尾 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>上層：開場的特徵。</b>多方觀點的文章，開場先說明一個有爭議的議題，不替你下結論；後面接一排「人名加冒號」的發言。看到 Debbie:、Dylan: 這樣的排列，就可以先想到多方觀點。</li>
+    <li><b>上層：驗證方法。</b>找出每個人表明立場的那一句，把人分成贊成、反對、第三條路三組。這一篇是贊成三人（Debbie、Hannah、Matthew）、反對三人（Dylan、Ellie、Phoebe）、第三條路兩人（Grant、Grace）。</li>
+    <li><b>上層：最容易誤讀的地方。</b>有人會先讓步：Ellie 的 There’s no denying that… 和 Phoebe 的 I understand why… 都是在承認對方有道理，不是她們的重點，重點在 but 之後，或 Instead of… 後面的主要子句。</li>
+    <li><b>下層：讓步與反駁，加換字。</b>There’s no denying that、I understand why 這類句子，常用來先承認對方的說法；後面如果接 but、yet 或 Instead of，前半就是讓步，重點在後半（yet 有時還在讓步裡面，要看整句的意思）。同一件事作者會換字說，例如撤桶有 removing、getting rid of、taking bins away。</li>
+    <li><b>考點。</b>問「某個人的立場」，要看他轉折之後支持哪一邊。這一題的誘答「警告牌沒用，只好撤桶」，就是順著讓步那一半，推出了和她相反的結論。看內容，不要看選項長短。</li>
+  </ol>
+  <p class="more"><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordwheel.html">單字輪：把字拆成部件來記 →</a></p>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+  <button class="restart" id="rst2">清除這一頁的進度，重新開始</button>
+</nav>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var KEY="cohesion-202612-u7-v2";
+
+var PREVIEW=false;
+var ST={tags:{},cards:{},pk:{},cl:{},q1:0,q2:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+/* ═══════════ 填空區開始 ═══════════ */
+
+var TITLE="Should Public Trash Bins Stay or Go?";
+
+var LINES=[
+"Public trash bins are a common sight",
+"on city streets, providing pedestrians with",
+"a convenient way to {dispose of|c-syn|2} small items.",
+"However, some people misuse them as",
+"dumping spots for {household garbage|c-syn|1},",
+"causing overflows, unpleasant odors,",
+"and pest problems. {Removing|c-syn|3} public bins",
+"may seem like a solution, but it could also",
+"create new challenges, as indicated in some",
+"of the opinions presented below.",
+"Debbie: I support {removing|c-syn|3}",
+"public trash bins. Some people",
+"treat them as free dumping",
+"spots for {household waste|c-syn|1}. If they’re",
+"{removed|c-syn|3}, those wishing to {discard|c-syn|2} large",
+"amounts of {garbage|c-syn|4} would no longer",
+"have such an easy option.",
+"Dylan: Public trash bins shouldn’t",
+"be {removed|c-syn|3} because people",
+"obviously still need somewhere",
+"to {throw away|c-syn|2} their {waste|c-syn|4}. Without trash",
+"bins, some might simply leave {garbage|c-syn|4}",
+"near bus stops, in parks, or on sidewalks",
+"instead.",
+"Ellie: {Getting rid of|c-syn|3} trash bins",
+"doesn’t seem like the right",
+"approach. {There’s no denying|c-con|2}",
+"{that|c-con|2} many bins already display warnings",
+"about fines for illegal dumping, {yet|c-con|2}",
+"{some people still break the rules|c-con|2}. {Instead|c-con|2}",
+"{of|c-con|2} throwing the baby out with the",
+"bathwater by {removing|c-syn|3} bins, {cities|c-con|2}",
+"{should focus on preventing people from|c-con|2}",
+"{misusing them|c-con|2}.",
+"Hannah: We should also consider sanitation",
+"workers. Keeping too many public bins increases",
+"their workload, especially when they’re filled",
+"with {household garbage|c-syn|1}, not to mention attracting more",
+"pests like rats.",
+"Matthew: {Removing|c-syn|3} bins might actually encourage",
+"people to take their {waste|c-syn|4} home. In some areas,",
+"fewer bins have led to less litter, as people become",
+"more careful about what they {throw away|c-syn|2}. This shift could",
+"also encourage people to reduce the waste they produce by",
+"choosing products with less packaging.",
+"Phoebe: {I understand why some people support|c-con|3}",
+"{removing|c-syn|3} bins, {but I worry about the resulting|c-con|3}",
+"inconvenience. People on the go could",
+"struggle to find places to put {trash|c-syn|4}, which makes a city less",
+"convenient for both residents and visitors.",
+"Grant: A redesigned waste system could offer a",
+"better answer. The government could install smart",
+"trash bins that prevent large garbage bags from",
+"being dumped illegally or track where dumping problems",
+"occur. Such technology could also yield data to help cities",
+"improve waste management.",
+"Grace: Education is crucial. People need to",
+"realize that public facilities belong to everyone.",
+"Cultivating that sense of responsibility might",
+"be a more effective solution than simply {taking bins away|c-syn|3},",
+"especially in the long run."
+];
+
+var INDENT={1:1,11:1,18:1,25:1,35:1,40:1,46:1,51:1,57:1};
+var HEAD={};
+
+var SPLIT=35;
+var SPLIT_TEXT="以上是 12/14 的第 1–34 行。以下是 12/15 的第 35–61 行。";
+
+var CHAINS={
+ "c-con":{k:"sub",n:"讓步與反駁：先承認對方有道理（讓步），再轉到自己的看法（反駁），真正的立場多半在轉折之後。"},
+ "c-syn":{k:"gen",n:"換字：同一件事換不同的字說，避免同一個詞一直出現。"}
+};
+var GN={
+ "c-con|2":"Ellie（第 27–34 行）：There’s no denying that… yet some people still break the rules，整句都是讓步，承認亂丟的問題確實存在；yet 雖然也是轉折，轉的只是「警告牌有了，卻還是有人亂丟」這件事，仍在讓步之內。Instead of 後面接的是她不贊成的做法：throwing the baby out with the bathwater（為了丟掉壞的，連好的也一起丟掉）by removing bins。逗號後的 cities should focus on preventing people from misusing them 是她提出的做法：在垃圾桶留下來的前提下防止濫用，和第 25–27 行的立場一致。",
+ "c-con|3":"Phoebe（第 46–47 行）：I understand why some people support removing bins 先理解支持者（讓步），but I worry 之後才是反駁：她反對撤桶。",
+ "c-syn|1":"家庭垃圾：household garbage（第 5、38 行）和 household waste（第 14 行），同一種垃圾換了字。",
+ "c-syn|2":"丟掉垃圾這個動作：dispose of（第 3 行）、discard（第 15 行）、throw away（第 21、43 行），作者不重複同一個動詞。",
+ "c-syn|3":"撤桶這件事：作者多半直接用 remove，但 Ellie（第 25 行）換成 Getting rid of，Grace（第 60 行）換成 taking bins away。",
+ "c-syn|4":"垃圾本身：garbage（第 16、22 行）、waste（第 21、41 行）、trash（第 49 行）輪流出現，避免同一個詞一直重複。"
+};
+var LB={sub:"讓步與反駁（新）",gen:"換字（舊）",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[
+ {nm:"議題說明",ps:"",rg:"1–10",r:[[1,10]],n:"說明公共垃圾桶的用途與被濫用的問題，並預告撤桶可能帶來新的麻煩，後面是各方意見。",x:210,y:22,w:120},
+ {nm:"贊成撤桶",ps:"Debbie·Hannah·Matthew",rg:"11–17、35–45",r:[[11,17],[35,39],[40,45]],n:"Debbie 說垃圾桶變成亂丟家庭垃圾的地方；Hannah 說垃圾桶太多會加重清潔人員的工作；Matthew 說少了垃圾桶，人們會把垃圾帶回家，也會少製造垃圾。",x:70,y:104,w:132},
+ {nm:"反對撤桶",ps:"Dylan·Ellie·Phoebe",rg:"18–34、46–50",r:[[18,24],[25,34],[46,50]],n:"Dylan 說沒有垃圾桶，人們會把垃圾亂放；Ellie 說撤桶不是正確的做法，該防止人們濫用；Phoebe 先理解支持者，再擔心外出的人找不到地方丟垃圾。三個人都不贊成撤桶。",x:210,y:104,w:132},
+ {nm:"第三條路",ps:"Grant·Grace",rg:"51–61",r:[[51,56],[57,61]],n:"Grant 提議用智慧垃圾桶防止亂丟；Grace 提議用教育培養責任感，不要只是把垃圾桶拿走。他們沒有在撤與不撤之間選邊，而是提出另一條路。",x:350,y:104,w:132}
+];
+
+var CLS=[
+ {nm:"Debbie",ln:"第 11–12 行",en:"I support removing public trash bins.",ans:0,key:"I support",why:"I support 直接表態：贊成撤桶。"},
+ {nm:"Dylan",ln:"第 18–19 行",en:"Public trash bins shouldn’t be removed",ans:1,key:"shouldn’t be removed",why:"shouldn’t be removed：不該撤，反對撤桶。"},
+ {nm:"Ellie",ln:"第 25–27 行",en:"Getting rid of trash bins doesn’t seem like the right approach.",ans:1,key:"doesn’t seem like the right approach",why:"她明白說撤桶不是正確的做法，所以立場是反對撤桶。她另外提出怎麼防止濫用，那是反對撤桶之後的做法，不影響分組。中間的 There’s no denying that 只是讓步。"},
+ {nm:"Hannah",ln:"第 36–37 行",en:"Keeping too many public bins increases their workload",ans:0,key:"too many",why:"她認為垃圾桶太多，會加重清潔人員的工作，所以主張減少垃圾桶，歸贊成撤桶。"},
+ {nm:"Matthew",ln:"第 40–41 行",en:"Removing bins might actually encourage people to take their waste home.",ans:0,key:"Removing bins might actually encourage",why:"他說撤桶會有好處（人們會把垃圾帶回家），所以贊成撤桶。"},
+ {nm:"Phoebe",ln:"第 46–48 行",en:"I understand why some people support removing bins, but I worry about the resulting inconvenience.",ans:1,key:"but I worry",why:"I understand why 只是讓步；but I worry 之後才是她的立場：擔心撤桶造成不便，所以反對。"},
+ {nm:"Grant",ln:"第 51–52 行",en:"A redesigned waste system could offer a better answer.",ans:2,key:"a better answer",why:"他提到智慧垃圾桶，但沒有明白說現有的垃圾桶該撤或該留，重點是換一套新系統，所以走第三條路。"},
+ {nm:"Grace",ln:"第 57 行",en:"Education is crucial.",ans:2,key:"Education",why:"她沒有說垃圾桶該撤或該留，而是提出教育這個辦法，所以走第三條路。"}
+];
+var PILES=["贊成撤桶","反對撤桶","第三條路"];
+
+var CARDS=[
+ {q:"用一句話寫摘要",inp:1,sw:"針對要不要撤除公共垃圾桶，有人贊成、有人反對，也有人主張用智慧垃圾桶或教育來解決問題。",a:"",rf:"摘要要涵蓋三種立場。"}
+];
+
+var TL={a:"常見用途",b:"出了問題",c:"預告意見"};
+
+/* ═══════════ 填空區結束　以下不用改 ═══════════ */
+
+function markMine(qid,pick){
+  var bs=$(qid).querySelectorAll("button");
+  if(pick==null||!bs[pick]||bs[pick].querySelector(".me")) return;
+  bs[pick].classList.add("mine");
+  var sp=document.createElement("span"); sp.className="me"; sp.textContent="你選的"; bs[pick].appendChild(sp);
+}
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(pick){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(pick==null&&ST.pk) pick=ST.pk[qid];
+    markMine(qid,pick);
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    var bs=$(qid).querySelectorAll("button"), pk=Array.prototype.indexOf.call(bs,b);
+    if(!ST.pk) ST.pk={}; ST.pk[qid]=pk;
+    settle(pk); ST[tag]=1; save();
+  });
+  return function(){ settle(); };
+}
+
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+
+function hlLines(rs,noScroll){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){
+    var n=+rows[r].dataset.n, on=false;
+    for(var q=0;q<rs.length;q++) if(n>=rs[q][0]&&n<=rs[q][1]) on=true;
+    rows[r].classList.toggle("hl", on);
+  }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length&&!noScroll){ var f=$("tx").querySelector('.ln[data-n="'+rs[0][0]+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+(function(){ var cs=$("ld").querySelectorAll("c"); for(var i=0;i<cs.length;i++){ cs[i].setAttribute("tabindex","0"); cs[i].setAttribute("role","button"); } })();
+function tagIt(c){
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+}
+$("ld").addEventListener("click",function(e){ var c=e.target.closest("c"); if(c) tagIt(c); });
+$("ld").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var c=e.target.closest("c"); if(c){ e.preventDefault(); tagIt(c); }
+});
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：迴圈圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var tx=$("tx"); tx.parentNode.insertBefore($("fig"),tx); tx.parentNode.insertBefore($("fn"),tx);
+  var s='<svg viewBox="0 10 420 195" role="group" aria-label="多方觀點的結構圖：議題說明在上，下面分成贊成撤桶、反對撤桶、第三條路三組發言">';
+  s+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#77878d"/></marker></defs>';
+  s+='<path class="guide" d="M180 68L90 102" marker-end="url(#ah)"/>';
+  s+='<path class="guide" d="M210 68V102" marker-end="url(#ah)"/>';
+  s+='<path class="guide" d="M240 68L330 102" marker-end="url(#ah)"/>';
+  for(var i=0;i<NODES.length;i++){
+    var d=NODES[i], h=(i===0?46:68);
+    s+='<g class="node" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(d.nm)+'，第 '+esc(d.rg)+' 行">';
+    s+='<rect x="'+(d.x-d.w/2)+'" y="'+d.y+'" width="'+d.w+'" height="'+h+'" rx="5"/>';
+    s+='<text x="'+d.x+'" y="'+(d.y+20)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+    if(d.ps) s+='<text x="'+d.x+'" y="'+(d.y+38)+'" text-anchor="middle"><tspan class="n">'+esc(d.ps)+'</tspan></text>';
+    s+='<text x="'+d.x+'" y="'+(d.y+(d.ps?55:36))+'" text-anchor="middle"><tspan class="n">第 '+esc(d.rg)+' 行</tspan></text>';
+    s+='</g>';
+  }
+  s+='<text class="endlab l" x="210" y="196" text-anchor="middle">多半在第一、二句就表明立場</text>';
+  s+='</svg><figcaption>這是多方觀點的結構：先說明議題，再讓立場不同的人輪流發言，分成贊成、反對、第三條路三組。作者不替你下結論。點任一格，圖下面會出現說明。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.r);
+    $("pk").textContent=d.nm; $("pk").className="k e";
+    $("pc").textContent=d.nm+(d.ps?"："+d.ps.replace(/·/g,"、"):""); $("pt").textContent=d.n;
+    $("fn").textContent=d.nm+"（第 "+d.rg+" 行）："+d.n;
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ if($("db")) $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",function(){ buildCls(); buildCards(); });
+
+/* ---------- 第三步：卡片 ---------- */
+var builtCards=false;
+function buildCards(){
+  if(builtCards) return; builtCards=true;
+  var h="";
+  for(var i=0;i<CARDS.length;i++){
+    var c=CARDS[i], bd="";
+    if(c.sw) bd+='<span class="sw">'+esc(c.sw)+'</span>';
+    if(c.rows){
+      for(var r=0;r<c.rows.length;r++){
+        var row=c.rows[r];
+        bd+='<div class="r"><span class="k">'+esc(row.k)+'</span><span class="v">'+esc(row.v)+
+            (row.em?'<em>'+esc(row.em)+'</em>':'')+'</span></div>';
+      }
+    } else {
+      bd+=esc(c.a)+(c.rf?'<span class="rf">'+esc(c.rf)+'</span>':'');
+    }
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(c.q)+'</span>'+
+       '<button data-i="'+i+'">想好了，看答案</button></div>'+(c.inp?'<div class="ip"><textarea rows="2" aria-label="自己寫一句摘要（不計分，也不會存檔）" placeholder="先自己寫一句，再按「想好了，看答案」（不計分，也不會存檔）"></textarea></div>':'')+'<div class="bd">'+bd+'</div></div>';
+  }
+  $("qs").innerHTML=h;
+  $("sc3n").textContent=CARDS.length;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    ST.cards[b.dataset.i]=1; save(); paintCards();
+  });
+  paintCards();
+}
+function openedCards(){ var n=0; for(var k in ST.cards) if(ST.cards[k]) n++; return n; }
+function paintCards(){
+  for(var i=0;i<CARDS.length;i++){ var el=$("cd"+i); if(el) el.classList.toggle("open",!!ST.cards[i]); }
+  var sc=$("sc3");
+  sc.innerHTML=sc.innerHTML.replace(/<em>\d+<\/em>/, "<em>"+openedCards()+"</em>");
+  checkS3();
+}
+function clsDone(){ var n=0; for(var i=0;i<CLS.length;i++) if(ST.cl[i]&&ST.cl[i].d) n++; return n; }
+function checkS3(){
+  if(clsDone()>=CLS.length){
+    $("a3").hidden=false; $("s3b").hidden=false;
+    if(openedCards()>=CARDS.length) $("g3").hidden=false;
+  }
+}
+var builtCls=false;
+function buildCls(){
+  if(builtCls) return; builtCls=true;
+  var h="";
+  for(var i=0;i<CLS.length;i++){
+    var c=CLS[i];
+    h+='<div class="crow" id="cr'+i+'"><div class="ct"><b>'+esc(c.nm)+'</b><span class="ln2">（'+esc(c.ln)+'）</span><span class="en">'+esc(c.en)+'</span></div><div class="cb">';
+    for(var p=0;p<PILES.length;p++) h+='<button data-i="'+i+'" data-p="'+p+'">'+PILES[p]+'</button>';
+    h+='</div><p class="cw" id="cw'+i+'" aria-live="polite" hidden></p></div>';
+  }
+  $("cls").innerHTML=h;
+  $("cls").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||b.disabled) return;
+    var i=+b.dataset.i, p=+b.dataset.p, c=CLS[i];
+    var st=ST.cl[i]||(ST.cl[i]={w:[],d:0});
+    if(st.d) return;
+    if(p===c.ans){ st.d=1; }
+    else if(st.w.indexOf(p)<0){ st.w.push(p); }
+    save(); paintCls();
+  });
+  paintCls();
+}
+function paintCls(){
+  var first=0;
+  for(var i=0;i<CLS.length;i++){
+    var c=CLS[i], st=ST.cl[i]||{w:[],d:0}, row=$("cr"+i); if(!row) continue;
+    var bs=row.querySelectorAll("button");
+    for(var p=0;p<bs.length;p++){
+      var s2="";
+      if(st.d&&p===c.ans) s2="right"; else if(st.w.indexOf(p)>=0) s2="wrong";
+      if(s2) bs[p].dataset.state=s2; else bs[p].removeAttribute("data-state");
+      bs[p].disabled=!!st.d||st.w.indexOf(p)>=0;
+    }
+    var cw=$("cw"+i);
+    if(st.d){ cw.hidden=false; cw.innerHTML="<b>"+PILES[c.ans]+"。</b>"+esc(c.why); }
+    else if(st.w.length){ cw.hidden=false; cw.innerHTML="不是這一組。再看一次這句裡的 <b>"+esc(c.key)+"</b>。"; }
+    else cw.hidden=true;
+    if(st.d&&!st.w.length) first++;
+  }
+  $("scc").innerHTML="第一次就選對 <em>"+first+"</em> / "+CLS.length;
+  checkS3();
+}
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0" role="button">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+}
+function lightChain(m){
+  var id=m.dataset.c, grp=m.dataset.i;
+  if($("tx").classList.contains(id==="c-con"?"off-sub":"off-gen")) return;
+  $("fn").textContent="";
+  var ms=$("tx").querySelectorAll("m"), words=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id&&ms[i].dataset.i===grp){
+      ms[i].classList.add("lit"); words.push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=esc(words.join(" … "));
+  $("pt").textContent=c.n+" "+(GN[id+"|"+grp]||"");
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+    var kind=cls==="off-sub"?"sub":"gen", ms=$("tx").querySelectorAll('m[data-kind="'+kind+'"]');
+    for(var i=0;i<ms.length;i++){ ms[i].setAttribute("tabindex",on?"-1":"0"); if(on) ms[i].classList.remove("lit"); }
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<5.5) ST.step=5.5; save();
+  $("sm").hidden=false;
+  $("sm").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步：用自己的話說重點（摘要填空＋多選） ---------- */
+var M1HINT=[{"filled":"這個字課文裡有，但摘要這一格說的是別人怎麼使用垃圾桶，請看作者在開頭怎麼說有些人對待垃圾桶"},{"challenging":"課文裡有 challenges（第 9 行），但這一格要對照 Phoebe 擔心的事","problematic":"課文裡有 problems（第 7、54 行），但這一格要對照 Phoebe 擔心的事","unpleasant":"這個字課文裡有，但摘要後半說的是 Phoebe 擔心的事，請對照她的發言","convenient":"convenient 的意思剛好相反，請看 Phoebe 擔心的是什麼"}];
+var M1KEY=["misused","inconvenient"], M1NEAR=[["misuse","misusing","misuses","misuser"],["inconvenience","inconveniently","inconveniences"]], M1TRIES=0, m1done=false;
+var PT=" "+LINES.join(" ").replace(/\{([^|{}]*)\|[^}]*\}/g,"$1").toLowerCase().replace(/[^a-z\-]+/g," ")+" ";
+var PS={}; function st(w){ w=w.replace(/(ing|ed|es|s|d)$/,""); return w.replace(/e$/,""); }
+PT.split(" ").forEach(function(w){ if(w) PS[st(w)]=1; });
+function inText(w){ if(PT.indexOf(" "+w+" ")>=0) return true; var s=st(w); return s.length>=4 && !!PS[s]; }
+function normW(s){ return (s||"").toLowerCase().replace(/[^a-z\-]/g,""); }
+function settleM1(){
+  m1done=true;
+  var ids=["m1a","m1b"];
+  for(var i=0;i<2;i++){ var el=$(ids[i]); el.value=M1KEY[i]; el.readOnly=true; el.className="ok"; }
+  $("mchk").hidden=true; $("mshow").hidden=true;
+  $("mmsg").textContent=(ST.m1===2)?"答案已填入空格，請對照下面的說明。":"兩格都對了。";
+  $("am1").hidden=false;
+  if(m2done) $("gm").hidden=false;
+}
+function checkM1(){
+  if(m1done) return;
+  var ids=["m1a","m1b"], ok=0, msg=[];
+  for(var i=0;i<2;i++){
+    var el=$(ids[i]), v=normW(el.value);
+    if(v===M1KEY[i]){ el.className="ok"; ok++; }
+    else if(!v){ el.className="no"; msg.push("第 ("+(i+1)+") 格還沒填"); }
+    else {
+      el.className="no";
+      if(M1NEAR[i].indexOf(v)>=0) msg.push("第 ("+(i+1)+") 格：字找對了，字形要依句子再調整");
+      else if(M1HINT[i]&&M1HINT[i][v]) msg.push("第 ("+(i+1)+") 格："+M1HINT[i][v]);
+      else msg.push("第 ("+(i+1)+") 格："+(inText(v)?"這個字課文裡有，但不是這一格要的，請再對照摘要的前後文":"這個字課文裡沒有，請回課文找一個字，再依句子改字形"));
+    }
+  }
+  if($("m1a").value.trim()||$("m1b").value.trim()) M1TRIES++;
+  if(ok===2){ ST.m1=1; save(); settleM1(); return; }
+  $("mmsg").textContent=msg.join("；")+"。";
+  if(M1TRIES>=2) $("mshow").hidden=false;
+}
+$("mchk").addEventListener("click",checkM1);
+$("mshow").addEventListener("click",function(){ ST.m1=2; save(); settleM1(); });
+$("m1a").addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing) checkM1(); });
+$("m1b").addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing) checkM1(); });
+
+var m2done=false;
+$("mq2").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||m2done) return;
+  var on=b.classList.toggle("sel"); b.setAttribute("aria-pressed",on?"true":"false");
+  b.querySelector(".tk").textContent=on?"✓":"";
+  $("mok2").disabled=!$("mq2").querySelector("button.sel");
+});
+function settleM2(){
+  m2done=true;
+  var bs=$("mq2").querySelectorAll("button"), k=0, n=bs.length;
+  if(!ST.ms) ST.ms=[];
+  for(var i=0;i<n;i++){
+    var right=!!bs[i].dataset.ok, chosen=bs[i].classList.contains("sel")||ST.ms.indexOf(i)>=0;
+    bs[i].disabled=true; bs[i].classList.remove("sel"); bs[i].removeAttribute("aria-pressed");
+    if(right&&chosen){ bs[i].dataset.state="right"; bs[i].querySelector(".tk").textContent="✓"; }
+    else if(right&&!chosen){ bs[i].dataset.state="miss"; bs[i].querySelector(".tk").textContent="＋"; k++; }
+    else if(!right&&chosen){ bs[i].dataset.state="bad"; bs[i].querySelector(".tk").textContent="✗"; k++; }
+    else { bs[i].dataset.state="wrong"; bs[i].querySelector(".tk").textContent=""; }
+  }
+  var sc=(n-2*k)/n; if(sc<0) sc=0;
+  $("msc").textContent= k===0 ? "全部答對。" : "有 "+k+" 個選項判斷錯誤（選了不該選的，或漏選了該選的），照大考多選題的算法，得分是這一題的 "+Math.round(sc*100)+"%。";
+  $("mok2").hidden=true; $("am2").hidden=false;
+  if(m1done) $("gm").hidden=false;
+}
+$("mok2").addEventListener("click",function(){
+  var bs=$("mq2").querySelectorAll("button"), arr=[];
+  for(var i=0;i<bs.length;i++) if(bs[i].classList.contains("sel")) arr.push(i);
+  ST.ms=arr; ST.m2=1; save(); settleM2();
+});
+
+$("gm").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第七步：篇章結構題 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].firstChild.textContent; $("bl").className="blank filled"; }
+  }
+  markMine("q6",ST.pk&&ST.pk.q6);
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  var bs6=$("q6").querySelectorAll("button"); ST.pk.q6=Array.prototype.indexOf.call(bs6,b);
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：檔名後面加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<CLS.length;i++) ST.cl[i]={w:[],d:1};
+  for(i=0;i<CARDS.length;i++) ST.cards[i]=1;
+  buildCls(); buildCards();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("sm").hidden=false; ST.ms=[]; Array.prototype.forEach.call($("mq2").querySelectorAll("button"),function(b,i){ if(b.dataset.ok) ST.ms.push(i); }); settleM1(); settleM2();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+$("rst2").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.cards) ST.cards={};
+  if(!ST.pk) ST.pk={};
+  if(!ST.cl) ST.cl={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  if(ST.step>=6&&ST.q6){ $("rs").firstChild.nodeValue="上次已經做完了，答案都幫你接回來了。"; }
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildCls(); buildCards(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=5.5){ $("sm").hidden=false; if(ST.m1) settleM1(); if(ST.m2) settleM2(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:(ST.step>=5.5?"m":ST.step)));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>

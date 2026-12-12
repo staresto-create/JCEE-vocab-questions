@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華爾街日報式｜Shakira: One Voice, Many Cultures</title>
+<meta name="description" content="一篇人物側寫從小女孩開始，又回到小女孩。學會看出頭尾接起來的結構，以及並列的平行結構。">
+<meta property="og:title" content="華爾街日報式｜Shakira: One Voice, Many Cultures">
+<meta property="og:description" content="看懂這一篇的結構，篇章結構題就有線索了。">
+<style>
+:root{
+  --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
+  --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
+  --gen:#4a6a90; --gen-soft:#e0e7f0;
+  --card:#fff; --ink2:#3d5059; --onink:#fff; --teal-fg:#1f6f6a; --exam-fg:#b4661c; --gen-fg:#4a6a90; --ad-x8a8278-fg:#8a8278;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0 0 .55rem}
+.lede{margin:0 0 1.3rem;color:var(--ink2);font-size:.95rem}
+.src{font-size:.8rem;color:var(--muted);margin:0 0 1.1rem}
+.resume{font-size:.85rem;color:var(--teal-fg);background:var(--teal-soft);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume[hidden],.preview[hidden]{display:none}
+.preview{font-size:.85rem;color:var(--exam-fg);background:var(--exam-soft);
+  border:1px dashed var(--exam);border-radius:.3rem;padding:.5rem .7rem;margin:0 0 .9rem}
+.resume button{font:inherit;font-size:.82rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.16rem .6rem;margin-left:.5rem;cursor:pointer}
+.resume button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.step{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:1.6rem}
+.step[hidden]{display:none}
+.stepno{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin:0 0 .2rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;color:var(--teal-fg)}
+.step p{margin:0 0 .7rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.08rem .45rem;margin-left:.45rem;vertical-align:.12rem;color:var(--exam-fg);background:var(--exam-soft);border:1px solid var(--exam)}
+.tag.b{color:var(--gen-fg);background:var(--gen-soft);border-color:var(--gen)}
+
+/* 選擇題：中文用 .opts，英文選項加 .en，附小字說明加 .rg */
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem}
+.opts button{font:inherit;font-size:.95rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.45rem .85rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--teal)}
+.opts button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.opts button[data-state="right"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.opts button[disabled]{cursor:default}
+.opts.en button{font-family:var(--serif);font-size:.97rem;line-height:1.6;padding:.55rem .8rem}
+.opts.en button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+.opts.rg button i{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:.12rem}
+.opts.rg button[data-state="right"] i{color:#dfeceb}
+
+/* 揭曉區塊 */
+.said{background:var(--card);border-left:3px solid var(--teal);border-radius:.3rem;padding:.75rem .85rem;margin:.2rem 0 .9rem;font-size:.93rem;color:var(--ink2)}
+.said b{color:var(--ink);font-weight:600}
+.said[hidden]{display:none}
+.said.g{border-left-color:var(--gen)}
+.said.e{border-left-color:var(--exam)}
+.said q{quotes:none;font-family:var(--serif)}
+
+.go{font:inherit;font-size:.92rem;background:var(--ink);color:var(--onink);border:1px solid var(--ink);border-radius:.3rem;padding:.42rem 1.05rem;cursor:pointer}
+.go:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.go[hidden]{display:none}.opts button .no{font-family:var(--sans);font-size:.8rem;color:var(--ink2);margin-right:.2rem}.go:disabled{opacity:.45;cursor:not-allowed}
+.sum{font-family:var(--serif);font-size:1rem;line-height:2.1;background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.7rem .9rem;margin:.2rem 0 .6rem}
+.sum input{font:inherit;font-family:var(--serif);width:7.4rem;color:var(--ink);background:var(--card);border:0;border-bottom:2px solid var(--ink2);padding:.05rem .25rem;text-align:center;border-radius:0}
+.sum input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sum input.ok{border-bottom-color:var(--teal);background:var(--teal-soft)}
+.sum input.no{border-bottom-color:var(--exam);background:var(--exam-soft)}
+.sum .nm{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--ink2);margin-right:.15rem}
+.mmsg{font-size:.9rem;color:var(--ink2);margin:.1rem 0 .6rem;min-height:1.2rem}
+.mrow{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.opts button.sel{border-color:var(--ink);border-width:2px;background:var(--teal-soft)}
+.opts button .tk{display:inline-block;width:1.1rem;font-family:var(--sans)}
+.opts button[data-state="miss"]{border-color:var(--exam);border-style:dashed;color:var(--ink)}
+.opts button[data-state="bad"]{background:var(--ground);color:var(--muted);text-decoration:line-through}
+
+.opts button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
+.opts button.mine,.picks button.mine{border-color:var(--ink);border-width:2px}
+.picks button .me{display:inline-block;font-family:var(--sans);font-size:.74rem;font-weight:600;border:1px solid currentColor;border-radius:.2rem;padding:0 .3rem;margin-left:.5rem;vertical-align:.05rem}
+.said ul{margin:.3rem 0 0;padding-left:1.1rem}
+.said li{margin-bottom:.3rem}
+.qcard .ip{margin-top:.45rem}
+.qcard .ip textarea{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--line);border-radius:.3rem;padding:.4rem .55rem;resize:vertical;min-height:3.2rem}
+.qcard.open .ip{display:none}
+.fnote{font-size:.88rem;color:var(--ink2);margin:.2rem .3rem .6rem;min-height:1.4rem}
+.restart{font:inherit;font-size:.82rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.25rem;padding:.2rem .7rem;cursor:pointer;margin-top:.6rem}
+
+/* 第一步的可點標記 */
+.lead{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--exam-soft);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c:hover{box-shadow:inset 0 -2px 0 var(--exam)}
+.lead c.got{background:var(--exam);color:#fff;box-shadow:none}
+.lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--card);color:var(--exam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
+.score{font-size:.9rem;color:var(--muted);margin:0 0 .8rem}
+.score em{font-style:normal;color:var(--exam-fg);font-weight:600}
+
+/* 第三步的卡片（驗證方法通用容器） */
+.qs{display:flex;flex-direction:column;gap:.5rem;margin:0 0 .8rem}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.6rem .85rem}
+.qcard .hd{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.qcard .hd .qt{flex:1 1 auto;font-weight:600}
+.qcard .hd button{font:inherit;font-size:.8rem;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:.25rem;padding:.18rem .7rem;cursor:pointer;flex:0 0 auto}
+.qcard .hd button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.qcard .bd{display:none;margin-top:.4rem;font-size:.92rem;color:var(--ink2);line-height:1.75}
+.qcard.open .bd{display:block}
+.qcard.open .hd button{display:none}
+.qcard .bd .rf{display:block;color:var(--muted);font-size:.82rem;margin-top:.25rem}
+.qcard .bd .sw{display:block;font-family:var(--serif);background:var(--ground);border-radius:.3rem;
+  padding:.45rem .6rem;margin:.35rem 0;color:var(--ink);font-size:.93rem;line-height:1.7}
+.qcard .r{display:grid;grid-template-columns:1fr;gap:.1rem;margin-bottom:.4rem}
+@media(min-width:34rem){.qcard .r{grid-template-columns:5.5rem 1fr;gap:.5rem}}
+.qcard .r:last-child{margin-bottom:0}
+.qcard .r .k{font-size:.76rem;font-weight:600;color:var(--gen-fg)}
+.qcard .r .v em{font-style:normal;color:var(--muted);font-size:.82rem;margin-left:.3rem}
+
+/* 圖表容器與通用節點 */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.7rem .5rem .4rem;margin:0 0 .7rem}
+.fig[hidden]{display:none}
+.fig svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--ink2);margin:.35rem .5rem 0;line-height:1.65}
+.node{cursor:pointer}
+.node rect,.node circle,.node path.bx{fill:var(--card);stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.node text{font-family:var(--sans);font-size:13px;fill:var(--ink);font-weight:600}
+.node tspan.n,.node text.n{font-size:11px;font-weight:400;fill:var(--muted)}
+.node.on rect,.node.on circle,.node.on path.bx{fill:var(--exam-soft);stroke:var(--exam);stroke-width:3}
+.node.on text{fill:var(--exam-fg)}
+.node.on tspan.n,.node.on text.n{fill:var(--exam-fg)}
+.guide{stroke:var(--line);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.guide.dash{stroke-dasharray:5 4}
+.endlab{font-family:var(--sans);font-size:12px;font-weight:600}
+.endlab.l{fill:var(--teal-fg)}
+.endlab.r{fill:var(--gen-fg)}
+
+/* 分日分隔框 */
+.daybreak{border:1px dashed var(--exam);background:var(--exam-soft);border-radius:.4rem;
+  padding:.8rem .95rem;margin:1.6rem 0 0;font-size:.9rem;color:var(--ink2);line-height:1.7}
+.daybreak b{display:block;color:var(--exam-fg);font-family:var(--serif);font-size:1.02rem;margin-bottom:.3rem}
+.daybreak[hidden]{display:none}
+
+/* 課文與線索鏈 */
+.modes{display:flex;gap:.4rem;margin:0 0 .7rem;flex-wrap:wrap}
+.modes button{font:inherit;font-size:.84rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.modes button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.text{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem .6rem 1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.85}
+.text .ttl{font-weight:600;font-size:1.06rem;margin:0 .4rem .7rem 2.6rem;line-height:1.45}
+.ln{display:flex;align-items:baseline;padding:.02rem 0;border-radius:.2rem}
+.ln>i{flex:0 0 2.2rem;text-align:right;padding-right:.55rem;font-family:var(--sans);font-style:normal;font-size:.68rem;color:var(--muted);line-height:1.9}
+.ln>span{flex:1 1 auto;overflow-wrap:anywhere}
+.ln.ind>span{padding-left:1.1rem}
+.ln.sub>span{font-weight:600}
+.ln.hl{background:var(--exam-soft)}
+.ln.pb{margin-top:.55rem}
+.text .split{font-family:var(--sans);font-size:.78rem;color:var(--exam-fg);
+  border-top:1px dashed var(--exam);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
+.text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
+.text m[data-kind="sub"]{background:var(--teal-soft);box-shadow:inset 0 -2px 0 #a8ccc8}
+.text m[data-kind="gen"]{background:var(--gen-soft);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="mk"]{border-bottom:2px dotted var(--exam);font-style:italic}
+.text m.lit[data-kind="sub"]{background:var(--teal);color:#fff;box-shadow:none}
+.text m.lit[data-kind="gen"]{background:var(--gen);color:#fff;box-shadow:none}
+.text m.lit[data-kind="mk"]{background:var(--exam);color:#fff;border-bottom:none}
+.text.off-sub m[data-kind="sub"],.text.off-sub m.lit[data-kind="sub"]{background:none;box-shadow:none;color:inherit;cursor:text}
+.text.off-gen m[data-kind="gen"],.text.off-gen m.lit[data-kind="gen"]{background:none;box-shadow:none;color:inherit;cursor:text}
+.text m:focus-visible,.lead c:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.node:focus-visible rect,.node:focus-visible path.bx{stroke:var(--teal);stroke-width:3}
+
+/* 固定在底部的說明面板 */
+.panel{position:sticky;bottom:0;max-height:38vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.75rem .9rem;margin-top:.8rem;box-shadow:0 -2px 10px rgba(23,40,47,.07)}
+.panel .k{font-size:.72rem;font-weight:600;border-radius:.2rem;padding:.06rem .42rem;color:var(--teal-fg);background:var(--teal-soft);border:1px solid var(--teal)}
+.panel .k.g{color:var(--gen-fg);background:var(--gen-soft);border-color:var(--gen)}
+.panel .k.e{color:var(--exam-fg);background:var(--exam-soft);border-color:var(--exam)}
+.panel .ch{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .3rem;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.panel .ch i{font-style:normal;color:var(--muted);padding:0 .28rem}
+.panel .nt{font-size:.88rem;color:var(--ink2);margin:0}
+
+/* 舊工具點名複習 */
+.recall{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--muted);
+  border-radius:.3rem;padding:.75rem .85rem;margin:1.1rem 0 .9rem;font-size:.92rem;color:var(--ink2)}
+.recall b{color:var(--ink)}
+.recall ul{margin:.4rem 0 0;padding-left:1.1rem}
+.recall li{margin-bottom:.35rem}
+
+/* 篇章結構題 */
+.gap{background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .9rem;font-family:var(--serif);font-size:1rem;line-height:1.9}
+.gap .blank{display:inline-block;min-width:9rem;border-bottom:2px solid var(--gen);color:var(--gen-fg);text-align:center;font-family:var(--sans);font-size:.82rem}
+.gap .blank.filled{border-bottom-color:var(--teal);color:var(--ink);font-family:var(--serif);font-size:1rem;text-align:left;background:var(--teal-soft);border-radius:.2rem;padding:0 .25rem}
+.gap .lst{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:block;margin-top:.5rem}
+.picks{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .9rem}
+.picks button{font:inherit;font-family:var(--serif);font-size:.97rem;line-height:1.6;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.55rem .8rem;cursor:pointer;text-align:left}
+.picks button:hover{border-color:var(--teal)}
+.picks button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.picks button[data-state="right"]{background:var(--teal-soft);border-color:var(--teal)}
+.picks button[data-state="wrong"]{background:var(--ground);color:var(--muted)}
+.why{font-size:.86rem;color:var(--ink2);margin:.35rem 0 0}
+.why[hidden]{display:none}
+
+/* 收尾與頁尾 */
+.close{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.93rem;color:var(--ink2)}
+.close[hidden]{display:none}
+.close h2{font-size:1.1rem}
+.close ol{margin:.3rem 0 0;padding-left:1.15rem}
+.close li{margin-bottom:.5rem}
+.more{margin-top:1.5rem;font-size:.88rem}
+.more a{color:var(--teal-fg)}
+.series{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.1rem;font-size:.9rem;color:var(--ink2)}
+.series .back{font-family:var(--serif);font-size:1rem;color:var(--teal-fg);text-decoration:none}
+.series .back:hover{text-decoration:underline}
+.series .back:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.series .note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 手機：可點的字多留一點點擊範圍；行號放大 */
+.text m{padding:.22rem .12rem}
+.ln>i{font-size:.78rem}
+/* 深色模式：只在螢幕、手機或電腦設成深色外觀時生效，列印不受影響 */
+@media screen and (prefers-color-scheme: dark){
+ :root{--ground:#1F2020;--ink:#E9EFF2;--muted:#BAC0C2;--line:#3F4747;--teal-soft:#1D2524;--exam-soft:#2D2821;--gen-soft:#1E2227;--card:#2A2C2C;--ink2:#D4DBDF;--onink:#16201F;--teal-fg:#CDEAE9;--exam-fg:#E7CAAF;--gen-fg:#BBC7D6;--ad-x8a8278-fg:#C2BFBB;color-scheme:dark}
+}
+</style>
+<style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>華爾街日報式的讀法</h1>
+<p class="lede">有些文章一開頭不講結論，只給你一個畫面，讀到最後，作者又把你帶回那個畫面。這一篇就是。看懂這個結構，你就知道每一段在整篇裡的位置，篇章結構題（考卷把一句話拿掉，要你選回去）也有線索可以找。<br>名詞說明：「上層」指整篇文章怎麼排；「下層」指句子和句子之間怎麼接起來（用哪些字、什麼句型）。</p>
+<p class="preview" id="pv" hidden>預覽模式：所有步驟、圖表、課文標記都已展開，進度不會存檔。學生拿到的一般連結不受影響。</p>
+<p class="resume" id="rs" hidden>上次做到一半，已經幫你接回來了。<button id="rst">重新開始</button></p>
+<p class="src">ALL+ 互動英語 12 月號 Unit 6（pp. 28–29）　Shakira: One Voice, Many Cultures　全文 49 行　12/10 讀第 1–26 行，12/11 讀第 27–49 行</p>
+
+<!-- ═══ 第一步：開場的功能 ═══ -->
+<section class="step" id="s1">
+  <p class="stepno">第一步</p>
+  <h2>開場在做什麼<span class="tag">上層：組織方式</span></h2>
+  <p>這一篇一開始沒有告訴你夏奇拉是誰。請點下面有底色的三處，每點一處，會標出它在開場裡做什麼。</p>
+  <div class="lead" id="ld">
+    Imagine <c data-t="a">a little girl sitting in a Middle Eastern restaurant in Barranquilla, Colombia</c>. Suddenly, a doumbek, a hand drum often used to accompany belly dancing, starts playing. Four-year-old Shakira could not sit still. <c data-t="b">She climbed onto a table and started dancing</c>, much to the surprise of the people around her. <c data-t="c">It was an early glimpse of the charismatic entertainer she would one day become.</c>
+  </div>
+  <p class="score" id="sc">已標出 <em>0</em> / 3</p>
+  <div id="s1b" hidden>
+    <p>三個都標出來了。那麼——<b>這段開場在全文裡的功能是什麼？</b></p>
+    <div class="opts" id="q1">
+      <button data-ok="1">先用一個具體畫面引起興趣，再預告這個人日後的樣子</button>
+      <button>先把全文的結論講完，後面再慢慢補充每一項細節</button>
+      <button>先交代她所在的城市與家庭背景，再依時間順序往下寫</button>
+      <button>先介紹她最有名的歌曲，再回頭說明她是怎麼學英文的</button>
+    </div>
+    <div class="said e" id="a1" aria-live="polite" hidden>
+      <b>先用畫面引起興趣，再預告。</b>場景讓你看見一個小女孩，動作讓你看見她天生愛表演，最後一句 early glimpse 告訴你：這個小女孩日後會成為一位表演者。三處合起來，是「先給畫面，再把畫面轉向這個人」。
+      <br><br>
+      <b>另外三個為什麼排除：</b>
+      <br>「先講結論」排除：第 1–9 行沒有任何結論，只有一個場景和一句預告；先講結論是倒金字塔的寫法，不是這一篇。
+      <br>「家庭背景」排除：第 1–9 行只出現一個城市名當場景，沒有交代家世；她的家世要到第 10 行才出現，而且後面也不是只依時間順序寫。這一個最容易選，因為 Barranquilla、Colombia 看起來像背景介紹。
+      <br>「最有名的歌曲」排除：開場一首歌都沒提，歌曲要到第 37–41 行才出現。
+    </div>
+    <button class="go" id="g1" hidden>下一步</button>
+  </div>
+</section>
+
+<!-- ═══ 第二步：這種組織方式長什麼樣 ═══ -->
+<section class="step" id="s2" hidden>
+  <p class="stepno">第二步</p>
+  <h2>最後一句在做什麼<span class="tag">上層：怎麼認出來</span></h2>
+  <p>先看這一篇的最後一句，想一想它在整篇文章裡做什麼：</p>
+  <div class="lead">From a little girl dancing on a restaurant table to a global star supporting children’s education, Shakira has embraced every part of her unique journey.<span style="font-family:var(--sans);font-size:.75rem;color:var(--muted)">（第 47–49 行）</span></div>
+  <p><b>這一句在文章裡做什麼？</b></p>
+  <div class="opts" id="q2">
+    <button>把前面講過的幾個重點，各用一句話重新整理一遍</button>
+    <button>再提一次她打進英語市場的經過，當作全文的重點</button>
+    <button data-ok="1">回到開場那個小女孩，用她的畫面替整篇文章收尾</button>
+    <button>補充基金會成立的經過與做法，當作最後的交代</button>
+  </div>
+  <div class="said e" id="a2" aria-live="polite" hidden>
+    <b>回到開場的小女孩。</b>第 47–48 行的 a little girl dancing on a restaurant table，就是第 1–6 行那個畫面又出現一次。開場用一個人的故事，中間才說明主題，結尾又回到同一個人，這種寫法叫<b>華爾街日報式</b>（Wall Street Journal formula），這一篇用的就是它。
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br>「重新整理重點」排除：整句只有 From … to … 一個框架，沒有把前面各段的重點一項一項再講一遍；它真正做的事，是把第 1–6 行那個小女孩的畫面又帶回來。
+    <br>「再提英語市場」排除：英語市場是第 27–34 行的事，最後一句沒有再提。
+    <br>「基金會的經過」排除：基金會成立的經過在第 43–47 行已經談完，最後一句只用 supporting children’s education 帶過一句，沒有再補經過。這一個最容易選，因為這一句確實提到了兒童教育。
+    <br><br>
+    這種結構有三個位置要記：<b>開場的畫面</b>（第 1–9 行）、<b>點題段</b>（第 10–17 行；點題段就是中間說出這篇真正主題的那一段，這一篇的主題是她接納三種文化）、<b>回到開場的結尾</b>（第 47–49 行）。第 7–9 行是開場畫面的最後一句，用 early glimpse 把畫面轉到人物身上，仍然屬於開場；真正說出主題的是後面第 10–17 行這一段。下面這張圖就是這個結構。<b>點任一格</b>，圖下面會出現這一格的說明。
+  </div>
+  <figure class="fig" id="fig" hidden></figure>
+  <p class="fnote" id="fn" aria-live="polite"></p>
+  <button class="go" id="g2" hidden>下一步：怎麼驗證</button>
+</section>
+
+<!-- ═══ 分日分隔框 ═══ -->
+<div class="daybreak" id="db" hidden>
+  <b>12/11 的範圍從這裡開始：第 27–49 行</b>
+  第一、二步用的是 12/10 的第 1–26 行，加上結尾第 47–49 行（提前讀，是為了讓你看清頭尾）。第三步以後會用到整篇。如果今天的進度只到 12/10，做到這裡可以先停，明天再接下去。
+</div>
+
+<!-- ═══ 第三步：專屬的驗證方法 ═══ -->
+<section class="step" id="s3" hidden>
+  <p class="stepno">第三步</p>
+  <h2>頭尾對照<span class="tag">上層：怎麼驗證</span></h2>
+  <p>怎麼確定一篇是華爾街日報式？<b>把開頭和結尾放在一起對照，再看中間有沒有一段點出主題。</b>每一張卡片先想一想（最後一張請寫在框裡），再按「想好了，看答案」。</p>
+  <div class="qs" id="qs"></div>
+  <p class="score" id="sc3">已看 <em>0</em> / <em id="sc3n">0</em> 張（四個對照加一張摘要）</p>
+  <div class="said e" id="a3" aria-live="polite" hidden>
+    <b>四個對照都成立，這一篇就是華爾街日報式。</b>中間的主體（第 18–42 行）雖然照時間順序寫，但整篇的外框是「頭尾同一個人」。華爾街日報式決定的是開頭、點題段和結尾怎麼安排，中間可以用別的寫法，這篇用的是時間順序。
+    <br><br>
+    <b>怎麼認出一篇是華爾街日報式：</b>開頭是一個人或一件小事的畫面，不是結論；接著有一段點出主題；結尾又回到這個人或這件事。
+    <br><br>
+    <b>考卷上怎麼考：</b>常問「開場的人或事為什麼出現」（第五步會練），也會把頭尾或點題段裡的一句抽掉，要你選回去。
+  </div>
+  <button class="go" id="g3" hidden>下一步：課文裡的線索</button>
+</section>
+
+<!-- ═══ 第四步：課文與線索鏈 ═══ -->
+<section class="step" id="s4" hidden>
+  <p class="stepno">第四步</p>
+  <h2>平行結構與原字重複<span class="tag b">下層：平行結構（新）</span></h2>
+  <p>這一篇有兩個工具。新工具是<b>平行結構</b>（parallelism，青色）：地位相同的幾項，作者用同一種形式排成一排，讀者一看形式相同，就知道它們是同一層級的東西。這跟你學過的換字不一樣：換字是換掉用詞，平行結構是保留形式。舊工具是<b>原字重複</b>（藍灰色，前面單元教過）：同一個字隔很遠又出現一次，把前後接起來。</p>
+  <p><b>點課文裡有底色的字</b>，和它同一組的字會一起亮起來，下方面板會說明這一組在做什麼。兩色可以各自關掉。</p>
+  <div class="modes">
+    <button id="m1" aria-pressed="true">顯示／隱藏：平行結構（青）</button>
+    <button id="m2" aria-pressed="true">顯示／隱藏：原字重複（藍灰）</button>
+  </div>
+  <div class="text" id="tx"></div>
+  <div class="panel" id="pn">
+    <span class="k" id="pk">線索</span>
+    <div class="ch" id="pc">點課文裡有底色的字</div>
+    <p class="nt" id="pt">青色是平行結構（這一篇的新工具），藍灰色是原字重複（舊工具再練一次）。</p>
+  </div>
+  <details class="recall"><summary><b>備忘：前面單元教過的另外兩樣工具，這篇也找得到（沒做過前面單元也沒關係，點開看）</b></summary>
+    <ul>
+      <li><b>對比標記與對立配對。</b>while（第 13 行）、Instead of（第 15 行）、But（第 24 行）、Rather than（第 29 行）。第 13 行的 while 意思是「而」，用來對照兩樣東西各自的貢獻（Latin rhythms 帶來 energy，Middle Eastern sounds 帶來 flavor），兩者不是對立，而是互補；第 30 行的 while learning 則是「同時」的意思，不算對比標記。</li>
+      <li><b>概括名詞。</b>第 29 行的 this limitation 把前一句 She could barely speak English 概括成一個名詞。</li>
+    </ul>
+  </details>
+  <p class="src" style="margin-top:.9rem">平行結構的教學出處：UNC Writing Center、IUP Writing Center 的寫作教學網頁。</p>
+  <p style="margin-top:.6rem"><button class="go" id="g4">下一步：考卷怎麼考</button></p>
+</section>
+
+<!-- ═══ 第五步：考卷怎麼考 ═══ -->
+<section class="step" id="s5" hidden>
+  <p class="stepno">第五步</p>
+  <h2>考卷怎麼考華爾街日報式<span class="tag">上層：考點</span></h2>
+  <p>這種文章的題目集中在兩種：一種問開場的人或事為什麼出現，要你看出開場和全文主題的關係；另一種把開場、點題段或結尾的一句抽掉，要你選回去。</p>
+  <p>試一題：<b>Why does the author begin with the story of the little girl in the restaurant?</b></p>
+  <div class="opts en" id="q5">
+    <button>To show that the people nearby were upset by her dancing</button>
+    <button data-ok="1">To hint at her future fame and show her multicultural roots</button>
+    <button>To show that she grew up in a family of musicians</button>
+    <button>To explain why she first decided to start learning English</button>
+  </div>
+  <div class="said e" id="a5" aria-live="polite" hidden>
+    <b>To hint at her future fame and show her multicultural roots.</b>前半句對應第 7–8 行 <q>an early glimpse of the charismatic entertainer</q>，後半句對應第 1–6 行的中東餐廳和肚皮舞，這兩樣在第 13–14 行又回來。答案把原文換了說法，沒有照抄；大考的答案常把原文換句話說，跟原文字面一模一樣的選項要特別小心。
+    <br><br>
+    <b>另外三個為什麼排除：</b>
+    <br>「旁人很不開心」排除：第 6–7 行是 much to the surprise of the people，意思是旁人感到意外，不是不高興。surprise 是意外，upset 是不高興，兩個都是情緒，但意思不同。
+    <br>「音樂家庭」排除：第 10–11 行只說她有三種文化背景，沒有說家人是音樂家。這一個最容易選，因為答案也提到 roots，家庭背景看起來接得上。
+    <br>「為什麼開始學英文」排除：學英文是第 27–33 行的事，發生在她決定打進英語市場之後，不在餐廳這個場景裡。
+  </div>
+  <button class="go" id="g5" hidden>下一步：抓出全文重點</button>
+</section>
+
+<!-- ═══ 第六步：摘要與多選 ═══ -->
+<section class="step" id="sm" hidden>
+  <p class="stepno">第六步</p>
+  <h2>抓出全文重點<span class="tag">考點：混合題</span></h2>
+  <p>考卷上的<b>混合題</b>不只選答案，還要你把文章的重點抓出來。下面兩題都用這一篇的內容：第一題從文章找單詞，視句子需要<b>改字形</b>再填入；第二題是<b>多選</b>，每個選項都要自己判斷。</p>
+  <p><b>第一題：</b>下面的摘要把全文的兩個重點濃縮成兩句。請從文章裡找出兩個單詞，分別填入空格；每格只填一個單詞，並依句子需要改成適當的字形（時態、單複數、詞類都可能要變）。</p>
+  <div class="sum">
+    Shakira did not simply choose one identity; she was willing to <span class="nm">(1)</span><input id="m1a" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第一格"> every culture she grew up with as part of who she is. Although her English skills were <span class="nm">(2)</span><input id="m1b" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第二格"> at first, she taught herself the language and became a global star.
+  </div>
+  <div class="mrow"><button class="go" id="mchk">檢查</button><button class="go" id="mshow" hidden>看答案</button></div>
+  <p class="mmsg" id="mmsg" aria-live="polite"></p>
+  <div class="said" id="am1" aria-live="polite" hidden>
+    <b>答案：(1) embrace　(2) limited</b>
+    <br><br>
+    <b>(1) embrace。</b>第 16 行 <q>she embraced them all</q>：作者說她沒有只選一種文化認同，而是把它們全部接納。空格前面是 to，所以要把 embraced 改回原形 embrace。點題段（第 16 行）和結尾（第 49 行）都用了這個字，可見它是全文的關鍵動作。
+    <br><br>
+    <b>(2) limited。</b>第 29 行 <q>this limitation</q> 指的是她幾乎不會說英語；空格放在 were 後面當補語，要的是形容詞，所以改用同一字根的形容詞 limited。
+    <br><br>
+    <b>這個摘要有兩句，每句各抓一個重點：</b>第一句是她接納所有文化（上層頭尾呼應的結構，講的也是這一點），第二句是她面對語言的限制仍然自學成功。兩格的字分別來自第 16 行和第 29 行，正好是點題段和學英語那一段的關鍵字。
+  </div>
+  <p><b>第二題：</b>下列關於夏奇拉的敘述，哪些<b>正確</b>？請選出所有正確的選項。</p>
+  <div class="opts en" id="mq2">
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(1)</b> She began her career in Spanish-language music while still a teenager.</button>
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(2)</b> She taught herself English partly by studying the lyrics of well-known songwriters.</button>
+    <button aria-pressed="false"><span class="tk"></span><b class="no">(3)</b> Her first album, Magia, became a massive worldwide hit.</button>
+    <button aria-pressed="false" data-ok="1"><span class="tk"></span><b class="no">(4)</b> Her music combined Latin rhythms with Middle Eastern sounds.</button>
+    <button aria-pressed="false"><span class="tk"></span><b class="no">(5)</b> She was already performing on stage in front of large audiences at the age of four.</button>
+  </div>
+  <div class="mrow"><button class="go" id="mok2" disabled>確定</button></div>
+  <div class="said" id="am2" aria-live="polite" hidden>
+    <p id="msc" style="margin:0 0 .5rem"></p>
+    <b>答案：第 1、2、4 句。</b>
+    <ul>
+      <li><b>第 1 句正確。</b>第 18–20 行：十四歲推出第一張專輯 <q>Magia</q>，開始在西班牙語樂壇打出名號。</li>
+      <li><b>第 2 句正確。</b>第 30–33 行：她自學英語，還拿著字典研讀 Bob Dylan、Leonard Cohen 等人的歌詞；選項用 well-known songwriters 概括這兩個人名。</li>
+      <li><b>第 3 句錯在張冠李戴。</b>第 18–20 行：<q>Magia</q> 是她十四歲的第一張專輯，讓她開始在西班牙語樂壇打出名號；成為全球熱門的是第 35–37 行 2001 年 <q>Laundry Service</q> 裡的 <q>Whenever, Wherever</q>。</li>
+      <li><b>第 4 句正確。</b>第 12–14 行：拉丁節奏為她的音樂帶來活力，中東的音樂和肚皮舞則增添獨特風味；選項把 brought energy 和 gave it a distinctive flavor 合併成 combined。</li>
+      <li><b>第 5 句是無中生有。</b>第 4–7 行：四歲的她只是在餐廳裡爬上桌子跳舞，讓周遭的人驚訝；原文沒有說她在舞台上、面對大批觀眾表演。</li>
+    </ul>
+  </div>
+  <button class="go" id="gm" hidden>下一步：篇章結構題</button>
+</section>
+
+<!-- ═══ 第七步：篇章結構題 ═══ -->
+<section class="step" id="s6" hidden>
+  <p class="stepno">第七步</p>
+  <h2>把一句話放回去</h2>
+  <p>這就是考卷上的<b>篇章結構題</b>。下面把第四段最後一句整句抽掉了，四個候選句只有一句放得進去。</p>
+  <div class="gap" id="gp">
+    When Shakira decided to break into the English-language market, she faced a major obstacle: She could barely speak English. Rather than let this limitation hold her back, she taught herself the language while learning to write songs in English. With a dictionary by her side, she studied lyrics by songwriters such as Bob Dylan and Leonard Cohen.
+    <span class="blank" id="bl">（空格）</span>
+    <span class="lst">（這一段到這裡結束，下一段從下面這句開始）</span>
+    Her hard work paid off. In 2001, Laundry Service brought Shakira to a much larger audience, and “Whenever, Wherever” became a massive worldwide hit.
+  </div>
+  <div class="picks" id="q6">
+    <button>Sixteen years later, she returned to the World Cup stage with Burna Boy.</button>
+    <button>At 18, she set up a foundation to expand children’s educational opportunities.</button>
+    <button>Her powerful voice and dancing had already helped her stand out.</button>
+    <button data-ok="1">She called the experience “one of the most important challenges of my life.”</button>
+  </div>
+  <div class="said" id="a6" aria-live="polite" hidden>
+    <b>答案是第 4 個選項（由上往下數）。</b>三個誘答的用字多半來自原文，要靠位置和線索才排除得掉。
+    <br><br>
+    <b>先講一個例外。</b>前面說大考的答案常把原文換句話說，但<b>篇章結構題不一樣</b>：被抽掉的就是原文那一句，所以答案一定是原文。這一題要靠的是誘答哪裡接不上。
+    <br><br>
+    <b>指涉與呼應（支持答案）。</b>the experience 指的就是前面「自學英語、研讀歌詞」這件事，challenges 又接回前面的 obstacle，也回應第 24 行的 her biggest challenge；下一句 Her hard work paid off 的 hard work，也正是這段辛苦的過程，接著才寫成果。
+    <br><br>
+    <b>另外三個為什麼排除，各有一個明確的依據：</b>
+    <ul>
+      <li><b>時間順序。</b>「世界盃」排除：這是第 39–42 行的事，時間在 2001 年之後；放在這裡，下一句 In 2001 就變成倒著講。returned to the World Cup stage 也表示她以前上過世界盃，這一段沒有提過，returned 沒有東西可以接。</li>
+      <li><b>主題範圍。</b>「基金會」排除：基金會是第 43 行 Music is only one part 才另外談起的主題；這一段在講學英語，插進基金會就離題了，下一句 Her hard work 也找不到它指的努力。</li>
+      <li><b>前後承接。</b>「嗓音與舞蹈」排除：這是前一段第 23–24 行已經講過的事，那時她還沒進軍英語市場；放在這裡，下一句的 Her hard work 會變成指她的才華，而不是學英語的努力。這一個最容易選，因為它直接用了原文的 stand out，看起來也像是在說她成功的原因。</li>
+    </ul>
+  </div>
+  <p class="why" id="w6" hidden>考卷上不會有底色，也不會有行號。但你剛才用的四種線索（指涉與呼應、時間順序、主題範圍、前後承接），在其他篇章結構題也用得上。</p>
+</section>
+
+<!-- ═══ 收尾 ═══ -->
+<section class="close" id="s7" hidden>
+  <h2>帶著走的五句話</h2>
+  <ol>
+    <li><b>上層：開場的特徵。</b>華爾街日報式用一個人或一件小事的畫面開場，不先講結論。看到「Imagine a little girl…」這種具體場景，可以先留意是不是華爾街日報式，再到結尾看這個人有沒有回來。</li>
+    <li><b>上層：驗證方法。</b>頭尾對照：開場的人、場景，結尾有沒有再回來。這一篇的 little girl、restaurant、table、dancing 四個詞，頭尾都出現。</li>
+    <li><b>上層：最容易誤讀的地方。</b>中間的主體（第 18–42 行）照時間順序寫，容易誤讀成「序列」。外框是頭尾同一個人，主體只是中間的寫法。點題段是第 10–17 行，不是開場最後那一句。</li>
+    <li><b>下層：平行結構。</b>地位相同的幾項，用同一種形式排成一排，例如 Spanish, Lebanese, and Italian，或 rock, pop, electronic music, and Latin sounds。看到形式一樣的排列，就知道這幾項是同一層級的。</li>
+    <li><b>考點。</b>這一題問開場故事為什麼出現，答案合併了兩件事：預告這個人，以及帶出全文主題。三個誘答各錯在一處：把旁人的情緒讀反、加上原文沒有的家庭背景、把後面才發生的學英文搬到開場。要看內容，不要看選項長短。</li>
+  </ol>
+  <p class="more"><a href="https://staresto-create.github.io/JCEE-vocab-questions/wordwheel.html">單字輪：把字拆成部件來記 →</a></p>
+</section>
+
+<nav class="series">
+  <a class="back" href="cohesion.html">← 回讀法練習總表</a>
+  <p class="note">總表上有目前可以做的所有單元，還有你累積到現在的讀法工具。</p>
+  <button class="restart" id="rst2">清除這一頁的進度，重新開始</button>
+</nav>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var KEY="cohesion-202612-u6-v2";
+
+var PREVIEW=false;
+var ST={tags:{},cards:{},pk:{},q1:0,q2:0,q5:0,q6:0,step:1};
+function save(){ if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+
+/* ═══════════ 填空區開始 ═══════════ */
+
+var TITLE="Shakira: One Voice, Many Cultures";
+
+var LINES=[
+"Imagine a {little girl|c-rep|1} sitting in a Middle Eastern",
+"{restaurant|c-rep|2} in Barranquilla, Colombia. Suddenly, a",
+"doumbek, a hand drum often used to accompany",
+"belly dancing, starts playing. Four-year-old",
+"Shakira could not sit still. She climbed onto a {table|c-rep|3}",
+"and started {dancing|c-rep|4}, much to the surprise of the",
+"people around her. It was an early glimpse of",
+"the charismatic entertainer she would one day",
+"become.",
+"Shakira grew up with {Spanish|c-par|1}, {Lebanese|c-par|1},",
+"and {Italian|c-par|1} roots, so different cultures naturally",
+"became part of her world. {Latin rhythms brought|c-par|2}",
+"{energy to her music|c-par|2}, while {Middle Eastern sounds|c-par|2}",
+"{and belly dancing gave it a distinctive flavor|c-par|2}.",
+"Instead of choosing just one cultural identity, she",
+"{embraced|c-rep|5} them all. As she once put it, “I am a",
+"fusion. That’s my persona.”",
+"At just 14, Shakira {released her first album|c-par|4},",
+"Magia, and {began making a name for herself|c-par|4}",
+"in Spanish-language music. She later explored",
+"{rock|c-par|6}, {pop|c-par|6}, {electronic music|c-par|6}, and {Latin sounds|c-par|6},",
+"creating a style that was uniquely her own. Her",
+"{powerful voice|c-par|7} and {expressive dancing|c-par|7} helped",
+"her stand out. But her biggest challenge was still",
+"ahead: winning over listeners who did not speak",
+"Spanish.",
+"When Shakira decided to break into the English-",
+"language market, she faced a major obstacle: She could",
+"barely speak English. Rather than let this limitation hold",
+"her back, she taught herself the language while learning",
+"to write songs in English. With a dictionary by her side,",
+"she studied lyrics by songwriters such as Bob Dylan and",
+"Leonard Cohen. She called the experience “one of the",
+"most important challenges of my life.”",
+"Her hard work paid off. In 2001, Laundry Service",
+"brought Shakira to a much larger audience, and",
+"“Whenever, Wherever” became a massive worldwide hit.",
+"“Hips Don’t Lie” followed in 2006, and “Waka Waka” was",
+"chosen as the official song of the 2010 World Cup. Sixteen",
+"years later, Shakira returned to the tournament with “Dai",
+"Dai,” the official song of the 2026 World Cup, performed",
+"with Burna Boy.",
+"Music is only one part of Shakira’s story. At 18,",
+"she founded the Barefoot Foundation to expand",
+"educational opportunities for children in Colombia. Her",
+"goal is simple: Every child should have a chance to reach",
+"their potential. {From|c-par|8} a {little girl|c-rep|1} {dancing|c-rep|4} on a {restaurant|c-rep|2}",
+"{table|c-rep|3} {to|c-par|8} a global star supporting children’s education,",
+"Shakira has {embraced|c-rep|5} every part of her unique journey."
+];
+
+var INDENT={1:1,10:1,18:1,27:1,35:1,43:1};
+var HEAD={};
+
+var SPLIT=27;
+var SPLIT_TEXT="以上是 12/10 的第 1–26 行。以下是 12/11 的第 27–49 行。";
+
+var CHAINS={
+ "c-par":{k:"sub",n:"平行結構：地位相同的幾項，用同一種形式排成一排，讀者一看就知道它們是同一層級的東西。"},
+ "c-rep":{k:"gen",n:"原字重複：同一個字隔很遠又出現一次，把前後接起來。"}
+};
+var GN={
+ "c-par|1":"第 10–11 行：Spanish、Lebanese、Italian 三個名詞並列，是同一類東西（她的三種文化）。",
+ "c-par|2":"第 12–14 行：while 前後兩個子句對照，句型排得一樣，兩邊都是完整的「主詞加動詞」子句，一邊帶來 energy（Latin rhythms brought energy to her music），一邊帶來 flavor（Middle Eastern sounds and belly dancing gave it a distinctive flavor）。",
+ "c-par|4":"第 18–19 行：released her first album 和 began making a name for herself，兩個並列的動詞片語。",
+ "c-par|6":"第 21 行：rock、pop、electronic music、Latin sounds 四種音樂並列。",
+ "c-par|7":"第 23 行：powerful voice 和 expressive dancing，兩組「形容詞加名詞」。",
+ "c-par|8":"第 47–48 行：From … to …，兩邊都是「a 加名詞加 -ing 片語」（a little girl dancing … / a global star supporting …）。這裡只標框架字 From 和 to，框架裡的字是原字重複。",
+ "c-rep|1":"little girl 在第 1 行出現，第 47 行又回來，頭尾接起來。",
+ "c-rep|2":"restaurant 在第 2 行出現，第 47 行又回來，頭尾接起來。",
+ "c-rep|3":"table 在第 5 行出現，第 48 行又回來，頭尾接起來。",
+ "c-rep|4":"dancing 在第 6 行出現，第 47 行又回來，頭尾接起來。",
+ "c-rep|5":"embraced 在第 16 行的點題段和第 49 行的收尾前後呼應：她「接納」所有文化，最後一句說她「接納」了人生每一部分。",
+};
+var LB={sub:"平行結構（新）",gen:"原字重複（舊）",mk:"標記詞"};
+var CL={sub:"k",gen:"k g",mk:"k e"};
+
+var NODES=[
+ {nm:"開場故事",a:1,b:9,n:"用一個四歲小女孩在餐廳桌上跳舞的畫面開場，最後一句 It was an early glimpse… 把畫面轉向這個人。",x:65,y:30,up:1},
+ {nm:"點題段",a:10,b:17,n:"說出這篇真正的主題：她來自三種文化，選擇全部接納（I am a fusion）。這一段才是點題段，呼應標題的 Many Cultures。",x:210,y:30,up:1},
+ {nm:"主體",a:18,b:42,n:"照時間順序寫她怎麼從西語歌手，克服英語難關，再走到世界盃。這一大段是時間順序的寫法，不是整篇的結構。",x:355,y:30,up:1},
+ {nm:"公益",a:43,b:47,n:"在音樂之外補上 Barefoot Foundation（到第 47 行 their potential 為止），結尾的 supporting children’s education 就是從這裡來的。",x:355,y:140,up:0},
+ {nm:"回到開頭",a:47,b:49,n:"從第 47 行的 From 開始，又回到小女孩跳舞的畫面，用 From … to … 一句話把她的一生接起來。",x:65,y:140,up:0}
+];
+
+var CARDS=[
+ {q:"對照一：開場的人是誰？",a:"一個四歲的小女孩，就是夏奇拉。她坐在哥倫比亞一家中東餐廳裡，爬上桌子跳舞。",rf:"第 1–9 行",a2:1,b2:9},
+ {q:"對照二：結尾回到誰身上？",a:"回到同一個小女孩。a little girl dancing on a restaurant table 把第 1–6 行的畫面又說了一次。",rf:"第 47–49 行",a2:47,b2:49},
+ {q:"對照三：頭尾回來了哪些字？",a:"little girl、restaurant、table、dancing 四個詞，開頭出現過，結尾又出現。字會回來，就表示作者在刻意把頭尾接起來。",rf:"第 1–6 行；第 47–48 行",a2:1,b2:48},
+ {q:"對照四：中間有沒有一段點出主題？",a:"有。第 10–17 行說她來自三種文化，沒有選一種，而是全部接納，還引她自己的話 I am a fusion。這一段對應標題的 Many Cultures。",rf:"第 10–17 行",a2:10,b2:17},
+ {q:"最後：用一句話寫摘要",inp:1,sw:"夏奇拉從小在多種文化裡長大，她接納每一種文化，克服英語難關後成為世界級歌手，她也成立基金會，幫助家鄉的孩子。",a:"",rf:"摘要要涵蓋頭、中、尾：從小的文化、成名的過程、成立基金會幫助孩子。",a2:1,b2:49}
+];
+
+var TL={a:"場景",b:"動作",c:"預告"};
+
+/* ═══════════ 填空區結束　以下不用改 ═══════════ */
+
+function markMine(qid,pick){
+  var bs=$(qid).querySelectorAll("button");
+  if(pick==null||!bs[pick]||bs[pick].querySelector(".me")) return;
+  bs[pick].classList.add("mine");
+  var sp=document.createElement("span"); sp.className="me"; sp.textContent="你選的"; bs[pick].appendChild(sp);
+}
+function quiz(qid,aid,gid,tag,after){
+  var done=false;
+  function settle(pick){
+    done=true;
+    var bs=$(qid).querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong"; }
+    if(pick==null&&ST.pk) pick=ST.pk[qid];
+    markMine(qid,pick);
+    if(aid) $(aid).hidden=false;
+    if(gid) $(gid).hidden=false;
+    if(after) after();
+  }
+  $(qid).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||done) return;
+    var bs=$(qid).querySelectorAll("button"), pk=Array.prototype.indexOf.call(bs,b);
+    if(!ST.pk) ST.pk={}; ST.pk[qid]=pk;
+    settle(pk); ST[tag]=1; save();
+  });
+  return function(){ settle(); };
+}
+
+function opener(gid,sid,extra){
+  $(gid).addEventListener("click",function(){
+    var n=parseInt(sid.replace(/\D/g,""),10);
+    if(ST.step<n) ST.step=n; save();
+    $(sid).hidden=false; if(extra) extra();
+    $(sid).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+
+function hlLines(a,b){
+  var rows=$("tx").querySelectorAll(".ln");
+  for(var r=0;r<rows.length;r++){ var n=+rows[r].dataset.n; rows[r].classList.toggle("hl", n>=a&&n<=b); }
+  var ms=$("tx").querySelectorAll("m");
+  for(var k=0;k<ms.length;k++) ms[k].classList.remove("lit");
+  if(rows.length){ var f=$("tx").querySelector('.ln[data-n="'+a+'"]'); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+function tagged(){ var n=0; for(var k in ST.tags) if(ST.tags[k]) n++; return n; }
+function paintTag(c){
+  if(c.classList.contains("got")) return;
+  c.classList.add("got");
+  var b=document.createElement("b"); b.textContent=TL[c.dataset.t]||"";
+  c.insertBefore(b, c.firstChild);
+}
+function afterTags(){
+  $("sc").innerHTML="已標出 <em>"+tagged()+"</em> / 3";
+  if(tagged()===3) $("s1b").hidden=false;
+}
+(function(){ var cs=$("ld").querySelectorAll("c"); for(var i=0;i<cs.length;i++){ cs[i].setAttribute("tabindex","0"); cs[i].setAttribute("role","button"); } })();
+function tagIt(c){
+  if(ST.tags[c.dataset.t]) return;
+  ST.tags[c.dataset.t]=1; save(); paintTag(c); afterTags();
+}
+$("ld").addEventListener("click",function(e){ var c=e.target.closest("c"); if(c) tagIt(c); });
+$("ld").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var c=e.target.closest("c"); if(c){ e.preventDefault(); tagIt(c); }
+});
+var set1=quiz("q1","a1","g1","q1");
+opener("g1","s2");
+
+/* ---------- 第二步：迴圈圖 ---------- */
+function drawFig(){
+  if($("fig").firstChild) return;
+  $("fig").hidden=false;
+  var s='<svg viewBox="0 20 420 195" role="group" aria-label="華爾街日報式的環狀圖：開場故事、點題段、主體、公益，最後回到開頭的同一個小女孩">';
+  s+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#77878d"/></marker></defs>';
+  s+='<path class="guide" d="M120 53H155" marker-end="url(#ah)"/>';
+  s+='<path class="guide" d="M265 53H300" marker-end="url(#ah)"/>';
+  s+='<path class="guide" d="M355 76V138" marker-end="url(#ah)"/>';
+  s+='<path class="guide" d="M300 163H122" marker-end="url(#ah)"/>';
+  s+='<path class="guide dash" d="M65 138V78" marker-end="url(#ah)"/>';
+  s+='<text class="endlab r" x="210" y="156" text-anchor="middle">最後一句回頭看</text>';
+  s+='<text class="endlab l" x="74" y="112">同一個小女孩</text>';
+  for(var i=0;i<NODES.length;i++){
+    var d=NODES[i];
+    s+='<g class="node" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(d.nm)+'，第 '+d.a+'到'+d.b+' 行">';
+    s+='<rect x="'+(d.x-55)+'" y="'+d.y+'" width="110" height="46" rx="5"/>';
+    s+='<text x="'+d.x+'" y="'+(d.y+20)+'" text-anchor="middle">'+esc(d.nm)+'</text>';
+    s+='<text x="'+d.x+'" y="'+(d.y+35)+'" text-anchor="middle"><tspan class="n">第 '+d.a+"–"+d.b+' 行</tspan></text>';
+    s+='</g>';
+  }
+  s+='<text class="endlab l" x="210" y="205" text-anchor="middle">頭和尾是同一個人，中間才是故事</text>';
+  s+='</svg><figcaption>這是華爾街日報式的環狀結構：從畫面出發，經過點題段和主體，最後又回到畫面。主體那一格是時間順序的寫法，但整個外框是頭尾接起來的。點任一格，圖下面會出現說明。</figcaption>';
+  $("fig").innerHTML=s;
+  function hit(g){
+    var i=+g.dataset.i, d=NODES[i];
+    var gs=$("fig").querySelectorAll(".node");
+    for(var j=0;j<gs.length;j++) gs[j].classList.toggle("on", +gs[j].dataset.i===i);
+    hlLines(d.a,d.b);
+    $("pk").textContent=d.nm; $("pk").className="k e";
+    $("pc").textContent=d.nm; $("pt").textContent=d.n;
+    $("fn").textContent=d.nm+"（第 "+d.a+"–"+d.b+" 行）："+d.n;
+  }
+  $("fig").addEventListener("click",function(e){ var g=e.target.closest(".node"); if(g) hit(g); });
+  $("fig").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ") return;
+    var g=e.target.closest(".node"); if(g){ e.preventDefault(); hit(g); }
+  });
+}
+function afterQ2(){ drawFig(); if($("db")) $("db").hidden=false; }
+var set2=quiz("q2","a2","g2","q2",afterQ2);
+opener("g2","s3",buildCards);
+
+/* ---------- 第三步：卡片 ---------- */
+var builtCards=false;
+function buildCards(){
+  if(builtCards) return; builtCards=true;
+  var h="";
+  for(var i=0;i<CARDS.length;i++){
+    var c=CARDS[i], bd="";
+    if(c.sw) bd+='<span class="sw">'+esc(c.sw)+'</span>';
+    if(c.rows){
+      for(var r=0;r<c.rows.length;r++){
+        var row=c.rows[r];
+        bd+='<div class="r"><span class="k">'+esc(row.k)+'</span><span class="v">'+esc(row.v)+
+            (row.em?'<em>'+esc(row.em)+'</em>':'')+'</span></div>';
+      }
+    } else {
+      bd+=esc(c.a)+(c.rf?'<span class="rf">'+esc(c.rf)+'</span>':'');
+    }
+    h+='<div class="qcard" id="cd'+i+'"><div class="hd"><span class="qt">'+esc(c.q)+'</span>'+
+       '<button data-i="'+i+'">想好了，看答案</button></div>'+(c.inp?'<div class="ip"><textarea rows="2" aria-label="自己寫一句摘要（不計分，也不會存檔）" placeholder="先自己寫一句，再按「想好了，看答案」（不計分，也不會存檔）"></textarea></div>':'')+'<div class="bd">'+bd+'</div></div>';
+  }
+  $("qs").innerHTML=h;
+  $("sc3n").textContent=CARDS.length;
+  $("qs").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    ST.cards[b.dataset.i]=1; save(); paintCards();
+  });
+  paintCards();
+}
+function openedCards(){ var n=0; for(var k in ST.cards) if(ST.cards[k]) n++; return n; }
+function paintCards(){
+  for(var i=0;i<CARDS.length;i++){ var el=$("cd"+i); if(el) el.classList.toggle("open",!!ST.cards[i]); }
+  var sc=$("sc3");
+  sc.innerHTML=sc.innerHTML.replace(/<em>\d+<\/em>/, "<em>"+openedCards()+"</em>");
+  if(openedCards()>=CARDS.length){ $("a3").hidden=false; $("g3").hidden=false; }
+}
+opener("g3","s4",function(){ buildText(); drawFig(); });
+
+/* ---------- 第四步：課文與線索鏈 ---------- */
+function renderLine(str){
+  var out="",i=0;
+  while(i<str.length){
+    var a=str.indexOf("{",i);
+    if(a<0){ out+=esc(str.slice(i)); break; }
+    out+=esc(str.slice(i,a));
+    var b=str.indexOf("}",a), p=str.slice(a+1,b).split("|");
+    var id=p[1], it=p[2]||"1", k=CHAINS[id]?CHAINS[id].k:"sub";
+    out+='<m data-c="'+id+'" data-i="'+it+'" data-kind="'+k+'" tabindex="0" role="button">'+esc(p[0])+'</m>';
+    i=b+1;
+  }
+  return out;
+}
+var builtText=false;
+function buildText(){
+  if(builtText) return; builtText=true;
+  var h='<p class="ttl">'+renderLine(TITLE)+'</p>';
+  for(var i=0;i<LINES.length;i++){
+    var n=i+1;
+    if(SPLIT && n===SPLIT) h+='<p class="split">'+esc(SPLIT_TEXT)+'</p>';
+    var cls="ln";
+    if(HEAD[n]) cls+=" sub pb";
+    else if(INDENT[n]) cls+=" ind"+(n>1?" pb":"");
+    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+  }
+  $("tx").innerHTML=h;
+}
+function lightChain(m){
+  var id=m.dataset.c, grp=m.dataset.i;
+  var ms=$("tx").querySelectorAll("m"), words=[],i;
+  var gs=$("fig").querySelectorAll(".node");
+  for(i=0;i<gs.length;i++) gs[i].classList.remove("on");
+  var rows=$("tx").querySelectorAll(".ln");
+  for(i=0;i<rows.length;i++) rows[i].classList.remove("hl");
+  for(i=0;i<ms.length;i++){
+    if(ms[i].dataset.c===id&&ms[i].dataset.i===grp){
+      ms[i].classList.add("lit"); words.push(ms[i].textContent);
+    } else ms[i].classList.remove("lit");
+  }
+  var c=CHAINS[id]; if(!c) return;
+  $("pk").textContent=LB[c.k]; $("pk").className=CL[c.k];
+  $("pc").innerHTML=esc(words.join(" … "));
+  $("pt").textContent=c.n+" "+(GN[id+"|"+grp]||"");
+}
+$("tx").addEventListener("click",function(e){ var m=e.target.closest("m"); if(m) lightChain(m); });
+$("tx").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var m=e.target.closest("m"); if(m){ e.preventDefault(); lightChain(m); }
+});
+function toggle(btn,cls){
+  btn.addEventListener("click",function(){
+    var on=btn.getAttribute("aria-pressed")==="true";
+    btn.setAttribute("aria-pressed",on?"false":"true");
+    $("tx").classList.toggle(cls,on);
+    var kind=cls==="off-sub"?"sub":"gen", ms=$("tx").querySelectorAll('m[data-kind="'+kind+'"]');
+    for(var i=0;i<ms.length;i++){ ms[i].setAttribute("tabindex",on?"-1":"0"); if(on) ms[i].classList.remove("lit"); }
+  });
+}
+toggle($("m1"),"off-sub");
+toggle($("m2"),"off-gen");
+opener("g4","s5");
+
+/* ---------- 第五步 ---------- */
+var set5=quiz("q5","a5","g5","q5");
+$("g5").addEventListener("click",function(){
+  if(ST.step<5.5) ST.step=5.5; save();
+  $("sm").hidden=false;
+  $("sm").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第六步：用自己的話說重點（摘要填空＋多選） ---------- */
+var M1HINT=[{"identify":"這個字不在課文裡，請找課文裡說她怎麼面對這些文化的動詞","fuse":"課文第 17 行有 fusion，但 fuse 接不上 as part of who she is，請找課文裡說她怎麼面對這些文化的動詞","choose":"這個字課文裡有，但這一句說的不是選擇其中一種","choosing":"這個字課文裡有，但這一句說的不是選擇其中一種","explore":"這個字課文裡有，但意思和 as part of who she is 接不起來","explored":"這個字課文裡有，但意思和 as part of who she is 接不起來"},{"spoken":"這一格要的是說她一開始英語程度怎樣的形容詞，請看第 28–29 行她碰到的難關","written":"這一格要的是說她一開始英語程度怎樣的形容詞，請看第 28–29 行她碰到的難關","little":"這個字課文裡有，但不是說英語程度的那個字，請看第 28–29 行她碰到的難關","simple":"這個字課文裡有，但不是說英語程度的那個字，請看第 28–29 行她碰到的難關"}];
+var M1KEY=["embrace","limited"], M1NEAR=[["embraced","embracing","embraces","embrac"],["limitation","limitations","limit","limits","limiting"]], M1TRIES=0, m1done=false;
+var PT=" "+LINES.join(" ").replace(/\{([^|{}]*)\|[^}]*\}/g,"$1").toLowerCase().replace(/[^a-z\-]+/g," ")+" ";
+var PS={}; function st(w){ w=w.replace(/(ing|ed|es|s|d)$/,""); return w.replace(/e$/,""); }
+PT.split(" ").forEach(function(w){ if(w) PS[st(w)]=1; });
+function inText(w){ if(PT.indexOf(" "+w+" ")>=0) return true; var s=st(w); return s.length>=4 && !!PS[s]; }
+function normW(s){ return (s||"").toLowerCase().replace(/[^a-z\-]/g,""); }
+function settleM1(){
+  m1done=true;
+  var ids=["m1a","m1b"];
+  for(var i=0;i<2;i++){ var el=$(ids[i]); el.value=M1KEY[i]; el.readOnly=true; el.className="ok"; }
+  $("mchk").hidden=true; $("mshow").hidden=true;
+  $("mmsg").textContent=(ST.m1===2)?"答案已填入空格，請對照下面的說明。":"兩格都對了。";
+  $("am1").hidden=false;
+  if(m2done) $("gm").hidden=false;
+}
+function checkM1(){
+  if(m1done) return;
+  var ids=["m1a","m1b"], ok=0, msg=[];
+  for(var i=0;i<2;i++){
+    var el=$(ids[i]), v=normW(el.value);
+    if(v===M1KEY[i]){ el.className="ok"; ok++; }
+    else if(!v){ el.className="no"; msg.push("第 ("+(i+1)+") 格還沒填"); }
+    else {
+      el.className="no";
+      if(M1NEAR[i].indexOf(v)>=0) msg.push("第 ("+(i+1)+") 格：字找對了，字形要依句子再調整");
+      else if(M1HINT[i]&&M1HINT[i][v]) msg.push("第 ("+(i+1)+") 格："+M1HINT[i][v]);
+      else msg.push("第 ("+(i+1)+") 格："+(inText(v)?"這個字課文裡有，但不是這一格要的，請再對照摘要的前後文":"這個字課文裡沒有，請回課文找一個字，再依句子改字形"));
+    }
+  }
+  if($("m1a").value.trim()||$("m1b").value.trim()) M1TRIES++;
+  if(ok===2){ ST.m1=1; save(); settleM1(); return; }
+  $("mmsg").textContent=msg.join("；")+"。";
+  if(M1TRIES>=2) $("mshow").hidden=false;
+}
+$("mchk").addEventListener("click",checkM1);
+$("mshow").addEventListener("click",function(){ ST.m1=2; save(); settleM1(); });
+$("m1a").addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing) checkM1(); });
+$("m1b").addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing) checkM1(); });
+
+var m2done=false;
+$("mq2").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||m2done) return;
+  var on=b.classList.toggle("sel"); b.setAttribute("aria-pressed",on?"true":"false");
+  b.querySelector(".tk").textContent=on?"✓":"";
+  $("mok2").disabled=!$("mq2").querySelector("button.sel");
+});
+function settleM2(){
+  m2done=true;
+  var bs=$("mq2").querySelectorAll("button"), k=0, n=bs.length;
+  if(!ST.ms) ST.ms=[];
+  for(var i=0;i<n;i++){
+    var right=!!bs[i].dataset.ok, chosen=bs[i].classList.contains("sel")||ST.ms.indexOf(i)>=0;
+    bs[i].disabled=true; bs[i].classList.remove("sel"); bs[i].removeAttribute("aria-pressed");
+    if(right&&chosen){ bs[i].dataset.state="right"; bs[i].querySelector(".tk").textContent="✓"; }
+    else if(right&&!chosen){ bs[i].dataset.state="miss"; bs[i].querySelector(".tk").textContent="＋"; k++; }
+    else if(!right&&chosen){ bs[i].dataset.state="bad"; bs[i].querySelector(".tk").textContent="✗"; k++; }
+    else { bs[i].dataset.state="wrong"; bs[i].querySelector(".tk").textContent=""; }
+  }
+  var sc=(n-2*k)/n; if(sc<0) sc=0;
+  $("msc").textContent= k===0 ? "全部答對。" : "有 "+k+" 個選項判斷錯誤（選了不該選的，或漏選了該選的），照大考多選題的算法，得分是這一題的 "+Math.round(sc*100)+"%。";
+  $("mok2").hidden=true; $("am2").hidden=false;
+  if(m1done) $("gm").hidden=false;
+}
+$("mok2").addEventListener("click",function(){
+  var bs=$("mq2").querySelectorAll("button"), arr=[];
+  for(var i=0;i<bs.length;i++) if(bs[i].classList.contains("sel")) arr.push(i);
+  ST.ms=arr; ST.m2=1; save(); settleM2();
+});
+
+$("gm").addEventListener("click",function(){
+  if(ST.step<6) ST.step=6; save();
+  $("s6").hidden=false;
+  $("s6").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- 第七步：篇章結構題 ---------- */
+var done6=false;
+function settle6(){
+  done6=true;
+  var bs=$("q6").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true; bs[i].dataset.state=bs[i].dataset.ok?"right":"wrong";
+    if(bs[i].dataset.ok){ $("bl").textContent=bs[i].firstChild.textContent; $("bl").className="blank filled"; }
+  }
+  markMine("q6",ST.pk&&ST.pk.q6);
+  $("a6").hidden=false; $("w6").hidden=false; $("s7").hidden=false;
+}
+$("q6").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b||done6) return;
+  var bs6=$("q6").querySelectorAll("button"); ST.pk.q6=Array.prototype.indexOf.call(bs6,b);
+  settle6(); ST.q6=1; save();
+  $("a6").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 老師的預覽開關：檔名後面加 ?all ---------- */
+function previewAll(){
+  PREVIEW=true;
+  $("pv").hidden=false;
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++){ ST.tags[cs[i].dataset.t]=1; paintTag(cs[i]); }
+  afterTags(); set1();
+  $("s2").hidden=false; set2();
+  $("s3").hidden=false;
+  for(i=0;i<CARDS.length;i++) ST.cards[i]=1;
+  buildCards();
+  $("s4").hidden=false; buildText(); drawFig();
+  $("s5").hidden=false; set5();
+  $("sm").hidden=false; ST.ms=[]; Array.prototype.forEach.call($("mq2").querySelectorAll("button"),function(b,i){ if(b.dataset.ok) ST.ms.push(i); }); settleM1(); settleM2();
+  $("s6").hidden=false; settle6();
+}
+
+/* ---------- 接回上次的進度 ---------- */
+$("rst").addEventListener("click",wipe);
+$("rst2").addEventListener("click",wipe);
+(function restore(){
+  if(/(^|[?&])all(=|&|$)/.test(location.search)){ previewAll(); return; }
+  var v=load(); if(!v) return;
+  ST=v;
+  if(!ST.tags) ST.tags={};
+  if(!ST.cards) ST.cards={};
+  if(!ST.pk) ST.pk={};
+  if(!ST.step) ST.step=1;
+  if(!(tagged()||ST.step>1)) return;
+  $("rs").hidden=false;
+  if(ST.step>=6&&ST.q6){ $("rs").firstChild.nodeValue="上次已經做完了，答案都幫你接回來了。"; }
+  var i,cs=$("ld").querySelectorAll("c");
+  for(i=0;i<cs.length;i++) if(ST.tags[cs[i].dataset.t]) paintTag(cs[i]);
+  afterTags();
+  if(ST.q1) set1();
+  if(ST.step>=2){ $("s2").hidden=false; if(ST.q2) set2(); }
+  if(ST.step>=3){ $("s3").hidden=false; buildCards(); }
+  if(ST.step>=4){ $("s4").hidden=false; buildText(); drawFig(); }
+  if(ST.step>=5){ $("s5").hidden=false; if(ST.q5) set5(); }
+  if(ST.step>=5.5){ $("sm").hidden=false; if(ST.m1) settleM1(); if(ST.m2) settleM2(); }
+  if(ST.step>=6){ $("s6").hidden=false; if(ST.q6) settle6(); }
+  var last=$("s"+(ST.step>=6?6:(ST.step>=5.5?"m":ST.step)));
+  if(last) setTimeout(function(){ last.scrollIntoView({block:"start"}); },60);
+})();
+})();
+</script>
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+<script src="backbar.js" defer></script>
+</body>
+</html>
