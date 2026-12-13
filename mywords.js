@@ -88,10 +88,14 @@
       ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(on ? '把 ' + w + ' 從單字本移除' : '把 ' + w + ' 加入單字本') + '">' +
       (on ? '已加入 ✓' : (label || '＋單字本')) + '</button>';
   }
-  function setBtn(ws, q, label) {
+  /* opts（可省略）：done 是全部加入後按鈕上的字，allmsg 是全部都已加入時再按一次的提示，沒有選項可按時用 */
+  function setBtn(ws, q, label, opts) {
     var on = ws.length > 0 && ws.every(has);
+    opts = opts || {};
+    var done = opts.done || '已加入 ✓';
     return '<button type="button" class="mwBtn' + (on ? ' on' : '') + '" data-mwset="' + esc(ws.join('|')) + '" data-mwq="' + esc(q || '') + '"' +
-      ' data-mwlabel="' + esc(label || '＋單字本') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '已加入 ✓' : (label || '＋單字本')) + '</button>';
+      ' data-mwlabel="' + esc(label || '＋單字本') + '" data-mwdone="' + esc(done) + '"' + (opts.allmsg ? ' data-mwallmsg="' + esc(opts.allmsg) + '"' : '') +
+      ' aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? esc(done) : esc(label || '＋單字本')) + '</button>';
   }
   function refresh() {
     var bs = document.querySelectorAll('.mwBtn');
@@ -104,7 +108,7 @@
         b.textContent = on ? '已加入 ✓' : '＋單字本';
         b.setAttribute('aria-label', on ? '把 ' + w + ' 從單字本移除' : '把 ' + w + ' 加入單字本');
       } else if (set) {
-        b.textContent = on ? '已加入 ✓' : (b.getAttribute('data-mwlabel') || '＋單字本');
+        b.textContent = on ? (b.getAttribute('data-mwdone') || '已加入 ✓') : (b.getAttribute('data-mwlabel') || '＋單字本');
       }
     }
   }
@@ -128,12 +132,12 @@
   function markNote() { try { localStorage.setItem(NOTE, '1'); } catch (e) { /* 略過 */ } }
 
   var lastRemoved = null;
-  function afterAdd(ws, n) {
+  function afterAdd(ws, n, had) {
     var fullMsg = '單字本已經滿 ' + MAX + ' 個單字，請先移除一些，才能再加入。';
     var wasFull = pendingFull; pendingFull = false;
     if (!n) { if (wasFull) toast(fullMsg, 4500); return; }
     var name = ws.length === 1 ? '「' + esc(ws[0]) + '」' : ' ' + n + ' 個單字';
-    var h = '已加入' + name + '，單字本共 ' + count() + ' 個單字　<a href="' + BASE + 'mywords.html" target="_blank" rel="noopener">看我的單字本</a>';
+    var h = '已加入' + name + (had ? '（另外 ' + had + ' 個本來就在單字本裡）' : '') + '，單字本共 ' + count() + ' 個單字　<a href="' + BASE + 'mywords.html" target="_blank" rel="noopener">看我的單字本</a>';
     var ms = 2800;
     if (blocked) {
       h = '這個瀏覽器不讓網頁儲存資料，單字本只在這一頁有效，關掉就會消失。如果你開的是無痕視窗，改用一般視窗開啟，單字本就能保存。';
@@ -185,8 +189,8 @@
     } else if (set) {
       var ws = set.split('|');
       /* 兩個都已加入時不再取消，免得連之前單獨加入的字一起移除；要取消請按各選項旁的按鈕 */
-      if (ws.every(has)) toast('這些單字都已經在單字本裡了。要移除，請按選項旁邊的「已加入 ✓」。', 3200);
-      else afterAdd(ws, addMany(ws, q));
+      if (ws.every(has)) toast(esc(b.getAttribute('data-mwallmsg') || '這些單字都已經在單字本裡了。要移除，請按選項旁邊的「已加入 ✓」。'), 3200);
+      else { var had = ws.filter(has).length; afterAdd(ws, addMany(ws, q), had); }
     }
   });
 

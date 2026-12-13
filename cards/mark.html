@@ -40,6 +40,7 @@ summary{cursor:pointer;color:var(--ad-vcrimson-fg);font-weight:600}
 summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.wd:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 details p{margin:.5rem 0 0}
 textarea{width:100%;min-height:11rem;font:inherit;font-family:var(--serif);font-size:1rem;line-height:1.7;padding:.6rem .7rem;border:1px solid var(--ad-vrule-border);border-radius:3px;background:var(--ad-xfff-bg);color:var(--ad-vink-fg);resize:vertical}
+.mwRow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.5rem 0 .2rem}.mwHint{font-size:.85rem;color:var(--ad-vinksoft-fg)}.mwHint a{color:var(--ad-vcrimson-fg)}
 .row{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;align-items:center}
 .row .lb{font-size:.82rem;color:var(--ad-vinksoft-fg);margin-right:.2rem}
 button.b{font:inherit;font-size:.88rem;padding:.3rem .8rem;background:var(--ad-vpapercard-bg);color:var(--ad-vink-fg);border:1px solid var(--ad-vrule-border);border-radius:3px;cursor:pointer}
@@ -145,7 +146,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <li>把英文文章貼進下面的方框，再按「標出生字」。用手機的話，可以先在文章頁面按「拷貝」或「複製文字」，再回到這裡貼上。</li>
       <li>文章裡的字會依級別標上顏色，字的右上角小數字就是級別。程度愈弱的人，「從幾級開始標」可以設得愈小，標出來的字就愈多。</li>
       <li>點一下標出來的字，畫面下方會出現這個字的音標、發音、中文，學測、指考出現過它的題目，以及它收在龍騰、三民課本、《核心字彙》或《字識》的哪一冊、哪一課或哪個單元。教材標記怎麼看，說明寫在生字表上方。</li>
-      <li>往下捲就是這篇文章的生字表。把不會的字打勾，就可以只複製或只列印那些字。</li>
+      <li>往下捲就是這篇文章的生字表。把不會的字打勾，就可以只複製、只列印那些字，或一次加入我的單字本。</li>
     </ol>
     <div class="priv">貼上的文章只在你自己的手機或電腦上處理，不會傳到任何地方。</div>
     <details>
@@ -192,12 +193,14 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <label class="ck"><input type="checkbox" id="blankZh"> 列印時中文欄留空白，讓學生自己填</label>
     </div>
     <p class="tnote" id="copyMsg" aria-live="polite"></p>
+    <div class="mwRow" id="mwRow"></div>
     <div id="veBox"></div>
     <div id="wlist"></div>
+    <div class="mwRow" id="mwRow2"></div>
   </section>
 
   <footer class="foot" id="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="reverse.html">單字逆序表</a>
+    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="../mywords.html">我的單字本</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="reverse.html">單字逆序表</a>
   <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
   </footer>
 </div>
@@ -206,6 +209,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <div id="printArea"></div>
 
 <script src="../speaker.js"></script>
+<script src="../mywords.js"></script>
 <script src="../kk.js"></script>
 <script src="../vocab-export.js"></script>
 <script src="../passage-vocab.js?v=20261129a"></script>
@@ -304,7 +308,7 @@ function wordLi(e){
   return li;
 }
 function renderList(){
-  var l=sorted(),box=$('wlist');box.innerHTML='';
+  var l=sorted(),box=$('wlist');box.innerHTML='';renderMw();
   if(!l.length){box.innerHTML='<p class="empty">'+($('onlyHard').checked?'還沒有打勾「不會」的字。':'這個條件下沒有字。可以把「從幾級開始標」調小。')+'</p>';return;}
   var ins=l.filter(function(e){return !e.out;}), out=l.filter(function(e){return e.out;});
   if(TB||CV){var lg=document.createElement('p');lg.className='tnote';lg.textContent=PV.tb.legend({none:!!(TB&&CV),form:l.some(function(e){return PV.tb.hasForm(tbLineOf(e));})});box.appendChild(lg);}
@@ -375,16 +379,29 @@ function showPanel(o,key){
   }
   h+='</dl>';
   h+='<p class="tnote"><a href="word.html#w='+encodeURIComponent(e.key)+'" target="_blank" rel="noopener">看這個字的完整資料 →</a></p>';
-  h+='<button class="b hardbtn" type="button" id="hardbtn" data-k="'+esc(e.key)+'" aria-pressed="'+(HARD[e.key]?'true':'false')+'">'+(HARD[e.key]?'已加入「不會」的字':'加入「不會」的字')+'</button>';
+  h+='<button class="b hardbtn" type="button" id="hardbtn" data-k="'+esc(e.key)+'" aria-pressed="'+(HARD[e.key]?'true':'false')+'">'+(HARD[e.key]?'已打勾「不會」':'打勾「不會」')+'</button>';
   $('pbody').innerHTML=h;
   $('panel').hidden=false;
   var cur=document.querySelector('.wd.cur');if(cur)cur.classList.remove('cur');
   if(o){var el=document.querySelector('.wd[data-i="'+A.toks.indexOf(o)+'"]');if(el)el.classList.add('cur');}
 }
+function renderMw(){
+  var box=$('mwRow');if(!box)return;
+  if(!window.MW||!A){box.innerHTML='';return;}
+  var ws=sorted().filter(function(e){return HARD[e.key]&&/^[A-Za-z][A-Za-z' .\-\/]*$/.test(e.key);}).map(function(e){return e.key;});
+  var link='<a href="../mywords.html">我的單字本</a>';
+  var box2=$('mwRow2');
+  if(!ws.length){box.innerHTML='<span class="mwHint">在不會的單字前面打勾，就能一次加入'+link+'，之後可以在那裡查看、複習。</span>';if(box2)box2.innerHTML='';return;}
+  var o={done:'已加入單字本 ✓',allmsg:'這些單字都已經在單字本裡了。要移除，請到我的單字本。'};
+  var lb='把打勾的 '+ws.length+' 個單字加入單字本';
+  box.innerHTML=MW.setBtn(ws,'',lb,o)+'<span class="mwHint">加入之後，可以在'+link+'查看、複習。取消打勾，不會從單字本移除。</span>';
+  if(box2)box2.innerHTML=MW.setBtn(ws,'',lb,o);
+}
 function toggleHard(k,on){
   if(on===undefined)on=!HARD[k];
   if(on)HARD[k]=1;else delete HARD[k];
   store('mk_hard',JSON.stringify(HARD));
+  renderMw();
 }
 function copyText(txt,msg){
   function done(ok){$('copyMsg').textContent=ok?msg:'沒有複製成功，請改用列印，或手動選取。';}
@@ -497,7 +514,7 @@ function init(){
   $('pbody').addEventListener('click',function(ev){
     var b=ev.target.closest('#hardbtn');if(!b)return;
     var k=b.getAttribute('data-k'),on=!HARD[k];toggleHard(k,on);
-    b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'已加入「不會」的字':'加入「不會」的字';
+    b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'已打勾「不會」':'打勾「不會」';
     renderText();renderList();
   });
   $('px').addEventListener('click',function(){$('panel').hidden=true;});
