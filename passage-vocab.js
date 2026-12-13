@@ -95,6 +95,8 @@ function okBase(t,c,cs){
   return true;
 }
 function lemma(t){
+  /* am、being 在文章裡幾乎都是 be 的變化形（I am、is being），不是「上午」「生物」；先還原成 be，其他同形字（found、left、rose…）詞義兩可，維持原樣並在中文裡註明過去式 */
+  if((t==='am'||t==='being')&&look(IRR[t]))return IRR[t];
   if(look(t))return t;
   var c=cands(t);
   for(var i=0;i<c.length;i++)if(okBase(t,c[i],c))return c[i];
