@@ -341,6 +341,7 @@ function showPanel(o,key){
   var s=window.SPK&&SPK.el(e.key); if(s)tmp.appendChild(s);
   var kb=window.KK&&KK.el(e.key); if(kb)tmp.appendChild(kb);
   h+='<div id="pspk">'+tmp.innerHTML+'</div>';
+  h+='<button class="b hardbtn" style="margin:.3rem 0 .1rem" type="button" id="hardbtn" data-k="'+esc(e.key)+'" aria-pressed="'+(HARD[e.key]?'true':'false')+'">'+(HARD[e.key]?'已打勾「不會」':'打勾「不會」')+'</button>';
   var form=o?o.w:Object.keys(e.forms)[0];
   if(o){h+='<div class="ps">'+sentenceOf(o)+'</div>';}
   if(form.toLowerCase()!==e.key)h+='<p class="tnote">文中的字形是 '+esc(form)+'，下面是原形 '+esc(e.key)+' 的資料。</p>';
@@ -379,7 +380,6 @@ function showPanel(o,key){
   }
   h+='</dl>';
   h+='<p class="tnote"><a href="word.html#w='+encodeURIComponent(e.key)+'" target="_blank" rel="noopener">看這個字的完整資料 →</a></p>';
-  h+='<button class="b hardbtn" type="button" id="hardbtn" data-k="'+esc(e.key)+'" aria-pressed="'+(HARD[e.key]?'true':'false')+'">'+(HARD[e.key]?'已打勾「不會」':'打勾「不會」')+'</button>';
   $('pbody').innerHTML=h;
   $('panel').hidden=false;
   var cur=document.querySelector('.wd.cur');if(cur)cur.classList.remove('cur');
