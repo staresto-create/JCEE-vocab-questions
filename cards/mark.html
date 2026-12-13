@@ -360,6 +360,9 @@ function showPanel(o,key){
       h+='</dd>';
     }else{
       var g=glossOf(e);
+      /* 中文裡列了詞彙表詞性以外的常見用法時，加一句說明，避免學生以為兩邊不一致是錯誤 */
+      var xp=false;if(g&&e.pos){var gp=g.match(/(?:^|；)([a-z]+)\. /g)||[];gp.forEach(function(t){var q=t.replace(/[；\s.]/g,'');if(q&&e.pos.indexOf(q)<0)xp=true;});}
+      if(xp)g+='（另列詞彙表詞性以外的常見用法）';
       h+='<dt>中文</dt><dd>'+(g?esc(g)+' <span class="tnote">'+camLink(e.key)+'</span>':'<span class="tnote">本題庫還沒有這個字的中文。</span> '+camLink(e.key))+'</dd>';
     }
     h+=tbPanel(e);
