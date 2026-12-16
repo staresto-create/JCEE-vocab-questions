@@ -47,19 +47,19 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 <p class="sitenav"><a href="index.html">← 回題庫首頁</a><a href="weakness.html">我的待加強題型</a><a href="diagnosis.html">答對率診斷</a><a href="plan.html">考前倒數與每週提醒</a></p>
 <h1>每天要做幾題？</h1>
 <p class="lead">選你考哪一年的學測，再勾你想練的題型，這一頁會算出離考試前，平均每天要做幾題。這只是平均：閱讀測驗一題比單字題久，不用當成每天固定要做的量。</p>
-<p class="note" style="margin:0 0 4px">你做過的題數，存在這個瀏覽器裡（換手機或清除網站資料就會歸零，換之前可以先到<a href="backup.html">備份頁</a>存進度）。答錯的題不算在這裡，請看<a href="weakness.html">我的待加強題型</a>。</p>
+<p class="note" style="margin:0 0 4px">你做過的題數，存在這個瀏覽器裡（換手機或清除網站資料就會歸零，換之前可以先到<a href="backup.html">備份頁</a>存進度）。答錯的題目不算在這裡，請看<a href="weakness.html">我的待加強題型</a>。</p>
 
 <h2>1. 離考試還有幾天</h2>
 <div class="card">
 <div class="seg" role="group" aria-label="選擇學測屆別"><button type="button" id="y116" aria-pressed="true">116 學測</button><button type="button" id="y117" aria-pressed="false">117 學測</button></div>
 <div class="days" id="days" aria-live="polite"></div>
 <p class="note" id="examtext" style="margin:6px 0 0"></p>
-<label class="rv" for="rest">考前最後幾天只複習、不做新題（選填）：<input id="rest" type="number" min="0" max="60" inputmode="numeric" value="0">天</label>
+<label class="rv" for="rest">考前最後幾天只複習、不做新的題目（選填）：<input id="rest" type="number" min="0" max="60" inputmode="numeric" value="0">天</label>
 <p class="note" style="margin:6px 0 0">不填也可以。填 5，就是算到考前第 5 天為止。</p>
 </div>
 
 <h2>2. 勾選要練的題型</h2>
-<p class="sec-lead">題數是題庫裡的歷屆試題。選過答案的題就算做過，答對答錯都算。指考題也能練，想練就自己勾；「歷屆試題中的片語」是片語練習。</p>
+<p class="sec-lead">題數是題庫裡的歷屆試題。選過答案的題目就算做過，答對答錯都算。指考題也能練，想練就自己勾；「歷屆試題中的片語」是片語練習。</p>
 <div class="card" id="rows"></div>
 
 <h2>3. 算出來的結果</h2>
@@ -118,7 +118,7 @@ function render(){
  if(!k)s.innerHTML='還沒有勾選題型。請在上面勾選想練的題型。';
  else if(D<=0)s.innerHTML='這一屆的考試日期已經過了，請在上面選另一屆。';
  else if(avail<=0)s.innerHTML='你選的題型，還沒做的共有 <b>'+fmt(tr)+'</b> 題。留給複習的天數，已經等於或多於離考試的天數，所以算不出每天的題數；請把「留給複習」的天數改少一點。';
- else if(tr===0)s.innerHTML='你勾選的題型，歷屆試題都做過了。可以改勾其他題型，或回頭重做答錯的題。';
+ else if(tr===0)s.innerHTML='你勾選的題型，歷屆試題都做過了。可以改勾其他題型，或回頭重做答錯的題目。';
  else s.innerHTML='勾選 '+k+' 個題型，還沒做的共有 <b>'+fmt(tr)+'</b> 題。'+(st.rest?'離考試 '+fmt(D)+' 天，扣掉最後 '+st.rest+' 天，':'離考試 '+fmt(D)+' 天，')+'平均每天要做 <b>'+fmt(Math.ceil(tr/avail))+'</b> 題。'+(golinks.length?'<p class="go">現在就去做：'+golinks.join('')+'</p>':'');
 }
 document.getElementById('y116').onclick=function(){st.y='116';save();render()};

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>學測英文模考診斷與學測、指考歷年答對率</title>
 <meta name="description" content="輸入模考或歷屆試題各大題答對題數，對照大考中心公布的各成績組答對率，看哪一大題相對較弱；另附學測 91–115 年、指考 91–110 年各大題答對率色階表。">
 <style>
@@ -52,8 +54,10 @@ a{color:var(--link)}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:6px 0 0}
 .leg s{display:inline-block;width:12px;height:6px;margin-right:4px;vertical-align:middle;text-decoration:none}
 .nums{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-.acts{margin-top:6px;font-size:14px}
-.acts a{margin-right:10px;white-space:nowrap}
+.acts{margin-top:6px;margin-bottom:4px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+.acts a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.acts a.btn{font-weight:700;text-decoration:none}
+.acts a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 svg{max-width:100%;height:auto;display:block}
 svg text{font-family:inherit;fill:var(--ink)}
 .tbl{overflow:visible}
@@ -71,10 +75,11 @@ dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:0;color:var(--sub);font
 ul.cv{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--sub)}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 .wm{position:fixed;right:10px;bottom:6px;font-size:11px;color:var(--gold);opacity:.35;pointer-events:none}
-@media print{.btns,.stp button,.wm{display:none}body{background:#fff}}
+@media print{.btns,.stp button,.wm,.acts{display:none}body{background:#fff}}
 
 .band{position:relative;height:16px;margin:8px 0 4px;background:var(--gold-soft);border-radius:2px}
 .band i.rng{position:absolute;top:0;bottom:0;background:var(--es);opacity:.35}
+@media (prefers-color-scheme:dark){.band i.rng{background:#5E9A78;opacity:.6}}
 .band i.me{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;background:var(--you);border-radius:2px}
 .recs{margin:10px 0 0;font-size:14px;color:var(--sub)}
 .recs button{border:1px solid var(--line);background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:4px 10px;margin:0 6px 6px 0;min-height:44px;font:inherit;cursor:pointer}
@@ -88,6 +93,7 @@ ol.five{margin:0;padding-left:22px}ol.five li{margin:6px 0}
 .gapt.sm{table-layout:fixed}.gapt.sm th:first-child{width:3.4em}.gapt.sm th,.gapt.sm td{font-size:13px}.gapt.sm thead th{line-height:1.3;vertical-align:bottom}
 .gapt.tt th,.gapt.tt td{font-size:13px}.gapt td small{display:block;font-size:11px;color:var(--sub)}
 .gapt th span,#tbl thead th span{display:inline-block}
+@media (max-width:359px){.gapt td,.gapt th{padding:6px 1px}.gapt th.l{font-size:13px}.gapt thead th{font-size:12px}}
 .gapt tbody td,.gapt tbody th{border-bottom-color:var(--line)}
 .nx{margin:6px 0 0;padding:0;list-style:none}.nx li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.nx li:last-child{border-bottom:0}
 .nx .pc{display:block;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -139,8 +145,8 @@ td.c1 small{color:var(--ink)}
 <ol class="five">
 <li><b>只有一次少答對一兩題，先不用緊張。</b>每份模考的題目不同，剛好考到你不熟的內容，是常有的事。如果連續幾次模考，同一個大題都比程度相近的考生少答對，才表示這個大題真的需要加強。</li>
 <li><b>要和總分跟你差不多的考生比，不要和滿分比。</b>拿滿分來比，只會覺得每一大題都不夠好。和程度相近的考生比，才看得出下一步最容易進步的地方。</li>
-<li><b>大家都答錯的題，看懂詳解就好；程度和你相近的考生大多答對、你卻答錯的題，請優先重做。</b>因為這種題，是你最有機會補上的分數。</li>
-<li><b>猜對的題，也要看詳解。</b>這次猜對，只是剛好運氣好，下一次遇到同一類題目，不一定還有這個運氣。</li>
+<li><b>大部分考生都答錯的題目，看懂詳解就好；程度和你相近的考生大多答對、你卻答錯的題目，請優先重做。</b>因為這種題目，是你最有機會補上的分數。</li>
+<li><b>猜對的題目，也要看詳解。</b>這次猜對，只是剛好運氣好，下一次遇到同一類題目，不一定還有這個運氣。</li>
 <li><b>看懂詳解，不代表已經學會。</b>隔幾天之後，把答案蓋起來再做一次；這時候還能答對，才算真的會了。</li>
 </ol>
 <div class="hd">想再往上一組，選擇題差在哪裡</div>
@@ -175,7 +181,7 @@ td.c1 small{color:var(--ink)}
 <dt>資料來源</dt><dd>大考中心每年公布的〈各科答對率及鑑別度表〉，學測、指考都有。逐題答對率從 91 年起才有公布；補考與參考試卷沒有公布，不在表內。91 年指考的原表是掃描圖檔，由本題庫逐題輸入，並用「高分組減低分組等於鑑別度」「五個成績組的平均接近全體答對率」兩項檢查過。詳見大考中心的說明文章：<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">大考中心：答對率與鑑別度說明</a>。</dd>
 <dt>答對率（P）</dt><dd>全體考生中答對該題的比例。</dd>
 <dt>成績組（Pa–Pe）</dt><dd>大考中心把考生依英文科原始得分由高到低分成五組，每組約 20%：Pa 是前 20%，Pb 是 21–40%，Pc 是 41–60%，Pd 是 61–80%，Pe 是 81–100%。大考中心表中的 Pa–Pe 是各組考生的答對率。</dd>
-<dt>診斷的計算方式</dt><dd>以其中一個大題來說，先算出你在其餘四個大題一共答對幾題。大考中心把考生分成五組（Pa–Pe），本頁用各組在每一大題的答對率，畫出一條曲線：其餘大題答對得愈多的考生，這一大題通常也答對得愈多。再用這條曲線，推算「其餘四個大題表現和你相同的考生」，在這一大題大約答對幾題。選了年度，用的是那一年的各成績組答對率；沒選年度（一般模考），用 111–115 年合併的資料。預期值只看其餘四個大題，是因為如果連這一大題一起算進總分，預期值會受你自己這一大題的成績影響，偏低的情況就不容易看出來。每個大題顯示的是約 80% 以上的考生會落入的範圍，這個範圍大致考慮了猜題的隨機性，以及曲線和各組實際答對率之間的誤差；同一篇文章的題目常會一起答對或答錯，所以實際的範圍可能更寬。只有你的題數明顯低於這個範圍（約低於預期 2.3 個標準差，已考慮四個大題同時比較），才會標示「這次明顯偏低」（累積兩次以上時是「合併後明顯偏低」）。</dd>
+<dt>診斷的計算方式</dt><dd>以其中一個大題來說，先算出你在其餘四個大題一共答對幾題。大考中心把考生分成五組（Pa–Pe），本頁用各組在每一大題的答對率，畫出一條曲線：其餘大題答對得愈多的考生，這一大題通常也答對得愈多。再用這條曲線，推算「其餘四個大題表現和你相同的考生」，在這一大題大約答對幾題。選了年度，用的是那一年的各成績組答對率；沒選年度（一般模考），用 111–115 年合併的資料。預期值只看其餘四個大題，是因為如果連這一大題一起算進總分，預期值會受你自己這一大題的成績影響，偏低的情況就不容易看出來。每個大題顯示的是約 80% 的考生會落入的範圍，這個範圍大致考慮了猜題的隨機性，以及曲線和各組實際答對率之間的誤差；同一篇文章的題目常會一起答對或答錯，所以實際的範圍可能更寬。只有你的題數明顯低於這個範圍（約低於預期 2.3 個標準差，已考慮四個大題同時比較，且平均每次至少比預期少 2 題），才會標示「這次明顯偏低」（累積兩次以上時是「合併後明顯偏低」）。</dd>
 <dt>各組差距與練習清單</dt><dd>各組差距是相鄰兩組在每題的答對率差，乘上該題配分後加總：詞彙、克漏字、文意選填每題 1 分，篇章結構、閱讀測驗每題 2 分，選擇題共 62 分。表中的小字是 111–115 年逐年的最低與最高。練習清單從這五年的題目中挑出：和你總分差不多的考生有 25–60% 答對，而且上一組的考生至少高出 20 個百分點，每年最多取 3 題。</dd>
 </dl>
 <ul class="cv">
@@ -202,8 +208,8 @@ const G={"詞彙": {"P": 49.4, "Ph": 72.7, "Pl": 27.7, "Pa": 78.0, "Pb": 62.5, "
 const T={"詞彙": {"91": [44.6, 15], "92": [49.2, 15], "93": [55.2, 15], "94": [49.133, 15], "95": [53.067, 15], "96": [47.667, 15], "97": [60.4, 15], "98": [59.0, 15], "99": [68.867, 15], "100": [62.6, 15], "101": [65.0, 15], "102": [61.333, 15], "103": [59.6, 15], "104": [60.333, 15], "105": [65.8, 15], "106": [57.067, 15], "107": [60.733, 15], "108": [66.067, 15], "109": [61.0, 15], "110": [51.667, 15], "111": [56.7, 10], "112": [51.6, 10], "113": [41.3, 10], "114": [50.2, 10], "115": [47.3, 10]}, "克漏字": {"91": [46.4, 10], "92": [41.1, 10], "93": [43.133, 15], "94": [54.2, 15], "95": [50.933, 15], "96": [45.533, 15], "97": [63.067, 15], "98": [55.2, 15], "99": [48.733, 15], "100": [65.333, 15], "101": [64.4, 15], "102": [48.533, 15], "103": [55.2, 15], "104": [56.667, 15], "105": [53.667, 15], "106": [46.4, 15], "107": [55.133, 15], "108": [50.267, 15], "109": [51.333, 15], "110": [44.2, 15], "111": [45.3, 10], "112": [47.4, 10], "113": [40.9, 10], "114": [51.2, 10], "115": [49.8, 10]}, "文意選填": {"91": [59.1, 10], "92": [36.0, 10], "93": [42.9, 10], "94": [46.6, 10], "95": [44.7, 10], "96": [55.3, 10], "97": [52.3, 10], "98": [46.8, 10], "99": [40.8, 10], "100": [67.6, 10], "101": [54.5, 10], "102": [58.8, 10], "103": [53.8, 10], "104": [47.7, 10], "105": [62.1, 10], "106": [42.2, 10], "107": [55.2, 10], "108": [55.6, 10], "109": [44.6, 10], "110": [43.3, 10], "111": [48.3, 10], "112": [42.4, 10], "113": [44.6, 10], "114": [40.3, 10], "115": [55.8, 10]}, "篇章結構": {"111": [51.25, 4], "112": [45.5, 4], "113": [42.25, 4], "114": [51.0, 4], "115": [60.75, 4]}, "閱讀測驗": {"91": [60.0, 15], "92": [51.133, 15], "93": [58.333, 15], "94": [55.875, 16], "95": [56.0, 16], "96": [57.75, 16], "97": [63.625, 16], "98": [53.75, 16], "99": [53.938, 16], "100": [59.75, 16], "101": [64.312, 16], "102": [65.75, 16], "103": [64.375, 16], "104": [58.625, 16], "105": [52.5, 16], "106": [55.938, 16], "107": [61.062, 16], "108": [65.125, 16], "109": [63.625, 16], "110": [58.25, 16], "111": [57.75, 12], "112": [57.25, 12], "113": [59.417, 12], "114": [53.583, 12], "115": [49.667, 12]}};
 const SECS=[
  {k:'詞彙',n:10,links:[['練習','https://staresto-create.github.io/JCEE-vocab-questions/gsat/'],['我的待加強題型','https://staresto-create.github.io/JCEE-vocab-questions/weakness.html']]},
- {k:'克漏字',n:10,links:[['練習','https://staresto-create.github.io/grammar-cloze-test/'],['大部分考生都答錯的題','https://staresto-create.github.io/grammar-cloze-test/hard/']]},
- {k:'文意選填',n:10,links:[['練習','https://staresto-create.github.io/passage-completion/'],['大部分考生都答錯的題','https://staresto-create.github.io/passage-completion/hard/']]},
+ {k:'克漏字',n:10,links:[['練習','https://staresto-create.github.io/grammar-cloze-test/'],['大部分考生都答錯的題目','https://staresto-create.github.io/grammar-cloze-test/hard/']]},
+ {k:'文意選填',n:10,links:[['練習','https://staresto-create.github.io/passage-completion/'],['大部分考生都答錯的題目','https://staresto-create.github.io/passage-completion/hard/']]},
  {k:'篇章結構',n:4,links:[['練習','https://staresto-create.github.io/discourse-structure/']]},
  {k:'閱讀測驗',n:12,links:[['練習','https://staresto-create.github.io/reading-comprehension/']]}
 ];
@@ -278,7 +284,7 @@ function nextList(avgTot,pref){
  const first=[],rest=[];L.forEach(r=>{const k=kf(r);if(seen[k])rest.push(r);else{seen[k]=1;first.push(r)}});
  const pf=a=>pref&&pref.length?a.filter(r=>pref.indexOf(r.s)>=0).concat(a.filter(r=>pref.indexOf(r.s)<0)):a;L=pf(first).concat(pf(rest));
  const li=r=>'<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener">':'')+r.y+' 學測第 '+r.q+' 題'+(r.u?'</a>':'')+'（'+r.s+'）<span class="pc">'+(top?'排名 21–40% 的考生：<b>'+r.a+'%</b> 答對<br>前 20% 的考生：<b>'+r.b+'%</b> 答對':'和你成績差不多的考生：<b>'+r.a+'%</b> 答對<br>成績更高一組的考生：<b>'+r.b+'%</b> 答對')+'</span></li>';
- return '<div class="hd">最值得先練的題</div><p class="note" style="margin:0 0 4px">'+(top?'你的成績在前 20% 左右。下面這些題，排名 21–40% 的考生只有約 25–60% 答對，連前 20% 的考生也有一到五成答錯。把這些題弄懂，才守得住前 20%。點題號可以直接去做（111–115 年學測）。':'下面這些題，和你成績差不多的考生只有約 25–60% 答對，成績更高一組的考生卻多答對至少 20 個百分點，是每年兩組差最多的幾題。把這些題弄懂，最有機會多拿分。點題號可以直接去做（111–115 年學測）。「組」是大考中心依英文科成績分的，每組約 20% 的考生；用模考時，是用這份卷子的選擇題答對題數粗估你在哪一組，只能大致對照。')+'</p><ul class="nx">'+L.slice(0,6).map(li).join('')+'</ul><details><summary>看更多（再 '+(L.length-6)+' 題）</summary><ul class="nx">'+L.slice(6).map(li).join('')+'</ul></details><p class="note">這份清單不知道你錯了哪一題。到本題庫的練習頁做這些題，答錯的題會留在錯題本，並依題型統計在<a href="https://staresto-create.github.io/JCEE-vocab-questions/weakness.html" target="_blank" rel="noopener">我的待加強題型</a>。</p>';
+ return '<div class="hd">最值得先練的題目</div><p class="note" style="margin:0 0 4px">'+(top?'你的成績在前 20% 左右。下面這些題目，排名 21–40% 的考生只有約 25–60% 答對，連前 20% 的考生也有一到五成答錯。把這些題目弄懂，才守得住前 20%。點題號可以直接去做（111–115 年學測）。':'下面這些題目，和你成績差不多的考生只有約 25–60% 答對，成績更高一組的考生卻多答對至少 20 個百分點，是每年兩組差最多的幾題。把這些題目弄懂，最有機會多拿分。點題號可以直接去做（111–115 年學測）。「組」是大考中心依英文科成績分的，每組約 20% 的考生；用模考時，是用這份卷子的選擇題答對題數粗估你在哪一組，只能大致對照。')+'</p><ul class="nx">'+L.slice(0,6).map(li).join('')+'</ul><details><summary>看更多（再 '+(L.length-6)+' 題）</summary><ul class="nx">'+L.slice(6).map(li).join('')+'</ul></details><p class="note">這份清單不知道你錯了哪一題。到本題庫的練習頁做這些題目，答錯的題目會留在錯題本，並依題型統計在<a href="https://staresto-create.github.io/JCEE-vocab-questions/weakness.html" target="_blank" rel="noopener">我的待加強題型</a>。</p>';
 }
 function render(){
  const W=mode==='w';
@@ -295,7 +301,7 @@ function render(){
  document.getElementById('recs').innerHTML=recs.length?'已加入 '+recs.length+' 次（要移除的話，連按兩下那一筆）：'+(recs.length>=20?'已達 20 次上限，移除一筆才能再加入。':'')+'<br>'+recs.map((r,j)=>'<button type="button" data-r="'+j+'" data-t="第 '+(j+1)+' 次'+(r.y?'　'+r.y+' 學測':'　模考或其他')+(r.n?'　'+esc(r.n):'')+'　'+r.v.reduce((a,b)=>a+b,0)+' / 46　✕">第 '+(j+1)+' 次'+(r.y?'　'+r.y+' 學測':'　模考或其他')+(r.n?'　'+esc(r.n):'')+'　'+r.v.reduce((a,b)=>a+b,0)+' / 46　✕</button>').join(''):'';
  const exams=recs.map((r,j)=>({v:r.v,y:r.y||'',t:r.t||0,u:r.u||0,g:r.g||0,f:r.f?1:0,label:'第 '+(j+1)+' 次'+(r.y?' '+r.y+' 學測':' 模考')+(r.n?' '+r.n:'')}));if(cur>0){const m=curMeta();exams.push({v:val.slice(),y:m.y,t:m.t,u:m.u,g:m.g,c:1,f:m.f,label:'這一次'+(m.y?' '+m.y+' 學測':' 模考')})}
  const res=document.getElementById('res');
- if(!exams.length){res.innerHTML='<p class="note">你的診斷結果會顯示在這裡：填好上面各大題的題數就會出現。還沒有成績的話，可以先選一個最接近的程度（大考中心依英文科原始分數由高到低，每 20% 分一組，和頂標、前標的級分不同），看這一組考生最值得先練的題：</p>'+[['前 20%',4],['21–40%',3],['41–60%',2],['61–80%',1],['81–100%',0]].map(p=>'<details><summary>全國考生中，英文科成績約排 '+p[0]+'</summary>'+nextList(GT[p[1]])+'</details>').join('')+'<p class="note">不知道自己在哪一組，可以先輸入成績。也可以直接看全體考生答對率偏低的題：<a href="https://staresto-create.github.io/grammar-cloze-test/hard/" target="_blank" rel="noopener">克漏字：大部分考生都答錯的題</a>　<a href="https://staresto-create.github.io/passage-completion/hard/" target="_blank" rel="noopener">文意選填：大部分考生都答錯的題</a></p>';return}
+ if(!exams.length){res.innerHTML='<p class="note">你的診斷結果會顯示在這裡：填好上面各大題的題數就會出現。還沒有成績的話，可以先選一個最接近的程度（大考中心依英文科原始分數由高到低，每 20% 分一組，和頂標、前標的級分不同），看這一組考生最值得先練的題目：</p>'+[['前 20%',4],['21–40%',3],['41–60%',2],['61–80%',1],['81–100%',0]].map(p=>'<details><summary>全國考生中，英文科成績約排 '+p[0]+'</summary>'+nextList(GT[p[1]])+'</details>').join('')+'<p class="note">不知道自己在哪一組，可以先輸入成績。也可以直接看全體考生答對率偏低的題目：<a href="https://staresto-create.github.io/grammar-cloze-test/hard/" target="_blank" rel="noopener">克漏字：大部分考生都答錯的題目</a>　<a href="https://staresto-create.github.io/passage-completion/hard/" target="_blank" rel="noopener">文意選填：大部分考生都答錯的題目</a></p>';return}
  const ok=[],skip=[],unf=[];exams.forEach(e=>{if(e.f){unf.push(e);return}const r=evalExam(e.v,e.y);r?ok.push({v:e.v,r:r,y:e.y,c:e.c}):skip.push(e.v.reduce((a,b)=>a+b,0))});
  let h='';
  if(skip.length)h+='<p class="note">有 '+skip.length+' 次（答對 '+skip.join('、')+' 題）答對的題數太少（13 題以下）或太多（40 題以上），各大題的差異不容易看出來，先不比較。</p>';
@@ -310,10 +316,11 @@ function render(){
  });
  items.forEach(x=>{
   h+='<div class="bar"><div class="t"><span>'+x.s.k+'</span>'+(x.flag?'<span class="tag weak">'+(ok.length>1?'合併後明顯偏低':'這次明顯偏低')+'</span>':'')+'</div>';
-  if(x.s.k==='篇章結構'){h+='<div class="nums">你答對 '+x.A+' / '+x.N+' 題。每份試卷只有 4 題，差一題就差 25 個百分點，這一大題只列題數，不做比較。</div></div>';return}
+  const pl='練習歷屆'+x.s.k+'題',pu=x.s.links[0][1],more=x.s.links.slice(1);
+  if(x.s.k==='篇章結構'){h+='<div class="nums">你答對 '+x.A+' / '+x.N+' 題。每份試卷只有 4 題，差一題就差 25 個百分點，這一大題只列題數，不做比較。</div><div class="acts"><a href="'+pu+'" target="_blank" rel="noopener">'+pl+'</a></div></div>';return}
   h+='<div class="band"><i class="rng" style="left:'+(x.lo/x.N*100)+'%;width:'+Math.max(2,(x.hi-x.lo)/x.N*100)+'%"></i><i class="me" style="left:'+(x.A/x.N*100)+'%"></i></div>'
    +'<div class="nums">你答對 '+x.A+' / '+x.N+' 題；和你總分差不多的考生約答對 '+x.lo+'–'+x.hi+' 題'+(ok.length>1?'；'+ok.length+' 次中有 '+x.low+' 次低於預期題數（色帶的中間）':'')+'。</div>';
-  if(x.flag)h+='<div class="acts">'+x.s.links.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join('')+'</div>';
+  h+='<div class="acts"><a'+(x.flag?' class="btn pri"':'')+' href="'+pu+'" target="_blank" rel="noopener">'+pl+'</a>'+(x.flag?more.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+(/hard/.test(l[1])?'看詳解：':'')+l[0]+'</a>').join(''):'')+'</div>';
   h+='</div>';
  });
  const fl=items.filter(x=>x.flag).sort((a,b)=>a.z-b.z);

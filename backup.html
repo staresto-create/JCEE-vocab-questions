@@ -50,7 +50,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 
 <section class="card" aria-labelledby="hEx">
 <h2 id="hEx">(1) 備份：產生代碼</h2>
-<p class="few">備份的內容有：各題庫做過的題、錯題本與練習紀錄、標記不會的單字、我的單字本。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
+<p class="few">備份的內容有：各題庫做過的題目、錯題本與練習紀錄、標記不會的單字、我的單字本。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
 <div class="acts"><button type="button" class="go" id="btnMake">產生備份代碼</button></div>
 <div id="exMsg" role="status" aria-live="polite"></div>
 <div id="exBox" hidden>
@@ -72,7 +72,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 </div>
 <div id="imMsg" role="status" aria-live="polite"></div>
 <div id="imBox" hidden>
-<label class="opt"><input type="radio" name="mode" value="merge" checked><span><b>合併（建議）</b><small>保留這台裝置已有的紀錄，再加上代碼裡的。做過的題與錯題本取兩邊的聯集。</small></span></label>
+<label class="opt"><input type="radio" name="mode" value="merge" checked><span><b>合併（建議）</b><small>保留這台裝置已有的紀錄，再加上代碼裡的。做過的題目與錯題本取兩邊的聯集。</small></span></label>
 <label class="opt"><input type="radio" name="mode" value="replace"><span><b>取代</b><small>以代碼為準，這台裝置上同一類的紀錄會被蓋掉。</small></span></label>
 <div class="acts"><button type="button" class="go" id="btnImport">還原到這台裝置</button></div>
 </div>
@@ -81,7 +81,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 <details class="card">
 <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">常見問題（點開看）</summary>
 <p class="few"><b>代碼裡有我的個資嗎？</b>沒有。只有題目編號、錯題編號，以及你標記的單字和加入單字本的單字，沒有姓名、帳號或位置。</p>
-<p class="few"><b>代碼會過期嗎？</b>不會，但它只是備份當下的樣子。備份之後做的題不在裡面，要重新產生。</p>
+<p class="few"><b>代碼會過期嗎？</b>不會，但它只是備份當下的樣子。備份之後做的題目不在裡面，要重新產生。</p>
 <p class="few"><b>兩支手機都在用怎麼辦？</b>選「合併」，兩邊的紀錄會疊在一起。</p>
 <p class="few"><b>清除瀏覽資料或無痕視窗？</b>清除之前請先備份。無痕視窗關掉就不留紀錄，備份與還原在無痕視窗內也可能無法使用。</p>
 </details>
@@ -118,7 +118,7 @@ function parse(v){try{return JSON.parse(v)}catch(e){return null}}
 function summarize(d){
   var L=[],p=parse(d.scProgressV1||''),tot=0,per=[];
   if(p&&p.s)Object.keys(p.s).forEach(function(s){var c=Array.isArray(p.s[s])?p.s[s].length:0;if(c){tot+=c;per.push((NAMES[s]||s)+' '+c)}});
-  if(tot)L.push('做過的題：共 '+tot+' 題（'+per.join('、')+'）');
+  if(tot)L.push('做過的題目：共 '+tot+' 題（'+per.join('、')+'）');
   var w=0;['gswVocabWrongBook','translate_wrongbook_v1'].forEach(function(k){var a=parse(d[k]||'');if(Array.isArray(a))w+=a.length});
   if(w)L.push('錯題本：'+w+' 題');
   var h=parse(d.gswVocabHistory||'');if(Array.isArray(h)&&h.length)L.push('練習紀錄：'+h.length+' 筆');
