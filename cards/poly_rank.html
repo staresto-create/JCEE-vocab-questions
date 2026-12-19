@@ -87,7 +87,7 @@ td.s a{font-size:.66rem;padding:6px 0;display:inline-block}}
   <div class="tbl-wrap"><table><thead><tr><th class="no"></th><th class="w">單字</th><th class="f"><span>你熟的</span><wbr><span>意思</span></th><th class="m"><span>這題考的</span><wbr><span>意思</span></th><th class="s">出處</th><th class="r">答對率</th></tr></thead><tbody id="list"></tbody></table></div>
 
   <footer class="foot" id="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="./#deck=po">一字多義卡</a>　·　<a href="./">單字記憶卡</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>
+    <a href="../">回題庫首頁</a>　·　<a href="./#deck=po">一字多義卡</a>　·　<a href="./">單字記憶卡</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="../heteronym.html">同字異音</a>
     <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
   </footer>
 </div>
@@ -106,7 +106,7 @@ function famShort(f){
 function shortSrc(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);return m?m[1]+' '+m[2]+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]:src;}
 function srcHtml(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);if(!m)return esc(src);return '<span>'+m[1]+' '+m[2]+'</span><wbr><span>'+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]+'</span>';}
 function examOf(src){return src.indexOf('指考')>=0?'指考':'學測';}
-fetch('polysemy_data.json?v=53',{cache:'default'}).then(function(r){if(!r.ok) throw new Error('load');return r.json();}).then(function(P){
+fetch('polysemy_data.json?v=54',{cache:'default'}).then(function(r){if(!r.ok) throw new Error('load');return r.json();}).then(function(P){
   var rows=P.w.filter(function(x){return x.q1 && typeof x.q1.rate==='number';}).map(function(x){
     return {n:x.n,w:x.w,fam:famShort(x.fam),m:x.m,rate:x.q1.rate,src:x.q1.src,url:x.q1.url,exam:examOf(x.q1.src)};
   });
