@@ -138,11 +138,20 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="../speaker.js"></script>
 <script src="../mywords.js"></script>
 <script src="../kk.js"></script>
-<script src="../passage-vocab.js?v=20261216b"></script>
+<script src="../passage-vocab.js?v=20261219f"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
+function colHTML(s) {   // 常見搭配：英文語塊粗體，中文說明維持一般字體
+  return String(s).split(/(（[^）]*）)/).map(function (t) {
+    if (!t) return '';
+    if (/^（/.test(t)) return esc(t);
+    var m = /^([／、。；，\s]*)([\s\S]*?)([／、。；，\s]*)$/.exec(t);
+    if (!m[2] || !/[A-Za-z]/.test(m[2]) || m[2].length > 40 || (/[.!?]$/.test(m[2]) && m[2].split(/\s+/).length > 4)) return esc(t);   // 太長的說明文字和整句例句不粗體
+    return esc(m[1]) + '<b>' + esc(m[2]) + '</b>' + esc(m[3]);
+  }).join('');
+}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var has=Object.prototype.hasOwnProperty;
 var HASFREQ=false, FREQ=null, FIDX={}, TB=null, CV=null, COV=null, CF=null, SNI=null, WLOK=false, ready=false;
@@ -288,7 +297,7 @@ function polySec(key,typed){
   var P=PV.ctx().POLY,p=P[key]||P[typed];
   if(!p)return '';
   var h='<div class="sec"><h3>一字多義</h3><p>這個字有不只一個意思，上方的中文列出了其中幾個意思。</p>';
-  if(p.col)h+='<dl class="kv"><dt>常見搭配</dt><dd lang="en">'+esc(p.col)+'</dd></dl>';
+  if(p.col)h+='<dl class="kv"><dt>常見搭配</dt><dd lang="en">'+colHTML(p.col)+'</dd></dl>';
   return h+'<p class="tnote"><a href="./#deck=po&amp;view='+p.n+'">到一字多義卡看完整說明與歷屆試題 →</a></p></div>';
 }
 function confSec(key,typed){

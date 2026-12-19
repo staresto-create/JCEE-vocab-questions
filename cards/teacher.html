@@ -212,7 +212,17 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <div class="field">
           <span class="flabel">級別</span>
           <div class="chips" id="poLvChips"></div>
-          <p class="fhint">級別依大考中心《高中英文參考詞彙表》（111 學年度起適用）。五、六級的字，學生連常見的意思都不一定熟悉，再練另一個意思，比較適合程度較好的學生；只勾一到四級，就有 252 個字。全部勾選等於不設限。</p>
+          <p class="fhint">級別依大考中心《高中英文參考詞彙表》（111 學年度起適用）。五、六級的字，學生連常見的意思都不一定熟悉，再練另一個意思，比較適合程度較好的學生；只勾一到四級，就有 411 個字。全部勾選等於不設限。</p>
+        </div>
+        <div class="field">
+          <span class="flabel">分類</span>
+          <div class="chips" id="poTrChips"></div>
+          <p class="fhint">分類依據每個意思在歷屆試題裡的出現情形。當過答案：這個意思當過歷屆試題的答案。試題裡出現：這個意思出現在歷屆試題的文章或題幹裡，但不是答案。歷屆試題沒出現：這個意思沒有在歷屆試題出現過。「歷屆試題出現過」包含前兩類。</p>
+        </div>
+        <div class="field">
+          <span class="flabel">詞性</span>
+          <div class="chips" id="poPsChips"></div>
+          <p class="fhint">詞性變了：熟悉的意思和另一個意思詞性不同，例如 author 從名詞變成動詞。詞性一樣，意思不同：例如 yield 都是動詞，意思不一樣。</p>
         </div>
         <details class="glist" id="poList"><summary>看包含哪些字</summary><ol></ol></details>
       </div>
@@ -292,7 +302,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       </p>
       <p>
         選「一字多義」的話，一張卡就是一個字。這些字學生多半只熟悉一種意思或詞性，大考考的卻是另一種，例如 grace 當動詞是「光臨，使（場合）增光」。
-        有大考原題的字先考原題；原題如果是文意選填，選項只留下詞性相同、最容易混淆的幾個。下一次輪到這個字，就改考中文選字，例如「哪一個字當動詞時是『光臨，使（場合）增光』？」，四個選項都是另有其他意思的字。
+        有大考原題的字先考原題；原題如果是文意選填，選項只留下詞性相同、最容易混淆的幾個。下一次輪到這個字，就改考中文選字，例如「哪一個字當動詞時是『光臨，使（場合）增光』？」，四個選項裡只有一個符合題目。
         翻到背面，可以看到學生最熟悉的意思、原題考的意思、原句和中譯、判斷的線索與常見搭配，也可以點回原題。
       </p>
 
@@ -337,7 +347,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <b>易混淆字組另有收錄依據。</b>每一組是拼法、字根相近或唸法相同的字，參考台灣升學考試常見的易混淆字整理，所以也收錄了沒出現過的字；出現過的字一律附上當年的句子。
       </p>
       <p>
-        <b>一字多義的字大多出自歷屆考題。</b>這 322 個字，其中 229 個取自本題庫的詞彙題、克漏字、文意選填和閱讀測驗，選字時也參考了教學圈整理的一字多義清單：184 個字有以這個字為答案的考題，另外 45 個的另一個意思出現在考題文章裡，卡片背面附上那一句。其餘 93 個是日常很常見的字，沒有以這個字的這個意思為答案的考題，附的是依辭典寫的原創例句。
+        <b>一字多義的字大多出自歷屆考題。</b>這 458 個字當中，189 個字的這個意思當過歷屆試題的答案；155 個字的這個意思出現在試題的文章或題幹裡，但不是答案，卡片背面附上那一句，或附依辭典寫的例句並註明這個意思在哪一年的試題出現；其餘 114 個字的這個意思沒有在歷屆試題出現過，附的是依辭典寫的原創例句。選字時也參考了教學圈整理的一字多義清單。
       </p>
       <p>
         免費、無廣告的非營利自學題庫，歡迎自由分享。
@@ -363,7 +373,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   function curT() { return deck === 'sn' ? SNT : CFT; }
   function curN() { return deck === 'sn' ? SNN : NG; }
   function curWG() { return deck === 'sn' ? SNWG : WG; }
-  var PO = null, poLoading = false, poLv = {1:1,2:1,3:1,4:1,5:1,6:1};
+  var PO = null, poLoading = false, poLv = {1:1,2:1,3:1,4:1,5:1,6:1}, poTr = {ans:1,pas:1,com:1}, poPs = '';
   var deck = 'w';
   var st = 'both';
   var lv = { n: {1:1,2:1,3:1,4:1,5:1,6:1}, p: true, x: true };
@@ -538,6 +548,33 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     if (ns.length === 6) return '';
     return gParam(ns);
   }
+  var TR_LABEL = { ans: '當過答案', pas: '試題裡出現', com: '歷屆試題沒出現' };
+  function poTrParam() {
+    var ks = Object.keys(TR_LABEL).filter(function (k) { return poTr[k]; });
+    return ks.length === 3 ? '' : ks.join(',');
+  }
+  function drawPOTiers() {
+    var box = $('poTrChips'); box.innerHTML = '';
+    Object.keys(TR_LABEL).forEach(function (k) {
+      var n = PO ? PO.w.filter(function (x) { return x.tier === k && poLv[x.lv] && (!poPs || x.pc === (poPs === 'chg' ? 1 : 0)); }).length : 0;
+      box.appendChild(chip(TR_LABEL[k] + (PO ? ' ' + n : ''), !!poTr[k], function () {
+        if (poTr[k]) delete poTr[k]; else poTr[k] = 1;
+        drawPOTiers(); drawPOPs(); refresh();
+      }, true));
+    });
+    box.appendChild(chip('全選', false, function () {
+      poTr = {ans:1,pas:1,com:1}; drawPOTiers(); drawPOPs(); refresh();
+    }, true));
+  }
+  function drawPOPs() {
+    var box = $('poPsChips'); box.innerHTML = '';
+    [['', '全部'], ['chg', '詞性變了'], ['same', '詞性一樣，意思不同']].forEach(function (r) {
+      var n = PO ? PO.w.filter(function (x) { return poLv[x.lv] && poTr[x.tier] && (!r[0] || x.pc === (r[0] === 'chg' ? 1 : 0)); }).length : 0;
+      box.appendChild(chip(r[1] + (PO ? ' ' + n : ''), poPs === r[0], function () {
+        poPs = r[0]; drawPOPs(); drawPOTiers(); refresh();
+      }, true));
+    });
+  }
   function refreshPO() {
     var box = $('count');
     if (!PO) {
@@ -545,19 +582,19 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       setOut('', true);
       if (!poLoading) {
         poLoading = true;
-        fetch('polysemy_data.json?v=27', { cache: 'default' })
+        fetch('polysemy_data.json?v=50', { cache: 'default' })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-          .then(function (d) { PO = d; poLoading = false; if (deck === 'po') refresh(); })
+          .then(function (d) { PO = d; poLoading = false; drawPOTiers(); drawPOPs(); if (deck === 'po') refresh(); })
           .catch(function () { poLoading = false; box.innerHTML = '<span class="warn">一字多義載入失敗，請重新整理頁面試試。</span>'; });
       }
       return;
     }
-    var ws = PO.w.filter(function (x) { return poLv[x.lv]; })
+    var ws = PO.w.filter(function (x) { return poLv[x.lv] && poTr[x.tier] && (!poPs || x.pc === (poPs === 'chg' ? 1 : 0)); })
                  .sort(function (a, b) { return (a.lv - b.lv) || (a.n - b.n); });
     var nq = ws.filter(function (x) { return x.q1; }).length;
     if (!ws.length) {
       box.className = 'count zero';
-      box.innerHTML = '<span class="warn">這個範圍一個字也沒有，學生點進去會是空的。請至少勾一個級別。</span>';
+      box.innerHTML = '<span class="warn">這個範圍一個字也沒有，學生點進去會是空的。請至少勾一個級別和一個分類。</span>';
     } else {
       box.className = 'count';
       box.innerHTML = '共 <b>' + ws.length + '</b> 個字，其中 <b>' + nq + '</b> 個有大考原題。' +
@@ -568,22 +605,24 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       return '<li><span class="no">' + esc(x.w) + '</span>' + esc(x.m) + '（第 ' + x.lv + ' 級）</li>';
     }).join('');
     $('poList').querySelector('summary').textContent = '看包含哪些字（' + ws.length + ' 個）';
-    var p = ['deck=po'], lp = poParam();
+    var p = ['deck=po'], lp = poParam(), tp = poTrParam();
     if (lp) p.push('lv=' + lp);
+    if (tp) p.push('tr=' + tp);
+    if (poPs) p.push('ps=' + poPs);
     var lab = cleanLabel($('label').value);
-    if (lab) p.push('t=' + lab);
-    setOut(BASE + '#' + p.join('&'), ws.length === 0);
+    if (lab) p.push('t=' + encodeURIComponent(lab));
+    setOut(ws.length === 0 ? '' : BASE + '#' + p.join('&'), ws.length === 0);
   }
   function drawPOLevels() {
     var box = $('poLvChips'); box.innerHTML = '';
     for (var i = 1; i <= 6; i++) (function (n) {
       box.appendChild(chip('第 ' + n + ' 級', !!poLv[n], function () {
         if (poLv[n]) delete poLv[n]; else poLv[n] = 1;
-        drawPOLevels(); refresh();
+        drawPOLevels(); if (PO) { drawPOTiers(); drawPOPs(); } refresh();
       }, true));
     })(i);
     box.appendChild(chip('全選', false, function () {
-      poLv = {1:1,2:1,3:1,4:1,5:1,6:1}; drawPOLevels(); refresh();
+      poLv = {1:1,2:1,3:1,4:1,5:1,6:1}; drawPOLevels(); if (PO) { drawPOTiers(); drawPOPs(); } refresh();
     }, true));
   }
 
@@ -761,7 +800,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     drawYearPresets();
     drawStations();
     drawLevels(); drawMin(); drawTb();
-    drawPOLevels();
+    drawPOLevels(); drawPOTiers(); drawPOPs();
     $('y0').addEventListener('change', refresh);
     $('y1').addEventListener('change', refresh);
     $('label').addEventListener('input', refresh);

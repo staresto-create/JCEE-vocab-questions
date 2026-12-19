@@ -40,6 +40,7 @@ input[type=search]{width:100%;font:inherit;font-size:.92rem;padding:.4rem .6rem;
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 .count{font-size:.85rem;color:var(--soft);margin:.5rem 0 .3rem}
 table{border-collapse:collapse;width:100%;font-size:.86rem}
+th span{white-space:nowrap}
 th{font-size:.76rem;font-weight:600;color:var(--soft);text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--ink);vertical-align:bottom;line-height:1.3}
 td{padding:.5rem .3rem;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:1.45}
 td.no{font-family:var(--mono);font-size:.74rem;color:var(--soft);width:1.7rem}
@@ -47,7 +48,7 @@ td.w{font-family:var(--serif);font-weight:700;font-size:1.02rem;color:var(--blue
 td.w a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--soft)}
 td.f{color:var(--soft)}
 td.m{font-weight:700}
-td.s a{color:var(--crimson);white-space:nowrap;font-size:.8rem}
+td.s a{color:var(--crimson);font-size:.8rem}td.s a span{white-space:nowrap}
 th.r,td.r{text-align:right;white-space:nowrap}
 td.r{font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--crimson)}
 td.r.mid{color:#B7791F}td.r.ok{color:#3E6E52}
@@ -55,12 +56,14 @@ td.r.mid{color:#B7791F}td.r.ok{color:#3E6E52}
 table{font-size:.76rem;table-layout:fixed}
 th,td{padding-left:.2rem;padding-right:.2rem}
 th.no,td.no{display:none}
-th.w,td.w{width:25%;font-size:.88rem;overflow-wrap:anywhere}
-th.f,td.f{width:16%}
-th.m,td.m{width:27%}
-th.s,td.s{width:19%}
+th.w,td.w{width:26%;font-size:.8rem}
+th.f{width:18%}td.f{width:18%}
+th.m,td.m{width:25%}
+th.s,td.s{width:20%}
 th.r,td.r{width:13%;font-size:.88rem}
-td.s a{font-size:.7rem;white-space:normal}}
+td.s a{font-size:.66rem;padding:6px 0;display:inline-block}}
+@media(max-width:23rem){th.w,td.w{width:28%;font-size:.74rem}th.f,td.f{width:17%}th.m,td.m{width:22%;overflow-wrap:break-word}th.s,td.s{width:21%}td.s a{font-size:.66rem}th.r,td.r{width:12%;font-size:.8rem}th.r{font-size:.66rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}
+@media(max-width:30rem){th.r{font-size:.76rem}}
 .empty{color:var(--soft)}
 .foot{margin-top:2rem;font-size:.85rem;color:var(--soft);border-top:1px solid var(--rule);padding-top:.8rem}
 .cc-note{font-size:.78rem}
@@ -81,7 +84,7 @@ td.s a{font-size:.7rem;white-space:normal}}
     <input type="search" id="q" placeholder="搜尋單字，例如 award" aria-label="搜尋單字">
   </div>
   <p class="count" id="count" aria-live="polite"></p>
-  <div class="tbl-wrap"><table><thead><tr><th class="no"></th><th class="w">單字</th><th class="f">你熟的意思</th><th class="m">這題考的意思</th><th class="s">出處</th><th class="r">答對率</th></tr></thead><tbody id="list"></tbody></table></div>
+  <div class="tbl-wrap"><table><thead><tr><th class="no"></th><th class="w">單字</th><th class="f"><span>你熟的</span><wbr><span>意思</span></th><th class="m"><span>這題考的</span><wbr><span>意思</span></th><th class="s">出處</th><th class="r">答對率</th></tr></thead><tbody id="list"></tbody></table></div>
 
   <footer class="foot" id="foot">
     <a href="../">回題庫首頁</a>　·　<a href="./#deck=po">一字多義卡</a>　·　<a href="./">單字記憶卡</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>
@@ -101,8 +104,9 @@ function famShort(f){
   return t;
 }
 function shortSrc(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);return m?m[1]+' '+m[2]+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]:src;}
+function srcHtml(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);if(!m)return esc(src);return '<span>'+m[1]+' '+m[2]+'</span><wbr><span>'+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]+'</span>';}
 function examOf(src){return src.indexOf('指考')>=0?'指考':'學測';}
-fetch('polysemy_data.json?v=27',{cache:'default'}).then(function(r){return r.json();}).then(function(P){
+fetch('polysemy_data.json?v=50',{cache:'default'}).then(function(r){if(!r.ok) throw new Error('load');return r.json();}).then(function(P){
   var rows=P.w.filter(function(x){return x.q1 && typeof x.q1.rate==='number';}).map(function(x){
     return {n:x.n,w:x.w,fam:famShort(x.fam),m:x.m,rate:x.q1.rate,src:x.q1.src,url:x.q1.url,exam:examOf(x.q1.src)};
   });
@@ -121,12 +125,12 @@ fetch('polysemy_data.json?v=27',{cache:'default'}).then(function(r){return r.jso
       row.appendChild(b);
     });
   }
-  chips('#rRow',[{label:'全部',v:null},{label:'30% 以下',v:30},{label:'50% 以下',v:50}],null,function(v){rate=v;});
+  chips('#rRow',[{label:'全部',v:null},{label:'不到 30%',v:30},{label:'不到 50%',v:50}],null,function(v){rate=v;});
   chips('#eRow',[{label:'全部',v:null},{label:'學測',v:'學測'},{label:'指考',v:'指考'}],null,function(v){exam=v;});
   $('#q').addEventListener('input',function(e){kw=e.target.value.trim().toLowerCase();render();});
   function render(){
     var L=rows.filter(function(r){
-      if(rate!==null && r.rate>rate) return false;
+      if(rate!==null && r.rate>=rate) return false;
       if(exam && r.exam!==exam) return false;
       if(kw && r.w.toLowerCase().indexOf(kw)<0) return false;
       return true;
@@ -140,7 +144,7 @@ fetch('polysemy_data.json?v=27',{cache:'default'}).then(function(r){return r.jso
         '<td class="w"><a href="./#deck=po&amp;view='+r.n+'">'+esc(r.w)+'</a></td>'+
         '<td class="f">'+esc(r.fam)+'</td>'+
         '<td class="m">'+esc(r.m)+'</td>'+
-        '<td class="s"><a href="'+esc(r.url)+'">'+esc(shortSrc(r.src))+'</a></td>'+
+        '<td class="s"><a href="'+esc(r.url)+'">'+srcHtml(r.src)+'</a></td>'+
         '<td class="r'+cls+'">'+r.rate+'%</td></tr>';
     }).join('');
   }
