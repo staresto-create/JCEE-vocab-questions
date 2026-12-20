@@ -139,6 +139,28 @@ table.five td.top b{color:#7A5718}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) table.five td.top{background:#3A3322}:root:not([data-theme="light"]) table.five td.top b{color:#E3B54A}}
 :root[data-theme="dark"] table.five td.top{background:#3A3322}
 :root[data-theme="dark"] table.five td.top b{color:#E3B54A}
+
+/* 查級分、五標趨勢 */
+:root{--t1:#4A3209;--t2:#6B4A10;--t3:#8A6420;--t4:#A67A22;--t5:#B0832A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t1:#F3DFA8;--t2:#E3B54A;--t3:#C09436;--t4:#B08730;--t5:#9E7B2C}}
+:root[data-theme="dark"]{--t1:#F3DFA8;--t2:#E3B54A;--t3:#C09436;--t4:#B08730;--t5:#9E7B2C}
+.lkctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.lkctrl label{display:block;font-weight:600;margin-bottom:4px}
+.lkctrl select{width:100%;font-size:18px;min-height:46px}
+input.num{font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:46px;width:100%;font-variant-numeric:tabular-nums}
+input.num:focus-visible,.lkctrl select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.res.lk .prbig b{color:var(--gold)}
+.res.lk .prtxt .l2{margin-top:4px}
+.res.lk .need{color:var(--ink)}
+.lkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:8px 0 4px}
+.lkc{border:1px solid var(--line);border-radius:4px;padding:6px 2px;text-align:center;line-height:1.25;font-size:13px;color:var(--sub)}
+.lkc b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lkc.on{background:var(--gold-soft);border-color:var(--gold)}
+.ftsl{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--sub)}
+.ftsl input{flex:1;accent-color:var(--gold);height:40px;min-width:0}
+.rd span{display:inline-block;margin:0 14px 2px 0;white-space:nowrap}
+.rd .nm{font-weight:700}
+@media print{.lkctrl,.ftsl,#lkRes.empty,#lookup.lk-empty{display:none!important}}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 @media (max-width:520px){ .tiles{gap:6px} .tile{padding:10px 4px} th,td{padding:7px 6px;font-size:13.5px} h2 .tag{display:inline-block;margin:4px 0 0 0} }
 @media print{
@@ -186,7 +208,7 @@ footer a{color:inherit}
   <p class="lead">中譯英、作文、混合題的全國平均與分數分布。點選自己的分數，就能看到落在全國考生的哪個位置。</p>
   <div class="tiles" id="tiles"></div>
   <p class="note">115 學測全國平均。資料來源：大考中心〈115 學科能力測驗試題研討會議—英文考科〉。</p>
-  <nav class="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#where">我的位置</a><a href="#trend-sec">近 19 年趨勢</a><a href="#official">官方數字</a><a href="#zero">零分與滿分</a><a href="#five">歷年五標</a><a href="#src">資料來源</a><a href="#shots">簡報原圖</a></div></nav>
+  <nav class="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#where">我的位置</a><a href="#trend-sec">近 19 年趨勢</a><a href="#official">官方數字</a><a href="#zero">零分與滿分</a><a href="#lookup">查級分</a><a href="#five">歷年五標</a><a href="#five-trend">五標趨勢</a><a href="#src">資料來源</a><a href="#shots">簡報原圖</a></div></nav>
 </header>
 
 <section id="where" aria-labelledby="h-where">
@@ -262,6 +284,20 @@ footer a{color:inherit}
   <div class="card"><div class="sub-h es">作文</div><div class="tw"><table id="tZE"></table></div><div class="sub-h tr">中譯英</div><div class="tw"><table id="tZT"></table></div><p class="note">表中的零分、滿分人數與百分比，都是簡報所列的數字。</p></div>
 </section>
 
+<section id="lookup" aria-labelledby="h-lookup">
+  <h2 id="h-lookup">輸入原始總分，查是幾級分<span class="tag">88–115 學測</span></h2>
+  <p class="sec-lead">選好學年，輸入英文科的原始總分（選擇題加非選擇題，滿分 100 分），就會看到是幾級分、達到哪一個標，以及再往上一個標要多少分。</p>
+  <div class="card">
+    <div class="lkctrl noprint">
+      <div><label for="lkYear">學年</label><select id="lkYear"><option value="115">115 學年</option><option value="114">114 學年</option><option value="113">113 學年</option><option value="112">112 學年</option><option value="111">111 學年</option><option value="110">110 學年</option><option value="109">109 學年</option><option value="108">108 學年</option><option value="107">107 學年</option><option value="106">106 學年</option><option value="105">105 學年</option><option value="104">104 學年</option><option value="103">103 學年</option><option value="102">102 學年</option><option value="101">101 學年</option><option value="100">100 學年</option><option value="99">99 學年</option><option value="98">98 學年</option><option value="97">97 學年</option><option value="96">96 學年</option><option value="95">95 學年</option><option value="94">94 學年</option><option value="93">93 學年</option><option value="92">92 學年</option><option value="91">91 學年</option><option value="90">90 學年</option><option value="89">89 學年</option><option value="88">88 學年</option></select></div>
+      <div><label for="lkScore">原始總分</label><input class="num" id="lkScore" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="例如 72.5" autocomplete="off"></div>
+    </div>
+    <div class="res empty" id="lkRes" aria-live="polite">輸入原始總分，這裡就會顯示是幾級分。</div>
+    <details><summary>同樣的原始總分，換成其他學年是幾級分</summary><div class="lkgrid" id="lkGrid"></div><p class="note" id="lkGridNote">先輸入原始總分，這裡就會列出 88 到 115 學年各是幾級分。</p></details>
+    <p class="note">依大考中心公布的「原得總分與級分對照表」換算，實際級分以成績單為準。各學年的級距不同，同樣的原始總分，換成不同學年，級分可能不一樣。</p>
+  </div>
+</section>
+
 <section id="five" aria-labelledby="h-five">
   <h2 id="h-five">歷年五標與原始總分<span class="tag">88–115 學測</span></h2>
   <p class="sec-lead">這張表列出英文科每年的頂標、前標、均標、後標、底標各是幾級分，以及這個級分對應的原始總分（選擇題加非選擇題，滿分 100 分）落在哪個區間。每一格上方是級分，下方是原始總分的區間。區間的讀法（以 115 學年的 13 級分為例）：「73.17–79.27」是指原始總分高於 73.17 分，最高到 79.27 分。111 學年度起，剛好等於下限的分數不算在這一級，等於上限的分數才算；110 學年度（含）以前，下限和上限的分數都算在這一級。</p>
@@ -335,6 +371,17 @@ footer a{color:inherit}
     <p class="note">88 到 90 學年度，大考中心只公布頂標、前標、均標、後標，沒有底標，表中以「—」表示；底標從 91 學年度才有。88 學年度起學測才改成 15 級分，84 到 87 學年度是 10 級分制，官方只公布「全均標」和「後均標」，意義和這裡的五標不同，所以不列入；83 學年度沒有公布成績標準。88 到 92 學年度的原始總分區間，官方列到小數第三位，這裡照原樣列出。</p>
     <p class="note">110–115 學年度頂標都是 13 級分，原始總分區間的下限都在 73.17–74.77 之間，六年下來最多只差 1.6 分。至於 104–109 學年度，頂標大多是 14 級分，原始總分要 82 分以上；只有 106 學年度是 13 級分，原始總分 75.37 分以上就能達到。</p>
     <p class="note">每一級分的分數寬度（級距），是把當年英文原始總分前百分之一考生的平均分數除以 15 算出來的，所以同一個級分在不同年度對應的原始總分會略有不同。區間照大考中心公布的原得總分列出。111 學年度起，對照表寫成「73.17＜X≦79.27」的形式，也就是不含下限、含上限，所以相鄰兩個級分的區間會出現同一個數字；例如 114 學年度原始總分剛好 18.51 分，算的是 3 級分，不是 4 級分。出處：大考中心各學年度學科能力測驗「原得總分與級分對照表」與「各科成績標準一覽表」。</p>
+  </div>
+</section>
+
+<section id="five-trend" aria-labelledby="h-ft">
+  <h2 id="h-ft">五標原始總分的逐年變化<span class="tag">88–115 學測</span></h2>
+  <p class="sec-lead" id="ftLead"></p>
+  <div class="card chartbox">
+    <svg id="ft" viewBox="0 0 640 320" role="img" aria-label="88 到 115 學年英文科頂標、前標、均標、後標、底標所需原始總分下限折線圖"></svg>
+    <div class="readout rd" id="ftRead" aria-live="polite"></div>
+    <label class="ftsl noprint">選學年<input type="range" id="ftYear" min="88" max="115" step="1" value="115" aria-label="選擇學年，看當年五標需要的原始總分"><b id="ftYv" style="min-width:2.6em;text-align:right;color:var(--ink)">115</b></label>
+    <p class="note">每條線是「剛好達到這個標，原始總分至少要多少」，也就是上方表中該級分區間的下限（111 學年起要「高於」這個分數），線的右端標有名稱。點選圖上的學年或拖曳下方的滑桿，可以看當年的數字；88 到 90 學年大考中心沒有公布底標。完整的區間在上方的表。</p>
   </div>
 </section>
 
@@ -526,6 +573,94 @@ table('tTr',['學年','平均','得分率（%）','高分組','低分組','鑑�
 table('tMx',['學年','平均','得分率（%）','鑑別度'],OFF.map(function(y){var t=MX[y];return [y,f2(t[0]),f2(t[1]),dd(t[2])]}));
 table('tZE',['學年','作文零分','佔考生比例','滿分人數'],OFF.map(function(y){var e=ZE[y];return [y,e[0].toLocaleString()+' 人',e[1]+'%',e[2]+' 人']}));
 table('tZT',['學年','中譯英零分','佔考生比例','滿分人數'],OFF.map(function(y){var t=ZT[y];return [y,t[0].toLocaleString()+' 人',t[1]+'%',t[2].toLocaleString()+' 人']}));
+
+
+/* 輸入原始總分查級分、五標趨勢圖 */
+var LV={"88":{"p":3,"x":0,"u":[0.0,5.75,11.5,17.25,23.0,28.75,34.5,40.25,46.0,51.75,57.5,63.25,69.0,74.75,80.5,100.0],"lo":[0.0,0.001,5.751,11.501,17.251,23.001,28.751,34.501,40.251,46.001,51.751,57.501,63.251,69.001,74.751,80.501],"f":[12,10,8,6,null]},"89":{"p":3,"x":0,"u":[0.0,5.859,11.718,17.577,23.436,29.295,35.154,41.013,46.872,52.731,58.59,64.449,70.308,76.167,82.026,100.0],"lo":[0.0,0.001,5.86,11.719,17.578,23.437,29.296,35.155,41.014,46.873,52.732,58.591,64.45,70.309,76.168,82.027],"f":[12,11,8,6,null]},"90":{"p":3,"x":0,"u":[0.0,5.89,11.78,17.67,23.56,29.45,35.34,41.23,47.12,53.01,58.9,64.79,70.68,76.57,82.46,100.0],"lo":[0.0,0.001,5.891,11.781,17.671,23.561,29.451,35.341,41.231,47.121,53.011,58.901,64.791,70.681,76.571,82.461],"f":[12,10,7,5,null]},"91":{"p":3,"x":0,"u":[0.0,6.075,12.15,18.225,24.3,30.375,36.45,42.525,48.6,54.675,60.75,66.825,72.9,78.975,85.05,100.0],"lo":[0.0,0.001,6.076,12.151,18.226,24.301,30.376,36.451,42.526,48.601,54.676,60.751,66.826,72.901,78.976,85.051],"f":[13,11,8,6,4]},"92":{"p":3,"x":0,"u":[0.0,6.058,12.116,18.174,24.232,30.29,36.348,42.406,48.464,54.522,60.58,66.638,72.696,78.754,84.812,100.0],"lo":[0.0,0.001,6.059,12.117,18.175,24.233,30.291,36.349,42.407,48.465,54.523,60.581,66.639,72.697,78.755,84.813],"f":[12,10,7,4,3]},"93":{"p":2,"x":0,"u":[0.0,6.19,12.38,18.57,24.76,30.95,37.14,43.33,49.52,55.71,61.9,68.09,74.28,80.47,86.66,100.0],"lo":[0.0,0.01,6.2,12.39,18.58,24.77,30.96,37.15,43.34,49.53,55.72,61.91,68.1,74.29,80.48,86.67],"f":[12,11,8,5,4]},"94":{"p":2,"x":0,"u":[0.0,6.13,12.26,18.39,24.52,30.65,36.78,42.91,49.04,55.17,61.3,67.43,73.56,79.69,85.82,100.0],"lo":[0.0,0.01,6.14,12.27,18.4,24.53,30.66,36.79,42.92,49.05,55.18,61.31,67.44,73.57,79.7,85.83],"f":[13,11,8,5,4]},"95":{"p":2,"x":0,"u":[0.0,6.25,12.5,18.75,25.0,31.25,37.5,43.75,50.0,56.25,62.5,68.75,75.0,81.25,87.5,100.0],"lo":[0.0,0.01,6.26,12.51,18.76,25.01,31.26,37.51,43.76,50.01,56.26,62.51,68.76,75.01,81.26,87.51],"f":[13,11,8,5,4]},"96":{"p":2,"x":0,"u":[0.0,6.25,12.5,18.75,25.0,31.25,37.5,43.75,50.0,56.25,62.5,68.75,75.0,81.25,87.5,100.0],"lo":[0.0,0.01,6.26,12.51,18.76,25.01,31.26,37.51,43.76,50.01,56.26,62.51,68.76,75.01,81.26,87.51],"f":[13,11,8,5,4]},"97":{"p":2,"x":0,"u":[0.0,6.36,12.72,19.08,25.44,31.8,38.16,44.52,50.88,57.24,63.6,69.96,76.32,82.68,89.04,100.0],"lo":[0.0,0.01,6.37,12.73,19.09,25.45,31.81,38.17,44.53,50.89,57.25,63.61,69.97,76.33,82.69,89.05],"f":[14,13,10,6,4]},"98":{"p":2,"x":0,"u":[0.0,6.25,12.5,18.75,25.0,31.25,37.5,43.75,50.0,56.25,62.5,68.75,75.0,81.25,87.5,100.0],"lo":[0.0,0.01,6.26,12.51,18.76,25.01,31.26,37.51,43.76,50.01,56.26,62.51,68.76,75.01,81.26,87.51],"f":[13,11,8,5,4]},"99":{"p":2,"x":0,"u":[0.0,6.2,12.4,18.6,24.8,31.0,37.2,43.4,49.6,55.8,62.0,68.2,74.4,80.6,86.8,100.0],"lo":[0.0,0.01,6.21,12.41,18.61,24.81,31.01,37.21,43.41,49.61,55.81,62.01,68.21,74.41,80.61,86.81],"f":[13,11,8,5,4]},"100":{"p":2,"x":0,"u":[0.0,6.36,12.72,19.08,25.44,31.8,38.16,44.52,50.88,57.24,63.6,69.96,76.32,82.68,89.04,100.0],"lo":[0.0,0.01,6.37,12.73,19.09,25.45,31.81,38.17,44.53,50.89,57.25,63.61,69.97,76.33,82.69,89.05],"f":[14,13,10,6,4]},"101":{"p":2,"x":0,"u":[0.0,6.38,12.76,19.14,25.52,31.9,38.28,44.66,51.04,57.42,63.8,70.18,76.56,82.94,89.32,100.0],"lo":[0.0,0.01,6.39,12.77,19.15,25.53,31.91,38.29,44.67,51.05,57.43,63.81,70.19,76.57,82.95,89.33],"f":[14,12,10,6,4]},"102":{"p":2,"x":0,"u":[0.0,6.31,12.62,18.93,25.24,31.55,37.86,44.17,50.48,56.79,63.1,69.41,75.72,82.03,88.34,100.0],"lo":[0.0,0.01,6.32,12.63,18.94,25.25,31.56,37.87,44.18,50.49,56.8,63.11,69.42,75.73,82.04,88.35],"f":[14,13,10,6,4]},"103":{"p":2,"x":0,"u":[0.0,6.31,12.62,18.93,25.24,31.55,37.86,44.17,50.48,56.79,63.1,69.41,75.72,82.03,88.34,100.0],"lo":[0.0,0.01,6.32,12.63,18.94,25.25,31.56,37.87,44.18,50.49,56.8,63.11,69.42,75.73,82.04,88.35],"f":[14,12,10,6,4]},"104":{"p":2,"x":0,"u":[0.0,6.32,12.64,18.96,25.28,31.6,37.92,44.24,50.56,56.88,63.2,69.52,75.84,82.16,88.48,100.0],"lo":[0.0,0.01,6.33,12.65,18.97,25.29,31.61,37.93,44.25,50.57,56.89,63.21,69.53,75.85,82.17,88.49],"f":[14,12,9,6,4]},"105":{"p":2,"x":0,"u":[0.0,6.34,12.68,19.02,25.36,31.7,38.04,44.38,50.72,57.06,63.4,69.74,76.08,82.42,88.76,100.0],"lo":[0.0,0.01,6.35,12.69,19.03,25.37,31.71,38.05,44.39,50.73,57.07,63.41,69.75,76.09,82.43,88.77],"f":[14,12,9,6,4]},"106":{"p":2,"x":0,"u":[0.0,6.28,12.56,18.84,25.12,31.4,37.68,43.96,50.24,56.52,62.8,69.08,75.36,81.64,87.92,100.0],"lo":[0.0,0.01,6.29,12.57,18.85,25.13,31.41,37.69,43.97,50.25,56.53,62.81,69.09,75.37,81.65,87.93],"f":[13,11,8,5,4]},"107":{"p":2,"x":0,"u":[0.0,6.34,12.68,19.02,25.36,31.7,38.04,44.38,50.72,57.06,63.4,69.74,76.08,82.42,88.76,100.0],"lo":[0.0,0.01,6.35,12.69,19.03,25.37,31.71,38.05,44.39,50.73,57.07,63.41,69.75,76.09,82.43,88.77],"f":[14,13,10,6,4]},"108":{"p":2,"x":0,"u":[0.0,6.38,12.76,19.14,25.52,31.9,38.28,44.66,51.04,57.42,63.8,70.18,76.56,82.94,89.32,100.0],"lo":[0.0,0.01,6.39,12.77,19.15,25.53,31.91,38.29,44.67,51.05,57.43,63.81,70.19,76.57,82.95,89.33],"f":[14,13,10,5,4]},"109":{"p":2,"x":0,"u":[0.0,6.35,12.7,19.05,25.4,31.75,38.1,44.45,50.8,57.15,63.5,69.85,76.2,82.55,88.9,100.0],"lo":[0.0,0.01,6.36,12.71,19.06,25.41,31.76,38.11,44.46,50.81,57.16,63.51,69.86,76.21,82.56,88.91],"f":[14,12,9,6,4]},"110":{"p":2,"x":0,"u":[0.0,6.23,12.46,18.69,24.92,31.15,37.38,43.61,49.84,56.07,62.3,68.53,74.76,80.99,87.22,100.0],"lo":[0.0,0.01,6.24,12.47,18.7,24.93,31.16,37.39,43.62,49.85,56.08,62.31,68.54,74.77,81.0,87.23],"f":[13,12,8,5,4]},"111":{"p":2,"x":1,"u":[0.0,6.21,12.42,18.63,24.83,31.04,37.25,43.46,49.67,55.88,62.09,68.3,74.5,80.71,86.92,100.0],"lo":[0.0,0.0,6.21,12.42,18.63,24.83,31.04,37.25,43.46,49.67,55.88,62.09,68.3,74.5,80.71,86.92],"f":[13,12,8,5,4]},"112":{"p":2,"x":1,"u":[0.0,6.12,12.23,18.35,24.46,30.58,36.69,42.81,48.92,55.04,61.15,67.27,73.38,79.5,85.61,100.0],"lo":[0.0,0.0,6.12,12.23,18.35,24.46,30.58,36.69,42.81,48.92,55.04,61.15,67.27,73.38,79.5,85.61],"f":[13,11,8,5,4]},"113":{"p":2,"x":1,"u":[0.0,6.2,12.39,18.59,24.78,30.98,37.18,43.37,49.57,55.76,61.96,68.16,74.35,80.55,86.74,100.0],"lo":[0.0,0.0,6.2,12.39,18.59,24.78,30.98,37.18,43.37,49.57,55.76,61.96,68.16,74.35,80.55,86.74],"f":[13,11,8,5,3]},"114":{"p":2,"x":1,"u":[0.0,6.17,12.34,18.51,24.68,30.85,37.02,43.19,49.37,55.54,61.71,67.88,74.05,80.22,86.39,100.0],"lo":[0.0,0.0,6.17,12.34,18.51,24.68,30.85,37.02,43.19,49.37,55.54,61.71,67.88,74.05,80.22,86.39],"f":[13,11,8,4,3]},"115":{"p":2,"x":1,"u":[0.0,6.1,12.19,18.29,24.39,30.49,36.58,42.68,48.78,54.88,60.97,67.07,73.17,79.27,85.36,100.0],"lo":[0.0,0.0,6.1,12.19,18.29,24.39,30.49,36.58,42.68,48.78,54.88,60.97,67.07,73.17,79.27,85.36],"f":[13,11,8,5,3]}};
+(function(){
+  var YS=[];for(var y=115;y>=88;y--)YS.push(y);
+  var TN=['頂標','前標','均標','後標','底標'];
+  function fmt(y,v){return v.toFixed(LV[y].p)}
+  function lvOf(y,x){var u=LV[y].u;if(x<=0)return 0;for(var k=1;k<=15;k++){if(x<=u[k]+1e-9)return k}return 15}
+  function need(y,k){var d=LV[y];return d.x?'高於 '+fmt(y,d.u[k-1])+' 分':fmt(y,d.lo[k])+' 分以上'}
+  function needS(y,k){return LV[y].x?'要'+need(y,k):'要 '+need(y,k)}
+  function num(x){return String(Math.round(x*1000)/1000)}
+  var ys=$('lkYear'),sc=$('lkScore'),box=$('lkRes');
+  function grid(x){
+    var g=$('lkGrid'),n=$('lkGridNote');
+    if(x===null){g.innerHTML='';n.style.display='';return}
+    n.style.display='none';
+    var cur=+ys.value;
+    g.innerHTML=YS.map(function(y){return '<div class="lkc'+(y===cur?' on':'')+'"><span>'+y+' 學年</span><b>'+lvOf(y,x)+' 級分</b></div>'}).join('');
+  }
+  var lkSec=$('lookup');
+  function calc(){
+    var y=+ys.value,raw=sc.value.trim();
+    try{localStorage.setItem('gsatLv1',JSON.stringify({y:y,s:raw}))}catch(e){}
+    lkSec.className=raw===''?'lk-empty':'';
+    if(raw===''){box.className='res empty';box.textContent='輸入原始總分，這裡就會顯示是幾級分。';grid(null);return}
+    var x=parseFloat(raw);
+    if(isNaN(x)||x<0||x>100){lkSec.className='lk-empty';box.className='res empty';box.textContent='原始總分要在 0 到 100 之間，請再輸入一次。';grid(null);return}
+    x=Math.round(x*1000)/1000;
+    var d=LV[y],k=lvOf(y,x),f=d.f,i=-1,j;
+    for(j=0;j<5;j++){if(f[j]!==null&&k>=f[j]){i=j;break}}
+    var low=f[4]!==null?4:3,t,status;
+    if(i===0){status='達到<b>頂標</b>（'+f[0]+' 級分以上）';t=null}
+    else if(i>0){status='達到<b>'+TN[i]+'</b>（'+f[i]+' 級分以上），還沒到'+TN[i-1]+'（'+f[i-1]+' 級分）';t=i-1}
+    else{status='低於'+TN[low]+'（'+TN[low]+'是 '+f[low]+' 級分'+(low===3?'，這一年沒有公布底標':'')+'）';t=low}
+    var html='<div class="prbig"><span class="prl">級分</span><b>'+k+'</b></div><div class="prtxt">'
+      +'<div class="l1">'+y+' 學年，原始總分 <b>'+num(x)+' 分</b>是 <b>'+k+' 級分</b></div>'
+      +'<div class="l2">'+k+' 級分的區間：'+(k===0?'0 分':fmt(y,d.lo[k])+'–'+fmt(y,d.u[k])+' 分')+(k===15?'（到滿分 100 分為止）':'')+'</div>'
+      +'<div class="l2">'+status+'</div>';
+    if(t!==null){
+      var th=d.x?d.u[f[t]-1]:d.lo[f[t]],df=th-x;
+      var left=d.x?'':'，還差 '+fmt(y,Math.max(df,0))+' 分';
+      html+='<div class="l2 need">'+TN[t]+'（'+f[t]+' 級分）'+needS(y,f[t])+left+'</div>';
+    }
+    if(k>0&&k<15&&Math.abs(x-d.u[k])<1e-9){html+='<div class="l2">剛好 '+fmt(y,d.u[k])+' 分算 '+k+' 級分，'+(d.x?'再多一點':'多 '+(d.p===3?'0.001':'0.01')+' 分')+'就是 '+(k+1)+' 級分。</div>'}
+    box.className='res pr lk';box.innerHTML=html+'</div>';
+    grid(x);
+  }
+  try{var sv=JSON.parse(localStorage.getItem('gsatLv1')||'null');if(sv&&Object.prototype.hasOwnProperty.call(LV,sv.y)){ys.value=sv.y;if(typeof sv.s==='string')sc.value=sv.s}}catch(e){}
+  ys.addEventListener('change',calc);sc.addEventListener('input',calc);calc();
+
+  /* 五標趨勢圖 */
+  var W=640,H=320,L=48,R=70,T=22,B=40,v0=10,v1=90,x0=88,x1=115;
+  function X(y){return L+(y-x0)/(x1-x0)*(W-L-R)} function Y(v){return T+(v1-v)/(v1-v0)*(H-T-B)}
+  function lowOf(y,j){var k=LV[y].f[j];return k===null?null:LV[y].lo[k]}
+  var s='';
+  for(var g=20;g<=80;g+=20){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(g)+4)+'" text-anchor="end">'+g+'</text>'}
+  s+='<text x="'+(L-6)+'" y="'+(T-8)+'" text-anchor="end">分</text>';
+  for(var y=88;y<=115;y+=3){s+='<text x="'+X(y)+'" y="'+(H-14)+'" text-anchor="middle">'+y+'</text>'}
+  for(var j=0;j<5;j++){
+    var p=[],pts='';
+    for(var y=88;y<=115;y++){var v=lowOf(y,j);if(v===null)continue;p.push((p.length?'L':'M')+X(y).toFixed(1)+' '+Y(v).toFixed(1));pts+='<circle cx="'+X(y).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="var(--t'+(j+1)+')"/>'}
+    s+='<path d="'+p.join(' ')+'" fill="none" stroke="var(--t'+(j+1)+')" stroke-width="2.5" stroke-linejoin="round"/>'+pts;
+    s+='<text x="'+(X(115)+8)+'" y="'+(Y(lowOf(115,j))+4)+'" style="fill:var(--ink);font-weight:700">'+TN[j]+'</text>';
+  }
+  s+='<line id="ftCur" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--gold)" stroke-width="1.5" opacity="0"/>';
+  for(var y=88;y<=115;y++){s+='<rect class="fhit" data-y="'+y+'" x="'+(X(y)-9)+'" y="'+T+'" width="18" height="'+(H-T-B)+'" fill="transparent" style="cursor:pointer"/>'}
+  $('ft').innerHTML=s;
+  var sl=$('ftYear');
+  function show(y){
+    var c=$('ftCur');c.setAttribute('x1',X(y));c.setAttribute('x2',X(y));c.setAttribute('opacity',1);
+    sl.value=y;$('ftYv').textContent=y;
+    var out='<b>'+y+' 學年</b><br>';
+    for(var j=0;j<5;j++){var k=LV[y].f[j];if(k===null)continue;out+='<span><span class="nm">'+TN[j]+'</span> '+k+' 級分：'+need(y,k)+'</span>'}
+    if(LV[y].f[4]===null)out+='<span>（這一年沒有公布底標）</span>';
+    $('ftRead').innerHTML=out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.fhit'),function(r){
+    r.addEventListener('click',function(){show(+r.getAttribute('data-y'))});
+    r.addEventListener('mouseenter',function(){show(+r.getAttribute('data-y'))});
+  });
+  sl.addEventListener('input',function(){show(+sl.value)});
+  show(115);
+  function ext(j){var mn=1e9,mx=-1,my=[],xy=[];for(var y=115;y>=88;y--){var v=lowOf(y,j);if(v===null)continue;if(v<mn-1e-9){mn=v;my=[y]}else if(Math.abs(v-mn)<1e-9)my.push(y);if(v>mx+1e-9){mx=v;xy=[y]}else if(Math.abs(v-mx)<1e-9)xy.push(y)}return {mn:mn,my:my,mx:mx,xy:xy}}
+  function yl(a){return a.slice().sort(function(m,n){return m-n}).join('、')+' 學年'}
+  var a=ext(0),b=ext(2);
+  $('ftLead').textContent='想達到頂標，原始總分的下限最低是 '+fmt(a.my[0],a.mn)+' 分（'+yl(a.my)+'），最高是 '+fmt(a.xy[0],a.mx)+' 分（'+yl(a.xy)+'）；均標的下限在 '+fmt(b.my[0],b.mn)+' 分（'+yl(b.my)+'）到 '+fmt(b.xy[0],b.mx)+' 分（'+yl(b.xy)+'）之間。';
+})();
 
 (function(){
   var lb=$('lb'),li=$('lbi'),lx=$('lbx'),opener=null;
