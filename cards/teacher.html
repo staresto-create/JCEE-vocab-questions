@@ -347,7 +347,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <b>易混淆字組另有收錄依據。</b>每一組是拼法、字根相近或唸法相同的字，參考台灣升學考試常見的易混淆字整理，所以也收錄了沒出現過的字；出現過的字一律附上當年的句子。
       </p>
       <p>
-        <b>一字多義的字大多出自歷屆試題。</b>這 479 個字當中，210 個字的這個意思當過歷屆試題的答案（其中 206 個字附原題連結，4 個字的答案是片語或衍生字，沒有連結）；156 個字的這個意思出現在試題的文章或題幹裡，但不是答案，其中 113 個字的卡片背面附試題裡的那一句，43 個字附依辭典寫的例句並註明這個意思在哪一年的試題出現；其餘 113 個字的這個意思沒有在歷屆試題出現過，附的是依辭典寫的原創例句。選字時也參考了教學圈整理的一字多義清單。以上三個數字，是依「這個意思有沒有在歷屆試題出現」來分；如果改依「例句從哪裡來」分，數字會不同，總數一樣是 479 個字，算法見〈<a href="../method.html#sense">資料來源與計算方式</a>〉。
+        <b>一字多義的字大多出自歷屆試題。</b>這 481 個字當中，210 個字的這個意思當過歷屆試題的答案（其中 206 個字附原題連結，4 個字的答案是片語或衍生字，沒有連結）；156 個字的這個意思出現在試題的文章或題幹裡，但不是答案，其中 113 個字的卡片背面附試題裡的那一句，43 個字附依辭典寫的例句並註明這個意思在哪一年的試題出現；其餘 115 個字的這個意思沒有在歷屆試題出現過，附的是依辭典寫的原創例句。選字時也參考了教學圈整理的一字多義清單。以上三個數字，是依「這個意思有沒有在歷屆試題出現」來分；如果改依「例句從哪裡來」分，數字會不同，總數一樣是 481 個字，算法見〈<a href="../method.html#sense">資料來源與計算方式</a>〉。
       </p>
       <p>
         免費、無廣告的非營利自學題庫，歡迎自由分享。
@@ -582,7 +582,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       setOut('', true);
       if (!poLoading) {
         poLoading = true;
-        fetch('polysemy_data.json?v=54', { cache: 'default' })
+        fetch('polysemy_data.json?v=55', { cache: 'default' })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (d) { PO = d; poLoading = false; drawPOTiers(); drawPOPs(); if (deck === 'po') refresh(); })
           .catch(function () { poLoading = false; box.innerHTML = '<span class="warn">一字多義載入失敗，請重新整理頁面試試。</span>'; });
