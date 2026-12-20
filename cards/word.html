@@ -60,6 +60,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{o
 .big b{font-size:1.25rem;color:var(--ad-vcrimson-fg)}
 .meter{height:.6rem;margin:.45rem 0 .2rem;background:var(--ad-vrule-border);border-radius:999px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ad-vsage-border)}
+.kg{display:inline-block;font-size:.75rem;line-height:1.3;margin-left:.3rem;padding:.05rem .45rem;border-radius:4px;border:1px solid var(--ad-vink-fg);color:var(--ad-vink-fg);white-space:nowrap;vertical-align:.1em}.kgrow{font-size:.92rem;margin:.1rem 0 0}.kgrow+.tnote{margin-bottom:.6rem}.nb{white-space:nowrap}
 .tnote{font-size:.82rem;color:var(--ad-vinksoft-fg);margin:.35rem 0 0}
 .refs{margin-top:.4rem;line-height:2}
 .refs a{display:inline-block;font-size:.84rem;line-height:1.5;padding:.38rem .6rem;margin:0 .3rem .2rem 0;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:3px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none}
@@ -152,9 +153,15 @@ function colHTML(s) {   // 常見搭配：英文語塊粗體，中文說明維�
     return esc(m[1]) + '<b>' + esc(m[2]) + '</b>' + esc(m[3]);
   }).join('');
 }
+function kaoguoHtml(k){
+  var PN={'n.':'名詞','v.':'動詞','adj.':'形容詞','adv.':'副詞'},t=String(k.t).replace(/^(n\.|v\.|adj\.|adv\.)\s*/,function(m,p){return '（'+PN[p]+'）';});
+  var a=k.s.map(function(x){return '<span class="nb">看原題：<a href="'+esc(x[1])+'">'+esc(x[0])+'</a></span>';}).join('　');
+  return '<p class="kgrow"><span class="kg">歷屆考過這個意思</span> <span lang="zh-Hant">'+esc(t)+'</span>　'+a+'</p>'+
+    '<p class="tnote">只標第一個意思以外、在本題庫收錄的學測、指考（含補考、補救考試）詞彙題考過的意思；沒有標，不代表沒考過。</p>';
+}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var has=Object.prototype.hasOwnProperty;
-var HASFREQ=false, FREQ=null, FIDX={}, TB=null, CV=null, COV=null, CF=null, SNI=null, WLOK=false, ready=false;
+var KG=null,HASFREQ=false, FREQ=null, FIDX={}, TB=null, CV=null, COV=null, CF=null, SNI=null, WLOK=false, ready=false;
 var GN={1:'初級',2:'中級',3:'中高級'};
 var SITE={
   gsat:{n:'學測單字',base:'../gsat/#q-',suf:''},
@@ -189,10 +196,11 @@ function load(){
     soft(jget('confusables_data.json')),
     soft(jget('confusables_sense_index.json')),
     loadWL(),
-    soft(jget('corevocab_data.json'))
+    soft(jget('corevocab_data.json')),
+    soft(jget('kaoguo_data.json'))
   ]).then(function(r){
     if(r[1])indexFreq(r[1]);
-    TB=r[2];COV=PV.ctx().D&&PV.ctx().D.q?PV.ctx().D:null;CF=r[4];SNI=r[5];WLOK=r[6];CV=r[7];
+    TB=r[2];COV=PV.ctx().D&&PV.ctx().D.q?PV.ctx().D:null;CF=r[4];SNI=r[5];WLOK=r[6];CV=r[7];KG=r[8];
   });
 }
 
@@ -392,7 +400,8 @@ function search(raw,quiet){
     show(note+'<div class="hw"><span class="w" lang="en">'+esc(toks[0])+'</span></div>'+'<p class="zh">本題庫沒有收這個字（可能太基本、是專有名詞，或拼錯了）。</p>'+missHtml(typed,cam));
     return;
   }
-  var h=note+head+'<div class="zh">'+(g?esc(g):'這個字的中文意思請看<a href="'+PV.camUrl(key)+'" target="_blank" rel="noopener">劍橋英漢字典</a>。')+'</div><div class="bds">'+badges(key,e)+'</div>'+
+  var kgh=(!der&&KG&&has.call(KG,key))?kaoguoHtml(KG[key]):'';
+  var h=note+head+'<div class="zh">'+(g?esc(g):'這個字的中文意思請看<a href="'+PV.camUrl(key)+'" target="_blank" rel="noopener">劍橋英漢字典</a>。')+'</div>'+kgh+'<div class="bds">'+badges(key,e)+'</div>'+
     (key==='measure'?'<p class="tnote">大考詞彙表把這個字分成兩條：動詞 measure(ment)「測量」在第 2 級，名詞 measure(s)「措施」在第 4 級，上方顯示的是動詞的級別。</p>':'');
   var lvn=(e&&!e.out)?e.lv:0;
   var P={freq:freqSec(key,typed,lvn),ref:refSec(key,typed,e),tb:tbSec(key,typed),ex:exSec(key,typed),poly:polySec(key,typed),conf:confSec(key,typed),root:rootSec(key,typed)};

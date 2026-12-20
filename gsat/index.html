@@ -1341,6 +1341,11 @@ function renderQuestion(){
   document.getElementById('qSentence').innerHTML = q.s
     .replace(/_{3,}/g, '<span class="blank">______</span>')
     .replace(/@@(.+?)@@/g, '<span class="underline-target">$1</span>');
+  (function(){
+    var n = document.getElementById('qUnderNote'), sent = document.getElementById('qSentence');
+    if(!n){ n = document.createElement('p'); n.id = 'qUnderNote'; n.className = 'tnote'; n.style.cssText = 'margin:.5rem 0 .8rem;font-size:.85rem;line-height:1.5;font-weight:400;color:#6b5a45;font-family:inherit'; sent.parentNode.insertBefore(n, sent.nextSibling); }
+    if(q.s.indexOf('@@') > -1){ n.textContent = '這一題沒有空格：請選出和畫底線字詞意思最接近的選項。'; n.style.display = ''; } else { n.textContent = ''; n.style.display = 'none'; }
+  })();
 
   const optsBox = document.getElementById('qOptions');
   optsBox.innerHTML = '';
