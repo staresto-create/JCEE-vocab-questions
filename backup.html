@@ -50,7 +50,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 
 <section class="card" aria-labelledby="hEx">
 <h2 id="hEx">(1) 備份：產生代碼</h2>
-<p class="few">備份的內容有：各題庫做過的題目、錯題本與練習紀錄、標記不會的單字、我的單字本。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
+<p class="few">備份的內容有：各題庫做過的題目、錯題本與練習紀錄、標記不會的單字、我的單字本、作文考前計畫的打勾進度。產生之後，請複製代碼貼到自己的筆記或傳給自己保存，也可以下載成文字檔。</p>
 <div class="acts"><button type="button" class="go" id="btnMake">產生備份代碼</button></div>
 <div id="exMsg" role="status" aria-live="polite"></div>
 <div id="exBox" hidden>
@@ -124,7 +124,8 @@ function summarize(d){
   var h=parse(d.gswVocabHistory||'');if(Array.isArray(h)&&h.length)L.push('練習紀錄：'+h.length+' 筆');
   var f=parse(d.rt_flag||'');if(f&&typeof f==='object'){var c=Object.keys(f).length;if(c)L.push('標記不會的單字：'+c+' 個')}
   var mw=parse(d.mywordsV1||'');if(mw&&Array.isArray(mw.w)&&mw.w.length)L.push('我的單字本：'+mw.w.length+' 個單字');
-  var other=Object.keys(d).filter(function(k){return ['mywordsV1','scProgressV1','gswVocabWrongBook','translate_wrongbook_v1','gswVocabHistory','rt_flag','rt_seen','rt_opt','scResumeV1'].indexOf(k)<0}).length;
+  var other=Object.keys(d).filter(function(k){return ['mywordsV1','scProgressV1','gswVocabWrongBook','translate_wrongbook_v1','gswVocabHistory','rt_flag','rt_seen','rt_opt','scResumeV1','essayPlanV1','essayPlanV1v'].indexOf(k)<0}).length;
+  var ep=parse(d.essayPlanV1||'');if(ep&&typeof ep==='object'){var en=Object.keys(ep).filter(function(k){return ep[k]}).length;if(en)L.push('作文考前計畫：已打勾 '+en+' 天')}
   if(other)L.push('其他各題庫的練習紀錄：'+other+' 項');
   return L;
 }
@@ -158,7 +159,7 @@ function mergeVal(k,local,inc){
   if(k==='mywordsV1'&&b&&Array.isArray(b.w)&&!(a&&Array.isArray(a.w)))return inc;
   if(k==='mywordsV1'&&a&&b&&Array.isArray(a.w)&&Array.isArray(b.w)){var seen={},r=[];a.w.concat(b.w).forEach(function(x){var lk=x&&typeof x.w==='string'?x.w.toLowerCase():'';if(lk&&!seen[lk]){seen[lk]=1;r.push(x)}});r.sort(function(x,y){return (x.t||0)-(y.t||0)});return JSON.stringify({v:1,w:r.slice(-3000)})}
   if(Array.isArray(a)&&Array.isArray(b)){var u=union(b,a);return JSON.stringify(k==='gswVocabHistory'?u.slice(0,60):u)}
-  if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)&&(k==='rt_flag'||k==='rt_seen')){var o={};Object.keys(a).forEach(function(x){o[x]=a[x]});Object.keys(b).forEach(function(x){o[x]=b[x]});return JSON.stringify(o)}
+  if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)&&(k==='rt_flag'||k==='rt_seen'||k==='essayPlanV1')){var o={};Object.keys(a).forEach(function(x){o[x]=a[x]});Object.keys(b).forEach(function(x){o[x]=b[x]});return JSON.stringify(o)}
   return local;
 }
 function applyImport(d,mode){
