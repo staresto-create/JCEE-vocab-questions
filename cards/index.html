@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>單字記憶卡 · 學測指考英文字彙</title>
-<meta name="description" content="用學測、指考詞彙題出現過的字做間隔複習。四個選項就是當年那一題的四個，答對的往後推，答錯的當場再來。另有易混淆字組 317 組，一組一組記；一字多義 484 字，練你熟悉的字在大考考的另一個意思。免費、無廣告。">
+<meta name="description" content="用學測、指考詞彙題出現過的字做間隔複習。四個選項就是當年那一題的四個，答對的往後推，答錯的當場再來。另有易混淆字組 317 組，一組一組記；一字多義 486 字，練你熟悉的字在大考考的另一個意思。免費、無廣告。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="高中英文自學題庫">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="單字記憶卡 · 學測指考英文字彙">
-<meta property="og:description" content="81～115 年學測與指考詞彙題的答案＋誘答選項，全部收錄，共 2,113 個字。不是從字表抄的，是考卷上真的出現過的。四個選項就是當年那一題的四個。另有易混淆字組 317 組，拼法或字根相近、或是唸法相同的字放在一起比較；一字多義 484 字，練你熟悉的字在大考考的另一個意思。答對的往後推，答錯的當場再來。免費、無廣告。">
+<meta property="og:description" content="81～115 年學測與指考詞彙題的答案＋誘答選項，全部收錄，共 2,113 個字。不是從字表抄的，是考卷上真的出現過的。四個選項就是當年那一題的四個。另有易混淆字組 317 組，拼法或字根相近、或是唸法相同的字放在一起比較；一字多義 486 字，練你熟悉的字在大考考的另一個意思。答對的往後推，答錯的當場再來。免費、無廣告。">
 <meta property="og:url" content="https://staresto-create.github.io/JCEE-vocab-questions/cards/">
 <meta property="og:image" content="https://staresto-create.github.io/JCEE-vocab-questions/cards/cards-og-cover.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="單字記憶卡：81～115 年，共 2,113 個字">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="單字記憶卡 · 學測指考英文字彙">
-<meta name="twitter:description" content="81～115 年學測與指考詞彙題的答案＋誘答選項，全部收錄，共 2,113 個字。不是從字表抄的，是考卷上真的出現過的。四個選項就是當年那一題的四個。另有易混淆字組 317 組，拼法或字根相近、或是唸法相同的字放在一起比較；一字多義 484 字，練你熟悉的字在大考考的另一個意思。答對的往後推，答錯的當場再來。免費、無廣告。">
+<meta name="twitter:description" content="81～115 年學測與指考詞彙題的答案＋誘答選項，全部收錄，共 2,113 個字。不是從字表抄的，是考卷上真的出現過的。四個選項就是當年那一題的四個。另有易混淆字組 317 組，拼法或字根相近、或是唸法相同的字放在一起比較；一字多義 486 字，練你熟悉的字在大考考的另一個意思。答對的往後推，答錯的當場再來。免費、無廣告。">
 <meta name="twitter:image" content="https://staresto-create.github.io/JCEE-vocab-questions/cards/cards-og-cover.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -661,7 +661,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         tok = tok.trim();
         if (tok === 'p' || tok === '片語') { lv.p = true; return; }
         if (tok === 'x' || tok === '超綱') { lv.x = true; return; }
-        var m2 = tok.match(/^([1-6])\s*(?:[-–~]\s*([1-6]))?$/);
+        var m2 = tok.match(/^([0-6])\s*(?:[-–~]\s*([0-6]))?$/);
         if (m2) {
           var a = +m2[1], b = m2[2] ? +m2[2] : +m2[1];
           if (a > b) { var t2 = a; a = b; b = t2; }
@@ -702,6 +702,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     }
     if (mine) { deck = 'w'; y0 = 1; y1 = 999; st = 'both'; lv = null; mn = 1; tb = false; gs = null; view = 0; }
     if (deck === 'po' && lv) { lv.p = false; lv.x = false; if (!Object.keys(lv.n).length) lv = null; }
+    else if (lv && lv.n[0]) { delete lv.n[0]; if (!(lv.p || lv.x || Object.keys(lv.n).length)) lv = null; }  // 0 是一字多義的「字表外」，其他卡片沒有這個級別
 
     return {
       y0: y0, y1: y1, st: st, lv: lv, mn: mn, tb: tb, tr: tr, ps: ps,
@@ -725,7 +726,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       var seg = ['一字多義'];
       if (scope.lv) {
         var pn = Object.keys(scope.lv.n).map(Number).sort(function (a, b) { return a - b; });
-        seg.push(rangeSegs(pn).join('、') + ' 級');
+        var pn1 = pn.filter(function (n) { return n > 0; });
+        if (pn1.length) seg.push(rangeSegs(pn1).join('、') + ' 級');
+        if (scope.lv.n[0]) seg.push('不在大考詞彙表');
       }
       if (scope.tr) seg.push(Object.keys(TIER_LABEL).filter(function (k) { return scope.tr[k]; }).map(function (k) { return TIER_LABEL[k]; }).join('、'));
       if (scope.ps != null) seg.push(scope.ps ? '詞性變了' : '詞性一樣');
@@ -822,7 +825,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     if (sc.deck === 'po') {
       // 新卡先出級別低的：學生熟悉的字先練，五、六級留給進階的學生
       return PO.w.filter(function (x) { return (!sc.lv || sc.lv.n[x.lv]) && (!sc.tr || sc.tr[x.tier]) && (sc.ps == null || x.pc === sc.ps); })
-                 .sort(function (a, b) { return (a.lv - b.lv) || (a.n - b.n); })
+                 .sort(function (a, b) { return ((a.lv || 7) - (b.lv || 7)) || (a.n - b.n); })   // 字表外（級別 0）排最後
                  .map(function (x) { return String(x.n); });
     }
     var pool = [];
@@ -1537,7 +1540,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   // variant：'1' 原題、'2' 中文選字、'' 看整張卡（沒有作答）
   function poHTML(x, variant) {
     var h = '<div class="bk-head"><span class="bk-word">' + esc(x.w) + '</span>' + spkBtn(x.w) +
-            '<span class="lvtag">' + x.lv + ' 級</span>' + (TIER_LABEL[x.tier] ? '<span class="lvtag">' + TIER_LABEL[x.tier] + '</span>' : '') + (x.tg ? '<span class="lvtag">' + esc(x.tg) + '</span>' : '') + '</div>';
+            '<span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span>' + (TIER_LABEL[x.tier] ? '<span class="lvtag">' + TIER_LABEL[x.tier] + '</span>' : '') + (x.tg ? '<span class="lvtag">' + esc(x.tg) + '</span>' : '') + '</div>';
     if (variant === '1') {
       h += '<p class="po-row"><span class="lab">答案</span>' + esc(x.q1.o[x.q1.a]) + '</p>';
     } else if (variant === '2') {
@@ -1854,7 +1857,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       lab('級別：');
       drawRow([{ label: '全部', v: '' },
                { label: '一到四級', v: '1,2,3,4' },
-               { label: '五、六級', v: '5,6' }], 'lv');
+               { label: '五、六級', v: '5,6' },
+               { label: '不在大考詞彙表', v: '0' }], 'lv');
       box.appendChild(document.createElement('br'));
       lab('分類：');
       drawRow([{ label: '全部', v: '' },
@@ -2365,7 +2369,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=56', { cache: 'default' })
+    fetch('polysemy_data.json?v=57', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
