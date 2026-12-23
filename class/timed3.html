@@ -1170,7 +1170,7 @@ const LS=['L7','L8','L9'],US=['U17','U18','U19','U20'];
 const MS=[['M1','12/1'],['M2','12/2','12/3'],['M3','12/4'],['M4','12/7','12/8'],['M5','12/9'],['M6','12/10','12/11'],['M7','12/14','12/15'],['M9','12/17','12/18'],['M10','12/21','12/22'],['M11','12/23','12/24'],['M12','12/25','12/28'],['M13','12/29','12/30'],['M14','12/31']];
 const STAR=['M4','M6','M7','M10','M13'],MK=MS.map(m=>m[0]),ALL=[].concat(LS,US,MK),EXAM=ALL.filter(k=>k[0]!=='M'||STAR.includes(k));
 const D2M={};MS.forEach(m=>m.slice(1).forEach(d=>D2M[d]=m[0]));
-const CORE={1:['主要字彙','主要字彙：單字片語表上有號碼的字。'],2:['主要字彙＋粗體字','粗體字：課本把衍生字印成粗體的字。也是期末考範圍，要一起背，所以預設一起練。'],3:['全部','全部：再加上其他衍生字、近義字和反義字，這些是學測單字範圍，建議盡量背背看。']};
+const CORE={1:['主要字彙','主要字彙：單字片語表上有號碼的字。'],2:['主要字彙和粗體字','粗體字：課本把衍生字印成粗體的字。也是期末考範圍，要一起背，所以預設一起練。'],3:['全部字彙','全部字彙：再加上其他衍生字、近義字和反義字，這些是學測單字範圍，建議盡量背背看。']};
 W.forEach((o,i)=>{o.i=i;o.r=D2M[o.s]||o.s});
 let sel=store.get('qmk3_range_v2',null),core=+store.get('qmk3_core_v1',2),run=null,last=null,tick=null,sound=false;
 if(!Array.isArray(sel)||!(sel=ALL.filter(k=>sel.includes(k))).length)sel=EXAM.slice();
@@ -1280,13 +1280,22 @@ function startLv(id,fresh){
   start('L',q.o.map(i=>W[i]),id,g?g.a:[],q.k);
 }
 function redoLv(id){const t=lvs().last[id];if(t&&t.w.length)start('R',shuf(t.w.map(i=>W[i])),id)}
+/* moved(n)：存著的進度，是不是還和這一頁存前 n 題時一樣；不一樣就是別的分頁動過，這一頁不再寫入 */
 /* 每答一題就存；答完最後一題當下就判定，不必等按結算 */
+const moved=n=>{if(store.get('qmk3_lv_v1:'+me.c+'|'+me.s,null)===null)return false;const s=lvs(),q=s.q[run.lv],g=s.go[run.lv],o=run.items.map(o=>o.i).join();return !q||q.k!==run.k||q.o.join()!==o||!!g&&g.o.join()!==o||(g?g.a.join():'')!==run.res.slice(0,n).map(x=>x.ok?1:0).join()};
+/* 整份紀錄都不在，是瀏覽器清掉的，不算別的分頁更新過，照樣補存 */
+/* 只檢查加分關卡；整關做完、已經存好成績的不用再查 */
+/* 停在關卡清單時，切回分頁就重畫，按鈕上的題數才是最新的 */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!run&&!$('lvs').classList.contains('hide'))renderLv()});
+const chk=()=>{if(run.kind==='L'&&!run.stale&&run.res.length<run.items.length)run.stale=moved(run.res.length);return !!run.stale};
+/* 從別的分頁切回來，先看紀錄有沒有動過，不必等學生答了才說 */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run&&run.kind==='L'&&!run.stale&&chk()){$('cov').classList.remove('on');$('pause').onclick()}});
 function saveLv(){
+  if(run.stale||(run.stale=moved(run.res.length-1)))return;
   const id=run.lv,l=lvOf(id),n=run.res.length,ok=run.res.filter(x=>x.ok).length,at=Date.now(),o=run.items.map(o=>o.i);
   lvSave(s=>{
-    const q=s.q[id];run.stale=!!q&&q.k!==run.k;
-    if(n<l.P.length){const g=s.go[id];if(run.stale||g&&g.a.length>n&&g.o.join()===o.join())return;s.go[id]={o,a:run.res.map(x=>x.ok?1:0)};s.q[id]={o,k:run.k};return} /* 別的分頁做得比較多就不蓋掉 */
-    if(!run.stale){delete s.go[id];delete s.q[id]}s.last[id]={ok,w:run.res.filter(x=>!x.ok).map(x=>x.it.i)};
+    if(n<l.P.length){s.go[id]={o,a:run.res.map(x=>x.ok?1:0)};s.q[id]={o,k:run.k};return}
+    delete s.go[id];delete s.q[id];s.last[id]={ok,w:run.res.filter(x=>!x.ok).map(x=>x.it.i)};
     const p=s.pass[id];run.up=ok>=l.need&&(!p||ok/n>p.ok/p.n);
     if(run.up)s.pass[id]={ok,n,need:l.need,at,first:p?Math.min(p.first,at):at};
   });
@@ -1388,12 +1397,12 @@ function answer(n){
   run.res.push({it,ok,sec:(performance.now()-run.at)/1000});const cs=canSave;if(run.kind==='L')saveLv();const lost=run.kind==='L'&&!canSave&&(cs||run.res.length===1);
   [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(run.opts[j]===it){b.classList.add('ok');b.lastChild.insertAdjacentHTML('beforeend','<em>答案</em>')}else if(j===n){b.classList.add('ng');b.lastChild.insertAdjacentHTML('beforeend','<em>你選的</em>')}});
   if(ok){run.score++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);bump($('hs'));bump($('hc'));beep(660,120)}else{run.combo=0;beep(180,200)}
-  hud();const left=run.items.length-run.i-1,hit=run.kind==='L'&&ok&&run.score===lvOf(run.lv).need&&left;fbPin=true;
-  $('fb').innerHTML=(lost?'<p class="warn">這個瀏覽器現在不能儲存紀錄。請一次做完，看到成績畫面就馬上截圖。</p>':'')+(run.stale&&left?'<p class="warn">這一關在另一個分頁重新開始過，這一頁的進度不會存。請關掉其中一個分頁，只留一個來做。</p>':'')+'<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':'答錯了。')+'</b></p>'+(hit?'<p>已經達到通過標準。把剩下的 '+left+' 題也做完，才會算成績。</p>':'')+'<p><b lang="en">'+esc(it.w)+'</b></p><p style="white-space:pre-line">'+esc(posGap(it.f))+'</p>'+(ok?'':'<p>你選的是 <b lang="en">'+esc(o.w)+'</b> 的意思。</p>')+(it.x?sentHtml(it.x):'')+'</div>';
+  hud();const left=run.items.length-run.i-1,hit=run.kind==='L'&&ok&&run.score===lvOf(run.lv).need&&left&&!run.stale;fbPin=true;
+  $('fb').innerHTML=(lost?'<p class="warn">這個瀏覽器現在不能儲存紀錄。請一次做完，看到成績畫面就馬上截圖。</p>':'')+(run.stale?'<p class="warn">這一關的紀錄在別的分頁更新過，這一題的作答沒有存。請按「回加分關卡」，從最新的紀錄接著做。</p>':'')+'<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':'答錯了。')+'</b></p>'+(hit?'<p>已經達到通過標準。把剩下的 '+left+' 題也做完，才會算成績。</p>':'')+'<p><b lang="en">'+esc(it.w)+'</b></p><p style="white-space:pre-line">'+esc(posGap(it.f))+'</p>'+(ok?'':'<p>你選的是 <b lang="en">'+esc(o.w)+'</b> 的意思。</p>')+(it.x?sentHtml(it.x):'')+'</div>';
   const end=!run.timed&&run.i+1>=run.items.length,up=ok&&run.timed&&stageOf(run.score)>old;
-  $('nextw').innerHTML='<button class="big dark" id="nx">'+(end?(run.kind==='L'?'看這一關的結果':'看結算'):ok&&run.timed&&run.left<=CAP-BONUS?'下一題（加 '+BONUS+' 秒）':'下一題')+'</button>';
+  $('nextw').innerHTML='<button class="big dark" id="nx">'+(run.stale?'回加分關卡':end?(run.kind==='L'?'看這一關的結果':'看結算'):ok&&run.timed&&run.left<=CAP-BONUS?'下一題（加 '+BONUS+' 秒）':'下一題')+'</button>';
   $('nx').onclick=()=>{
-    if(!run||!run.locked||held())return;
+    if(!run||!run.locked||held())return;if(run.stale){showLv(quit());return}
     if(ok&&run.timed){const b=run.left;run.left=Math.min(CAP,b+BONUS);if(run.left>b){const s=document.createElement('span');s.className='bonus';s.textContent='+'+Math.max(1,Math.round(run.left-b))+' 秒';$('barp').appendChild(s);setTimeout(()=>s.remove(),1000)}}
     run.i++;if(up){bump($('stg'));beep(880,250)}next();
   };
@@ -1407,16 +1416,16 @@ $('goP').onclick=()=>{level(pool());start('P',drawN(pool(),10))};
 $('goA').onclick=()=>start('A',shuf(pool()));
 /* 暫停時把題目藏起來 */
 function hideQ(h){$('play').inert=h;$('play').style.visibility=h?'hidden':'visible'}
-$('pause').onclick=()=>{if(!run)return;hush();run.paused=true;run.pat=performance.now();const L=run.kind==='L';$('ptxt').textContent=run.timed?'題目先藏起來，時間停住。':!L?'題目先藏起來。':canSave?'題目先藏起來。'+(run.res.length&&!run.stale?'做過的題目都已經儲存在這台裝置上。':''):'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';const all=L&&run.res.length>=run.items.length;$('pend').textContent=all?'看這一關的結果':L?(run.res.length&&canSave&&!run.stale?'先離開，下次接著做':'離開這一關'):'結束這一輪';$('prest').classList.toggle('hide',!L||!run.res.length||all);hideQ(true);$('pov').classList.add('on');$('resume').focus()};
+$('pause').onclick=()=>{if(!run)return;const st=chk();hush();run.paused=true;run.pat=performance.now();const L=run.kind==='L';$('ptxt').textContent=st?'題目先藏起來。這一關的紀錄在別的分頁更新過。請按「回加分關卡」，從最新的紀錄接著做。':run.timed?'題目先藏起來，時間停住。':!L?'題目先藏起來。':canSave?'題目先藏起來。'+(run.res.length?'做過的題目都已經儲存在這台裝置上。':''):'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';const all=L&&run.res.length>=run.items.length;$('resume').classList.toggle('hide',st);$('pend').classList.toggle('dark',st);$('pend').textContent=st?'回加分關卡':all?'看這一關的結果':L?(run.res.length&&canSave?'先離開，下次接著做':'離開這一關'):'結束這一輪';$('prest').classList.toggle('hide',st||!L||!run.res.length||all);hideQ(true);$('pov').classList.add('on');$(st?'pend':'resume').focus()};
 $('resume').onclick=()=>{if(!run)return;lock(400);run.paused=false;run.at+=performance.now()-run.pat;hideQ(false);$('pov').classList.remove('on');$('pause').focus()};
 let ask='';
 function confirmBox(k){ask=k;$('cttl').textContent=k?'要從頭開始嗎？':'要結束這一輪嗎？';$('ctxt').textContent=k?'這次做過的 '+run.res.length+' 題不會保留。'+(lvs().pass[run.lv]?'原本的成績不會變。':''):run.lv?'這是練習，不影響成績紀錄。':'已作答的題目會列入結算。';$('cno').textContent='不要，繼續作答';$('cyes').textContent=k?'從頭開始':'結束並看結算';$('pov').classList.remove('on');$('cov').classList.add('on');lock(500);$('cno').focus()}
 /* 離開關卡：進度已經存好，不進結算 */
 function quit(){const id=run.lv;clearInterval(tick);run=null;hush();$('cov').classList.remove('on');$('pov').classList.remove('on');hideQ(false);$('nextw').innerHTML='';return id}
-$('pend').onclick=()=>{if(run.kind==='L'){const all=run.res.length>=run.items.length;if(all)finish('');else showLv(quit())}else confirmBox('')};
-$('prest').onclick=()=>confirmBox('L');
+$('pend').onclick=()=>{if(run.kind==='L'){const all=!run.stale&&run.res.length>=run.items.length;if(all)finish('');else showLv(quit())}else confirmBox('')};
+$('prest').onclick=()=>chk()?$('pause').onclick():confirmBox('L');
 $('cno').onclick=()=>{$('cov').classList.remove('on');$('pov').classList.add('on');$('resume').onclick()};
-$('cyes').onclick=()=>{if(held())return;if(ask)startLv(quit(),true);else finish(run.timed?'這一輪結算':'練習結果')};
+$('cyes').onclick=()=>{if(held())return;if(ask&&chk()){$('cov').classList.remove('on');$('pause').onclick();return}if(ask)startLv(quit(),true);else finish(run.timed?'這一輪結算':'練習結果')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.locked&&!run.paused)$('pause').onclick()});
 function pct(a){let v=Math.round(a*1000)/10;[90,80,70,60].forEach(t=>{if(a*100<t&&v>=t)v=t-.1});return v.toFixed(v%1?1:0)+'%'}
 function rate(n,a,timed){const m=timed?10:5;if(!n)return[-1,'尚未作答，不評星級'];if(n<m)return[-1,'答題少於 '+m+' 題，不評星級'];return a>=.9?[3,'詞義高手']:a>=.8?[2,'選義達人']:a>=.6?[1,'穩紮穩打']:[0,'繼續加油']}
@@ -1451,7 +1460,7 @@ $('again').onclick=()=>held()?0:last.lv?startLv(last.lv):last.kind==='T'?$('goT'
 $('redo').onclick=()=>held()?0:start('R',shuf(last.redo),last.lv);
 $('toPass').onclick=()=>held()?0:showPass(last.lv);
 $('back').onclick=()=>{if(held())return;if(last.lv)return showLv(last.lv);goHome()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&run&&run.paused)$($('cov').classList.contains('on')?'cno':'resume').onclick()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&run&&run.paused&&!run.stale)$($('cov').classList.contains('on')?'cno':'resume').onclick()});
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent='音效：'+(sound?'開':'關');$('snd').setAttribute('aria-pressed',sound);beep(520,100)};
 renderHome();lock(400);
 }

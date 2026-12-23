@@ -381,7 +381,7 @@ var DATA = null;
   try { var cl = parseInt(localStorage.getItem(CORE_KEY), 10); if (cl >= 1 && cl <= 3) coreLv = cl; } catch (e) {}
   function keepW(w){ return !(w.t && /^U/.test(w.s) && w.t > coreLv); }
   function hasLevels(){ return !!(DATA && DATA.w && DATA.w.some(function (w) { return w.t; })); }
-  var CORE_OPTS = [[1, '主要字彙'], [2, '主要字彙＋粗體字'], [3, '全部']];
+  var CORE_OPTS = [[1, '主要字彙'], [2, '主要字彙和粗體字'], [3, '全部字彙']];
   function coreRow(onPick){
     var wrap = document.createElement('div');
     var row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '6px';
@@ -397,7 +397,7 @@ var DATA = null;
     });
     wrap.appendChild(row);
     var p = document.createElement('p'); p.className = 'legend'; p.style.marginBottom = '8px';
-    p.innerHTML = '• <b>主要字彙</b>：單字片語表上有號碼的字。<br>• <b>粗體字</b>：課本把衍生字印成粗體的字。也是期末考範圍，要一起背，所以預設一起練。<br>• <b>全部</b>：再加上其他衍生字、近義字和反義字，這些是學測單字範圍，建議盡量背背看。';
+    p.innerHTML = '• <b>主要字彙</b>：單字片語表上有號碼的字。<br>• <b>粗體字</b>：課本把衍生字印成粗體的字。也是期末考範圍，要一起背，所以預設一起練。<br>• <b>全部字彙</b>：再加上其他衍生字、近義字和反義字，這些是學測單字範圍，建議盡量背背看。';
     wrap.appendChild(p);
     return wrap;
   }
