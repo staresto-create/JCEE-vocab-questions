@@ -295,7 +295,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     var li = document.createElement('li');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'cl';
     b.innerHTML = '<span class="no">' + w.no + '</span><span class="tx">' + esc(w.clue) + ' <span class="len">（' + w.len + '）</span></span>';
-    b.addEventListener('click', function(){ sel = w.cells[0]; dir = w.dir; for(var i=0;i<w.cells.length;i++){ if(!w.cells[i].u){ sel = w.cells[i]; break; } } draw(); });
+    b.addEventListener('click', function(){ sel = w.cells[0]; dir = w.dir; draw(); });
     li.appendChild(b); $(w.dir==='A' ? 'clA' : 'clD').appendChild(li); w.btn = b;
   });
 })();
