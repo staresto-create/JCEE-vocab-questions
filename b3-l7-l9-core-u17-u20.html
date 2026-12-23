@@ -79,6 +79,7 @@ body .spkset{margin:0}
 .stat b{display:block;font:500 1.5rem/1.3 "IBM Plex Mono",monospace;color:var(--ink)}
 .res{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 8px;border-top:1px solid var(--rule);padding:8px 0;font-size:.95rem;overflow-wrap:anywhere}.res:first-child{border:0}
 .res .t{font-weight:700;color:var(--sage)}.res .x{color:var(--crimson)}
+.warn{border:1px solid var(--crimson);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:.95rem}
 a{color:var(--crimson)}.hide{display:none!important}
 @media(max-width:380px){.stat div{font-size:.8rem;padding:8px 2px}.hud{gap:9px}.hud b{font-size:1.35rem}.mini{padding:6px 10px}.chip{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -170,7 +171,7 @@ h1{text-wrap:balance}.nw{white-space:nowrap}.hud{grid-template-columns:auto auto
 <p><b>看中文，把打散的英文語塊依序排成一句。</b>句子裡都有龍騰第三冊 L7–L9 的字詞搭配、片語或句型，不計時。</p>
 <div id="goO"></div><div class="card"><h2>選一課</h2><div id="lO"></div></div>
 <div class="card"><h2>作答方式</h2><ul>
-<li>依序點畫面下方的語塊，語塊就會排進上面的框裡。點錯了，點一下框裡的那一塊，就會拿掉。</li>
+<li>依序點畫面下方的語塊，語塊就會排進上面的框裡。點錯了，點一下框裡的那一塊，就會拿下來。</li>
 <li>題目上方會寫每一塊都要用，還是有一塊用不到。</li>
 <li>作答後會標出哪幾塊的位置不對，並說明這一句的字詞搭配或句型。</li></ul></div>
 </div>
@@ -180,7 +181,7 @@ h1{text-wrap:balance}.nw{white-space:nowrap}.hud{grid-template-columns:auto auto
 <div id="goY"></div><div class="card"><h2>選一課</h2><div id="lT"></div></div>
 <div class="card"><h2>作答方式</h2><ul>
 <li>一格打一個單字。有些格子裡有開頭的字母當提示，作答時還是要把整個單字打出來；沒有提示的格子，就看中文和前後文判斷。</li>
-<li>不分大小寫。不會的話先猜一個，作答後會列出完整的句子和說明。</li></ul></div>
+<li>不分大小寫。不會的話，按「不會，直接看答案」，會列出完整的句子和說明，這一題算答錯。</li></ul></div>
 </div>
 <p class="note foot">練習紀錄只存在這台裝置的這個瀏覽器，不會傳出去。換手機、換瀏覽器或清除瀏覽資料之前，先到<a href="https://staresto-create.github.io/JCEE-vocab-questions/backup.html">備份進度</a>產生備份代碼，到新裝置貼上，就能接著做。</p>
 <p class="note"><a href="https://staresto-create.github.io/JCEE-vocab-questions/">回題庫首頁</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/timed-meaning.html">限時選義（看句子選意思）</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/core-vocab-4.html">歷屆試題中的《核心字彙》第 4 冊</a></p>
@@ -200,12 +201,12 @@ h1{text-wrap:balance}.nw{white-space:nowrap}.hud{grid-template-columns:auto auto
 <div class="title"><div class="stars" id="stars" role="img"></div><div class="tn" id="tn"></div><p class="note" id="tnote"></p></div>
 <div class="stat" id="stat"><div><b id="e1"></b>答對</div><div><b id="e2"></b>答錯</div><div><b id="e3"></b>未作答</div><div><b id="e4"></b>正確率</div><div class="wo"><b id="e5"></b>平均每題秒數</div><div class="wo"><b id="e6"></b>最多連續答對</div></div>
 <p class="note" id="e7" style="white-space:pre-line"></p>
-<button class="big dark" id="redo"></button><button class="big hero" id="again">再來一輪</button><div class="nexts" id="nexts"></div><button class="big" id="back">回練習選單換範圍</button>
+<button class="big hero" id="again">再來一輪</button><button class="big dark" id="redo"></button><button class="big" id="back">回練習選單換範圍</button><div class="nexts" id="nexts"></div>
 <div class="card"><h2>這一輪的題目</h2><div id="tb"></div></div>
 </section></div>
 
 <div class="over" id="pov" role="dialog" aria-modal="true" aria-labelledby="pttl"><div><h1 id="pttl">已暫停</h1><p class="note" id="ptxt"></p><button class="big dark" id="resume">繼續</button><button class="big" id="pleave">先離開，下次接著做</button><button class="big" id="pend">結束這一輪</button></div></div>
-<div class="over" id="cov" role="dialog" aria-modal="true" aria-labelledby="cttl"><div><h1 id="cttl">要結束這一輪嗎？</h1><p class="note">已作答的題目會列入結算。</p><button class="big dark" id="cno">繼續作答</button><button class="big" id="cyes">結束並看結算</button></div></div>
+<div class="over" id="cov" role="dialog" aria-modal="true" aria-labelledby="cttl"><div><h1 id="cttl">要結束這一輪嗎？</h1><p class="note">已作答的題目會列入結算。</p><button class="big dark" id="cno">不要，繼續作答</button><button class="big" id="cyes">結束並看結算</button></div></div>
 
 <script src="speaker.js"></script><script src="mywords.js"></script>
 <script>
@@ -815,9 +816,9 @@ var Q=[
 const $=i=>document.getElementById(i);
 /* 英文裡的彎撇號換成直的，中文字型才不會把它畫成全形寬 */
 const esc=s=>String(s==null?'':s).replace(/([A-Za-z])\u2019/g,"$1'").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-/* 不能寫入時先記在記憶體裡，關掉頁面就沒有了 */
+/* 不能寫入時先記在記憶體裡，關掉頁面就沒有了；之後寫得進去時一起補存，還有一筆沒存到就回傳 false */
 const mem={},KEY='lt3cv4_';
-const store={get(k,d){try{const v=JSON.parse(k in mem?mem[k]:localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(KEY+k,s);delete mem[k];return true}catch(e){mem[k]=s;return false}}};
+const store={get(k,d){try{const v=JSON.parse(k in mem?mem[k]:localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set(k,v){mem[k]=JSON.stringify(v);for(const q in mem)try{localStorage.setItem(KEY+q,mem[q]);delete mem[q]}catch(e){}return !Object.keys(mem).length}};
 let canSave=store.set('test',1);
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const T0=60,CAP=75,BONUS=2,PER=5;
@@ -866,7 +867,7 @@ function renderHome(){
   $('goT').disabled=$('goP').disabled=$('goA').disabled=!n;
   $('goP').textContent='練習 '+Math.min(10,n||10)+' 題';
   $('goA').textContent='所選範圍全部練一次（'+n+' 題）';$('goA').classList.toggle('hide',n<=10);
-  $('bestNote').innerHTML=!n?'請先在下面選範圍。':'範圍：'+esc(rangeName()).replace(/[LU]\d+–[LU]\d+/g,'<span class="nw">$&</span>')+'，共 '+n+' 題。'+(b?'最高紀錄：答對 '+b+' 題。':'');
+  $('bestNote').innerHTML=!n?'請先在下面選範圍。':'範圍：'+esc(rangeName()).replace(/[LU]\d+–[LU]\d+/g,'<span class="nw">$&</span>')+'，共 '+n+' 題。'+(b?'最高紀錄：答對 '+b+' 題。':'這個範圍還沒有紀錄。');
 }
 function rangeName(){const q=QUICK.find(q=>same(sel,q[1]));if(q)return q[0]==='全部'?'龍騰 L7–L9 和《核心字彙》U17–U20':q[0]==='龍騰課本'?'龍騰 L7–L9':'《核心字彙》U17–U20';return sel.join('、')}
 const onChip=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;f(k);store.set('range',sel);store.set('core',core);renderHome();const nb=$(id).querySelector('[data-k="'+k+'"]');if(nb)nb.focus({preventScroll:true})};
@@ -902,20 +903,29 @@ function drawN(P,n){const out=[],u=new Set();while(out.length<n){const o=drawOne
 function level(P){const m=Math.min(...P.map(o=>+seen[o.i]||0));P.forEach(o=>{if((+seen[o.i]||0)>m+1)seen[o.i]=m+1})}
 const stageOf=n=>1+Math.floor(n/PER);
 /* 剛換畫面、換題或作答時，短時間內的連點不算 */
-let hold=0;const lock=ms=>{hold=Date.now()+ms},held=()=>Date.now()<hold;
+let hold=0;const now=()=>performance.now(),lock=ms=>{hold=now()+ms},held=()=>now()<hold;
 /* 換題時停止發音，也收起單字本的提示，才不會蓋住下一題的選項 */
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.mwToast.show').forEach(t=>t.classList.remove('show'))};
 function start(m,kind,items,x){
   x=x||{};run={m,kind,timed:kind==='T',pool:pool(),items:items||[],i:0,res:[],score:0,combo:0,maxc:0,left:T0,used:new Set(),paused:false,locked:false,cur:null,key:bestKey(),pr:x.pr||null,n:x.n||'',ks:x.ks||null,core:x.core||0};
   /* 題目多、做得完一半的練習才存進度 */
-  run.save=kind==='A';
+  run.save=kind==='A';run.old=!!x.done;
   if(x.done){run.res=x.done.map((v,j)=>({it:items[j],ok:!!v,sec:0}));run.i=x.done.length;x.done.forEach(v=>{if(v){run.score++;run.combo++;run.maxc=Math.max(run.maxc,run.combo)}else run.combo=0})}
   show('play');$('htk').textContent=run.timed?'剩餘秒數':'進度';$('barw').classList.remove('low');$('hcw').classList.toggle('hide',m!=='W');$('hud').classList.toggle('s',m!=='W');
   $('word').classList.toggle('hide',m!=='W');$('sub').classList.toggle('hide',m!=='W');$('stem').classList.toggle('hide',m==='W');
   clearInterval(tick);next();
-  if(run&&run.timed){let t=Date.now();tick=setInterval(()=>{const n=Date.now(),d=(n-t)/1000;t=n;if(!run||run.paused||run.locked)return;run.left-=Math.min(d,1);if(run.left<=0){run.left=0;upd();finish('時間到')}else upd()},100)}
+  if(run&&run.timed){let t=now();tick=setInterval(()=>{const n=now(),d=(n-t)/1000;t=n;if(!run||run.paused||run.locked)return;run.left-=Math.min(d,1);if(run.left<=0){run.left=0;upd();finish('時間到')}else upd()},100)}
 }
-function save(){if(!run.save)return;if(run.res.length>=run.items.length)goSet(run.m,null);else goSet(run.m,{o:run.items.map(o=>o.i),a:run.res.map(x=>x.ok?1:0),pr:run.pr,n:run.n,ks:run.ks,c:run.core,v:SIG})}
+/* 存進度之前，先看這台裝置上存的是不是這一頁上次存的那一份；不是，就代表另一個分頁動過，這一頁不再寫進去，答錯的題目才不會變成答對。已經沒有存的那一份（另一個分頁結束了），就把這一頁的存進去 */
+const moved=n=>{const g=goAll()[run.m];return run.stale=!!run.stale||!!g&&(g.o.join()!==run.items.map(o=>o.i).join()||g.a.join()!==run.res.slice(0,n).map(x=>x.ok?1:0).join())};
+function save(){
+  if(!run.save||run.stale)return;const n=run.res.length;
+  if((n>1||run.old)&&moved(n-1))return;
+  put()
+}
+/* 把這一頁的進度存進去，做完了就清掉 */
+function put(){if(run.res.length>=run.items.length)goSet(run.m,null);else goSet(run.m,{o:run.items.map(o=>o.i),a:run.res.map(x=>x.ok?1:0),pr:run.pr,n:run.n,ks:run.ks,c:run.core,v:SIG});
+}
 function hud(){$('hs').textContent=run.score;$('hc').textContent=run.combo}
 function upd(){
   if(run.timed){$('ht').textContent=Math.ceil(run.left);$('bar').style.width=Math.min(100,run.left/CAP*100)+'%';$('barw').classList.toggle('low',run.left<=10)}
@@ -928,8 +938,8 @@ const posGap=f=>f.replace(/([\u4e00-\u9fff）)])&(?=\[)/g,'$1\n').replace(/&\[/g
 const say=w=>w.replace(/’/g,"'").replace(/[….]+/g,' ').trim();
 function next(){
   const it=run.timed?drawOne(run.pool,run.used):run.items[run.i];
-  if(!it){finish(run.timed?'這一輪能出的題目都出完了':'練習完成');return}
-  lock(300);hush();run.cur=it;run.locked=false;run.at=Date.now();$('fb').innerHTML='';$('nextw').innerHTML='';
+  if(!it){finish(run.timed?'這一輪能出的題目都出完了':'練習結果');return}
+  lock(300);hush();run.cur=it;run.locked=false;run.at=now();$('fb').innerHTML='';$('nextw').innerHTML='';
   $('stg').textContent=run.timed?'第 '+stageOf(run.score)+' 關':run.m==='W'?'練習':KIND[run.m];
   if(run.m==='W')nextW(it);else if(run.m==='O')nextO(it);else nextT(it);
   upd();barH();window.scrollTo(0,0);$(run.m==='W'?'word':'stem').focus({preventScroll:true});
@@ -955,12 +965,13 @@ function showFb(){
 let fbPin=false;['touchstart','wheel','keydown'].forEach(k=>document.addEventListener(k,()=>{fbPin=false},{passive:true}));
 if(window.ResizeObserver)new ResizeObserver(()=>{if(fbPin&&run&&run.locked&&!run.paused&&$('nx'))showFb()}).observe($('fb'));
 /* 三種練習共用：記下對錯、列出解釋、換成「下一題」 */
-function done(ok,html){
+function done(ok,html,skip){
   run.locked=true;lock(300);const it=run.cur,old=stageOf(run.score);
-  run.res.push({it,ok,sec:(Date.now()-run.at)/1000});
+  run.res.push({it,ok,sec:(now()-run.at)/1000});
   if(ok){run.score++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);bump($('hs'));bump($('hc'));beep(660,120)}else{run.combo=0;beep(180,200)}
-  save();hud();fbPin=true;
-  $('fb').innerHTML='<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':'答錯了。')+'</b></p>'+html+'</div>';
+  const cs=canSave;save();hud();fbPin=true;
+  const left=!run.timed&&run.i+1<run.items.length,lost=run.save&&!run.stale&&left&&!canSave&&(cs||!run.told);if(lost)run.told=true;
+  $('fb').innerHTML=(lost?'<p class="warn">這個瀏覽器現在不能儲存紀錄。請一次做完，關掉頁面就要從頭做。</p>':'')+(run.stale&&left?'<p class="warn">這份練習的紀錄在別的分頁更新過，這一頁接下來的進度不會存。請重新整理這一頁，再從練習選單接著做。</p>':'')+'<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':skip?'看一下答案，這一題算答錯。':'答錯了。')+'</b></p>'+html+'</div>';
   const end=!run.timed&&run.i+1>=run.items.length,up=ok&&run.timed&&stageOf(run.score)>old;
   $('nextw').innerHTML='<button class="big dark" id="nx">'+(end?'看結算':ok&&run.timed&&run.left<=CAP-BONUS?'下一題（加 '+BONUS+' 秒）':'下一題')+'</button>';
   $('nx').onclick=()=>{
@@ -978,7 +989,7 @@ function answer(n){
 }
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.n)});
 document.addEventListener('keydown',e=>{if(e.repeat&&e.key==='Enter'&&document.body.classList.contains('playing'))e.preventDefault()},true);
-document.addEventListener('keydown',e=>{if(run&&!run.paused&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
+document.addEventListener('keydown',e=>{if(run&&!run.paused&&!e.repeat&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
 $('goT').onclick=()=>{if(held())return;level(pool());start('W','T')};
 $('goP').onclick=()=>{if(held())return;level(pool());start('W','P',drawN(pool(),10))};
 $('goA').onclick=()=>{if(held())return;start('W','A',shuf(pool()),{n:rangeName(),ks:sel.slice(),core})};
@@ -999,12 +1010,12 @@ function nextO(it){
   const ok=()=>!run.locked&&!run.paused&&!held();
   $('clr').onclick=()=>{if(!ok())return;run.put=[];tiles()};$('okb').onclick=subO;
   $('bank').onclick=e=>{const b=e.target.closest('.tile');if(!b||!ok())return;const n=+b.dataset.n;if(run.put.includes(n))return;if(run.put.length>=it.t.length){tip('已經排滿了。想換一塊，先點上面的語塊拿下來。',true);return}run.put.push(n);tiles();const nb=$('bank').querySelector('[data-n="'+n+'"]');if(nb)nb.focus({preventScroll:true})};
-  $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||!ok()||Date.now()-(run.off||0)<300)return;run.off=Date.now();const n=+b.dataset.n,at=run.put.indexOf(n);run.put.splice(at,1);tiles();const f=$('ans').querySelectorAll('.tile')[at]||$('bank').querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true})};
+  $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||!ok()||now()-(run.off||0)<300)return;run.off=now();const n=+b.dataset.n,at=run.put.indexOf(n);run.put.splice(at,1);tiles();const f=$('ans').querySelectorAll('.tile')[at]||$('bank').querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true})};
   tiles();
 }
 function tiles(){
   const it=run.cur,N=it.t.length,k=run.put.length;
-  $('ans').innerHTML=k?run.put.map(n=>'<button class="tile" lang="en" data-n="'+n+'" aria-label="'+esc(run.bank[n])+'，點一下拿掉">'+esc(run.bank[n])+'</button>').join(''):'<p>依序點下面的語塊，就會排進這裡。點錯了，點一下排好的那一塊，就會拿掉。</p>';
+  $('ans').innerHTML=k?run.put.map(n=>'<button class="tile" lang="en" data-n="'+n+'" aria-label="'+esc(run.bank[n])+'，點一下拿下來">'+esc(run.bank[n])+'</button>').join(''):'<p>依序點下面的語塊，就會排進這裡。點錯了，點一下排好的那一塊，就會拿下來。</p>';
   $('ans').classList.toggle('full',k===N);
   $('bank').innerHTML=run.bank.map((t,n)=>'<button class="tile" lang="en" data-n="'+n+'" aria-disabled="'+run.put.includes(n)+'">'+esc(t)+'</button>').join('');
   $('okb').disabled=k<N;$('okb').textContent=k<N?'還差 '+(N-k)+' 塊':'確定';$('clr').disabled=!k;tip('');$('say').textContent=k?run.put.map(n=>run.bank[n]).join(' '):'';
@@ -1018,45 +1029,45 @@ function subO(){
   $('ans').classList.toggle('bad',!ok);$('bank').classList.add('hide');$('ans').style.minHeight='0';$('say').textContent='';
   done(ok,(ok?'':'<p>你排的：<span class="en" lang="en">'+esc(a.join(' '))+'</span></p><p>答案：<b class="en" lang="en">'+esc(it.t.join(' '))+'</b></p>'+ex.map(t=>'<p>用不到的那一塊是 <span class="en" lang="en">'+esc(t)+'</span>。</p>').join(''))+(sp?'<p>'+esc(sp)+'</p>':'')+why(it));
 }
-const half=v=>v.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[\s\u3000]+/g,' ').trim();
+const half=v=>v.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[\s\u3000]+/g,' ').trim();
 const norm=v=>half(v).toLowerCase().replace(/[\u2018\u2019\u201B\u02B9\u02BC\u2032\u0060\u00B4]/g,"'").replace(/[.,;:!?"\u3002\uFF0C]+$/,'').trim();
 /* 只補打提示後面的字母，也算對 */
 const hit=(v,w,h)=>{const a=norm(v),b=norm(w);return a===b||(!!h&&!!a&&norm(h)+a===b)};
 function nextT(it){
   $('srcl').textContent='龍騰第三冊 '+it.l;$('stem').textContent=it.z;const p=parts(it),h=hints(it);
-  $('opts').innerHTML='<form id="gf" novalidate autocomplete="off"><div class="stem gap" lang="en">'+p.map((x,j)=>esc(x)+(j<h.length?'<input data-j="'+j+'" class="'+(h[j]?'':'s')+'" placeholder="'+(h[j]?esc(h[j])+'…':'')+'" aria-label="第 '+(j+1)+' 格'+(h[j]?'，開頭是 '+esc(h[j]):'')+'" maxlength="24" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="'+(j<h.length-1?'next':'done')+'">':'')).join('')+'</div><p class="tip" id="tip" role="status">一格一個單字，有提示的也要把整個單字打出來。</p><button class="big dark" type="submit" id="okb">確定</button></form>';
+  $('opts').innerHTML='<form id="gf" novalidate autocomplete="off"><div class="stem gap" lang="en">'+p.map((x,j)=>esc(x)+(j<h.length?'<input data-j="'+j+'" class="'+(h[j]?'':'s')+'" placeholder="'+(h[j]?esc(h[j])+'…':'')+'" aria-label="第 '+(j+1)+' 格'+(h[j]?'，開頭是 '+esc(h[j]):'')+'" maxlength="24" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="'+(j<h.length-1?'next':'done')+'">':'')).join('')+'</div><p class="tip" id="tip" role="status">一格一個單字，有提示的也要把整個單字打出來。</p><button class="big dark" type="submit" id="okb">確定</button><button class="big" type="button" id="giveup">不會，直接看答案</button></form>';
   const I=[...$('opts').querySelectorAll('input')];
   I.forEach((x,j)=>x.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&j<I.length-1){e.preventDefault();I[j+1].focus()}});
-  $('gf').onsubmit=e=>{e.preventDefault();subT()};
+  $('gf').onsubmit=e=>{e.preventDefault();subT()};$('giveup').onclick=()=>subT(true);
 }
-function subT(){
+function subT(skip){
   if(!run||run.locked||run.paused||held())return;const it=run.cur,I=[...$('opts').querySelectorAll('input')],h=hints(it),V=I.map(x=>x.value);
-  const e=V.findIndex(v=>!norm(v));if(e>=0){tip('還有空格沒填。不會的話，先猜一個也可以。',true);I[e].focus();return}
+  const e=V.findIndex(v=>!norm(v));if(e>=0&&!skip){tip('還有空格沒填。先猜一個也可以，不會就按「不會，直接看答案」。',true);I[e].focus();return}
   let j=0,all=true;const ms=[],no=[],P=parts(it);
   it.g.forEach(g=>{const n=g[0].split(' ').length,at=j,A=[g[0]].concat(g[1]);j+=n;
     const m=A.find(a=>a.split(' ').every((w,q)=>hit(V[at+q],w,h[at+q])));if(!m)all=false;
     const sc=a=>a.split(' ').filter((w,q)=>hit(V[at+q],w,h[at+q])).length,w=(m||A.reduce((x,y)=>sc(y)>sc(x)?y:x)).split(' ');for(let q=0;q<n;q++){const r=hit(V[at+q],w[q],h[at+q]);I[at+q].classList.add(r?'r':'w');if(!r)no.push('<span class="en" lang="en">'+esc(half(V[at+q]))+' → <b>'+esc(w[q])+'</b></span>')};
     if(m&&m!==g[0])ms.push('你寫的 '+w.map((x,q)=>x+(q<n-1?P[at+q+1]:'')).join('')+' 也可以。')});
-  I.forEach(x=>x.disabled=true);$('okb').classList.add('hide');$('tip').classList.add('hide');
-  done(all,(no.length&&no.length<I.length?'<p>要改的：'+no.join('、')+'</p>':'')+'<p>'+(all?'':'答案：')+'<span class="en" lang="en">'+fullT(it)+'</span></p>'+ms.map(x=>'<p>'+esc(x)+'</p>').join('')+why(it));
+  I.forEach(x=>x.disabled=true);$('okb').classList.add('hide');$('giveup').classList.add('hide');$('tip').classList.add('hide');
+  done(all,(!skip&&no.length&&no.length<I.length?'<p>要改的：'+no.join('、')+'</p>':'')+'<p>'+(all?'':'答案：')+'<span class="en" lang="en">'+fullT(it)+'</span></p>'+ms.map(x=>'<p>'+esc(x)+'</p>').join('')+why(it),skip===true&&!all);
 }
 
 /* 暫停時把題目藏起來 */
 function hideQ(h){$('play').inert=h;$('play').style.visibility=h?'hidden':'visible'}
 function closeAll(){$('cov').classList.remove('on');$('pov').classList.remove('on');hideQ(false);$('nextw').innerHTML=''}
-$('pause').onclick=()=>{if(!run)return;hush();run.paused=true;run.pat=Date.now();const all=run.save&&run.res.length>=run.items.length,s=run.save&&run.res.length&&!all;
-  $('ptxt').textContent=run.timed?'題目先藏起來，時間也暫停了。':!s?'題目先藏起來。':canSave?'題目先藏起來。做過的 '+run.res.length+' 題已經存在這台裝置上。':'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';
-  $('pleave').classList.toggle('hide',!s);$('pend').textContent=all?'看結算':'結束這一輪';hideQ(true);$('pov').classList.add('on');$('resume').focus()};
-$('resume').onclick=()=>{if(!run)return;lock(400);run.paused=false;run.at+=Date.now()-run.pat;hideQ(false);$('pov').classList.remove('on');$('pause').focus({preventScroll:true})};
+$('pause').onclick=()=>{if(!run)return;hush();run.paused=true;run.pat=now();if(run.save&&run.res.length&&!moved(run.res.length))put();const all=run.save&&run.res.length>=run.items.length,s=run.save&&run.res.length&&!run.stale&&!all;
+  $('ptxt').textContent=run.timed?'題目先藏起來，時間停住。':run.stale?'題目先藏起來。這份練習的紀錄在別的分頁更新過，這一頁的進度不會存。':!s?'題目先藏起來。':canSave?'題目先藏起來。做過的題目都已經儲存在這台裝置上。':'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';
+  $('pleave').classList.toggle('hide',!s||!canSave);$('pend').textContent=all?'看結算':'結束這一輪';hideQ(true);$('pov').classList.add('on');$('resume').focus()};
+$('resume').onclick=()=>{if(!run)return;lock(400);run.paused=false;run.at+=now()-run.pat;hideQ(false);$('pov').classList.remove('on');$('pause').focus({preventScroll:true})};
 /* 進度已經存好，不進結算 */
 $('pleave').onclick=()=>{if(held())return;clearInterval(tick);tab=run.m;run=null;hush();closeAll();goHome()};
-$('pend').onclick=()=>{if(run.save&&run.res.length>=run.items.length)return finish('練習完成');$('pov').classList.remove('on');$('cov').classList.add('on');lock(500);$('cno').focus()};
+$('pend').onclick=()=>{if(run.save&&run.res.length>=run.items.length)return finish('練習結果');$('pov').classList.remove('on');$('cov').classList.add('on');lock(500);$('cno').focus()};
 $('cno').onclick=()=>{$('cov').classList.remove('on');$('resume').onclick()};
-$('cyes').onclick=()=>{if(held())return;if(run.save&&run.res.length)goSet(run.m,null);finish('這一輪結算')};
+$('cyes').onclick=()=>{if(held())return;if(run.save&&run.res.length&&!moved(run.res.length))goSet(run.m,null);finish(run.timed?'這一輪結算':'練習結果')};
 /* 離開畫面的時間不算進作答時間；限時挑戰直接暫停 */
-document.addEventListener('visibilitychange',()=>{if(!run||run.locked||run.paused)return;if(document.hidden){if(run.timed)$('pause').onclick();else run.hid=Date.now()}else if(run.hid){run.at+=Date.now()-run.hid;run.hid=0}});
+document.addEventListener('visibilitychange',()=>{if(!run||run.locked||run.paused)return;if(document.hidden){if(run.timed)$('pause').onclick();else run.hid=now()}else if(run.hid){run.at+=now()-run.hid;run.hid=0}});
 function pct(a){let v=Math.round(a*1000)/10;[90,80,70,60].forEach(t=>{if(a*100<t&&v>=t)v=t-.1});return v.toFixed(v%1?1:0)+'%'}
-function rate(n,a,m){if(!n)return[-1,'尚未作答，不評星級'];if(n<m)return[-1,'答題少於 '+m+' 題，不評星級'];return a>=.9?[3,'單字高手']:a>=.8?[2,'單字達人']:a>=.6?[1,'穩定進步']:[0,'繼續加油']}
+function rate(n,a,m){if(!n)return[-1,'尚未作答，不評星級'];if(n<m)return[-1,'答題少於 '+m+' 題，不評星級'];return a>=.9?[3,'詞義高手']:a>=.8?[2,'選義達人']:a>=.6?[1,'穩紮穩打']:[0,'繼續加油']}
 function finish(t){
   clearInterval(tick);if(!run)return;const r=run,w=r.m==='W';run=null;hush();closeAll();
   const ds=new Set(r.res.map(x=>x.it)),un=r.timed?(r.cur&&!ds.has(r.cur)?[r.cur]:[]):r.items.filter(o=>!ds.has(o));
@@ -1066,7 +1077,7 @@ function finish(t){
   $('stat').classList.toggle('s',!w);document.querySelectorAll('.wo').forEach(e=>e.classList.toggle('hide',!w));
   $('stars').textContent=!w||rt[0]<0?'':'★★★'.slice(0,rt[0])+'☆☆☆'.slice(rt[0]);if(w)$('stars').setAttribute('aria-label',rt[0]<0?'不評星級':rt[0]+' 顆星，滿分 3 顆');else $('stars').removeAttribute('aria-label');
   $('tn').textContent=w?rt[1]:NAME[r.m];
-  $('tnote').textContent=r.timed?'進到第 '+stageOf(ok)+' 關。':r.kind==='R'?'這一輪只練答錯或未作答的題目。':r.n;
+  $('tnote').textContent=r.timed?'闖到第 '+stageOf(ok)+' 關。':r.kind==='R'?'這一輪只練答錯或未作答的題目。':r.n;
   const m=[];
   if(r.timed){const b=best(r.key);if(ok>b){store.set(r.key,ok);m.push(b?'打破這個範圍的最高紀錄，原本是 '+b+' 題。':'這個範圍的第一筆紀錄：答對 '+ok+' 題。')}else if(b)m.push('這個範圍的最高紀錄：答對 '+b+' 題。')}
   if(n&&un.length)m.push('正確率只算已作答的題目。');
