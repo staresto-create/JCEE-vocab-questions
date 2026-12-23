@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末考進階版：字詞搭配、片語、語塊</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F6F1E4;--paper-card:#FFFDF7;--ink:#221F1A;--ink-soft:#5B5648;--rule:#DCD3BB;--crimson:#AE3626;--on-crimson:#FFFDF7;--sage:#2F6146;--gold:#8A6414;--okb:#E6F0E6;--ngb:#F9E7E2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1B1916;--paper-card:#26231E;--ink:#F0EADB;--ink-soft:#BDB5A3;--rule:#4A4438;--crimson:#E58A7B;--on-crimson:#241310;--sage:#8CC3A2;--gold:#E0B862;--okb:#22332A;--ngb:#3E2621}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1B1916;--paper-card:#26231E;--ink:#F0EADB;--ink-soft:#BDB5A3;--rule:#4A4438;--crimson:#E58A7B;--on-crimson:#241310;--sage:#8CC3A2;--gold:#E0B862;--okb:#22332A;--ngb:#3E2621}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC",-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+.playing .wrap{padding-bottom:120px}
+h1{font:900 1.9rem/1.2 "Noto Serif TC",serif;margin:4px 0 6px}
+h2{font:700 1.1rem/1.4 "Noto Serif TC",serif;margin:0 0 8px}
+p{margin:0 0 10px}.note{color:var(--ink-soft);font-size:.9rem}
+.card{background:var(--paper-card);border:1px solid var(--rule);border-radius:6px;padding:16px;margin:14px 0}
+.lbl{color:var(--sage);font-size:.9rem;font-weight:700;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big{display:block;width:100%;border:1px solid var(--ink);background:var(--paper-card);color:var(--ink);border-radius:6px;padding:13px;font-size:1.05rem;font-weight:700;margin:10px 0 0;min-height:50px}
+.big small{display:block;font-size:.85rem;font-weight:400}
+.big.dark{background:var(--ink);color:var(--paper)}
+.big.hero{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson);font:900 1.5rem/1.4 "Noto Serif TC",serif;padding:18px}
+.big.hero small{font:400 .9rem/1.5 "Noto Sans TC",sans-serif}
+.big:disabled{opacity:.45;cursor:default}
+ul{padding-left:1.2em;margin:0}li{margin:5px 0;font-size:.95rem}
+.mini{border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:6px 14px;font-size:.92rem;min-height:44px}
+.hud{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:end;gap:14px}
+.hud .k{display:block;font-size:.8rem;line-height:1.2;color:var(--ink-soft)}
+.hud b{font:500 1.6rem/1.1 "IBM Plex Mono",monospace;white-space:nowrap}
+.stg{text-align:center;font-weight:700;color:var(--crimson);line-height:1.3}
+.bar{height:12px;background:var(--rule);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--sage);transition:width .1s linear}
+.srcl{color:var(--sage);font-size:.88rem}
+h1:focus{outline:0}
+button{touch-action:manipulation}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--ink-soft);margin:0 0 8px;min-height:34px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:12px 14px;margin:8px 0;font-size:1.05rem;line-height:1.5;min-height:50px}
+.opt span:last-child{overflow-wrap:anywhere}
+.opt .n{color:var(--ink-soft);flex:none}
+.opt:disabled{color:inherit;cursor:default}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--ink)}}
+.opt.ok{border-color:var(--sage);background:var(--okb)}.opt.ng{border-color:var(--crimson);background:var(--ngb)}
+.opt em{font-style:normal;font-size:.85rem;color:var(--crimson);margin-left:8px;white-space:nowrap}.opt.ok em{color:var(--sage)}
+.fb{border-radius:6px;padding:12px 14px;margin-top:10px;border:1px solid var(--sage);background:var(--okb);overflow-wrap:anywhere}
+.fb.ng{border-color:var(--crimson);background:var(--ngb)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb .sent{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-size:.95rem}.fb u{text-decoration:none;border-bottom:2px solid var(--crimson);font-weight:700}
+#nextw{position:fixed;left:0;right:0;bottom:0;background:var(--paper-card);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}#nextw:empty{display:none}
+#nextw .big{max-width:608px;margin:0 auto}#fb{scroll-margin-bottom:100px}
+.over{position:fixed;inset:0;background:var(--paper);z-index:9;display:none;align-items:center;justify-content:center;padding:20px}.over.on{display:flex}
+.over div{max-width:360px;width:100%;text-align:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.stat div{border:1px solid var(--rule);border-radius:6px;padding:8px 4px;text-align:center;background:var(--paper-card);font-size:.85rem;color:var(--ink-soft)}
+.stat b{display:block;font:500 1.5rem/1.3 "IBM Plex Mono",monospace;color:var(--ink)}
+.res{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 8px;border-top:1px solid var(--rule);padding:8px 0;font-size:.95rem;overflow-wrap:anywhere}.res:first-child{border:0}
+.res .t{font-weight:700;color:var(--sage)}.res .x{color:var(--crimson)}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:10px 14px;margin:8px 0 0;min-height:56px}
+.lv b{font-size:1.02rem;line-height:1.4}.lv small{grid-column:1;font-size:.85rem;color:var(--ink-soft);line-height:1.45}
+.lv .st{grid-column:2;grid-row:1/3;font-size:.9rem;font-weight:700;text-align:right;line-height:1.35}
+.lv.done{background:var(--okb);border-color:var(--sage)}.lv.done .st{color:var(--sage)}.lv.mid .st{color:var(--crimson)}
+.lvr{border:0;background:none;color:var(--crimson);text-decoration:underline;text-underline-offset:3px;padding:6px 14px;min-height:44px;font-size:.92rem}
+.me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.me label{font-weight:700;font-size:.92rem}
+.me input{display:block;width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--paper);border:1px solid var(--ink-soft);border-radius:6px;padding:8px 12px;min-height:46px;margin-top:4px}
+.me input:focus-visible{outline:2px solid var(--crimson);outline-offset:1px}
+.err{color:var(--crimson);font-weight:700;margin:8px 0 0}.err:empty{display:none}
+.warn{border:1px solid var(--crimson);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.cnt{font-size:1.05rem;margin:12px 0 4px}.cnt b{font-size:1.5rem;color:var(--crimson)}
+.cert{border:2px solid var(--sage);border-radius:6px;background:var(--paper-card);padding:14px 16px}
+.cert h1{display:inline-block;color:var(--sage);border:2px solid var(--sage);border-radius:6px;margin:6px 0 0;padding:2px 16px;font-size:1.7rem;line-height:1.35}
+.cert.all{border-color:var(--gold)}.cert.all h1{color:var(--paper-card);background:var(--gold);border-color:var(--gold)}
+.lv .tag{display:inline-block;padding:1px 10px;border:1.5px solid var(--sage);border-radius:6px}.lv.all{background:var(--paper-card);border:2px solid var(--gold)}.lv.all .st{color:var(--gold)}.lv.all .tag{color:var(--paper-card);background:var(--gold);border-color:var(--gold)}
+#pass .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#pass .two .big.hide+.big{grid-column:1/-1}
+.hud.lvh{grid-template-columns:auto minmax(0,1fr) auto auto}
+.cert .sm{font-size:.88rem;color:var(--ink-soft);margin:0}
+.cert dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;margin:8px 0 0}
+.cert dt,.cert dd{margin:0;padding:6px 0;border-top:1px solid var(--rule);line-height:1.4}.cert dt{color:var(--ink-soft);font-size:.92rem}.cert dd{font-weight:700;overflow-wrap:anywhere}
+a{color:var(--crimson)}.hide{display:none!important}
+@media(max-width:380px){.hud{gap:9px}.hud b{font-size:1.35rem}.mini{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.over{overflow:auto;align-items:flex-start!important}.over>div{margin:auto!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#nextw .tip{min-height:0;max-width:608px;margin:0 auto}#nextw .tip.on{margin-bottom:6px}
+#nextw .act{max-width:608px;margin:0 auto}#nextw .act .big{margin:0}#clr{width:auto;padding:13px 18px}
+#sub:disabled{opacity:1;background:var(--paper);color:var(--ink-soft);border:1.5px dashed var(--ink-soft)}
+.ans,.bank{gap:7px}
+.ans .tile.w{border-style:dashed;border-width:2px}
+.stem{font:1.16rem/1.75 Georgia,"Times New Roman",serif;margin:6px 0 10px;overflow-wrap:break-word;outline:0}
+.stem.zh{font:700 1.15rem/1.65 "Noto Sans TC","PingFang TC",sans-serif}
+.bl{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);line-height:1.2}
+.fill{border-bottom:2px solid var(--sage);font-weight:700}
+.opt span:last-child small{display:block;font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+.opt [lang=en]{font-family:Georgia,"Times New Roman",serif}
+.ans{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;min-height:112px;border:1.5px dashed var(--ink-soft);border-radius:6px;padding:10px;margin:4px 0 6px;background:var(--paper)}
+.ans.full{border-style:solid;border-color:var(--sage)}
+.ans.bad{border-color:var(--crimson)}
+.ans p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.bank{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tile{border:1px solid var(--ink-soft);background:var(--paper-card);border-radius:6px;padding:9px 12px;min-height:44px;font:1.05rem/1.4 Georgia,"Times New Roman",serif;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.tile[aria-disabled=true]{opacity:.28;cursor:default}
+.tile:disabled{cursor:default;color:inherit}
+.ans .tile.w{border-color:var(--crimson);background:var(--ngb)}.ans .tile.r{border-color:var(--sage);background:var(--okb)}
+.tip{color:var(--ink-soft);font-size:.9rem;margin:0;min-height:1.7em}.tip.on{color:var(--crimson);font-weight:700}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:4px}.act .big{margin:0}.act.one{grid-template-columns:minmax(0,1fr)}
+.gap{line-height:2.5}
+.gap input{font:1.05rem/1.3 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);border:1px solid var(--ink-soft);border-radius:6px;padding:7px 8px;min-height:44px;width:9.2em;max-width:100%;margin:2px 1px;vertical-align:middle}
+.gap input.s{width:4.8em}
+.gap input::placeholder{color:var(--ink-soft);opacity:1}
+.gap input:focus-visible{outline:2px solid var(--crimson);outline-offset:1px}
+.gap input.r{border-color:var(--sage);background:var(--okb);opacity:1;-webkit-text-fill-color:var(--ink)}.gap input.w{border-color:var(--crimson);background:var(--ngb);opacity:1;-webkit-text-fill-color:var(--ink)}
+.fb .en{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.6}
+.fb .ck{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+.how{margin:0}.how dt{font-weight:700;margin-top:8px}.how dt:first-child{margin-top:0}.how dd{margin:0;font-size:.95rem}
+.res .en{font-family:Georgia,"Times New Roman",serif}
+.stat.f{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tn{text-align:center;margin:8px 0 0}#tnote{text-align:center}
+body.playing .cnav,body.certing .cnav{display:none}
+a.big{text-align:center;text-decoration:none}.big small{display:block;font-size:.85rem;font-weight:400}
+</style></head><body><div class="wrap">
+
+<section id="home">
+<h1 id="hh" tabindex="-1">期末考進階版：字詞搭配、片語、語塊</h1>
+<p>練龍騰課本的字詞搭配和片語，還有 ALL+ 雜誌裡的語塊。語塊就是常常連在一起用的一組字，例如 thanks to。</p>
+<a class="big" href="timed3.html">基礎版：單字（限時選義）<small>看英文選中文意思，也有 10 個加分關卡</small></a>
+<h2 style="margin:22px 0 4px">加分關卡</h2>
+<p>共 10 關，不計時，想先玩哪一關都可以。<b>每一關的題目全部做完，才會算成績</b>：答對的題數達到標準是「通過」，一題都沒錯是「全對」。</p>
+<p>通過後把成績畫面截圖，<span class="form"></span>，一關一張。</p>
+<p class="cnt" id="lcnt"></p>
+<div id="lwarn"></div>
+<div class="card"><h2>班級和座號</h2>
+<div id="meSet" class="hide"><p id="meTxt" style="font-weight:700;margin:0 0 8px"></p><p class="note" style="margin:0 0 8px">成績畫面會顯示這個班級座號，開始前請再確認一次。</p><button class="mini" id="meEdit">修改</button><p class="note" id="meNote" role="status" style="margin:8px 0 0"></p></div>
+<p class="note" style="margin:10px 0"><b>從 LINE 點開的同學，請先改用 Safari 或 Chrome 打開再玩。</b>每個瀏覽器的紀錄是分開的：這次從 LINE 點開，下次用 Safari 或 Chrome 開，或是換了手機，都會看不到原本的紀錄。所以每次都要用同一個瀏覽器打開。</p>
+<form id="meForm" novalidate><div class="me"><label>班級<input id="meC" inputmode="numeric" maxlength="8" placeholder="例如 201" autocomplete="off" enterkeyhint="next"></label><label>座號<input id="meS" placeholder="例如 5" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="done"></label></div>
+<p class="err" id="meErr" role="alert"></p><button class="big" type="submit">確定</button></form>
+<p class="note" style="margin:10px 0 0">不用填姓名。資料只存在這台裝置，不會自動傳給老師。基礎版和進階版的紀錄分開存，兩邊都要填班級和座號。</p></div>
+<div id="lvl"></div>
+<div class="card"><h2>打字練習（不算加分）</h2>
+<p class="note">龍騰的字詞搭配和片語，看中文把英文補完整。每課 10 題，不用填班級座號，也不會存進度。</p>
+<div id="prac"></div></div>
+<div class="card"><h2>題型說明</h2><dl class="how">
+<dt>看情境選語塊</dt><dd>先看懂句子的情境，再從四個語塊裡選出放得進去、意思也通的那一個。</dd>
+<dt>把語塊排成句子</dt><dd>看中文，依序點英文語塊，排成一句。題目上方會寫每一塊都要用，還是有一塊用不到。</dd>
+<dt>看中文補語塊</dt><dd>看中文，把英文打出來，一格一個單字。格子裡的字母是單字開頭的提示。這一型只出現在打字練習，不算加分。</dd></dl></div>
+<div class="card"><h2>成績計算方式</h2><ul>
+<li>把一關的題目全部作答一次，那一關才會算成績。不必 10 關都做完。</li>
+<li>中途可以離開，下次從同一題接著做。</li>
+<li>每一關都可以重玩，成績會保留最好的一次；後來玩得比較差，也不會蓋掉原本的成績。</li>
+<li>「只練答錯的」是練習，不算成績。想拿到成績，要整關再玩一次。</li></ul></div>
+<div class="card"><h2>加分登記方式</h2><ul>
+<li>成績不會自動傳給老師，要自己把成績畫面截圖，<span class="form"></span>。一關一張截圖。</li>
+<li>忘了截圖的話，再點一次那一關，就能打開最好一次的成績畫面。</li>
+<li>加分方式依老師公告。打字練習是自己練習用的，不列入加分。</li></ul></div>
+</section>
+
+<section id="pass" class="hide">
+<div class="cert" id="cert"><p class="sm">期末考　加分關卡（進階版）</p><h1 id="ph" tabindex="-1"></h1><dl id="pd"></dl></div>
+<div id="pwarn"></div><p style="margin:12px 0 0">成績不會自動傳給老師。請把這個畫面截圖，<span class="form"></span>。</p>
+<div class="two"><button class="big" id="predo"></button><button class="big" id="pagain"></button></div>
+<button class="big dark" id="pback">回加分關卡</button>
+</section>
+
+<section id="play" class="hide">
+<div class="hud lvh"><div><span class="k">答對</span><b id="hs">0</b><span class="k" id="goal"></span></div>
+<div class="stg" id="stg"></div><div><span class="k">進度</span><b id="ht"></b></div><button class="mini" id="pause">暫停</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="card"><div class="srcl" id="srcl"></div><div class="stem" id="stem" tabindex="-1"></div>
+<div id="opts"></div><div id="fb" role="status" aria-live="polite"></div></div>
+<div id="nextw"></div>
+</section>
+
+<section id="end" class="hide">
+<h1 id="eh" tabindex="-1">結算</h1>
+<div class="tn" id="tn"></div><p class="note" id="tnote"></p>
+<div class="stat f"><div><b id="e1"></b>答對</div><div><b id="e2"></b>答錯</div><div><b id="e3"></b>未作答</div><div><b id="e4"></b>正確率</div></div>
+<button class="big dark hide" id="tocert">打開成績畫面</button><button class="big hero" id="again">再來一輪</button><button class="big dark" id="redo"></button><button class="big" id="back">回加分關卡</button>
+<div class="card"><h2>這一輪的題目</h2><div id="tb"></div></div>
+</section></div>
+
+<div class="over" id="pov" role="dialog" aria-modal="true" aria-labelledby="pttl"><div><h1 id="pttl">已暫停</h1><p class="note" id="ptxt"></p><button class="big dark" id="resume">繼續</button><button class="big" id="pend"></button><button class="big" id="prest">這一關從頭開始</button></div></div>
+<div class="over" id="cov" role="dialog" aria-modal="true" aria-labelledby="cttl"><div><h1 id="cttl"></h1><p class="note" id="ctxt"></p><button class="big dark" id="cno"></button><button class="big" id="cyes"></button></div></div>
+
+<script>
+/* k 題型（1 選語塊、2 補語塊、3 排句），v 關卡，c 語塊 [英文, 中文, 出處]，e 解析 */
+var Q=[
+{"i":"U4.1","k":3,"v":"U4","z":"設計師設計省電的機器時，有時會向大自然找靈感。","t":["Designers sometimes","look to","nature","for ideas","when they create","energy-saving machines."],"x":["with ideas"],"m":{},"c":[["look to nature for ideas","向大自然找靈感","ALL+ U4"]],"e":"look to A for B 是「向 A 尋求 B」，所以 nature 放在 look to 後面，要找的東西放在 for 後面。"},
+{"i":"U4.2","k":3,"v":"U4","z":"這位設計師從蓮葉得到靈感，做出一件不怕雨的外套。","t":["The designer","took inspiration","from","the lotus leaf","to make","a coat that stays dry in the rain."],"x":["by"],"m":{},"c":[["take inspiration from…","從……得到靈感","ALL+ U4"]],"e":"take inspiration from 後面接靈感的來源，再用 to make 說明目的。"},
+{"i":"U4.3","k":1,"v":"U4","s":"Many English words come from other languages. “Tofu” is ___: English took it from Japanese, which had taken it from Chinese.","o":[["a classic example","典型的例子"],["a difficult challenge","困難的挑戰"],["a new solution","新的解決辦法"],["a powerful grip","很強的抓力"]],"c":[["a classic example","典型的例子","ALL+ U4"]],"e":"前一句說很多英文單字來自其他語言，後面接著說 tofu 的來歷，所以 tofu 是一個例子。"},
+{"i":"U4.4","k":1,"v":"U4","s":"Our school uses far too much electricity. Instead of a quick fix, students are looking for ___ this problem.","o":[["sustainable solutions to","……的永續解法"],["countless reasons for","……的無數理由"],["early signs of","……的早期跡象"],["strong objections to","對……的強烈反對"]],"c":[["find sustainable solutions to…","找到……的永續解法","ALL+ U4"]],"e":"學校用電太多，學生不想只靠應急的辦法，要找的是能一直用下去的解決辦法。sustainable 是「能長久維持的」，solution 後面接 to。"},
+{"i":"U4.5","k":1,"v":"U4","s":"Geckos often run across the ceiling right above our heads, but few of us ever wonder how they do it. We simply ___.","o":[["take their skill for granted","把牠們的本領視為理所當然"],["keep them under control","控制住牠們"],["study their feet under a microscope","用顯微鏡研究牠們的腳"],["cling to walls the way they do","像牠們那樣緊貼在牆上"]],"c":[["take… for granted","把……視為理所當然","ALL+ U4"]],"e":"線索是 few of us ever wonder：很少有人想過壁虎怎麼做到，也就是覺得這沒什麼特別。take 和 for granted 中間放受詞 their skill。"},
+{"i":"U4.6","k":3,"v":"U4","z":"多年來，農夫想出了數不清的方法來保護水果，不讓鳥吃掉。","t":["Over the years,","farmers","have developed","countless ways","to","protect their fruit from birds."],"x":["for"],"m":{},"c":[["countless ways to…","數不清的方法","ALL+ U4"]],"e":"way 後面用 to＋原形動詞說明「做什麼的方法」。如果用 for，後面要接動名詞 protecting。這裡給的是原形 protect，所以前面用 to。"},
+{"i":"U4.7","k":1,"v":"U4","s":"These strawberries are ___ dark chocolate, so you cannot see the red fruit until you take a bite.","o":[["coated with","裹上一層……"],["separated from","和……分開"],["compared to","和……相比"],["fastened to","固定在……上"]],"c":[["be coated with…","塗上一層……","ALL+ U4"]],"e":"咬下去才看得到紅色的果肉，表示草莓外面裹了一層巧克力。coat 當動詞是「在表面塗上、裹上一層」。"},
+{"i":"U4.8","k":1,"v":"U4","s":"My grandparents planted this tree on their wedding day. ___, it is taller than our four-story apartment building.","o":[["Decades later","幾十年後"],["For instance","舉例來說"],["On the other hand","另一方面"],["A moment ago","剛才"]],"c":[["decades later","幾十年後","ALL+ U4"]],"e":"樹苗長到比四層樓還高，需要很長的時間。decade 是十年，decades later 就是「幾十年後」。"},
+{"i":"U4.9","k":3,"v":"U4","z":"打過蠟的地板滑到讓人幾乎沒辦法走路。","t":["The waxed floor was","so","slippery","as to","make walking","almost impossible."],"x":["such"],"m":{},"c":[["so… as to…","如此……以致於……","ALL+ U4"]],"e":"so＋形容詞＋as to＋原形動詞，表示「如此……以致於……」。such 後面要接名詞，不能只接形容詞。"},
+{"i":"U4.10","k":1,"v":"U4","s":"After the picnic, Mei-ling found that a piece of gum was ___ her new skirt. She had to use ice to get it off.","o":[["stuck to","黏在……上"],["covered in","布滿……"],["known as","稱為……"],["protected from","受到保護，不受……影響"]],"c":[["stick to… / be stuck to…","黏住、卡在……上","ALL+ U4"]],"e":"後一句說要用冰塊才弄得下來，表示口香糖黏在裙子上。stick 的過去分詞是 stuck，後面接 to。covered in 的主詞應該是裙子，不是口香糖。"},
+{"i":"U4.11","k":1,"v":"U4","s":"Some desert plants have very small leaves so that they lose less water. This is one way in which plants ___.","o":[["adapt to their environments","適應環境"],["keep their leaves clean","讓葉子保持乾淨"],["assist with rescue operations","協助救援行動"],["feed on small animals","以小動物為食"]],"c":[["adapt to their environments","適應環境","ALL+ U4"]],"e":"沙漠缺水，葉子小就不容易流失水分，這是植物適應環境的方法。adapt 後面接 to。"},
+{"i":"U4.12","k":1,"v":"U4","s":"___ the new elevator, Grandma can now visit her friend on the fifth floor every day. She used to rest on every landing.","o":[["Thanks to","多虧"],["Instead of","而不是"],["Despite","儘管"],["Except for","除了……以外"]],"c":[["thanks to…","多虧、因為","ALL+ U4"]],"e":"奶奶以前每爬一層就要休息，現在每天都能上五樓，原因就是有了新電梯，所以用表示原因的 Thanks to。"},
+{"i":"U6.1","k":1,"v":"U6","s":"The little boy could not ___ in the barber’s chair. He kept turning around to look at the TV.","o":[["sit still","靜止不動地坐著"],["stand out","突出、脫穎而出"],["grow up","長大"],["speak up","說大聲一點"]],"c":[["sit still","靜止不動地坐著","ALL+ U6"]],"e":"後一句說他一直轉頭看電視，也就是坐不住。這裡的 still 是形容詞「靜止的」，不是「仍然」。"},
+{"i":"U6.2","k":1,"v":"U6","s":"Kai-wen practiced the guitar two hours a day for a year. Last night, his hard work finally ___ when the audience stood up and cheered.","o":[["paid off","有了回報"],["ran out","用完"],["broke down","故障、中斷"],["fell behind","落後"]],"c":[["hard work pays off","努力有了回報","ALL+ U6"]],"e":"練了一年，最後觀眾起立歡呼，表示努力有了回報。pay off 的主詞常是 hard work、effort。"},
+{"i":"U6.3","k":1,"v":"U6","s":"Grandpa adds smoked plums to the winter melon tea at his shop, which gives it ___. No other shop in town sells anything like it.","o":[["a distinctive flavor","獨特的味道"],["a powerful voice","有力的嗓音"],["a much lower price","低很多的價錢"],["a hard time","刁難、為難"]],"c":[["give it a distinctive flavor","給它獨特的味道、風格","ALL+ U6"]],"e":"後一句說別家店都買不到類似的，表示味道很獨特。distinctive 是「獨特、容易辨認的」。"},
+{"i":"U6.4","k":1,"v":"U6","s":"At first, the crowd kept looking at their phones. By the third song, however, the new singer had ___, and everyone was clapping along.","o":[["won over her listeners","贏得聽眾的心"],["forgotten her own lyrics","忘了自己的歌詞"],["turned down the offer","拒絕了那個提議"],["walked off the stage","走下舞台"]],"c":[["win over listeners","贏得聽眾的心","ALL+ U6"]],"e":"however 表示情況變了：大家本來在看手機，後來跟著拍手，也就是歌手贏得了聽眾的心。"},
+{"i":"U6.5","k":3,"v":"U6","z":"有好朋友在身邊，宜庭不再害怕上台說話。","t":["With a good friend","by her side,","Yi-ting is","no longer","afraid of","speaking on stage."],"x":[],"m":{"With a good friend no longer by her side, Yi-ting is afraid of speaking on stage.":"這樣排文法說得通，但意思變成「好朋友已經不在身邊了」，和中文相反。no longer 要放在 is 後面，否定的是「害怕」。","With a good friend by her side, Yi-ting is afraid of no longer speaking on stage.":"這樣排文法說得通，但意思變成「害怕以後不能再上台說話」，和中文不同。no longer 要放在 afraid 前面，才是「不再害怕」。"},"c":[["with a dictionary by her side","身邊放著一本字典","ALL+ U6"]],"e":"with＋人＋by her side 是「有……在身邊」，放在句首說明當時的情況。no longer 放在 be 動詞後面。"},
+{"i":"U6.6","k":1,"v":"U6","s":"Ya-ting is afraid of deep water, but she has not let her fear ___. She now trains at the pool three times a week.","o":[["hold her back","阻礙她"],["keep her safe","讓她平安"],["cheer her up","讓她開心起來"],["teach her a skill","教她一項技能"]],"c":[["hold her back","阻礙她、絆住她","ALL+ U6"]],"e":"她雖然怕水，還是每週去泳池練習三次，表示恐懼沒有阻礙她。hold back 的受詞如果是代名詞，要放在中間。"},
+{"i":"U6.7","k":1,"v":"U6","s":"The song came out only last month, but people from Brazil to Japan are already singing it. It has become ___.","o":[["a massive worldwide hit","紅遍全球的熱門歌曲"],["a major obstacle","一大障礙"],["an early glimpse","早早看到的樣子"],["a distant memory","遙遠的回憶"]],"c":[["a massive worldwide hit","紅遍全球的熱門歌曲","ALL+ U6"]],"e":"從巴西到日本都有人在唱，表示這首歌紅遍全球。hit 當名詞可以指「很受歡迎的作品」。"},
+{"i":"U6.8","k":3,"v":"U6","z":"我們沒有只選一種口味，而是三種都點了。","t":["Instead of","choosing","just one flavor,","we","ordered","all three."],"x":["choose"],"m":{},"c":[["instead of choosing just one…","不只選一個，而是……","ALL+ U6"]],"e":"Instead of 的 of 是介系詞，後面的動詞要用 choosing。沒有做的事放在 Instead of 後面，真正做的事放在主要子句。"},
+{"i":"U6.9","k":3,"v":"U6","z":"手機上的字太小，爺爺幾乎看不清楚。","t":["The words on the phone","were so small","that","Grandpa","could barely","read them."],"x":["couldn’t barely"],"m":{},"c":[["can barely…","幾乎無法……、勉強能……","ALL+ U6"]],"e":"barely 是「幾乎不」，本身已經有否定的意思，所以前面用 could，不用 couldn’t。"},
+{"i":"U6.10","k":1,"v":"U6","s":"Long before Shakira sang in English, she had already ___ in Latin America. Her Spanish-language albums sold millions of copies there.","o":[["made a name for herself","闖出名號"],["broken into the English-language market","打進英語市場"],["faced a major language barrier","面臨很大的語言障礙"],["given up her cultural identity","放棄自己的文化認同"]],"c":[["make a name for herself","闖出名號","ALL+ U6"]],"e":"後一句說她的西班牙文專輯在當地賣了幾百萬張，表示她在拉丁美洲已經很有名。make a name for oneself 是「闖出名號」。"},
+{"i":"U6.11","k":3,"v":"U6","z":"新教練幫助每位球員發揮了潛能。","t":["The new coach","has helped","every player","reach","their","potential."],"x":["arrive"],"m":{},"c":[["reach their potential","發揮潛能","ALL+ U6"]],"e":"reach one’s potential 是「發揮潛能」。reach 是及物動詞，後面直接接受詞；arrive 後面不能直接接受詞。"},
+{"i":"U6.12","k":1,"v":"U6","s":"The quietest student in our class signed up for the talent show, ___ everyone who knew her.","o":[["much to the surprise of","讓……非常驚訝"],["in the middle of","在……的中間"],["in the form of","以……的形式"],["at the bottom of","在……的底部"]],"c":[["much to the surprise of…","讓……非常驚訝","ALL+ U6"]],"e":"最安靜的同學居然報名才藝表演，認識她的人當然很驚訝。to the surprise of 後面接感到驚訝的人，前面加 much 是加強語氣。"},
+{"i":"U7.1","k":3,"v":"U7","z":"學校裝了新的鎖，防止陌生人進入校園。","t":["The school","installed new locks","to prevent","strangers","from","entering the campus."],"x":["against"],"m":{},"c":[["prevent people from…","防止人們……","ALL+ U7"]],"e":"prevent＋人＋from＋動名詞是「防止某人做……」，介系詞固定用 from。"},
+{"i":"U7.2","k":1,"v":"U7","s":"My father drives a taxi and is always ___. He usually eats a rice ball in the car between passengers.","o":[["on the go","在外忙碌的"],["on display","展示中的"],["out of order","故障的"],["at a loss","不知所措的"]],"c":[["on the go","外出的、在外忙碌的","ALL+ U7"]],"e":"計程車司機趁載客的空檔在車上吃飯糰，表示他一直在外面忙。on the go 是「忙個不停、在外奔波」。"},
+{"i":"U7.3","k":3,"v":"U7","z":"連假時，開車的人很難在海邊找到停車位。","t":["On long weekends,","drivers","struggle","to find","a parking space","near the beach."],"x":["found"],"m":{},"c":[["struggle to…","很難……、費力地……","ALL+ U7"]],"e":"struggle to＋原形動詞是「很難做到、費力地做」，所以用 to find。"},
+{"i":"U7.4","k":1,"v":"U7","s":"More students have brought their own cups since the school shop stopped offering paper ones. The change has ___ on campus.","o":[["led to less litter","使垃圾變少"],["increased the cleaners’ workload","增加清潔人員的工作負擔"],["attracted more pests","引來更多害蟲"],["created more household waste","製造更多家庭垃圾"]],"c":[["lead to less litter","使垃圾變少","ALL+ U7"]],"e":"大家自己帶杯子，紙杯少了，校園裡的垃圾自然變少。lead to 後面接結果。"},
+{"i":"U7.5","k":3,"v":"U7","z":"不可否認，教孩子把垃圾帶回家是對的做法。","t":["There’s no denying that","teaching children","to take their trash home","is","the right approach."],"x":[],"m":{},"c":[["there’s no denying that…","不可否認……","ALL+ U7"]],"e":"There’s no denying that 後面接完整的句子。這個句子的主詞是 teaching children to take their trash home，動名詞當主詞，動詞用 is。"},
+{"i":"U7.6","k":1,"v":"U7","s":"Giving every student a tablet ___, but it could also bring new problems, such as tired eyes and lost chargers.","o":[["may seem like a solution","看起來像是解決辦法"],["has already made things worse","已經讓情況更糟"],["costs far too much money","要花太多錢"],["would upset most parents","會讓大部分家長不高興"]],"c":[["may seem like a solution","看起來像是解決辦法","ALL+ U7"]],"e":"but 後面說會帶來新的問題，所以前面要說好的一面。另外三個選項都是壞處，和 but 接不起來。"},
+{"i":"U7.7","k":1,"v":"U7","s":"Having a dog means paying for food and visits to the vet, ___ the time you need to walk her every day.","o":[["not to mention","更不用說"],["according to","根據"],["in search of","尋找"],["on behalf of","代表"]],"c":[["not to mention…","更不用說……","ALL+ U7"]],"e":"前面說養狗要花錢，後面再補上另一項負擔，也就是每天遛狗的時間，所以用 not to mention。"},
+{"i":"U7.8","k":1,"v":"U7","s":"A few people misused the bins in the park, so the city took them all away. Now visitors have nowhere to throw even an empty cup. The city has ___.","o":[["thrown the baby out with the bathwater","把有用的東西也一起丟掉（接近「因噎廢食」）"],["cultivated a sense of responsibility","培養了責任感"],["broken the rules about dumping","違反了丟垃圾的規定"],["provided people with a convenient option","提供大家方便的選擇"]],"c":[["throw the baby out with the bathwater","把有用的東西也一起丟掉（接近「因噎廢食」）","ALL+ U7"]],"e":"只有少數人亂用，市政府卻把垃圾桶全部拿掉，連有用的部分也一起丟掉了，這就是「把嬰兒和洗澡水一起倒掉」，意思接近中文的「因噎廢食」。"},
+{"i":"U7.9","k":1,"v":"U7","s":"Cheap umbrellas break so easily that you keep buying new ones. ___, one good umbrella costs you less.","o":[["In the long run","長遠來看"],["On the contrary","正好相反"],["At the last minute","在最後一刻"],["For the first time","第一次"]],"c":[["in the long run","長遠來看","ALL+ U7"]],"e":"便宜的雨傘要一直重買，時間拉長來看，買一把好的反而省錢，所以用 In the long run。On the contrary 是用來否定前一句，但這裡並沒有要否定前一句。"},
+{"i":"U7.10","k":1,"v":"U7","s":"Do not pour used cooking oil down the sink. Give it to the recycling truck so that you can ___ it safely.","o":[["dispose of","丟掉、處理掉"],["depend on","依靠"],["run out of","用完"],["put up with","忍受"]],"c":[["dispose of…","丟掉、處理掉","ALL+ U7"]],"e":"廢油不能倒進水槽，要交給資源回收車，談的是怎麼把它處理掉。dispose 後面要接 of 才能加受詞。"},
+{"i":"U7.11","k":1,"v":"U7","s":"Motorcycles are ___ in Taiwan. At almost every red light, you can see dozens of them waiting together.","o":[["a common sight","常見的景象"],["a rare treat","難得的享受"],["a recent discovery","最近的發現"],["a public facility","公共設施"]],"c":[["a common sight","常見的景象","ALL+ U7"]],"e":"幾乎每個紅燈前都有幾十台機車，表示很常見。sight 在這裡是「景象」。"},
+{"i":"U7.12","k":3,"v":"U7","z":"圖書館的飲水機是公共設施，屬於每一個人。","t":["The drinking fountains in the library","are public facilities","that","belong","to","everyone."],"x":["for"],"m":{},"c":[["public facilities belong to everyone","公共設施屬於大家","ALL+ U7"]],"e":"belong to 是「屬於」，介系詞固定用 to。that 代替前面的 public facilities，這是複數，所以動詞用原形 belong，不加 s。"},
+{"i":"U10.1","k":1,"v":"U10","s":"Few people knew that plastic straws could hurt sea turtles. A sad video then raised ___, and many shops stopped offering straws.","o":[["public awareness","大眾的認識、公眾意識"],["ticket prices","票價"],["body temperature","體溫"],["false hopes","不切實際的希望"]],"c":[["public awareness","公眾意識、大眾的認識","ALL+ U10"]],"e":"本來很少人知道，看了影片以後，很多店不再提供吸管，表示大眾開始注意這件事。raise public awareness 是固定的說法。"},
+{"i":"U10.2","k":3,"v":"U10","z":"儘管體型很小，這隻狗並不怕陌生人。","t":["Despite","its","small size,","the dog","is not afraid","of strangers."],"x":["Although"],"m":{},"c":[["despite its…","儘管……","ALL+ U10"]],"e":"Despite 是介系詞，後面接名詞 its small size。Although 是連接詞，後面要接有主詞和動詞的句子。"},
+{"i":"U10.3","k":1,"v":"U10","s":"The scientist sat behind a tree for hours to ___. She wrote down what the monkeys ate and how they played.","o":[["observe their behavior","觀察牠們的行為"],["damage their habitat","破壞牠們的棲息地"],["reduce their food supply","減少牠們的食物來源"],["launch surprise attacks","發動突襲"]],"c":[["observe its behavior","觀察牠的行為","ALL+ U10"]],"e":"後一句說她記下猴子吃什麼、怎麼玩，這就是在觀察行為。"},
+{"i":"U10.4","k":1,"v":"U10","s":"The math test was ___ easy. Even the top student in our class could not finish it.","o":[["far from","一點也不"],["full of","充滿"],["such as","例如"],["next to","在……旁邊；幾乎"]],"c":[["be far from…","一點也不……、完全不是","ALL+ U10"]],"e":"連班上成績最好的同學都寫不完，表示考試一點也不簡單。far from 後面可以直接接形容詞。"},
+{"i":"U10.5","k":3,"v":"U10","z":"這家餐廳週末出了名地難訂位。","t":["This restaurant","is notoriously","difficult","to book","on weekends."],"x":["booking"],"m":{},"c":[["notoriously difficult to…","出了名地難……","ALL+ U10"]],"e":"notoriously 是副詞，修飾後面的 difficult，指因為不好的事而出名。difficult 後面接 to＋原形動詞。"},
+{"i":"U10.6","k":1,"v":"U10","s":"Many flights to Penghu were canceled yesterday. This was ___ strong winds, not a problem with the planes.","o":[["due to","因為"],["similar to","和……相似"],["aware of","知道、察覺到"],["free of","沒有……的"]],"c":[["this is due to…","這是因為……","ALL+ U10"]],"e":"後面用 not 說明「不是飛機有問題」，所以這裡在說航班取消的原因。due to 後面接名詞。"},
+{"i":"U10.7","k":3,"v":"U10","z":"公車沒有準時來，司機也沒有為誤點道歉。","t":["The bus","did not come on time,","nor","did the driver","apologize","for the delay."],"x":["the driver did"],"m":{},"c":[["nor does it…","也不……（倒裝）","ALL+ U10"]],"e":"nor 是「也不」，放在子句開頭時要倒裝，助動詞 did 移到主詞前面，後面的動詞用原形 apologize。"},
+{"i":"U10.8","k":1,"v":"U10","s":"This kind of black bear is ___ Taiwan. It lived in these mountains long before people arrived.","o":[["native to","原產於"],["new to","剛來到……、對……還不熟悉"],["afraid of","害怕"],["jealous of","嫉妒"]],"c":[["be native to…","原產於……","ALL+ U10"]],"e":"後一句說這種熊在人類來之前就住在這裡，表示原產於台灣。new to 是「剛來到某地」，和這個線索正好相反。"},
+{"i":"U10.9","k":1,"v":"U10","s":"Farmers here let ducks walk through the rice fields. The ducks eat harmful snails and ___, so no chemicals are needed.","o":[["keep pests under control","控制住害蟲"],["chase prey over long distances","長距離追捕獵物"],["put the rice in danger","讓稻子陷入危險"],["make the water dirty","把水弄髒"]],"c":[["keep… under control","控制住……","ALL+ U10"]],"e":"鴨子吃掉有害的螺，所以不需要用農藥，表示害蟲被控制住了。pest 不只指昆蟲，也包括螺這類會傷害農作物的動物。keep 和 under control 中間放受詞。"},
+{"i":"U10.10","k":1,"v":"U10","s":"Grandma cannot hear the doorbell anymore, so she ___ her dog, who barks whenever someone is at the door.","o":[["relies heavily on","非常依賴"],["feels threatened by","覺得受到……威脅"],["stays away from","遠離"],["makes fun of","取笑"]],"c":[["rely heavily on…","非常依賴……","ALL+ U10"]],"e":"奶奶聽不到門鈴，要靠狗叫提醒她有人來。rely on 是「依賴」，heavily 用來加強程度。"},
+{"i":"U10.11","k":1,"v":"U10","s":"The pale fur of the Pallas’s cat ___. Even researchers standing nearby may fail to notice the animal.","o":[["blends with the rocks around it","和周圍的岩石融為一體"],["stands out against the snow","在雪地裡特別顯眼"],["minimizes heat loss in winter","在冬天減少熱量散失"],["makes its body look plump","讓身體看起來圓滾滾"]],"c":[["blend with…","和……融為一體","ALL+ U10"]],"e":"後一句說站在附近的研究人員也可能沒看到，表示毛色和岩石很像。stand out 的意思正好相反。另外兩個選項也是兔猻的特點，但不能說明為什麼站在旁邊的人會沒看到。"},
+{"i":"U10.12","k":3,"v":"U10","z":"這家店不收信用卡，也不提供外送。","t":["This shop","does not take credit cards,","nor","does it","offer","home delivery."],"x":["it does"],"m":{},"c":[["nor does it…","也不……（倒裝）","ALL+ U10"]],"e":"nor 已經有否定的意思，後面用肯定的倒裝 does it，再接原形動詞 offer。"},
+{"i":"U13.1","k":1,"v":"U13","s":"My grandparents wrote letters to each other before they got married. ___, they keep those letters in a wooden box by their bed.","o":[["To this day","直到今天"],["In those days","在那個年代"],["At that moment","在那一刻"],["The night before","前一晚"]],"c":[["to this day","直到今天","ALL+ U13"]],"e":"第二句的動詞 keep 是現在式，表示現在還留著，所以用 To this day。另外三個都指過去的時間。"},
+{"i":"U13.2","k":1,"v":"U13","s":"On my grandmother’s birthday, the table was ___ gifts. There was no room left even for a cup of tea.","o":[["piled with","堆滿"],["made of","由……製成"],["cleared of","清空了……"],["hidden from","不讓……看到"]],"c":[["be piled with…","堆滿……","ALL+ U13"]],"e":"後一句說連放一杯茶的地方都沒有，表示桌上堆滿了禮物。"},
+{"i":"U13.3","k":3,"v":"U13","z":"她對音樂的興趣不只是唱歌而已，她還自己寫歌。","t":["Her interest in music","did not","stop","at singing;","she also","wrote her own songs."],"x":["to singing;"],"m":{},"c":[["didn’t stop at…","不只是……而已","ALL+ U13"]],"e":"stop at singing 是「只停留在唱歌」，加上 not 就是「不只是唱歌而已」，後面再說她還做了什麼。"},
+{"i":"U13.4","k":3,"v":"U13","z":"對我表姊來說，打工與其說是為了賺錢，不如說是為了學新東西。","t":["For my cousin,","working part-time","is less about","making money","and more about","learning new things."],"x":[],"m":{"For my cousin, making money is less about working part-time and more about learning new things.":"這樣排文法說得通，但意思變成「賺錢與其說是打工，不如說是學新東西」，和中文不同。中文談的是打工，所以 working part-time 要當主詞。"},"c":[["less about… and more about…","比較不是為了……，而是為了……","ALL+ U13"]],"e":"less about A and more about B 的重點在 B，所以「賺錢」放在 less about 後面，「學新東西」放在 more about 後面。"},
+{"i":"U13.5","k":1,"v":"U13","s":"___, the night market will be packed on New Year’s Eve. It has been full on that night every year since it opened.","o":[["If history is any guide","從過去的經驗來看"],["If nobody shows up","如果沒有人來"],["If it closes early","如果提早打烊"],["If visitors stay home","如果遊客都待在家"]],"c":[["if history is any guide","從過去的經驗來看","ALL+ U13"]],"e":"後一句列出過去每年的情況，用來推測今年也會一樣，所以是「從過去的經驗來看」。"},
+{"i":"U13.6","k":3,"v":"U13","z":"在台灣，紅色是怎麼漸漸帶有這麼多意義的？","t":["How","did","the color red","come to","carry","so much meaning in Taiwan?"],"x":["came to"],"m":{},"c":[["come to…","後來變成……、漸漸……","ALL+ U13"]],"e":"come to＋原形動詞是「漸漸變成……」。前面已經有助動詞 did，所以動詞用原形 come。"},
+{"i":"U13.7","k":1,"v":"U13","s":"Our dog is well trained. She sits, rolls over, and even closes the door ___.","o":[["on command","依照指令"],["by mistake","不小心弄錯"],["on sale","特價中"],["at random","隨機"]],"c":[["on command","依照指令、一聲令下","ALL+ U13"]],"e":"前一句說狗受過良好的訓練，所以她是聽到指令才做這些動作。"},
+{"i":"U13.8","k":1,"v":"U13","s":"Our coach looked calm even though we were ten points behind. We knew he still ___, and his new plan soon helped us win.","o":[["had a few tricks up his sleeve","還留了幾手"],["had no idea what to do","不知道該怎麼辦"],["wanted to go home early","想早點回家"],["was angry with the fans","在生球迷的氣"]],"c":[["have a few tricks up its sleeve","還留了幾手","ALL+ U13"]],"e":"教練很冷靜，後來拿出新的計畫幫球隊贏球，表示他還有辦法沒用出來。可以想像魔術師把道具藏在袖子裡，需要時再拿出來。"},
+{"i":"U13.9","k":1,"v":"U13","s":"The old train station no longer serves passengers. Instead, it has ___ as a small art museum.","o":[["taken on another role","有了新的用途、扮演另一個角色"],["come to a sudden end","突然結束"],["lost all its visitors","失去所有的訪客"],["broken its promise","違背承諾"]],"c":[["take on another role","有了新的用途、扮演另一個角色","ALL+ U13"]],"e":"Instead 後面說車站現在是美術館，也就是有了另一個角色。take on 是「承擔、開始擔任」。"},
+{"i":"U13.10","k":3,"v":"U13","z":"到了一九九○年代末，台灣許多大學生已經開始使用網路。","t":["By the late 1990s,","many college students in Taiwan","had","begun","to use","the Internet."],"x":["have"],"m":{},"c":[["by the late 1800s","到了十九世紀末","ALL+ U13"]],"e":"這裡強調到了一九九○年代末，大學生「已經開始」使用網路，所以用過去完成式 had begun。"},
+{"i":"U13.11","k":1,"v":"U13","s":"You can often guess someone’s job or favorite team from what they are wearing on their head. In other words, a hat can ___.","o":[["say a lot about its wearer","很能看出戴帽子的人是什麼樣的人"],["win its wearer freedom","讓戴的人獲得自由"],["keep its wearer safe from the sun","保護戴的人不被太陽曬傷"],["cheer for its wearer’s favorite team","為戴的人最愛的球隊加油"]],"c":[["say a lot about…","很能看出……","ALL+ U13"]],"e":"In other words 是「換句話說」：從帽子猜得出職業或支持的球隊，也就是帽子透露了很多資訊。"},
+{"i":"U13.12","k":1,"v":"U13","s":"In the past, people used the sun to tell the time. The clock on your phone ___ today.","o":[["performs a similar function","有類似的功能"],["depends on the weather","要看天氣"],["comes with a wooden case","附有一個木盒"],["carries a different meaning","帶有不同的意義"]],"c":[["perform a similar function","有類似的功能","ALL+ U13"]],"e":"以前靠太陽知道時間，現在靠手機的時鐘，兩者的用途相似。perform a function 是「發揮功能」。"},
+{"i":"L7.1","k":3,"v":"L7","z":"遊客在任何情況下都絕對不可以餵這裡的猴子。","t":["Under no circumstances","are visitors","allowed to","feed the monkeys","here."],"x":["visitors are"],"m":{},"c":[["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"Under no circumstances 放在句首要倒裝。這句的動詞是 be allowed to，所以把 are 移到主詞 visitors 前面。"},
+{"i":"L7.2","k":3,"v":"L7","z":"這座老橋對村民來說非常重要。","t":["The old bridge","is","of","great","significance","to the villagers."],"x":["significant"],"m":{},"c":[["of great significance","非常重要","龍騰 L7"]],"e":"of＋抽象名詞的作用和形容詞一樣，of great significance 就是 very significant。of 後面要接名詞 significance。"},
+{"i":"L7.3","k":3,"v":"L7","z":"直到大家都笑了，我才意識到自己的錯誤。","t":["I","did not become","conscious","of","my mistake","until everyone laughed."],"x":["to"],"m":{},"c":[["become conscious of…","意識到……","龍騰 L7"]],"e":"become conscious of 是「意識到」，介系詞用 of。not… until 是「直到……才」。"},
+{"i":"L7.4","k":3,"v":"L7","z":"無論在什麼情況下，你都絕對不應該把密碼告訴別人。","t":["Under no circumstances","should you","tell","anyone","your password."],"x":["you should"],"m":{},"c":[["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"Under no circumstances 有否定的意思，放在句首時要倒裝，助動詞 should 移到主詞 you 前面。"},
+{"i":"L7.5","k":3,"v":"L7","z":"我對這隻陪我長大的狗有很深的感情。","t":["I","have","a deep","affection","for","the dog I grew up with."],"x":["to"],"m":{},"c":[["have a deep affection for…","對……有深厚感情","龍騰 L7"]],"e":"have a deep affection for 是「對……有深厚的感情」，介系詞用 for。"},
+{"i":"L7.6","k":3,"v":"L7","z":"店員向客人示範怎麼用這台新相機。","t":["The clerk","gave","the customers","a demonstration","of","the new camera."],"x":["demonstrate"],"m":{},"c":[["give… a demonstration of…","向……示範","龍騰 L7"]],"e":"give＋人＋a demonstration of＋東西。前面有冠詞 a，所以用名詞 demonstration，不用動詞 demonstrate。"},
+{"i":"L7.7","k":3,"v":"L7","z":"我妹妹對這首歌的最後一句有不同的解釋。","t":["My sister","has","a different","interpretation","of","the last line in the song."],"x":["interpret"],"m":{},"c":[["have a different interpretation of…","對……有不同的解釋","龍騰 L7"]],"e":"have a different interpretation of 是「對……有不同的解釋」。a different 後面要接名詞 interpretation。"},
+{"i":"L7.8","k":3,"v":"L7","z":"這些舊地圖會在圖書館展示到星期天。","t":["The old maps","will be on","exhibition","at the library until Sunday."],"x":["will be in"],"m":{},"c":[["on exhibition","展示中","龍騰 L7"]],"e":"on exhibition 是「展示中」，介系詞固定用 on。"},
+{"i":"L7.9","k":3,"v":"L7","z":"我們班上女生佔了六成。","t":["Girls","account","for","sixty percent","of","our class."],"x":["to"],"m":{},"c":[["account for","（數量上）佔……","龍騰 L7"]],"e":"account for 後面接所佔的比例，再用 of 說明是什麼的六成。"},
+{"i":"L7.10","k":3,"v":"L7","z":"這位跑者倒地幾分鐘後恢復了意識。","t":["The runner","regained","consciousness","a few minutes","after","falling to the ground."],"x":["conscious"],"m":{},"c":[["regain consciousness","恢復意識","龍騰 L7"]],"e":"regain 是及物動詞，後面接名詞 consciousness。conscious 是形容詞，不能當受詞。"},
+{"i":"L8.1","k":3,"v":"L8","z":"爺爺非常樂於教鄰居小孩下西洋棋。","t":["My grandfather","takes","great","pleasure","in","teaching the neighbors’ children chess."],"x":["of"],"m":{},"c":[["take pleasure in","以……為樂；喜歡做……","龍騰 L8"]],"e":"take pleasure in 是「以……為樂」，in 後面的動詞用動名詞 teaching。"},
+{"i":"L8.2","k":3,"v":"L8","z":"這隻警犬隨時都服從訓練員。","t":["The police dog","is","obedient","to","the trainer","at all times."],"x":["obeys"],"m":{},"c":[["be obedient to…","服從於……","龍騰 L8"]],"e":"be obedient to 是「服從於」。前面已經有 is，所以用形容詞 obedient，不用動詞 obeys。"},
+{"i":"L8.3","k":3,"v":"L8","z":"這家小茶店沒辦法滿足週末顧客的需求。","t":["The small tea shop","cannot","satisfy","the demand","of","its weekend customers."],"x":["satisfied"],"m":{},"c":[["satisfy the demand of customers","滿足顧客的需求","龍騰 L8"]],"e":"satisfy the demand of 是「滿足……的需求」。cannot 後面用原形動詞 satisfy。"},
+{"i":"L8.4","k":3,"v":"L8","z":"老年人特別容易受到高溫的傷害。","t":["Older people","are particularly","vulnerable","to","extreme heat."],"x":["by"],"m":{},"c":[["be particularly vulnerable to…","特別容易受到……（傷害/疾病）","龍騰 L8"]],"e":"be vulnerable to 是「容易受到……傷害」，中文有「受到」，但介系詞是 to，不是 by。"},
+{"i":"L8.5","k":3,"v":"L8","z":"店長知道怎麼處理客人的抱怨。","t":["The store manager","knows","how to","deal","with","customers’ complaints."],"x":["for"],"m":{},"c":[["deal with","解決；處理","龍騰 L8"]],"e":"deal with 是「處理」，介系詞用 with。"},
+{"i":"L8.6","k":3,"v":"L8","z":"這間廚房對一家六口來說不夠用。","t":["This kitchen","is not","adequate","for","a family","of six."],"x":["to"],"m":{},"c":[["be adequate for…","足夠的","龍騰 L8"]],"e":"be adequate for＋人是「對……來說足夠」，介系詞用 for。a family of six 是「一家六口」。"},
+{"i":"L8.7","k":3,"v":"L8","z":"市政府希望新機場會帶來經濟成長。","t":["The city government","hopes that","the new airport","will bring","economic","growth."],"x":["grow"],"m":{},"c":[["economic growth","經濟成長","龍騰 L8"]],"e":"economic 是形容詞，後面接名詞 growth。grow 是動詞，不能放在這裡。"},
+{"i":"L8.8","k":3,"v":"L8","z":"我弟弟無法抵擋夾娃娃機的誘惑。","t":["My brother","cannot","resist","the lure","of","claw machines."],"x":["to"],"m":{},"c":[["cannot resist the lure of…","無法抵擋……的誘惑","龍騰 L8"]],"e":"resist 是及物動詞，後面直接接 the lure。the lure of 是「……的誘惑」。"},
+{"i":"L8.9","k":3,"v":"L8","z":"所有球員都承諾每天早上練習。","t":["All the players","made","a commitment","to","practicing","every morning."],"x":["did"],"m":{},"c":[["make a commitment","承諾（名詞）","龍騰 L8"]],"e":"「做出承諾」的動詞用 make，不用 do。a commitment to 的 to 是介系詞，後面接 practicing。"},
+{"i":"L8.10","k":3,"v":"L8","z":"剛出爐的麵包香味把幾個肚子餓的學生引進店裡。","t":["The smell of fresh bread","lured","several","hungry students","into","the bakery."],"x":[],"m":{},"c":[["lure A into B","引誘……進入……(某處)","龍騰 L8"]],"e":"lure A into B 是「引誘 A 進入 B」。被吸引的人放在 lured 後面，進入的地方放在 into 後面。"},
+{"i":"L9.1","k":3,"v":"L9","z":"這家公司正試圖在台中開第一家店。","t":["The company","is","looking","to","open","its first store in Taichung."],"x":["opening"],"m":{},"c":[["be looking to…","試圖……","龍騰 L9"]],"e":"be looking to＋原形動詞是「試圖做、打算做」。這裡的 to 後面接原形 open，和 look forward to＋動名詞不同。"},
+{"i":"L9.2","k":3,"v":"L9","z":"我阿姨退休後致力於照顧流浪貓。","t":["After retiring,","my aunt","devoted","herself","to","caring for homeless cats."],"x":["in"],"m":{},"c":[["devote oneself to…","致力於……","龍騰 L9"]],"e":"devote oneself to 是「致力於」。這裡的 to 是介系詞，所以後面接動名詞 caring。"},
+{"i":"L9.3","k":3,"v":"L9","z":"雨停後，一隻小貓從鄰居的車底下出現。","t":["A small cat","emerged","from","under our neighbor’s car","after","the rain stopped."],"x":["emerge"],"m":{},"c":[["emerge from…","從……出現","龍騰 L9"]],"e":"emerge from 是「從……出現」，事情已經發生，所以用過去式 emerged。from 後面可以接 under the car 這種表示地點的說法。"},
+{"i":"L9.4","k":3,"v":"L9","z":"說這是全世界最好吃的麵店，實在是太誇大其詞了。","t":["It is","such","an exaggeration","to say","that","this is the best noodle shop in the world."],"x":["so"],"m":{},"c":[["It is such an exaggeration to…","太誇大其詞了","龍騰 L9"]],"e":"such 後面接名詞 an exaggeration，so 後面接形容詞或副詞。It 是虛主詞，真正的主詞是 to say 開頭的整個不定詞片語。"},
+{"i":"L9.5","k":3,"v":"L9","z":"上課的日子，我姊姊很少在家吃早餐。","t":["Rarely","does","my sister","eat breakfast at home","on school days."],"x":["eats breakfast at home"],"m":{},"c":[["Rarely＋倒裝","很少……","龍騰 L9"]],"e":"Rarely 是否定副詞，放在句首要倒裝。前面已經有助動詞 does，後面的動詞用原形 eat。"},
+{"i":"L9.6","k":3,"v":"L9","z":"暴風雨過後，一道陽光穿過烏雲。","t":["A beam of sunlight","pierced","through","the dark clouds","after the storm."],"x":["across"],"m":{},"c":[["pierce through…","穿過……","龍騰 L9"]],"e":"pierce through 是「穿過」。across 指從表面的一邊到另一邊，不表示穿透。"},
+{"i":"L9.7","k":3,"v":"L9","z":"我從來沒有在這個車站看過這麼多人。","t":["Never","have","I","seen","so many people","at this station."],"x":["saw"],"m":{},"c":[["Never＋倒裝","從來沒有……","龍騰 L9"]],"e":"Never 放在句首要倒裝，把 have 移到主詞 I 前面。have 後面用過去分詞 seen。"},
+{"i":"L9.8","k":3,"v":"L9","z":"只有校長有權力取消園遊會。","t":["Only","the principal","has","the authority","to cancel","the school fair."],"x":["canceling"],"m":{},"c":[["have the authority to…","有權力做某事","龍騰 L9"]],"e":"have the authority to＋原形動詞是「有權力做某事」。"},
+{"i":"L9.9","k":3,"v":"L9","z":"這個市集賣各式各樣的手工禮物。","t":["The market","sells","all","manner","of","handmade gifts."],"x":["manners"],"m":{},"c":[["all manner of","各式各樣的","龍騰 L9"]],"e":"all manner of 是「各式各樣的」，manner 固定用單數。manners 是「禮貌」。"},
+{"i":"L9.10","k":3,"v":"L9","z":"在吵雜的車站裡，爺爺幾乎聽不到廣播。","t":["Hardly","could","Grandpa","hear","the announcement","in the noisy station."],"x":["heard"],"m":{},"c":[["Hardly＋倒裝","幾乎不……","龍騰 L9"]],"e":"Hardly 是「幾乎不」，放在句首要倒裝，把 could 移到主詞 Grandpa 前面，後面的動詞用原形 hear。"},
+{"i":"X1.1","k":1,"v":"X1","s":"The exam is next Monday, so I have given my phone to my mother so that I can ___ my English notes.","o":[["focus on","專心在……上"],["get over","從……恢復"],["drop out of","中途退出"],["take after","長得像"]],"c":[["focus on…","專心在……上、把重點放在……","ALL+ U7"]],"e":"快要考試了，把手機交給媽媽是為了專心讀筆記。focus on 後面接要專心的對象。"},
+{"i":"X1.2","k":1,"v":"X1","s":"The hikers wanted to climb Jade Mountain in January, but they ___: heavy snow had closed the trail to the top.","o":[["faced a major obstacle","面臨一大障礙"],["reached the top early","提早登頂"],["found a faster route","找到更快的路線"],["received a warm welcome","受到熱情的歡迎"]],"c":[["face a major obstacle","面臨一大障礙","ALL+ U6"]],"e":"冒號後面說明原因：大雪封住了登頂的步道，這就是他們遇到的障礙。"},
+{"i":"X1.3","k":3,"v":"X1","z":"這位歌手欣然接受自己的文化認同，而不是隱藏口音。","t":["The singer","embraces","her cultural identity","instead of","hiding","her accent."],"x":["hide"],"m":{},"c":[["cultural identity","文化認同","ALL+ U6"]],"e":"embrace 是「欣然接受」。instead of 後面的動詞用 hiding，接她沒有做的事。"},
+{"i":"X1.4","k":1,"v":"X1","s":"The hallway belongs to everyone in the building, but one family ___ their own storage room. Their bikes and boxes are everywhere.","o":[["treats it as","把它當成……"],["protects it from","保護它不受……影響"],["trades it for","用它來換……"],["locks it in","把它鎖在……裡"]],"c":[["treat them as…","把……當成……","ALL+ U7"]],"e":"走廊是大家的，這家人卻放滿自己的東西，也就是把走廊當成自家的儲藏室。treat A as B 是「把 A 當成 B」。"},
+{"i":"X1.5","k":3,"v":"X1","z":"這學期的烹飪課，你已經不能再報名了。","t":["You can","no longer","sign up","for","the cooking class","this semester."],"x":["in"],"m":{},"c":[["no longer","不再","ALL+ U7"]],"e":"no longer 放在助動詞 can 後面。sign up for 是「報名參加」，介系詞用 for。"},
+{"i":"X1.6","k":1,"v":"X1","s":"The road sign was far away and the fog was thick, so I could not ___ a single word on it.","o":[["make out","看清楚"],["give up","放棄"],["put off","延後"],["hand in","繳交"]],"c":[["make out…","看清楚、聽清楚","ALL+ U6"]],"e":"距離遠、霧又濃，所以看不清楚牌子上的字。make out 常和 can、could 一起用，指勉強看清楚或聽清楚。"},
+{"i":"X1.7","k":1,"v":"X1","s":"The bins in the park are for visitors’ small trash only. Do not fill them with ___, such as kitchen scraps or old pillows.","o":[["household waste","家庭垃圾"],["office supplies","辦公用品"],["school uniforms","學校制服"],["sports equipment","運動器材"]],"c":[["household waste","家庭垃圾","ALL+ U7"]],"e":"廚餘和舊枕頭都是從家裡清出來的垃圾。household 是「家庭的」。"},
+{"i":"X1.8","k":1,"v":"X1","s":"The police spent three weeks trying to ___ the owner of the lost dog. The owner had moved to another city.","o":[["track down","追查到、找到"],["turn down","拒絕"],["look up to","尊敬"],["put up with","忍受"]],"c":[["track down…","追查到、找到","ALL+ U7"]],"e":"飼主搬家了，警察花了三個星期追查飼主的下落。track down 是「經過一番追查後找到」。"},
+{"i":"X1.9","k":1,"v":"X1","s":"At the age of four, my cousin took an old radio apart and put it back together. That was ___ the great engineer he would become.","o":[["an early glimpse of","早早就看到……的樣子"],["a strong objection to","對……的強烈反對"],["a cheap copy of","……的便宜仿製品"],["a short break from","暫時離開……的休息"]],"c":[["an early glimpse of…","早早就看到……的樣子","ALL+ U6"]],"e":"四歲就會拆裝收音機，長大後成為優秀的工程師，表示小時候就看得出他後來的樣子。"},
+{"i":"X1.10","k":1,"v":"X1","s":"The new shelters along the street ___ shade in summer and cover from the rain in winter.","o":[["provide pedestrians with","提供……給行人"],["remind pedestrians of","使行人想起……"],["charge pedestrians for","向行人收……的費用"],["warn pedestrians about","警告行人……"]],"c":[["provide pedestrians with…","提供……給行人","ALL+ U7"]],"e":"街邊的遮棚能遮陽、擋雨，這些是給行人的好處。provide A with B 是「提供 B 給 A」。"},
+{"i":"X1.11","k":1,"v":"X1","s":"My old desk takes up half of my room, and I never use it. I have decided to ___ it this weekend.","o":[["get rid of","丟掉、處理掉"],["pay for","付……的錢"],["believe in","相信"],["give in to","向……讓步"]],"c":[["get rid of…","除去、拿掉","ALL+ U7"]],"e":"書桌很佔空間又用不到，所以決定處理掉。get rid of 後面接要除去的東西。"},
+{"i":"X1.12","k":1,"v":"X1","s":"The dark blue seats on the train are ___ older people, pregnant women, and anyone else who needs to sit down.","o":[["meant for","給……用的"],["famous for","以……聞名"],["tired of","厭倦"],["borrowed from","向……借來的"]],"c":[["be meant for…","是為……準備的、給……用的","ALL+ U7"]],"e":"後面列出需要坐下的人，說明座位是給誰用的。be meant for 是「專門給……用的」。"},
+{"i":"X1.13","k":1,"v":"X1","s":"A broken pipe ___ a flood in the school basement. Three classes had to move to other rooms.","o":[["resulted in","造成"],["recovered from","從……恢復"],["prepared for","為……做準備"],["took part in","參加"]],"c":[["result in…","造成、導致","ALL+ U7"]],"e":"水管破裂是原因，地下室淹水是結果。result in 後面接結果，result from 後面才接原因。"},
+{"i":"X1.14","k":1,"v":"X1","s":"For years, the band played only in small cafés. Then a popular movie used one of their songs and brought them to ___.","o":[["a much larger audience","更多的聽眾"],["a much simpler tune","簡單很多的曲調"],["a much lower price","低很多的價錢"],["a much earlier bedtime","早很多的就寢時間"]],"c":[["a much larger audience","更多的觀眾、聽眾","ALL+ U6"]],"e":"本來只在小咖啡館演出，歌曲被熱門電影採用後，聽到的人變多了。audience 指聽眾或觀眾，much 修飾比較級 larger。"},
+{"i":"X1.15","k":1,"v":"X1","s":"The bus went around one sharp turn after another. Everyone who was standing had to ___.","o":[["hold on tightly","抓緊"],["speak up clearly","大聲說清楚"],["dress up nicely","盛裝打扮"],["ring the bell twice","按兩次下車鈴"]],"c":[["hold on tightly","抓緊","ALL+ U4"]],"e":"公車一直急轉彎，站著的人不抓緊就會跌倒。按下車鈴和公車轉彎沒有關係。"},
+{"i":"X1.16","k":1,"v":"X1","s":"After the earthquake, three dogs were sent to the town to ___. They found an old man under a fallen wall.","o":[["assist with rescue operations","協助救援行動"],["compete in dog shows","參加犬展比賽"],["guard department stores","看守百貨公司"],["visit nursing homes","探訪安養院"]],"c":[["assist with rescue operations","協助救援行動","ALL+ U4"]],"e":"後一句說這些狗在倒塌的牆下找到一位老人，表示這些狗是去協助救人的。assist with 後面接要幫忙的事。"},
+{"i":"X1.17","k":3,"v":"X1","z":"老師給助教更多作業要改，增加了他們的工作負擔。","t":["Giving the assistants","more homework","to grade","has increased","their","workload."],"x":["increase"],"m":{},"c":[["increase their workload","增加他們的工作負擔","ALL+ U7"]],"e":"主詞是 Giving 開頭的動名詞片語，算單數，所以動詞用 has increased，不能用 increase。increase the workload 是「增加工作負擔」。"},
+{"i":"X1.18","k":3,"v":"X1","z":"雨滴從我的新外套上滑落，沒有把外套弄濕。","t":["Raindrops","roll","off","my new jacket","without","making it wet."],"x":["with"],"m":{},"c":[["roll off…","從……滾落","ALL+ U4"]],"e":"off 表示「離開表面」，roll off 是「從……滾落」。without 後面接動名詞 making。"},
+{"i":"X1.19","k":1,"v":"X1","s":"The sign by the river ___ fines for dumping trash, but some people still break the rule.","o":[["displays warnings about","寫著……的警告"],["asks permission for","請求准許"],["makes excuses for","為……找藉口"],["gives thanks for","為……表示感謝"]],"c":[["display warnings about…","標示……的警告","ALL+ U7"]],"e":"告示牌上寫著亂丟垃圾的罰鍰，是要警告大家。warning about 後面接警告的內容。"},
+{"i":"X1.20","k":3,"v":"X1","z":"奶奶的故事啟發我寫了第一本小說。","t":["My grandmother’s stories","inspired","me","to write","my first novel."],"x":["writing"],"m":{},"c":[["inspire… to…","啟發……去做……","ALL+ U4"]],"e":"inspire＋人＋to＋原形動詞是「啟發某人去做……」。"},
+{"i":"X1.21","k":1,"v":"X1","s":"The baby koala ___ its mother’s back as she climbed the tree. It did not let go even once.","o":[["clung to","緊緊抓住"],["rolled off","從……滾落"],["looked for","尋找"],["stood behind","站在……後面"]],"c":[["cling to…","抓緊、緊貼","ALL+ U4"]],"e":"後一句說一次也沒有放開，表示抓得很緊。cling 的過去式是 clung，後面接 to。"},
+{"i":"X1.22","k":3,"v":"X1","z":"這家飲料店給折扣，鼓勵客人自己帶杯子。","t":["The tea shop","offers a discount","to encourage","customers","to bring","their own cups."],"x":["bringing"],"m":{},"c":[["encourage people to…","鼓勵大家……","ALL+ U7"]],"e":"encourage＋人＋to＋原形動詞是「鼓勵某人做……」，所以用 to bring。"},
+{"i":"X1.23","k":1,"v":"X1","s":"Everyone at the dance contest wore black, but Yu-chen came in a bright yellow dress. She really ___ on the stage.","o":[["stood out","特別顯眼"],["passed out","昏倒"],["ran late","遲到"],["fell behind","落後"]],"c":[["stand out","突出、脫穎而出","ALL+ U6"]],"e":"大家都穿黑色，只有她穿亮黃色，在台上就特別顯眼。stand out 也常用來說一個人表現突出。"},
+{"i":"X1.24","k":1,"v":"X1","s":"Mr. Wu lets each student take care of one plant for a year. He believes this can ___ in them.","o":[["cultivate a sense of responsibility","培養責任感"],["create a fear of the dark","造成怕黑的心理"],["cause a lack of sleep","造成睡眠不足"],["produce a love of shopping","讓人愛上購物"]],"c":[["cultivate a sense of responsibility","培養責任感","ALL+ U7"]],"e":"學生負責照顧一盆植物一整年，就能學會負責任。cultivate 本來是「栽種」，在這裡是「培養」。"},
+{"i":"X1.25","k":1,"v":"X1","s":"This night market sells ___ snacks, from oyster omelets and stinky tofu to fried sweet potato balls.","o":[["a wide range of","各式各樣的"],["a shortage of","缺少"],["the last of","最後的"],["a photo of","……的照片"]],"c":[["a wide range of…","各式各樣的","ALL+ U4"]],"e":"後面用 from… to… 列出很多種小吃，表示種類很多。range 是「範圍、種類」。"},
+{"i":"X1.26","k":1,"v":"X1","s":"Many people asked the singer to write love songs, but she ___ her own style and kept singing about nature.","o":[["stayed true to","忠於"],["ran away from","逃離"],["lost faith in","對……失去信心"],["asked questions about","詢問……的問題"]],"c":[["stay true to…","忠於……","ALL+ U6"]],"e":"but 後面說她繼續唱自然的主題，沒有改成別人要的樣子，也就是忠於自己的風格。"},
+{"i":"X1.27","k":1,"v":"X1","s":"After playing in the rain, the two boys came home ___ mud. Their mother could not even see the color of their shirts.","o":[["covered in","布滿……"],["free of","沒有……的"],["afraid of","害怕"],["known for","以……聞名"]],"c":[["be covered in…","布滿……、覆蓋著……","ALL+ U4"]],"e":"後一句說連衣服的顏色都看不出來，表示兩個男孩全身都是泥巴。covered in 後面接覆蓋在上面的東西。"},
+{"i":"X1.28","k":1,"v":"X1","s":"I have been waiting all year for the last book in this series. It will finally ___ next Friday.","o":[["come out","出版、推出"],["give in","讓步"],["break up","分手"],["fall asleep","睡著"]],"c":[["come out","出版、推出","ALL+ U6"]],"e":"等了一整年的書終於要上市。come out 的主詞可以是書、電影或專輯，不用被動。"},
+{"i":"X1.29","k":3,"v":"X1","z":"每餐飯後刷牙能讓牙齒保持乾淨，還能預防口臭。","t":["Brushing after every meal","keeps","your teeth","clean","and","prevents bad breath."],"x":["cleanly"],"m":{},"c":[["keep its leaves clean","讓葉子保持乾淨（keep＋受詞＋形容詞）","ALL+ U4"]],"e":"keep＋受詞＋形容詞是「讓……保持……的狀態」，所以用形容詞 clean，不用副詞 cleanly。"},
+{"i":"X1.30","k":3,"v":"X1","z":"自己帶餐具可以減少我們製造的垃圾。","t":["Bringing","our own utensils","can reduce","the waste","that","we produce."],"x":["what"],"m":{},"c":[["reduce the waste they produce","減少製造的垃圾","ALL+ U7"]],"e":"前面已經有名詞 the waste，後面用關係代名詞 that 帶出子句。what 本身就等於 the thing that，前面不能再放 the waste。"},
+{"i":"X2.1","k":3,"v":"X2","z":"長尾巴讓猴子能在樹枝上保持平衡。","t":["Its long tail","allows","the monkey","to keep","its balance","on tree branches."],"x":["keeping"],"m":{},"c":[["allow it to…","讓牠能夠……","ALL+ U10"]],"e":"allow＋受詞＋to＋原形動詞是「讓……能夠做……」，所以用 to keep。"},
+{"i":"X2.2","k":3,"v":"X2","z":"過度捕魚減少了海鳥的食物來源。","t":["Catching","too many fish","has reduced","the food supply","of","the seabirds."],"x":["reducing"],"m":{},"c":[["reduce its food supply","減少牠的食物來源","ALL+ U10"]],"e":"主詞是 Catching too many fish，後面要有動詞 has reduced。food supply 是「食物來源、食物供應」。"},
+{"i":"X2.3","k":3,"v":"X2","z":"這件外套很貴，是因為品牌有名，而不是因為品質。","t":["This jacket is expensive","because of","its famous brand","rather than","its quality."],"x":["than"],"m":{},"c":[["rather than…","而不是……","ALL+ U10"]],"e":"A rather than B 的意思是「A，而不是 B」。真正的原因放前面，不是原因的放在 rather than 後面。"},
+{"i":"X2.4","k":1,"v":"X2","s":"Grandpa was ___ the karaoke singing next door. He closed all the windows, but he still could not sleep.","o":[["annoyed by","因為……而覺得煩"],["fond of","喜歡"],["ready for","準備好……"],["proud of","以……為榮"]],"c":[["be annoyed by…","因為……而覺得煩","ALL+ U10"]],"e":"爺爺關上所有的窗戶還是睡不著，表示歌聲讓他很煩。annoyed 形容人的感受。"},
+{"i":"X2.5","k":1,"v":"X2","s":"The path to the old lighthouse is ___ small blue stones, so visitors can follow it even in the fog.","o":[["marked by","以……作為標記"],["hidden by","被……遮住"],["blocked by","被……擋住"],["damaged by","被……損壞"]],"c":[["be marked by…","以……為特徵；用……作標記","ALL+ U10"]],"e":"起霧時也能沿著路走，是因為有藍色石頭當標記。其他三個選項都會讓路更難走。"},
+{"i":"X2.6","k":1,"v":"X2","s":"Thanks to ___, the number of black-faced spoonbills in Taiwan is much higher today than it was thirty years ago.","o":[["continued conservation efforts","持續保育的努力"],["sudden weather changes","突然的天氣變化"],["serious water pollution","嚴重的水汙染"],["heavy weekend traffic","週末擁擠的交通"]],"c":[["continued conservation efforts","持續保育的努力","ALL+ U10"]],"e":"黑面琵鷺的數量比三十年前多了很多，這是好的結果，原因是大家持續保育。Thanks to 後面接帶來結果的原因。"},
+{"i":"X2.7","k":1,"v":"X2","s":"Porcupines are usually calm, but when they ___, they raise their sharp quills to scare enemies away.","o":[["feel threatened","覺得受到威脅"],["fall asleep","睡著"],["get bored","覺得無聊"],["grow old","變老"]],"c":[["feel threatened","覺得受到威脅","ALL+ U10"]],"e":"豎起尖刺是為了嚇跑敵人，表示豪豬覺得有危險。but 也說明牠們這時候和平常溫和的樣子不同。"},
+{"i":"X2.8","k":1,"v":"X2","s":"My voice was gone after the volleyball final because I had spent two hours ___ our class team.","o":[["cheering for","為……加油"],["waiting for","等待"],["hiding from","躲避"],["writing about","寫關於……的內容"]],"c":[["cheer for…","為……加油","ALL+ U13"]],"e":"看完決賽聲音就啞了，表示一直大聲為班上的球隊加油。cheer for 後面接支持的對象。"},
+{"i":"X2.9","k":1,"v":"X2","s":"Our cat likes to hide behind the curtain and ___ on my feet when I walk past.","o":[["launch surprise attacks","發動突襲"],["make polite comments","發表有禮貌的評論"],["give long speeches","發表很長的演說"],["take long naps","睡很長的午覺"]],"c":[["launch surprise attacks","發動突襲","ALL+ U10"]],"e":"貓先躲起來，等人經過時才撲向他的腳，這就是突襲。launch an attack on 是「對……發動攻擊」。"},
+{"i":"X2.10","k":1,"v":"X2","s":"The plan to build a golf course here worries many bird lovers. Cutting down the trees would ___ of the owls.","o":[["damage the habitat","破壞棲息地"],["improve the eyesight","改善視力"],["increase the weight","增加體重"],["record the voices","錄下聲音"]],"c":[["damage its habitat","破壞牠的棲息地","ALL+ U10"]],"e":"貓頭鷹住在樹上，把樹砍掉就會破壞牠們住的地方。habitat 是「棲息地」。"},
+{"i":"X2.11","k":1,"v":"X2","s":"The old tent had so many holes that it gave the campers little ___. By morning, everyone was wet and cold.","o":[["protection from the elements","抵擋壞天氣的保護"],["information about the trail","步道的資訊"],["advice on cooking","烹飪的建議"],["interest in camping","對露營的興趣"]],"c":[["protection from the elements","抵擋壞天氣","ALL+ U13"]],"e":"帳篷有破洞，大家又濕又冷，表示擋不了風雨。the elements 在這裡指風、雨、寒冷這些惡劣的天氣。"},
+{"i":"X2.12","k":1,"v":"X2","s":"Lucky, a leopard cat hurt by a car, has recovered. She will soon be set free and live ___ again.","o":[["in the wild","在野外"],["at the zoo","在動物園"],["on the farm","在農場"],["under the bed","在床底下"]],"c":[["in the wild","在野外","ALL+ U10"]],"e":"石虎康復後要放走，回到大自然裡生活。wild 在這裡是名詞，指野外的環境。"},
+{"i":"X2.13","k":3,"v":"X2","z":"這台相機附有一本中文使用手冊。","t":["This camera","comes","with","a user’s manual","written","in Chinese."],"x":["writing"],"m":{},"c":[["come with…","附有……","ALL+ U13"]],"e":"come with 是「附有」。手冊是「被寫成」中文的，所以用過去分詞 written。"},
+{"i":"X2.14","k":1,"v":"X2","s":"The dragon boats this year have ___. Every scale was painted by hand in three different colors.","o":[["elaborate designs","精緻複雜的設計"],["plain wooden sides","樸素的木頭船身"],["simple black stripes","簡單的黑色條紋"],["broken seats","壞掉的座位"]],"c":[["elaborate designs","精緻複雜的設計","ALL+ U13"]],"e":"每一片鱗都用三種顏色手工上色，表示設計很精細。plain 和 simple 都是「樸素、簡單」，和 elaborate 相反。"},
+{"i":"X2.15","k":1,"v":"X2","s":"The trainer has worked with the same dolphin for twelve years, and she has formed ___ him. He swims to her whenever he hears her voice.","o":[["a close bond with","和……的深厚感情"],["a low opinion of","對……的評價很低"],["a music band with","和……組成的樂團"],["a long line behind","排在……後面的長隊"]],"c":[["a bond with…","和……的感情、連結","ALL+ U13"]],"e":"海豚一聽到訓練師的聲音就游過來，表示兩者感情很深。form a bond with 是「和……建立感情」。"},
+{"i":"X2.16","k":1,"v":"X2","s":"The old wooden theater in our town was ___ a historic building last year, so no one can tear it down now.","o":[["listed as","被列為"],["mistaken for","被誤認為"],["traded for","被用來交換"],["replaced by","被……取代"]],"c":[["be listed as…","被列為……","ALL+ U10"]],"e":"現在誰都不能拆，是因為劇院有了歷史建築的身分。be listed as 後面接列入的類別。"},
+{"i":"X2.17","k":1,"v":"X2","s":"Zebras may look like horses, but they ___. People do not raise them on farms or ride them as they do horses.","o":[["have never been domesticated","從來沒有被馴養過"],["have never been photographed","從來沒有人拍過牠們"],["have never been counted","從來沒有人算過牠們的數量"],["have never been in danger","從來沒有遇過危險"]],"c":[["has never been domesticated","從來沒有被馴養過","ALL+ U10"]],"e":"後一句說人們不會像養馬那樣養斑馬、騎斑馬，表示斑馬沒有被馴養過。"},
+{"i":"X2.18","k":1,"v":"X2","s":"Thousands of fans wore blue to the Taipei Dome to ___ the national baseball team.","o":[["show support for","表示支持"],["take the place of","取代"],["play a trick on","捉弄"],["keep a secret from","對……保密"]],"c":[["show support for…","表示支持……","ALL+ U13"]],"e":"球迷穿同一個顏色進場，是為了支持國家隊。support 在這裡是名詞，後面接 for。"},
+{"i":"X2.19","k":1,"v":"X2","s":"The mountain hut has thick walls and tiny windows to ___. It stays warm even on snowy nights.","o":[["minimize heat loss","減少熱量散失"],["let in more light","讓更多光線進來"],["attract more hikers","吸引更多登山客"],["save drinking water","節省飲用水"]],"c":[["minimize heat loss","減少熱量散失","ALL+ U10"]],"e":"後一句說下雪的晚上也很溫暖，表示厚牆和小窗是為了不讓熱氣散失。"},
+{"i":"X2.20","k":3,"v":"X2","z":"這首老歌讓年輕人覺得和故鄉有連結。","t":["This old song","makes young people","feel","a connection","to","their hometown."],"x":["connect"],"m":{},"c":[["a connection to…","和……的關係","ALL+ U13"]],"e":"a connection to 是「和……的關係、連結」。前面有冠詞 a，所以用名詞 connection。"},
+{"i":"X2.21","k":1,"v":"X2","s":"Some shrimp nets have a special opening that lets sea turtles swim out. The opening helps prevent ___.","o":[["accidental trapping","誤捕"],["water pollution","水汙染"],["engine trouble","引擎故障"],["bad weather","壞天氣"]],"c":[["accidental trapping","誤捕","ALL+ U10"]],"e":"這種漁網要抓的是蝦，海龜能從開口游走，就不會被誤捕。accidental 是「意外的、不是故意的」。"},
+{"i":"X2.22","k":3,"v":"X2","z":"以前在那個村子，擁有一艘船是展現身分的方式。","t":["In that village,","owning","a boat","was","a way","to show social status."],"x":["own"],"m":{},"c":[["a way to show status","展現身分的方式","ALL+ U13"]],"e":"動名詞 owning a boat 當主詞，動詞用單數 was。a way to＋原形動詞是「做……的方式」。"},
+{"i":"X2.23","k":1,"v":"X2","s":"These small fish ___ the dead skin on people’s feet, so some hot springs keep them for foot baths.","o":[["feed on","以……為食"],["suffer from","受……之苦"],["turn into","變成"],["run away from","逃離"]],"c":[["feed on…","以……為食","ALL+ U10"]],"e":"溫泉業者用小魚做足浴，是因為魚會吃腳上的死皮。feed on 的主詞通常是動物。"},
+{"i":"X2.24","k":1,"v":"X2","s":"The small cross on Ms. Lin’s necklace ___. She goes to church every Sunday.","o":[["reveals her faith","顯示她的信仰"],["hides her age","隱藏她的年齡"],["tells the time","顯示時間"],["shows off her wealth","炫耀她的財富"]],"c":[["reveal their faith","顯示他們的信仰","ALL+ U13"]],"e":"後一句說她每個星期天都上教堂，所以十字架項鍊顯示了她的信仰。faith 在這裡是「宗教信仰」。"},
+{"i":"X2.25","k":1,"v":"X2","s":"With its thick tires and strong frame, this bike is ___ rough mountain roads.","o":[["built for","很適合……"],["harmful to","對……有害"],["tired of","厭倦"],["based on","以……為根據"]],"c":[["be built for…","（構造）很適合……","ALL+ U10"]],"e":"輪胎厚、車架又堅固，這些特點都適合騎山路。built for 指本身的構造適合某種用途。"},
+{"i":"X2.26","k":3,"v":"X2","z":"村民每年舉行宗教儀式來感謝神明。","t":["The villagers","perform","religious","rituals","to thank the gods","every year."],"x":["religion"],"m":{},"c":[["religious rituals","宗教儀式","ALL+ U13"]],"e":"religious 是形容詞，修飾名詞 rituals。「舉行儀式」的動詞用 perform。"},
+{"i":"X2.27","k":1,"v":"X2","s":"This small wetland is ___ more than one hundred kinds of birds. Visitors can watch them build nests every spring.","o":[["home to","是……的棲息地"],["similar to","和……相似"],["free from","沒有……的"],["late for","遲到"]],"c":[["be home to…","是……的棲息地、有……居住","ALL+ U10"]],"e":"後一句說每年春天可以看到鳥築巢，表示有很多種鳥住在這裡。這個語塊通常寫成 be home to，home 前面不加 a。"},
+{"i":"X2.28","k":1,"v":"X2","s":"Cheetahs are very fast, but they get tired in less than a minute. That is why they rarely ___.","o":[["chase prey over long distances","長距離追捕獵物"],["catch animals by surprise","趁動物不注意時抓住牠們"],["hide quietly in tall grass","安靜地躲在長草裡"],["see well during the day","在白天看得清楚"]],"c":[["chase prey over long distances","長距離追捕獵物","ALL+ U10"]],"e":"獵豹不到一分鐘就累了，所以很少追很遠。over long distances 是「長距離地」。"},
+{"i":"X2.29","k":3,"v":"X2","z":"村民把舊穀倉改造成一間小圖書館。","t":["The villagers","have adapted","the old barn","into","a small","library."],"x":["by"],"m":{},"c":[["adapt A into B","將 A 改造成 B","ALL+ U13"]],"e":"adapt A into B 是「把 A 改造成 B」，介系詞用 into，表示變成另一種東西。"},
+{"i":"X2.30","k":1,"v":"X2","s":"Many people think bats are blind. ___, they can see quite well, though most of them use sound to find food.","o":[["In fact","事實上"],["In short","簡單來說"],["For example","舉例來說"],["As a result","因此"]],"c":[["in fact","事實上","ALL+ U10"]],"e":"前一句是一般人的誤解，後一句說出真實的情況，所以用 In fact。"},
+{"i":"P7.1","k":2,"v":"P7","z":"自然老師向我們示範了這個實驗。不過，每個人對結果有不同的解釋。","s":"The science teacher {g} us a {demon} {} the experiment. However, each of us had a different {in} {} the result.","g":[["gave demonstration of",[]],["interpretation of",[]]],"c":[["give… a demonstration of…","向……示範","龍騰 L7"],["have a different interpretation of…","對……有不同的解釋","龍騰 L7"]],"e":"demonstration 和 interpretation 都是名詞，後面都用 of 接內容。"},
+{"i":"P7.2","k":2,"v":"P7","z":"昨天晚上，媽媽匆匆看了電費單一眼。光是冷氣就佔了一半的費用。","s":"Last night, Mom {ga} a {gla} {} the electricity bill. The air conditioner alone {ac} {} half of the cost.","g":[["gave glance at",[]],["accounted for",["accounts for"]]],"c":[["give a glance at…","匆匆一瞥（名詞）","龍騰 L7"],["account for","（數量上）佔……","龍騰 L7"]],"e":"glance 在這裡是名詞，所以前面要有動詞 gave 和冠詞 a。account for 後面接所佔的比例，跟著 gave 用過去式 accounted，或用現在式 accounts 說明帳單上的事實，都可以。"},
+{"i":"P7.3","k":2,"v":"P7","z":"打掃了一整天之後，我的肩膀又僵硬又酸痛，背也在痛。","s":"After a day of cleaning, my shoulders were {st} {} {so}. My back hurt {} {w}.","g":[["stiff and sore",[]],["as well",[]]],"c":[["stiff and sore","僵硬且酸痛","龍騰 L7"],["as well","此外；也","龍騰 L7"]],"e":"stiff and sore 常一起形容肌肉。as well 是「也」，通常放在句尾。"},
+{"i":"P7.4","k":2,"v":"P7","z":"我們每週五都和安養院的老人互動。最棒的是，他們會教我們說台語。","s":"We {i} {} the elderly at the nursing home every Friday. {B} {} {}, they teach us to speak Taiwanese.","g":[["interact with",[]],["Best of all",[]]],"c":[["interact with… / interaction with…","與……互動","龍騰 L7"],["best of all","最棒地","龍騰 L7"]],"e":"interact 後面接 with。Best of all 放在句首，用來帶出最好的一點。"},
+{"i":"P7.5","k":2,"v":"P7","z":"這位病人還在觀察中。她今天無論什麼情況下都不可以出院。","s":"The patient is still {} {ob}. {} {} {ci} can she leave the hospital today.","g":[["under observation",[]],["Under no circumstances",["In no circumstances"]]],"c":[["under observation","觀察中","龍騰 L7"],["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"under observation 是「觀察中」，介系詞用 under。Under no circumstances 有否定的意思，放在句首，所以後面倒裝成 can she leave。"},
+{"i":"P7.6","k":2,"v":"P7","z":"我弟弟會直接表現出他不喜歡蔬菜。以青椒來說，他甚至會離開餐桌。","s":"My brother openly {exh} his {d} of vegetables. {} {} {c} {} green peppers, he even leaves the table.","g":[["exhibits dislike",[]],["In the case of",[]]],"c":[["exhibit one’s dislike","表示不喜歡","龍騰 L7"],["in the case of…","關於；在……的情況下","龍騰 L7"]],"e":"主詞 My brother 是第三人稱單數，所以用 exhibits。In the case of 後面接名詞，在這裡是「以……來說」。"},
+{"i":"P7.7","k":2,"v":"P7","z":"不要抓腿上被蚊子叮得發癢的地方。除了擦藥之外，你也可以冰敷。","s":"Do not {sc} the {it} mosquito bite on your leg. {A} {} applying ointment, you can put ice on it.","g":[["scratch itchy",["scratch itching"]],["Aside from",["Apart from","Along with"]]],"c":[["scratch an itchy mosquito bite","抓蚊子叮咬的癢處","龍騰 L7"],["aside from","除了……之外","龍騰 L7"]],"e":"scratch 是「抓」，itchy 和 itching 都是「發癢的」，在這裡都可以。Aside from 的 from 是介系詞，所以後面接 applying。apply ointment 是「擦藥膏」。"},
+{"i":"P7.8","k":2,"v":"P7","z":"醫生帶來的消息對這家人非常重要：奶奶已經恢復意識了。","s":"The doctor’s news was {} great {s} to the family: Grandma had {reg} {c}.","g":[["of significance",[]],["regained consciousness",[]]],"c":[["of great significance","非常重要","龍騰 L7"],["regain consciousness","恢復意識","龍騰 L7"]],"e":"of great significance 是「非常重要」，of 後面接名詞。had 後面用過去分詞 regained。"},
+{"i":"P7.9","k":2,"v":"P7","z":"班長匆匆看了時鐘一眼，就開始收東西。沒多久，全班也跟著照做。","s":"The class leader {g} {} the clock and started packing up. Soon, the whole class {f} {s}.","g":[["glanced at",[]],["followed suit",[]]],"c":[["glance at…","匆匆一瞥（動詞）","龍騰 L7"],["follow suit","照著做","龍騰 L7"]],"e":"glance 當動詞，後面接 at。follow suit 是「照著做」，suit 前面不加冠詞。整段說的是過去的事，started 就是線索，所以 glanced 和 followed 也用過去式。"},
+{"i":"P7.10","k":2,"v":"P7","z":"圖書館裡非常安靜。在這種情況下，老師只能對我們做手勢。","s":"The library was very quiet. {} the {c}, our teacher could only {m} a {g} {} us.","g":[["Under circumstances",["In circumstances"]],["make gesture at",["make gesture to","make gesture toward","make gesture towards"]]],"c":[["under the circumstances","在這種情況下","龍騰 L7"],["make a gesture at…","對……做手勢","龍騰 L7"]],"e":"Under the circumstances 的 circumstances 固定用複數。could 後面用原形 make，make a gesture at 是「對……做手勢」，這裡以課本的 at 為主，用 to 或 toward 也可以。"},
+{"i":"P8.1","k":2,"v":"P8","z":"員工遵從經理的指示，安靜地做自己的工作。","s":"{} {ob} {} the manager’s orders, the workers quietly {we} {} their jobs.","g":[["In obedience to",[]],["went about",[]]],"c":[["in obedience to…","遵從……做某事（名詞）","龍騰 L8"],["go about","做……；忙碌於……","龍騰 L8"]],"e":"In obedience to 的 obedience 是名詞，後面用 to 接要遵從的對象。go about one’s job 是「做自己的工作」，過去式是 went about。"},
+{"i":"P8.2","k":2,"v":"P8","z":"那個人犯了罪。法官對他毫不留情。","s":"The man had {com} a {cri} act. The judge {sh} him no {m}.","g":[["committed criminal",[]],["showed mercy",[]]],"c":[["commit a criminal act","犯罪","龍騰 L8"],["show no mercy","毫無慈悲","龍騰 L8"]],"e":"「犯罪」的動詞用 commit，過去式和過去分詞要重複字尾的 t。show no mercy 是「毫不留情」。"},
+{"i":"P8.3","k":2,"v":"P8","z":"小孩特別容易感染流感，所以學校必須盡快處理這個問題。","s":"Young children are particularly {v} {} the flu, so the school must {d} {} the problem quickly.","g":[["vulnerable to",[]],["deal with",[]]],"c":[["be particularly vulnerable to…","特別容易受到……（傷害/疾病）","龍騰 L8"],["deal with","解決；處理","龍騰 L8"]],"e":"be vulnerable to 是「容易受到……傷害」，後面接疾病時，也就是容易感染。must 後面用原形動詞 deal。"},
+{"i":"P8.4","k":2,"v":"P8","z":"動保團體發現這些狗遭受虐待，於是向律師尋求法律建議。","s":"An animal protection group found that the dogs had {suf} {ab}. It then asked a lawyer for {l} {ad}.","g":[["suffered abuse",[]],["legal advice",[]]],"c":[["suffer abuse","遭受虐待","龍騰 L8"],["legal advice","法律建議","龍騰 L8"]],"e":"suffer 後面接不好的經歷，had 後面用過去分詞。advice 是不可數名詞，不加 s。"},
+{"i":"P8.5","k":2,"v":"P8","z":"我承諾要存錢，卻無法抵擋夜市的誘惑。","s":"I {m} a {com} to saving money, but I could not {r} the {l} {} the night market.","g":[["made commitment",[]],["resist lure of",[]]],"c":[["make a commitment","承諾（名詞）","龍騰 L8"],["cannot resist the lure of…","無法抵擋……的誘惑","龍騰 L8"]],"e":"make a commitment to 的 to 是介系詞，所以後面接 saving。lure 在這裡是名詞「誘惑」。"},
+{"i":"P8.6","k":2,"v":"P8","z":"新工廠為小鎮帶來經濟成長，也讓公司能滿足顧客的需求。","s":"The new factory brought {ec} {gr} to the town. It also helped the company {sa} the {d} of its customers.","g":[["economic growth",[]],["satisfy demand",["satisfy demands"]]],"c":[["economic growth","經濟成長","龍騰 L8"],["satisfy the demand of customers","滿足顧客的需求","龍騰 L8"]],"e":"economic 是形容詞，growth 是名詞。help＋受詞後面用原形動詞 satisfy。"},
+{"i":"P8.7","k":2,"v":"P8","z":"有些人以遛狗為樂。訓練有素的狗會服從主人。","s":"Some people {t} {pl} {} walking their dogs. Well-trained dogs are {ob} {} their owners.","g":[["take pleasure in",[]],["obedient to",[]]],"c":[["take pleasure in","以……為樂；喜歡做……","龍騰 L8"],["be obedient to…","服從於……","龍騰 L8"]],"e":"take pleasure in 後面的動詞用動名詞。be obedient to 的 obedient 是形容詞。"},
+{"i":"P8.8","k":2,"v":"P8","z":"在大太陽下練習太久可能導致中暑。三個小時後，球員都累到動彈不得。","s":"Training too long under the hot sun can {l} {} heatstroke. After three hours, the players were {st} {} {ex}.","g":[["lead to",[]],["stiff with exhaustion",["stiff from exhaustion"]]],"c":[["lead to","導致；造成","龍騰 L8"],["stiff with exhaustion","筋疲力盡而動彈不得","龍騰 L8"]],"e":"lead to 後面接結果。stiff with exhaustion 的 with 表示原因，後面接名詞 exhaustion。"},
+{"i":"P8.9","k":2,"v":"P8","z":"公車司機已經罷工三天了。更糟的是，今天還下大雨。","s":"The bus drivers have been {} {} for three days. {W} {s}, it is raining heavily today.","g":[["on strike",[]],["Worse still",[]]],"c":[["be on strike","罷工","龍騰 L8"],["worse still","更糟的是","龍騰 L8"]],"e":"on strike 是「罷工中」，介系詞用 on。Worse still 用來帶出更糟的情況。"},
+{"i":"P8.10","k":2,"v":"P8","z":"章魚聰明絕頂。此外，牠們還會打開罐子拿食物。","s":"Octopuses are {h} {in}. {W} {m}, they can open jars to get food.","g":[["highly intelligent",[]],["What’s more",[]]],"c":[["highly intelligent","聰明絕頂","龍騰 L8"],["what’s more","此外","龍騰 L8"]],"e":"highly 是副詞「非常」，用來修飾形容詞 intelligent。What’s more 用來補充另一點，要記得撇號。"},
+{"i":"P9.1","k":2,"v":"P9","z":"這部電影的卡司陣容強大。一大群影迷在電影院外面等著看演員。","s":"The movie has a {spl} {c}. {} {th} {} fans waited outside the theater to see the actors.","g":[["splendid cast",[]],["A throng of",[]]],"c":[["have a splendid cast","某部作品卡司陣容強大","龍騰 L9"],["a throng of…","一大群……","龍騰 L9"]],"e":"cast 是「全體演員」。a throng of 後面接複數名詞，表示擠在一起的一大群人。"},
+{"i":"P9.2","k":2,"v":"P9","z":"攝影師打算拍下月亮的照片。最後，月亮從雲後面出現了。","s":"The photographer was {l} {} take a picture of the moon. At last, it {em} {} behind the clouds.","g":[["looking to",[]],["emerged from",[]]],"c":[["be looking to…","試圖……","龍騰 L9"],["emerge from…","從……出現","龍騰 L9"]],"e":"be looking to 後面接原形動詞，表示「試圖、打算」。emerge from 是「從……出現」，from behind the clouds 要一起看，就是「從雲後面」。"},
+{"i":"P9.3","k":2,"v":"P9","z":"只有老師有權力打開這個櫃子。裡面有各式各樣的工具。","s":"Only the teacher has the {au} {} open this cabinet. Inside it are all {m} {} tools.","g":[["authority to",[]],["manner of",[]]],"c":[["have the authority to…","有權力做某事","龍騰 L9"],["all manner of","各式各樣的","龍騰 L9"]],"e":"have the authority to 後面接原形動詞。all manner of 的 manner 固定用單數。"},
+{"i":"P9.4","k":2,"v":"P9","z":"昨晚工廠發生一場可怕的爆炸。一位消防員跪下來幫助受傷的工人。","s":"There was a {horrib} {ex} at the factory last night. A firefighter {kn} {} to help an injured worker.","g":[["horrible explosion",[]],["knelt down",["kneeled down"]]],"c":[["a horrible explosion","一場可怕的爆炸","龍騰 L9"],["kneel down","跪下","龍騰 L9"]],"e":"explosion 是名詞，動詞是 explode。kneel 的過去式是 knelt 或 kneeled。"},
+{"i":"P9.5","k":2,"v":"P9","z":"颱風讓火車全部停駛，許多遊客必須尋找住宿。村民向他們展現了好客之情。","s":"The typhoon stopped all the trains, so many tourists had to {see} {ac}. The villagers {of} them {h}.","g":[["seek accommodations",["seek accommodation"]],["offered hospitality",[]]],"c":[["seek accommodations","尋找住宿","龍騰 L9"],["offer sb. hospitality","向某人展現出好客之情","龍騰 L9"]],"e":"seek 是「尋找」。accommodations 指住宿時，美式英文多用複數。offer＋人＋hospitality，hospitality 是不可數名詞。"},
+{"i":"P9.6","k":2,"v":"P9","z":"十年來，美玲對小提琴一直保持熱忱。她每個週末都全心投入練習。","s":"Mei-ling has {m} her {en} for the violin for ten years. She {dev} {h} {} practicing every weekend.","g":[["maintained enthusiasm",[]],["devotes herself to",[]]],"c":[["maintain one’s enthusiasm","保持熱忱","龍騰 L9"],["devote oneself to…","致力於……","龍騰 L9"]],"e":"has 後面用過去分詞 maintained。devote oneself to 是「致力於、全心投入」，這裡的 to 是介系詞，所以後面接 practicing。every weekend 說的是現在的習慣，所以用現在式 devotes。"},
+{"i":"P9.7","k":2,"v":"P9","z":"每年三月，我的祖父母因為宗教的緣故走很遠的路去廟裡。他們清晨五點出發。","s":"Every March, my grandparents go on a long walk to a temple {} {r} {r}. They {se} {} at five in the morning.","g":[["for religious reasons",[]],["set out",["set off","set forth"]]],"c":[["for religious reasons","因為宗教的緣故","龍騰 L9"],["set out","出發","龍騰 L9"]],"e":"for… reasons 是「因為……的緣故」，religious 是形容詞。set out 是「出發」，set off 也可以，set forth 則比較正式。"},
+{"i":"P9.8","k":2,"v":"P9","z":"我弟弟對棒球很有熱情。校隊名單下週才公布；在這段期間，他還是每天練習。","s":"My brother is {en} {} baseball. The school will not announce who made the team until next week. {} {} {m}, he keeps practicing every day.","g":[["enthusiastic about",["enthused about"]],["In the meantime",["In the meanwhile"]]],"c":[["be enthusiastic about","對……有熱情","龍騰 L9"],["in the meantime","期間；同時","龍騰 L9"]],"e":"be enthusiastic about 是「對……有熱情」。In the meantime 指兩件事中間的那段時間。"},
+{"i":"P9.9","k":2,"v":"P9","z":"這座廟是國家遺產的一部分。每年春天，村民會在那裡舉行一場儀式。","s":"The temple is part of our {n} {h}. Every spring, the villagers {p} a {ritu} there.","g":[["national heritage",[]],["perform ritual",["practice ritual"]]],"c":[["national heritage","國家遺產","龍騰 L9"],["perform a ritual","舉行儀式","龍騰 L9"]],"e":"heritage 是不可數名詞。「舉行儀式」的動詞最常用 perform，用 practice 也可以。"},
+{"i":"P9.10","k":2,"v":"P9","z":"說那根刺差點要了我弟弟的命，實在是太誇大其詞了。它只是穿過他的手套，沒有刺到手。","s":"It is {su} an {ex} to say that the thorn almost killed my brother. It only {pi} {} his glove and never touched his hand.","g":[["such exaggeration",[]],["pierced through",[]]],"c":[["It is such an exaggeration to…","太誇大其詞了","龍騰 L9"],["pierce through…","穿過……","龍騰 L9"]],"e":"such an 後面接單數可數名詞，這裡是 exaggeration。pierce through 是「穿過」，常用在尖的東西。"}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* 不能寫入時先記在記憶體裡，關掉頁面就沒有了 */
+const mem={};
+const store={get(k,d){try{const v=JSON.parse(k in mem?mem[k]:localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s);delete mem[k];return true}catch(e){mem[k]=s;return false}}};
+/* 交成績的表單網址；空白時頁面寫「上傳到老師公告的表單」 */
+const FORM='';
+const KIND={1:'看情境選語塊',2:'看中文補語塊',3:'把語塊排成句子'};
+const LV=[
+ {id:'U4',g:1,n:'ALL+ U4 仿生',h:'U4'},{id:'U6',g:1,n:'ALL+ U6 夏奇拉',h:'U6'},{id:'U7',g:1,n:'ALL+ U7 垃圾桶',h:'U7'},{id:'U10',g:1,n:'ALL+ U10 兔猻',h:'U10'},{id:'U13',g:1,n:'ALL+ U13 帽子',h:'U13'},
+ {id:'L7',g:2,n:'龍騰 L7',h:'L7'},{id:'L8',g:2,n:'龍騰 L8',h:'L8'},{id:'L9',g:2,n:'龍騰 L9',h:'L9'},
+ {id:'X1',g:3,n:'ALL+ 綜合一（U4、U6、U7）',h:'綜合一'},{id:'X2',g:3,n:'ALL+ 綜合二（U10、U13）',h:'綜合二'}];
+const LG={1:['小關',60,'ALL+ 十二月號期末考範圍的五個單元，一個單元一關。'],2:['中關',70,'龍騰課本的字詞搭配、片語和倒裝句，一課一關，全部是「把語塊排成句子」。'],3:['大關',80,'雜誌單元綜合，語塊和小關不同。題目比較多，可以分幾次做完。']};
+const PR=[{id:'P7',n:'龍騰 L7'},{id:'P8',n:'龍騰 L8'},{id:'P9',n:'龍騰 L9'}];
+const IT={};Q.forEach(o=>IT[o.i]=o);
+LV.forEach(l=>{l.P=Q.filter(o=>o.v===l.id);l.need=Math.ceil(l.P.length*LG[l.g][1]/100);l.full=LG[l.g][0]+'　'+l.n;const a=l.P.filter(o=>o.k===1).length;l.mix=a?KIND[1]+' '+a+' 題、'+KIND[3]+' '+(l.P.length-a)+' 題':KIND[3]+' '+l.P.length+' 題'});
+PR.forEach(p=>p.P=Q.filter(o=>o.v===p.id));
+const lvOf=id=>LV.find(l=>l.id===id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 關卡用固定的亂數種子排選項和語塊，離開再回來也是同一個順序 */
+const seeded=(a,seed)=>{let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);const rnd=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 同一關先做選語塊，再做排句子 */
+const mixed=a=>shuf(a.filter(o=>o.k===1)).concat(shuf(a.filter(o=>o.k!==1)));
+let run=null,last=null;
+let me=(m=>m&&typeof m==='object'&&typeof m.c==='string'&&m.c&&typeof m.s==='string'&&m.s?{c:m.c.slice(0,6),s:m.s.slice(0,2)}:null)(store.get('qmadv3_me_v1',null)),canSave=store.set('qmadv3_test',1);
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+/* pass 最好的一次成績（at 是那一次的完成時間，first 是第一次通過的時間）、go 做到一半的、last 最近一次答錯的題目；壞掉的紀錄不採用 */
+function lvs(){
+  const out={pass:{},go:{},last:{}};if(!me)return out;const v=store.get('qmadv3_lv_v1:'+me.c+'|'+me.s,null);if(!isObj(v))return out;
+  LV.forEach(l=>{const N=l.P.length,ids=new Set(l.P.map(o=>o.i)),p=isObj(v.pass)&&v.pass[l.id],g=isObj(v.go)&&v.go[l.id],t=isObj(v.last)&&v.last[l.id];
+    if(isObj(p)&&int(p.n,1,999)&&int(p.need,1,p.n)&&int(p.ok,p.need,p.n)&&int(p.at,1,8e15)&&int(p.first,1,p.at))out.pass[l.id]=p;
+    if(isObj(g)&&Array.isArray(g.o)&&g.o.length===N&&new Set(g.o).size===N&&g.o.every(i=>ids.has(i))&&Array.isArray(g.a)&&g.a.length<N&&g.a.every(x=>x===0||x===1)&&(g.r==null||int(g.r,1,1e9)))out.go[l.id]=g;
+    if(isObj(t)&&int(t.ok,0,N)&&Array.isArray(t.w)&&t.w.every(i=>ids.has(i)))out.last[l.id]=t});
+  return out;
+}
+const lvSave=f=>{const s=lvs();f(s);canSave=store.set('qmadv3_lv_v1:'+me.c+'|'+me.s,s)};
+const when=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())};
+document.querySelectorAll('.form').forEach(e=>{e.innerHTML=FORM?'上傳到<a href="'+esc(FORM)+'" target="_blank" rel="noopener">老師的 Google 表單</a>':'上傳到老師公告的表單'});
+const isAll=p=>p.ok===p.n,gradeOf=p=>isAll(p)?'全對':'通過';
+function pct(a){let v=Math.round(a*1000)/10;[90,80,70,60].forEach(t=>{if(a*100<t&&v>=t)v=t-.1});return v.toFixed(v%1?1:0)+'%'}
+function meForm(on){$('meForm').classList.toggle('hide',!on);$('meSet').classList.toggle('hide',on);$('meErr').textContent='';if(on){$('meC').value=me?me.c:'';$('meS').value=me?me.s:''}else $('meTxt').textContent='班級 '+me.c+'　座號 '+me.s}
+/* 班級座號還在填的時候，先幫忙確定；填得不對就停在這裡，不清掉已經填的字 */
+function meReady(){if($('meForm').classList.contains('hide')||meSave())return true;$('meForm').scrollIntoView({block:'center'});return false}
+function renderLv(){
+  const s=lvs(),P=Object.values(s.pass),k=P.length,a=P.filter(isAll).length;
+  $('lcnt').innerHTML='已通過 <b>'+k+'</b> 關'+(k?'，其中 <b>'+a+'</b> 關全對':'');
+  $('lwarn').innerHTML=canSave?'':'<p class="warn">這個瀏覽器現在不能儲存紀錄。關掉頁面後，成績和做到一半的進度都會不見，所以做完請馬上截圖。</p>';
+  $('lvl').innerHTML=[1,2,3].map(g=>{const a=LV.filter(l=>l.g===g);return '<div class="card"><h2>'+LG[g][0]+'（'+a.length+' 關）</h2><p class="note" style="margin:0">'+LG[g][2]+'答對 '+LG[g][1]+'% 就通過。</p>'+a.map(l=>{
+    const p=s.pass[l.id],g0=s.go[l.id],o=g0&&g0.a.length?g0:null,t=s.last[l.id],N=l.P.length; /* 還沒作答的不顯示接著做 */
+    return '<button class="lv '+(p?'done'+(isAll(p)?' all':''):o?'mid':'')+'" data-lv="'+l.id+'"><b>'+esc(l.n)+'</b><small>'+N+' 題，'+(p?'最好的一次答對 '+p.ok+' 題':'答對 '+l.need+' 題通過'+(!o&&t?'。上次答對 '+t.ok+' 題':''))+(p||g===2?'':'<br>'+l.mix)+'</small><span class="st">'+(p?'<span class="tag">'+gradeOf(p)+'</span><br>打開成績':o?'做到 '+o.a.length+'/'+N+'<br>接著做':t?'再試一次':'開始')+'</span></button>'
+      +(p&&o?'<button class="lvr" data-go="'+l.id+'">接著做（做到 '+o.a.length+'/'+N+'）</button>':'')+(!p&&!o&&t&&t.w.length?'<button class="lvr" data-redo="'+l.id+'">先練上次答錯的 '+t.w.length+' 題</button>':'')}).join('')+'</div>'}).join('');
+  $('prac').innerHTML=PR.map(p=>'<button class="big" data-p="'+p.id+'">'+p.n+'（'+p.P.length+' 題）</button>').join('');
+}
+function showLv(id){meForm(!me);renderLv();show('home');lock(400);const b=id&&document.querySelector('#home [data-lv="'+id+'"],#home [data-p="'+id+'"]');if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else $('hh').focus({preventScroll:true})}
+function showPass(id){
+  const l=lvOf(id),s=lvs(),p=s.pass[id],t=s.last[id],g0=s.go[id],o=g0&&g0.a.length?g0:null;if(!p)return showLv(id);const all=isAll(p);
+  $('ph').textContent=gradeOf(p);$('cert').classList.toggle('all',all);
+  $('pd').innerHTML=[['班級座號','班級 '+esc(me.c)+'　座號 '+esc(me.s)],['關卡',esc(l.full)],['題數',p.n+' 題，全部作答'],['答對',p.ok+' 題'+(all?'':'（標準 '+p.need+' 題）')],['正確率',pct(p.ok/p.n)],['完成時間',when(p.at)]].concat(p.first<p.at?[['第一次通過',when(p.first)]]:[]).map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('');
+  $('pass').dataset.lv=id;$('pwarn').innerHTML=canSave?'':'<p class="warn">這個瀏覽器不能儲存紀錄，關掉頁面後這個成績就會不見，請現在截圖。</p>';const w=!all&&t?t.w.length:0;
+  $('predo').textContent='練最近一次答錯的（'+w+' 題）';$('predo').classList.toggle('hide',!w);
+  $('pagain').textContent=o?'接著做（做到 '+o.a.length+'/'+l.P.length+'）':all?'再玩一次':'挑戰全對';
+  show('pass');lock(600);$('ph').focus({preventScroll:true});
+}
+/* 一開始就把題目順序 o 和選項種子 r 存起來，還沒作答就離開，下次也不會重排。fresh：不管有沒有做到一半的，都從頭開始 */
+function startLv(id,fresh){
+  const l=lvOf(id);let g=fresh?null:lvs().go[id];
+  if(!g){g={o:mixed(l.P).map(o=>o.i),a:[],r:1+(Math.random()*999999999|0)};lvSave(s=>{s.go[id]=g})}
+  start('L',g.o.map(i=>IT[i]),id,g.a,null,g.r||1);
+}
+function redoLv(id){const t=lvs().last[id];if(t&&t.w.length)start('R',mixed(t.w.map(i=>IT[i])),id)}
+/* 每答一題就存；答完最後一題當下就判定，不必等按結算 */
+function saveLv(){
+  const id=run.lv,l=lvOf(id),n=run.res.length,ok=run.res.filter(x=>x.ok).length,at=Date.now(),o=run.items.map(o=>o.i);
+  lvSave(s=>{
+    if(n<l.P.length){const g=s.go[id];if(g&&g.a.length>n&&g.o.join()===o.join())return;s.go[id]={o,a:run.res.map(x=>x.ok?1:0),r:run.seed};return} /* 別的分頁做得比較多就不蓋掉 */
+    delete s.go[id];s.last[id]={ok,w:run.res.filter(x=>!x.ok).map(x=>x.it.i)};
+    const p=s.pass[id];run.up=ok>=l.need&&(!p||ok/n>p.ok/p.n);
+    if(run.up)s.pass[id]={ok,n,need:l.need,at,first:p?Math.min(p.first,at):at};
+  });
+}
+$('lvl').onclick=e=>{const b=e.target.closest('button');if(!b||held())return;const d=b.dataset,was=me&&me.c+'|'+me.s;if(!meReady())return;if(was&&was!==me.c+'|'+me.s){$('meSet').scrollIntoView({block:'center'});$('meEdit').focus({preventScroll:true});return} /* 換了班級座號，先讓學生看清楚新的清單 */if(d.redo)redoLv(d.redo);else if(d.go)startLv(d.go);else if(lvs().pass[d.lv])showPass(d.lv);else startLv(d.lv)};
+$('prac').onclick=e=>{const b=e.target.closest('button');if(!b||held())return;start('P',shuf(PR.find(p=>p.id===b.dataset.p).P),null,[],b.dataset.p)};
+$('pback').onclick=()=>held()?0:showLv($('pass').dataset.lv);
+$('pagain').onclick=()=>held()?0:startLv($('pass').dataset.lv);
+$('predo').onclick=()=>held()?0:redoLv($('pass').dataset.lv);
+$('meEdit').onclick=()=>{meForm(true);$('meC').focus()};
+const half=v=>v.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[\s\u3000]+/g,' ').trim();
+function meSave(){
+  const f=v=>half(v).replace(/ /g,''),c=f($('meC').value).replace(/^(\d)年(\d{1,2})班?$/,(m,a,b)=>a+b.padStart(2,'0')).replace(/班$/,'').toUpperCase(),s=f($('meS').value).replace(/^0+/,'');
+  if(!c&&!s){$('meErr').textContent='要先填班級和座號，才能開始。';$('meC').focus();return false}
+  if(!c){$('meErr').textContent='請填班級。';$('meC').focus();return false}
+  if(!/^[1-9]\d?$/.test(s)){$('meErr').textContent='座號請填 1 到 99 的數字。';$('meS').focus();return false}
+  if(!/^2\d\d$/.test(c)){$('meErr').textContent='班級請填三位數字，2 開頭，例如 201。';$('meC').focus();return false}
+  const o=me;me={c,s};canSave=store.set('qmadv3_me_v1',me);meForm(false);
+  $('meNote').textContent=o&&(o.c!==c||o.s!==s)?'已經換成班級 '+c+'、座號 '+s+'。每個班級座號的紀錄分開存；原本班級 '+o.c+'、座號 '+o.s+' 的紀錄還在，改回去就看得到。':'';
+  renderLv();return true;
+}
+$('meForm').onsubmit=e=>{e.preventDefault();if(meSave())$('meEdit').focus({preventScroll:true})};
+
+/* 手機的「上一頁」：作答中先暫停，其他畫面回加分關卡 */
+let deep=false;const push=()=>{if(!deep)try{history.pushState({adv:1},'');deep=true}catch(e){}};
+addEventListener('popstate',()=>{if(!deep)return;deep=false;if(run){push();if(!run.paused)$('pause').onclick()}else if($('home').classList.contains('hide'))showLv(last&&!$('end').classList.contains('hide')?last.lv||last.pr:$('pass').dataset.lv)});
+function show(id){if(id!=='home')push();document.body.classList.toggle('playing',id==='play');document.body.classList.toggle('certing',id==='pass');['home','pass','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+/* 剛換畫面、換題或作答時，短時間內的連點不算 */
+let hold=0;const lock=ms=>{hold=Date.now()+ms},held=()=>Date.now()<hold;
+function start(kind,items,lv,done,pr,seed){
+  run={kind,items,i:0,res:[],score:0,paused:false,locked:false,cur:null,lv:lv||null,pr:pr||null,seed:seed||0};
+  if(done&&done.length){run.res=done.map((v,j)=>({it:items[j],ok:!!v}));run.i=done.length;run.score=done.filter(Boolean).length}
+  show('play');next();
+}
+function upd(){$('ht').textContent=(run.i+1)+'/'+run.items.length;$('bar').style.width=run.i/run.items.length*100+'%';$('hs').textContent=run.score;const nd=run.kind==='L'&&lvOf(run.lv).need;$('goal').textContent=nd?(run.score>=nd?'已達標準':'標準 '+nd+' 題'):''}
+const full1=(it,cls)=>esc(it.s).replace('___','<span class="'+cls+'">'+esc(it.o[0][0])+'</span>');
+const parts=it=>it.s.split(/\{.*?\}/),hints=it=>[...it.s.matchAll(/\{(.*?)\}/g)].map(m=>m[1]),words=it=>it.g.flatMap(g=>g[0].split(' '));
+const full2=it=>{const p=parts(it),w=words(it);return p.map((x,j)=>esc(x)+(j<w.length?'<span class="fill">'+esc(w[j])+'</span>':'')).join('')};
+const fullOf=it=>it.k===1?full1(it,'fill'):it.k===2?full2(it):esc(it.t.join(' '));
+function next(){
+  const it=run.items[run.i];if(!it){finish();return}
+  lock(300);run.cur=it;run.locked=false;
+  $('stg').textContent=run.kind==='L'?lvOf(run.lv).h:'練習';
+  $('srcl').textContent=KIND[it.k]+(it.k===3&&it.x.length?'（有一塊用不到）':it.k===3?'（每一塊都要用）':'');
+  $('fb').innerHTML='';$('nextw').innerHTML='';const st=$('stem');st.className='stem'+(it.k===1?'':' zh');st.lang=it.k===1?'en':'zh-Hant';
+  if(it.k===1){
+    st.innerHTML=esc(it.s).replace('___','<span class="bl" role="img" aria-label="blank"></span>');run.opts=run.seed?seeded(it.o,run.seed+it.i):shuf(it.o);
+    $('opts').innerHTML=run.opts.map((o,n)=>'<button class="opt" data-n="'+n+'"><span class="n">'+(n+1)+'.</span><span lang="en">'+esc(o[0])+'</span></button>').join('');
+  }else if(it.k===3){
+    st.textContent=it.z;const mk=q=>run.seed?seeded(it.t.concat(it.x),run.seed+it.i+'#'+q):shuf(it.t.concat(it.x));let b=mk(0);for(let q=1;q<10&&b.join('|').startsWith(it.t.slice(0,3).join('|'));q++)b=mk(q);
+    run.bank=b;run.put=[];
+    $('opts').innerHTML='<div class="ans" id="ans" role="group" aria-label="排好的句子"></div><div class="bank" id="bank" role="group" aria-label="可以用的語塊"></div><span class="vh" id="say" role="status"></span>';
+    $('nextw').innerHTML='<p class="tip" id="tip" role="status"></p><div class="act"><button class="big" id="clr">清除</button><button class="big dark" id="sub"></button></div>';
+    run.put=it.t.map(t=>b.indexOf(t));tiles();$('ans').style.minHeight=Math.ceil($('ans').getBoundingClientRect().height)+'px';run.put=[];
+    $('clr').onclick=()=>{if(run.locked||held())return;run.put=[];tiles()};$('sub').onclick=sub3;
+    $('bank').onclick=e=>{const b=e.target.closest('.tile');if(!b||run.locked||run.paused||held())return;const n=+b.dataset.n;if(run.put.includes(n))return;if(run.put.length>=it.t.length){tip('已經排滿了。想換一塊，先點上面的語塊拿下來。',true);return}run.put.push(n);tiles();const nb=$('bank').querySelector('[data-n="'+n+'"]');if(nb)nb.focus({preventScroll:true})};
+    $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||run.locked||run.paused||held())return;const n=+b.dataset.n,at=run.put.indexOf(n);run.put.splice(at,1);tiles();const f=$('ans').querySelectorAll('.tile')[at]||$('bank').querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true})};
+    tiles();
+  }else{
+    st.textContent=it.z;const p=parts(it),h=hints(it),w=words(it);
+    $('opts').innerHTML='<form id="gf" novalidate autocomplete="off"><div class="stem gap" lang="en">'+p.map((x,j)=>esc(x)+(j<h.length?'<input data-j="'+j+'" class="'+(h[j]?'':'s')+'" placeholder="'+(h[j]?esc(h[j])+'…':'')+'" aria-label="第 '+(j+1)+' 格'+(h[j]?'，開頭是 '+esc(h[j]):'')+'" maxlength="24" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="'+(j<h.length-1?'next':'done')+'">':'')).join('')+'</div><p class="tip" id="tip" role="status">一格一個單字，有提示的也要把整個單字打出來。</p><button class="big dark" type="submit" id="sub">確定</button></form>';
+    const I=[...$('opts').querySelectorAll('input')];
+    I.forEach((x,j)=>x.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&j<I.length-1){e.preventDefault();I[j+1].focus()}});
+    $('gf').onsubmit=e=>{e.preventDefault();sub2()};
+  }
+  upd();window.scrollTo(0,0);st.focus({preventScroll:true});
+}
+function tip(t,on){$('tip').textContent=t;$('tip').classList.toggle('on',!!on)}
+function tiles(){
+  const it=run.cur,N=it.t.length,k=run.put.length;
+  $('ans').innerHTML=k?run.put.map(n=>'<button class="tile" lang="en" data-n="'+n+'" aria-label="'+esc(run.bank[n])+'，點一下拿掉">'+esc(run.bank[n])+'</button>').join(''):'<p>依序點下面的語塊。點錯了，再點一下就會拿掉。</p>';
+  $('ans').classList.toggle('full',k===N);
+  $('bank').innerHTML=run.bank.map((t,n)=>'<button class="tile" lang="en" data-n="'+n+'" aria-disabled="'+run.put.includes(n)+'">'+esc(t)+'</button>').join('');
+  $('sub').disabled=k<N;$('sub').textContent=k<N?'還差 '+(N-k)+' 塊':'確定';$('clr').disabled=!k;tip('');$('say').textContent=k?run.put.map(n=>run.bank[n]).join(' '):'';
+}
+function clearBar(){ // 底部按鈕列的高度每支手機不同，量實際高度再捲，解釋才不會被蓋住
+  const f=$('fb'),n=$('nextw');if(!run||!run.locked||!f.firstChild)return;
+  $('play').style.paddingBottom=Math.max(0,n.offsetHeight+24-120)+'px';
+  const r=f.getBoundingClientRect(),over=r.bottom+12-n.getBoundingClientRect().top;
+  if(over>0)window.scrollBy(0,Math.min(over,Math.max(0,r.top-8)));
+}
+function done(ok,html){
+  run.locked=true;lock(300);const it=run.cur;run.res.push({it,ok});const cs=canSave;if(run.kind==='L')saveLv();const lost=run.kind==='L'&&!canSave&&(cs||run.res.length===1);if(ok)run.score++;upd();
+  $('fb').innerHTML=(lost?'<p class="warn">這個瀏覽器現在不能儲存紀錄。請一次做完，看到成績畫面就馬上截圖。</p>':'')+'<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':'答錯了。')+'</b></p>'+html+'<p>'+esc(it.e)+'</p><div class="ck">'+it.c.map(c=>'<p>語塊：<b class="en" lang="en">'+esc(c[0])+'</b>　'+esc(c[1])+'（'+esc(c[2])+'）</p>').join('')+'</div></div>';
+  const end=run.i+1>=run.items.length;
+  $('nextw').innerHTML='<button class="big dark" id="nx">'+(end?(run.kind==='L'?'看這一關的結果':'看結算'):'下一題')+'</button>';
+  $('nx').onclick=()=>{if(!run||!run.locked||held())return;run.i++;next()};
+  clearBar();$('nx').focus({preventScroll:true});requestAnimationFrame(clearBar);
+}
+function sub1(n){
+  if(!run||run.locked||run.paused||held()||run.cur.k!==1)return;const it=run.cur,o=run.opts[n];if(!o)return;const ok=o===it.o[0];
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;const x=run.opts[j],s=b.lastChild;s.insertAdjacentHTML('beforeend',(x===it.o[0]?'<em>答案</em>':j===n?'<em>你選的</em>':'')+'<small lang="zh-Hant">'+esc(x[1])+'</small>');b.classList.toggle('ok',x===it.o[0]);b.classList.toggle('ng',j===n&&!ok)});
+  $('stem').innerHTML=full1(it,'fill');done(ok,'');
+}
+/* 順序和答案一致的語塊（最長的共同順序），其餘標成不對 */
+function lcs(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const k=new Set();for(let i=0,j=0;i<n&&j<m;)if(a[i]===b[j]){k.add(i);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++;return k}
+function sub3(){
+  if(!run||run.locked||run.paused||held())return;const it=run.cur,a=run.put.map(n=>run.bank[n]);if(a.length<it.t.length)return;
+  const ok=a.join(' ')===it.t.join(' ');let sp='';
+  if(!ok)sp=it.m[a.join(' ')]||'';
+  const keep=lcs(a,it.t),ex=a.filter(t=>it.x.includes(t));
+  [...$('ans').children].forEach((b,j)=>{const g=keep.has(j);b.disabled=true;b.setAttribute('aria-label',a[j]+(g?'':'，位置不對或用不到'));b.classList.add(g?'r':'w')});
+  [...$('bank').children].forEach(b=>b.disabled=true);$('ans').classList.toggle('bad',!ok);$('bank').classList.add('hide');$('tip').classList.add('hide');$('ans').style.minHeight='0';$('say').textContent='';
+  done(ok,(ok?'':'<p>你排的：<span class="en" lang="en">'+esc(a.join(' '))+'</span></p><p>答案：<b class="en" lang="en">'+esc(it.t.join(' '))+'</b></p>'+ex.map(t=>'<p>用不到的那一塊是 <span class="en" lang="en">'+esc(t)+'</span>。</p>').join(''))+(sp?'<p>'+esc(sp)+'</p>':''));
+}
+const norm=v=>half(v).toLowerCase().replace(/[\u2018\u2019\u201B\u02B9\u02BC\u2032\u0060\u00B4]/g,"'").replace(/[.,;:!?"\u3002\uFF0C]+$/,'').trim();
+/* 只補打提示後面的字母，也算對 */
+const hit=(v,w,h)=>{const a=norm(v),b=norm(w);return a===b||(!!h&&!!a&&norm(h)+a===b)};
+function sub2(){
+  if(!run||run.locked||run.paused||held())return;const it=run.cur,I=[...$('opts').querySelectorAll('input')],h=hints(it),V=I.map(x=>x.value);
+  const e=V.findIndex(v=>!norm(v));if(e>=0){tip('還有空格沒填。不會的話，先猜一個也可以。',true);I[e].focus();return}
+  let j=0,all=true;const ms=[],P=parts(it);
+  it.g.forEach(g=>{const n=g[0].split(' ').length,at=j,A=[g[0]].concat(g[1]);j+=n;
+    const m=A.find(a=>a.split(' ').every((w,q)=>hit(V[at+q],w,h[at+q])));if(!m)all=false;
+    const sc=a=>a.split(' ').filter((w,q)=>hit(V[at+q],w,h[at+q])).length,w=(m||A.reduce((x,y)=>sc(y)>sc(x)?y:x)).split(' ');for(let q=0;q<n;q++)I[at+q].classList.add(hit(V[at+q],w[q],h[at+q])?'r':'w');
+    if(m&&m!==g[0])ms.push('你寫的 '+w.map((x,q)=>x+(q<n-1?P[at+q+1]:'')).join('')+' 也可以。')});
+  I.forEach(x=>x.disabled=true);$('sub').classList.add('hide');$('tip').classList.add('hide');
+  done(all,'<p>'+(all?'':'答案：')+'<span class="en" lang="en">'+full2(it)+'</span></p>'+ms.map(x=>'<p>'+esc(x)+'</p>').join(''));
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)sub1(+b.dataset.n)});
+document.addEventListener('keydown',e=>{if(e.repeat&&e.key==='Enter'&&document.body.classList.contains('playing'))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(run&&!run.paused&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('cov').classList.contains('on'))sub1(e.key-1)});
+/* 暫停時把題目藏起來 */
+function hideQ(h){$('play').inert=h;$('play').style.visibility=h?'hidden':'visible'}
+$('pause').onclick=()=>{if(!run)return;run.paused=true;const L=run.kind==='L';$('ptxt').textContent=!L?'題目先藏起來。':canSave?'題目先藏起來。做過的題目已經存在這台裝置上。':'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';const all=L&&run.res.length>=run.items.length;$('pend').textContent=all?'看這一關的結果':L?(run.res.length?'先離開，下次接著做':'離開這一關'):'結束這一輪';$('prest').classList.toggle('hide',!L||!run.res.length||all);hideQ(true);$('pov').classList.add('on');$('resume').focus()};
+$('resume').onclick=()=>{if(!run)return;lock(400);run.paused=false;hideQ(false);$('pov').classList.remove('on');$('pause').focus()};
+let ask='';
+function confirmBox(k){ask=k;$('cttl').textContent=k?'要從頭開始嗎？':'要結束這一輪嗎？';$('ctxt').textContent=k?'這次做過的 '+run.res.length+' 題不會保留。'+(lvs().pass[run.lv]?'原本的成績不會變。':''):'這是練習，不影響成績紀錄。';$('cno').textContent='不要，繼續作答';$('cyes').textContent=k?'從頭開始':'結束並看結算';$('pov').classList.remove('on');$('cov').classList.add('on');lock(500);$('cno').focus()}
+/* 離開關卡：進度已經存好，不進結算 */
+function quit(){const id=run.lv;run=null;$('cov').classList.remove('on');$('pov').classList.remove('on');hideQ(false);$('nextw').innerHTML='';return id}
+$('pend').onclick=()=>{if(run.kind==='L'){if(run.res.length>=run.items.length)finish();else showLv(quit())}else confirmBox('')};
+$('prest').onclick=()=>confirmBox('L');
+$('cno').onclick=()=>{$('cov').classList.remove('on');$('pov').classList.add('on');$('resume').onclick()};
+$('cyes').onclick=()=>{if(held())return;if(ask)startLv(quit(),true);else finish()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&run&&run.paused)$($('cov').classList.contains('on')?'cno':'resume').onclick()});
+function finish(){
+  if(!run)return;const r=run,L=r.lv&&lvOf(r.lv);run=null;
+  $('cov').classList.remove('on');$('pov').classList.remove('on');hideQ(false);$('nextw').innerHTML='';
+  if(r.kind==='L'&&r.up)return showPass(r.lv);
+  const bp=L&&lvs().pass[r.lv],un=r.items.slice(r.res.length),n=r.res.length,ok=r.res.filter(x=>x.ok).length;
+  $('e1').textContent=ok;$('e2').textContent=n-ok;$('e3').textContent=un.length;$('e4').textContent=n?pct(ok/n):'無';
+  if(r.kind==='L'){$('eh').textContent='這次答對 '+ok+' 題'+(ok>=L.need?'':'，還差 '+(L.need-ok)+' 題就通過');$('tn').textContent=L.full;$('tnote').textContent=bp?'成績維持原本最好的一次：'+gradeOf(bp)+'，答對 '+bp.ok+' 題。這一頁不是成績畫面，要截圖請打開成績畫面。':'這一關答對 '+L.need+' 題就通過。可以先把答錯的題目練熟，再整關玩一次。'}
+  else{$('eh').textContent='練習結果';$('tn').textContent=r.kind==='R'?'只練答錯的題目':'打字練習';$('tnote').textContent=(L?L.full:PR.find(p=>p.id===r.pr).n)+'。這一輪是練習，不算成績。'}
+  const row=(o,c,s)=>'<div class="res"><span class="t '+c+'">'+s+'</span><span><span class="en" lang="en">'+fullOf(o)+'</span>'+o.c.map(c=>'<br><span class="note">'+esc(c[0])+'　'+esc(c[1])+'</span>').join('')+'</span></div>';
+  /* 沒作答的題目不先給答案 */
+  $('tocert').classList.toggle('hide',!(r.kind==='L'&&bp));
+  $('tb').innerHTML=r.res.map(x=>row(x.it,x.ok?'':'x',x.ok?'答對':'答錯')).join('')+(un.length?'<p class="note" style="margin:8px 0 0">還有 '+un.length+' 題沒有作答。</p>':'')||'這一輪沒有作答。';
+  r.redo=r.res.filter(x=>!x.ok).map(x=>x.it).concat(un);
+  $('redo').textContent=(un.length&&n-ok?'只練答錯和未作答的（':un.length?'只練未作答的（':'只練答錯的（')+r.redo.length+' 題）'+(r.kind==='L'?'，不算成績':'');
+  $('redo').classList.toggle('hide',!r.redo.length);$('again').textContent=L?'整關再玩一次':'再練一次';last=r;show('end');lock(600);$('eh').focus({preventScroll:true});
+}
+$('again').onclick=()=>held()?0:last.lv?startLv(last.lv):start('P',shuf(PR.find(p=>p.id===last.pr).P),null,[],last.pr);
+$('redo').onclick=()=>held()?0:start('R',mixed(last.redo),last.lv,[],last.pr);
+$('tocert').onclick=()=>held()?0:showPass(last.lv);
+$('back').onclick=()=>held()?0:showLv(last.lv||last.pr);
+showLv();
+
+}
+</script>
+<script src="nav.js" defer></script>
+</body></html>
