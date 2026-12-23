@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>限時選義：龍騰 B3 L7–L9、《核心字彙》第 4 冊 U17–U20（選意思、排句子、打字）</title>
+<meta name="description" content="用手機練龍騰第三冊 L7–L9 和《核心字彙》第 4 冊 U17–U20：看英文選中文意思、把語塊排成句子、看中文打出英文。每一題都有解釋，免費，不用登入。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F6F1E4;--paper-card:#FFFDF7;--ink:#221F1A;--ink-soft:#5B5648;--rule:#DCD3BB;--crimson:#AE3626;--on-crimson:#FFFDF7;--sage:#2F6146;--gold:#8A6414;--okb:#E6F0E6;--ngb:#F9E7E2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1B1916;--paper-card:#26231E;--ink:#F0EADB;--ink-soft:#BDB5A3;--rule:#4A4438;--crimson:#E58A7B;--on-crimson:#241310;--sage:#8CC3A2;--gold:#E0B862;--okb:#22332A;--ngb:#3E2621}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1B1916;--paper-card:#26231E;--ink:#F0EADB;--ink-soft:#BDB5A3;--rule:#4A4438;--crimson:#E58A7B;--on-crimson:#241310;--sage:#8CC3A2;--gold:#E0B862;--okb:#22332A;--ngb:#3E2621}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC",-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+.playing .wrap{padding-bottom:calc(var(--nh,92px) + 28px)}
+h1{font:900 1.9rem/1.2 "Noto Serif TC",serif;margin:4px 0 6px}
+h2{font:700 1.1rem/1.4 "Noto Serif TC",serif;margin:0 0 8px}
+p{margin:0 0 10px}.note{color:var(--ink-soft);font-size:.9rem}
+.card{background:var(--paper-card);border:1px solid var(--rule);border-radius:6px;padding:16px;margin:14px 0}
+.lbl{color:var(--sage);font-size:.9rem;font-weight:700;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:8px 12px;font-size:.95rem;line-height:1.35;min-height:44px;text-align:left}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip small{display:block;font-size:.8rem;opacity:.85}
+.quick{border-style:dashed}
+.tot{font-size:1rem;margin:14px 0 0;border-top:3px double var(--rule);padding-top:12px}.tot b{font-size:1.5rem;color:var(--crimson)}
+.big{display:block;width:100%;border:1px solid var(--ink);background:var(--paper-card);color:var(--ink);border-radius:6px;padding:13px;font-size:1.05rem;font-weight:700;margin:10px 0 0;min-height:50px}
+.big small{display:block;font-size:.85rem;font-weight:400}a.big{text-align:center;text-decoration:none}
+.big.dark{background:var(--ink);color:var(--paper)}
+.big.hero{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson);font:900 1.5rem/1.4 "Noto Serif TC",serif;padding:18px}
+.big.hero small{font:400 .9rem/1.5 "Noto Sans TC",sans-serif}
+.big:disabled{opacity:.45;cursor:default}
+.best{text-align:center;margin:8px 0 0}
+ul{padding-left:1.2em;margin:0}li{margin:5px 0;font-size:.95rem}
+.mini{border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:6px 14px;font-size:.92rem;min-height:44px}
+.hud{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:end;gap:14px}
+.hud .k{display:block;font-size:.8rem;line-height:1.2;color:var(--ink-soft)}
+.hud b{font:500 1.6rem/1.1 "IBM Plex Mono",monospace;white-space:nowrap}
+#hc{color:var(--gold)}
+.stg{text-align:center;font-weight:700;color:var(--crimson);line-height:1.3}.stg small{display:block;font-size:.8rem;font-weight:400;color:var(--ink-soft)}
+.barw{position:relative}
+.bar{height:12px;background:var(--rule);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--sage);transition:width .1s linear}
+.bar.low i{background:var(--crimson)}
+.bonus{pointer-events:none;position:absolute;right:4px;top:-20px;color:var(--sage);font-weight:700;animation:fl 1s forwards}
+@keyframes fl{to{opacity:0;transform:translateY(-14px)}}
+.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.35)}}
+.srcl{color:var(--sage);font-size:.88rem}
+.word{font:700 2.1rem/1.25 Georgia,"Times New Roman",serif;margin:4px 0 2px;overflow-wrap:anywhere;outline:0}
+.word.long{font-size:1.5rem}
+h1:focus{outline:0}
+button{touch-action:manipulation}
+[data-spk-hint]{pointer-events:none;top:12px!important;bottom:auto!important}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--ink-soft);margin:0 0 8px;min-height:34px}
+.kk{font-family:"IBM Plex Mono","Lucida Sans Unicode",monospace;font-size:.95rem}
+.pos{border:1px solid var(--rule);border-radius:4px;padding:0 8px;font-size:.9rem;color:var(--ink)}
+body .spk{margin-left:0;min-height:36px;min-width:44px;background:transparent;color:var(--crimson);border-color:var(--rule);border-radius:6px}
+body .spk:hover,body .spk.playing{background:var(--crimson);color:var(--on-crimson);border-color:var(--crimson)}
+body .spkset{margin:0}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);background:var(--paper-card);border-radius:6px;padding:12px 14px;margin:8px 0;font-size:1.05rem;line-height:1.5;min-height:50px}
+.opt span:last-child{overflow-wrap:anywhere}
+.opt .n{color:var(--ink-soft);flex:none}
+.opt:disabled{color:inherit;cursor:default}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--ink)}}
+.opt.ok{border-color:var(--sage);background:var(--okb)}.opt.ng{border-color:var(--crimson);background:var(--ngb)}
+.opt em{font-style:normal;font-size:.85rem;color:var(--crimson);margin-left:8px;white-space:nowrap}.opt.ok em{color:var(--sage)}
+.fb{border-radius:6px;padding:12px 14px;margin-top:10px;border:1px solid var(--sage);background:var(--okb);overflow-wrap:anywhere}
+.fb.ng{border-color:var(--crimson);background:var(--ngb)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb .sent{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-size:.95rem}.fb u{text-decoration:none;border-bottom:2px solid var(--crimson);font-weight:700}
+#nextw{position:fixed;left:0;right:0;bottom:0;background:var(--paper-card);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}#nextw:empty{display:none}
+#nextw .big{max-width:608px;margin:0 auto}
+.over{position:fixed;inset:0;background:var(--paper);z-index:9;display:none;align-items:center;justify-content:center;padding:20px}.over.on{display:flex}
+.over div{max-width:360px;width:100%;text-align:center}
+.title{text-align:center;margin:10px 0}.stars{font-size:2.2rem;line-height:1.3;color:var(--gold);letter-spacing:4px}.tn{font:900 1.4rem/1.4 "Noto Serif TC",serif}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.stat div{border:1px solid var(--rule);border-radius:6px;padding:8px 4px;text-align:center;background:var(--paper-card);font-size:.85rem;color:var(--ink-soft)}
+.stat b{display:block;font:500 1.5rem/1.3 "IBM Plex Mono",monospace;color:var(--ink)}
+.res{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 8px;border-top:1px solid var(--rule);padding:8px 0;font-size:.95rem;overflow-wrap:anywhere}.res:first-child{border:0}
+.res .t{font-weight:700;color:var(--sage)}.res .x{color:var(--crimson)}
+a{color:var(--crimson)}.hide{display:none!important}
+@media(max-width:380px){.stat div{font-size:.8rem;padding:8px 2px}.hud{gap:9px}.hud b{font-size:1.35rem}.mini{padding:6px 10px}.chip{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.over{overflow:auto;align-items:flex-start!important}.over>div{margin:auto!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#nextw .tip{min-height:0;max-width:608px;margin:0 auto}#nextw .tip.on{margin-bottom:6px}
+#nextw .act{max-width:608px;margin:0 auto}#nextw .act .big{margin:0}#clr{width:auto;padding:13px 18px}
+.ans,.bank{gap:7px}
+.ans .tile.w{border-style:dashed;border-width:2px}
+.stem{font:1.16rem/1.75 Georgia,"Times New Roman",serif;margin:6px 0 10px;overflow-wrap:break-word;outline:0}
+.stem.zh{font:700 1.15rem/1.65 "Noto Sans TC","PingFang TC",sans-serif}
+.fill{border-bottom:2px solid var(--sage);font-weight:700}
+.ans{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;min-height:112px;border:1.5px dashed var(--ink-soft);border-radius:6px;padding:10px;margin:4px 0 6px;background:var(--paper)}
+.ans.full{border-style:solid;border-color:var(--sage)}
+.ans.bad{border-color:var(--crimson)}
+.ans p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.bank{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tile{border:1px solid var(--ink-soft);background:var(--paper-card);border-radius:6px;padding:9px 12px;min-height:44px;font:1.05rem/1.4 Georgia,"Times New Roman",serif;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.tile[aria-disabled=true]{opacity:.28;cursor:default}
+.tile:disabled{cursor:default;color:inherit}
+.ans .tile.w{border-color:var(--crimson);background:var(--ngb)}.ans .tile.r{border-color:var(--sage);background:var(--okb)}
+.tip{color:var(--ink-soft);font-size:.9rem;margin:0;min-height:1.7em}.tip.on{color:var(--crimson);font-weight:700}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:4px}.act .big{margin:0}.act.one{grid-template-columns:minmax(0,1fr)}
+.gap{line-height:2.5}
+.gap input{font:1.05rem/1.3 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);border:1px solid var(--ink-soft);border-radius:6px;padding:7px 8px;min-height:44px;width:9.2em;max-width:100%;margin:2px 1px;vertical-align:middle}
+.gap input.s{width:4.8em}
+.gap input::placeholder{color:var(--ink-soft);opacity:1}
+.gap input:focus-visible{outline:2px solid var(--crimson);outline-offset:1px}
+.gap input.r{border-color:var(--sage);background:var(--okb);opacity:1;-webkit-text-fill-color:var(--ink)}.gap input.w{border-color:var(--crimson);background:var(--ngb);opacity:1;-webkit-text-fill-color:var(--ink)}
+.fb .en{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.6}
+.how{margin:0}.how dt{font-weight:700;margin-top:8px}.how dt:first-child{margin-top:0}.how dd{margin:0;font-size:.95rem}
+.res .en{font-family:Georgia,"Times New Roman",serif}
+
+.hud.s{grid-template-columns:auto minmax(0,1fr) auto auto}
+body.playing .pgnav{display:none}
+#okb:disabled{opacity:1;background:var(--paper);color:var(--ink-soft);border:1.5px dashed var(--ink-soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.tabs button{border:1px solid var(--ink-soft);background:var(--paper-card);border-radius:6px;padding:10px 4px;font-weight:700;font-size:1.05rem;line-height:1.35;min-height:58px;text-align:center}
+.tabs button small{display:block;font-weight:400;font-size:.82rem;color:var(--ink-soft)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.tabs button[aria-pressed=true] small{color:inherit}
+.tabhint{font-weight:700;margin:18px 0 8px}.tabhint+.tabs{margin-top:0}.tabs .n{margin-top:2px;font-weight:700}
+.tot small{font-size:.86rem;color:var(--ink-soft);font-weight:400}
+.nexts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nexts .big{padding-left:8px;padding-right:8px}
+.foot+.note a{display:inline-block;padding:8px 0}
+mark{background:var(--okb);color:inherit;font-weight:700;padding:0 3px;border-radius:3px}
+.fb .key{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+.res .en{overflow-wrap:break-word}
+.stat.s{grid-template-columns:repeat(4,minmax(0,1fr))}
+.foot{margin-top:24px}
+.bonus{right:12px;top:20px;z-index:2}
+h1{text-wrap:balance}.nw{white-space:nowrap}.hud{grid-template-columns:auto auto minmax(min-content,1fr) auto auto}.tabs small{white-space:nowrap}.note,.big small{text-wrap:pretty}
+</style></head><body><div class="wrap">
+<section id="home">
+<h1 id="hh" tabindex="-1">限時選義：<span class="nw">龍騰 B3 L7–L9</span>、<span class="nw">《核心字彙》第 4 冊</span> <span class="nw">U17–U20</span></h1>
+<p>「選意思」練<mark>單字和片語</mark>，兩本都有；「排句子」和「打字」練<mark>字詞搭配、片語和句型</mark>，範圍是龍騰。</p>
+<p class="tabhint" id="tabhint">這裡有三種練習，點一個開始</p>
+<div class="tabs" id="tabs" role="group" aria-labelledby="tabhint"></div>
+
+<div id="pW">
+<div id="goW"></div>
+<button class="big hero" id="goT">限時挑戰<small>60 秒，答對加 2 秒；看解釋的時候，時間會停住。</small></button>
+<p class="best note" id="bestNote"></p>
+<div class="card"><h2>選範圍（可以選好幾個）</h2>
+<p class="note" id="pick" style="margin:-4px 0 10px"></p>
+<div class="row" id="quick"></div>
+<div class="lbl">龍騰第三冊單字與片語</div><div class="row" id="gL"></div>
+<div class="lbl">《核心字彙》第 4 冊</div><div class="row" id="gU"></div>
+<div class="row" id="core" style="margin-top:8px"></div>
+<p class="note" id="coreNote" style="margin:8px 0 0"></p>
+<p class="tot" id="tot"></p></div>
+<div class="card"><h2>不計時練習</h2>
+<p class="note">沒有時間限制，可以慢慢作答。</p>
+<button class="big dark" id="goP"></button><button class="big" id="goA"></button></div>
+<div class="card"><h2>規則</h2><ul>
+<li>題目是一個英文單字或片語，從四個中文意思裡選出它的意思。</li>
+<li>限時挑戰每答對 5 題就進下一關。答對加 2 秒（最多累積到 75 秒），按「下一題」時才加上；答錯不扣時間。</li>
+<li>所選範圍的題目都出過一次，才會重複出現。</li>
+<li>同一個單字如果在課本和《核心字彙》都有，各算一題；不過在限時挑戰和「練習 10 題」裡，同一輪不會出現兩次。</li>
+<li>一個單字有兩種以上的詞性時，題目只問其中一種，作答後會列出全部的意思。</li>
+<li>題目上方的「第幾級」是這個單字在大考中心《高中英文參考詞彙表》裡的級別；表裡沒有的，就寫「超出參考詞彙表」。</li>
+<li>作答後按「＋單字本」，可以把這個單字存進本題庫的「我的單字本」。單字記憶卡有收的單字，之後可以用記憶卡複習；沒有收的，單字本裡只有單字和音標，沒有中文。</li>
+<li>有些單字附有歷屆試題的例句，作答後會列出例句和出處。</li>
+<li>星級依正確率計算：90% 以上三星、80% 以上兩星、60% 以上一星。限時挑戰答題少於 10 題，或練習答題少於 5 題，就不評星級。</li></ul></div>
+<button class="mini" id="snd" aria-pressed="false">音效：關</button>
+</div>
+
+<div id="pO" class="hide">
+<p><b>看中文，把打散的英文語塊依序排成一句。</b>句子裡都有龍騰第三冊 L7–L9 的字詞搭配、片語或句型，不計時。</p>
+<div id="goO"></div><div class="card"><h2>選一課</h2><div id="lO"></div></div>
+<div class="card"><h2>作答方式</h2><ul>
+<li>依序點畫面下方的語塊，語塊就會排進上面的框裡。點錯了，點一下框裡的那一塊，就會拿掉。</li>
+<li>題目上方會寫每一塊都要用，還是有一塊用不到。</li>
+<li>作答後會標出哪幾塊的位置不對，並說明這一句的字詞搭配或句型。</li></ul></div>
+</div>
+
+<div id="pT" class="hide">
+<p><b>看中文，把英文句子缺的單字打出來。</b>缺的地方都是龍騰第三冊 L7–L9 的字詞搭配或片語，不計時。</p>
+<div id="goY"></div><div class="card"><h2>選一課</h2><div id="lT"></div></div>
+<div class="card"><h2>作答方式</h2><ul>
+<li>一格打一個單字。有些格子裡有開頭的字母當提示，作答時還是要把整個單字打出來；沒有提示的格子，就看中文和前後文判斷。</li>
+<li>不分大小寫。不會的話先猜一個，作答後會列出完整的句子和說明。</li></ul></div>
+</div>
+<p class="note foot">練習紀錄只存在這台裝置的這個瀏覽器，不會傳出去；換手機或換瀏覽器，就要重新開始。</p>
+<p class="note"><a href="https://staresto-create.github.io/JCEE-vocab-questions/">回題庫首頁</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/timed-meaning.html">限時選義（看句子選意思）</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/core-vocab-4.html">歷屆試題中的《核心字彙》第 4 冊</a></p>
+</section>
+
+<section id="play" class="hide">
+<div class="hud" id="hud"><div><span class="k">答對</span><b id="hs">0</b></div><div id="hcw"><span class="k">連續答對</span><b id="hc">0</b></div>
+<div class="stg" id="stg"></div><div><span class="k" id="htk">剩餘</span><b id="ht"></b></div><button class="mini" id="pause">暫停</button></div>
+<div class="barw" id="barp"><div class="bar" id="barw"><i id="bar"></i></div></div>
+<div class="card"><div class="srcl" id="srcl"></div><div class="word" id="word" lang="en" tabindex="-1"></div><div class="sub" id="sub"></div><div class="stem zh" id="stem" tabindex="-1"></div>
+<div id="opts"></div><div id="fb" role="status" aria-live="polite"></div></div>
+<div id="nextw"></div>
+</section>
+
+<section id="end" class="hide">
+<h1 id="eh" tabindex="-1">結算</h1>
+<div class="title"><div class="stars" id="stars" role="img"></div><div class="tn" id="tn"></div><p class="note" id="tnote"></p></div>
+<div class="stat" id="stat"><div><b id="e1"></b>答對</div><div><b id="e2"></b>答錯</div><div><b id="e3"></b>未作答</div><div><b id="e4"></b>正確率</div><div class="wo"><b id="e5"></b>平均每題秒數</div><div class="wo"><b id="e6"></b>最多連續答對</div></div>
+<p class="note" id="e7" style="white-space:pre-line"></p>
+<button class="big dark" id="redo"></button><button class="big hero" id="again">再來一輪</button><div class="nexts" id="nexts"></div><button class="big" id="back">回練習選單換範圍</button>
+<div class="card"><h2>這一輪的題目</h2><div id="tb"></div></div>
+</section></div>
+
+<div class="over" id="pov" role="dialog" aria-modal="true" aria-labelledby="pttl"><div><h1 id="pttl">已暫停</h1><p class="note" id="ptxt"></p><button class="big dark" id="resume">繼續</button><button class="big" id="pleave">先離開，下次接著做</button><button class="big" id="pend">結束這一輪</button></div></div>
+<div class="over" id="cov" role="dialog" aria-modal="true" aria-labelledby="cttl"><div><h1 id="cttl">要結束這一輪嗎？</h1><p class="note">已作答的題目會列入結算。</p><button class="big dark" id="cno">繼續作答</button><button class="big" id="cyes">結束並看結算</button></div></div>
+
+<script src="speaker.js"></script><script src="mywords.js"></script>
+<script>
+/* 每筆：w 單字或片語, p 詞性, g 選項用的意思, f 完整的意思, s 出處, v 級別, k 音標, t 核心字彙分類, d 三個誘答在 W 裡的位置, x 歷屆試題原句 */
+var W=[
+{"w":"theory","p":"n.","g":"學說；理論","f":"n.[C, U]學說；理論","s":"L7","d":[170,20,72],"v":"3","k":"ˋθiərɪ"},
+{"w":"theoretical","p":"adj.","g":"理論上的","f":"adj.理論上的","s":"L7","d":[3,347,401],"v":"5","k":"ˏθiəˋrɛtɪkḷ"},
+{"w":"psychology","p":"n.","g":"心理學","f":"n.[U]心理學","s":"L7","d":[15,17,378],"v":"4","k":"saɪˋkɑlədʒɪ"},
+{"w":"psychological","p":"adj.","g":"心理上的","f":"adj.心理上的","s":"L7","d":[345,48,241],"v":"4","k":"ˏsaɪkəˋlɑdʒɪkḷ"},
+{"w":"demonstrate","p":"v.","g":"表達；展示","f":"vt.表達　vt.展示","s":"L7","d":[83,114,263],"v":"4","k":"ˋdɛmənˏstret"},
+{"w":"demonstration","p":"n.","g":"表達；示範","f":"n.[C]表達　n.[C]示範","s":"L7","d":[82,265,0],"v":"4","k":"ˏdɛmənˋstreʃən"},
+{"w":"interpret","p":"v.","g":"理解；詮釋","f":"vt.理解；詮釋","s":"L7","d":[114,30,83],"v":"4","k":"ɪnˋtɝprɪt","x":{"s":"If you want to know what your dreams mean, now there are websites you can visit to help you interpret them.","z":"如果你想知道自己的夢境代表什麼意思，現在有網站可以幫你解夢。","src":"101 年學測詞彙題第 14 題","form":"interpret"}},
+{"w":"interpretation","p":"n.","g":"解釋；詮釋","f":"n.[C, U]解釋；詮釋","s":"L7","d":[72,82,266],"v":"5","k":"ɪnˏtɝprɪˋteʃən"},
+{"w":"stiff","p":"adj.","g":"僵硬的","f":"adj.僵硬的","s":"L7","d":[184,92,274],"v":"3","k":"stɪf","x":{"s":"After working in front of my computer for the entire day, my neck and shoulders got so stiff that I couldn't even turn my head.","z":"在電腦前工作了一整天後，我的脖子和肩膀變得非常僵硬，連頭都轉不動。","src":"102 年學測詞彙題第 11 題","form":"stiff"}},
+{"w":"scratch","p":"v.","g":"搔抓","f":"vt.搔抓　n.[C]刮痕；抓傷","s":"L7","d":[205,59,88],"v":"4","k":"skrætʃ","x":{"s":"It is not easy for old people to scratch their backs, so they need help when their backs itch.","z":"老年人要抓自己的背並不容易，所以背癢時需要別人幫忙。","src":"97 年學測詞彙題第 2 題","form":"scratch"}},
+{"w":"exhibit","p":"v.","g":"表現；表露；展覽","f":"vt.表現；表露　vt.展覽","s":"L7","d":[83,114,6],"v":"4","k":"ɪgˋzɪbɪt","x":{"s":"If neither of the parents has dimple genes, their children will not exhibit the trait.","z":"如果父母雙方都沒有酒窩基因，他們的孩子就不會表現出這項特徵。","src":"109 年學測文意選填第 35 題","form":"exhibit"}},
+{"w":"exhibition","p":"n.","g":"表現；表露；展覽","f":"n.sing.表現；表露　n.[C, U]展覽","s":"L7","d":[68,89,94],"v":"3","k":"ˏɛksəˋbɪʃən"},
+{"w":"gesture","p":"n.","g":"手勢；姿勢","f":"n.[C]手勢；姿勢　vi.用動作示意","s":"L7","d":[58,21,55],"v":"3","k":"ˋdʒɛstʃɚ"},
+{"w":"moreover","p":"adv.","g":"此外","f":"adv.此外","s":"L7","d":[84,47,308],"v":"4","k":"morˋovɚ"},
+{"w":"conscious","p":"adj.","g":"意識到；注意到","f":"adj.意識到；注意到","s":"L7","d":[28,83,90],"v":"3","k":"ˋkɑnʃəs"},
+{"w":"consciousness","p":"n.","g":"意識","f":"n.[U]意識","s":"L7","d":[321,257,29],"v":"超","k":"ˋkɑnʃəsnɪs"},
+{"w":"observe","p":"v.","g":"觀察","f":"vt.觀察","s":"L7","d":[458,297,282],"v":"3","k":"əbˋzɝv","x":{"s":"In order to write a report on stars, we decided to observe the stars in the sky every night.","z":"為了寫一篇關於星星的報告，我們決定每晚觀察天上的星星。","src":"93 年學測詞彙題第 2 題","form":"observe"}},
+{"w":"observation","p":"n.","g":"觀察","f":"n.[U, C]觀察","s":"L7","d":[15,5,2],"v":"4","k":"ˏɑbzɚˋveʃən","x":{"s":"Sherlock Holmes, a detective in a popular fiction series, has impressed readers with his amazing powers of observation and his knowledge of trivial facts.","z":"知名系列小說中的偵探福爾摩斯，憑著驚人的觀察力和對各種瑣碎知識的熟悉，讓讀者印象深刻。","src":"106 年學測詞彙題第 15 題","form":"observation"}},
+{"w":"reverse","p":"n.","g":"相反的情況或事物","f":"n.sing.相反的情況或事物　vt.反轉　adj.相反的","s":"L7","d":[113,63,466],"v":"5","k":"rɪˋvɝs"},
+{"w":"significant","p":"adj.","g":"重要的；顯著的","f":"adj.重要的；顯著的","s":"L7","d":[407,211,65],"v":"3","k":"sɪgˋnɪfəkənt"},
+{"w":"significance","p":"n.","g":"重要性；意義","f":"n.[U]重要性；意義","s":"L7","d":[378,72,7],"v":"4","k":"sɪgˋnɪfəkəns"},
+{"w":"circumstance","p":"n.","g":"條件；狀況","f":"n.[C]條件；狀況","s":"L7","d":[61,112,46],"v":"4","k":"ˋsɝkəmˏstæns"},
+{"w":"initially","p":"adv.","g":"起初","f":"adv.起初","s":"L7","d":[481,47,103],"v":"4","k":"ɪˋnɪʃəlɪ","x":{"s":"Designed by a young engineer, the new product has created far more profit than initially expected.","z":"這項由年輕工程師設計的新產品，創造出遠超乎最初預期的利潤。","src":"115 年學測詞彙題第 4 題","form":"initially"}},
+{"w":"initial","p":"adj.","g":"最初的","f":"adj.最初的","s":"L7","d":[125,66,26],"v":"4","k":"ɪˋnɪʃəl"},
+{"w":"glance","p":"v.","g":"匆匆一瞥","f":"vi.匆匆一瞥　n.[C]匆匆一瞥","s":"L7","d":[139,438,9],"v":"3","k":"glæns"},
+{"w":"automatically","p":"adv.","g":"無意識地；不假思索地","f":"adv.無意識地；不假思索地","s":"L7","d":[56,84,103],"v":"3","k":"ˏɔtəˋmætɪkḷɪ"},
+{"w":"automatic","p":"adj.","g":"自動的","f":"adj.自動的","s":"L7","d":[67,23,66],"v":"3","k":"ˏɔtəˋmætɪk"},
+{"w":"track","p":"v.","g":"追蹤","f":"vt.追蹤","s":"L7","d":[9,388,59],"v":"2","k":"træk"},
+{"w":"adore","p":"v.","g":"愛慕；熱愛","f":"vt.愛慕；熱愛","s":"L7","d":[330,301,189],"v":"5","k":"əˋdɔr"},
+{"w":"affection","p":"n.","g":"喜愛","f":"n.[U, sing.]喜愛","s":"L7","d":[68,101,270],"v":"5","k":"əˋfɛkʃən"},
+{"w":"interact","p":"v.","g":"互動；交流","f":"vi.互動；交流","s":"L7","d":[54,90,6],"v":"4","k":"ˏɪntɚˋækt","x":{"s":"John should interact more often with his friends and family after work, instead of staying in his room to play computer games.","z":"約翰下班後應該多和朋友、家人互動，而不是待在房間裡打電腦遊戲。","src":"104 年學測詞彙題第 14 題","form":"interact"}},
+{"w":"interaction","p":"n.","g":"互動","f":"n.[U, C]互動","s":"L7","d":[392,7,17],"v":"4","k":"ˏɪntɚˋækʃən","x":{"s":"To encourage classroom interaction, the teacher divided the class into groups and asked them to solve a problem together with their partners.","z":"為了鼓勵學生在課堂上互動，老師將全班分組，讓他們與同伴一起解決問題。","src":"110 年學測詞彙題第 7 題","form":"interaction"}},
+{"w":"meaningful","p":"adj.","g":"有意義的；重要的","f":"adj.有意義的；重要的","s":"L7","d":[174,307,419],"v":"3","k":"ˋminɪŋfəl"},
+{"w":"fellow","p":"adj.","g":"同伴的；同事的","f":"adj.同伴的；同事的　n.[C]同事；同輩","s":"L7","d":[71,57,62],"v":"2","k":"ˋfɛlo"},
+{"w":"account for","p":"片語","g":"（數量上）佔……","f":"（數量上）佔……","s":"L7","d":[120,39,77]},
+{"w":"as well","p":"片語","g":"此外；也","f":"此外；也","s":"L7","d":[119,73,76]},
+{"w":"in the case of...","p":"片語","g":"關於；在……的情況下","f":"關於；在……的情況下","s":"L7","d":[35,40,78]},
+{"w":"under the circumstances","p":"片語","g":"在這種情況下","f":"在這種情況下","s":"L7","d":[75,39,119]},
+{"w":"follow suit","p":"片語","g":"照著做","f":"照著做","s":"L7","d":[116,117,34]},
+{"w":"aside from","p":"片語","g":"除了……之外","f":"除了……之外","s":"L7","d":[37,119,75]},
+{"w":"best of all","p":"片語","g":"最棒的是","f":"最棒的是","s":"L7","d":[74,120,36]},
+{"w":"abuse","p":"n.","g":"虐待","f":"n.[U]虐待　vt.虐待","s":"L8","d":[87,222,29],"v":"5","k":"əˋbjus","x":{"s":"Since several child abuse cases were reported on the TV news, the public has become more aware of the issue of domestic violence.","z":"自從電視新聞報導了幾起兒童受虐案件後，公眾對家庭暴力問題的意識提高了。","src":"102 年指考詞彙題第 5 題","form":"abuse"}},
+{"w":"highlight","p":"n.","g":"最精彩的部分","f":"n.[C]最精彩的部分　vt.強調","s":"L8","d":[79,101,163],"v":"5","k":"ˋhaɪˏlaɪt"},
+{"w":"economy","p":"n.","g":"經濟","f":"n.[C]經濟","s":"L8","d":[111,346,500],"v":"4","k":"ɪˋkɑnəmɪ"},
+{"w":"economic","p":"adj.","g":"經濟上的；經濟學的","f":"adj.經濟上的；經濟學的","s":"L8","d":[1,3,49],"v":"4","k":"ˏikəˋnɑmɪk"},
+{"w":"economical","p":"adj.","g":"節約的；經濟實惠的","f":"adj.節約的；經濟實惠的","s":"L8","d":[32,356,342],"v":"4","k":"ˏikəˋnɑmɪkḷ"},
+{"w":"demand","p":"n.","g":"需求；要求","f":"n.[U]需求；要求　vt.要求","s":"L8","d":[112,21,43],"v":"4","k":"dɪˋmænd"},
+{"w":"illegally","p":"adv.","g":"非法地","f":"adv.非法地","s":"L8","d":[374,461,103],"v":"超","k":"ɪˋligḷɪ"},
+{"w":"illegal","p":"adj.","g":"非法的","f":"adj.非法的","s":"L8","d":[110,442,210],"v":"超","k":"ɪˋligḷ"},
+{"w":"legal","p":"adj.","g":"合法的；法律的","f":"adj.合法的　adj.法律的","s":"L8","d":[141,44,514],"v":"2","k":"ˋligḷ"},
+{"w":"lure","p":"v.","g":"引誘","f":"vt.引誘　n.usually sing.誘惑；吸引力","s":"L8","d":[98,217,329],"v":"6","k":"lʊr"},
+{"w":"herd","p":"n.","g":"獸群","f":"n.[C]獸群","s":"L8","d":[364,471,128],"v":"4","k":"hɝd"},
+{"w":"brutal","p":"adj.","g":"殘暴的","f":"adj.殘暴的","s":"L8","d":[400,102,375],"v":"4","k":"ˋbrutḷ"},
+{"w":"operator","p":"n.","g":"經營者","f":"n.[C]經營者","s":"L8","d":[240,441,519],"v":"2","k":"ˋɑpəˏretɚ"},
+{"w":"operate","p":"v.","g":"經營；營運","f":"vi.經營；營運","s":"L8","d":[30,90,215],"v":"2","k":"ˋɑpəˏret"},
+{"w":"operation","p":"n.","g":"營運；業務","f":"n.[C]營運；業務","s":"L8","d":[526,277,94],"v":"3","k":"ˏɑpəˋreʃən"},
+{"w":"mercilessly","p":"adv.","g":"冷酷無情地；殘忍地","f":"adv.冷酷無情地；殘忍地","s":"L8","d":[25,213,461],"v":"超","k":"ˋmɝsɪlɪslɪ"},
+{"w":"merciless","p":"adj.","g":"冷酷無情的；殘忍的","f":"adj.冷酷無情的；殘忍的","s":"L8","d":[511,62,71],"v":"超","k":"ˋmɝsɪlɪs"},
+{"w":"mercy","p":"n.","g":"仁慈；慈悲","f":"n.[U]仁慈；慈悲","s":"L8","d":[170,502,0],"v":"4","k":"ˋmɝsɪ"},
+{"w":"strike","p":"v.","g":"打；擊","f":"vt.打；擊(struck—struck—striking)　n.[U]罷工","s":"L8","d":[88,99,9],"v":"2","k":"straɪk"},
+{"w":"commit","p":"v.","g":"做出（錯事）；犯（罪）；承諾；保證","f":"vt.做出（錯事）；犯（罪）　vt.承諾；保證","s":"L8","d":[10,439,154],"v":"4","k":"kəˋmɪt"},
+{"w":"commitment","p":"n.","g":"承諾；保證","f":"n.[C]承諾；保證","s":"L8","d":[21,278,46],"v":"5","k":"kəˋmɪtmənt","x":{"s":"An honest person is faithful to his promise. Once he makes a commitment, he will not go back on his own word.","z":"一個誠實的人會信守他的諾言。一旦他做出承諾，他就不會食言。","src":"96 年指考詞彙題第 9 題","form":"commitment"}},
+{"w":"obedient","p":"adj.","g":"服從的；順從的","f":"adj.服從的；順從的","s":"L8","d":[254,71,57],"v":"4","k":"əˋbidɪənt"},
+{"w":"obedience","p":"n.","g":"服從","f":"n.[U]服從","s":"L8","d":[302,43,221],"v":"4","k":"əˋbidɪəns"},
+{"w":"tame","p":"v.","g":"馴服","f":"vt.馴服　adj.馴服的","s":"L8","d":[69,130,183],"v":"3","k":"tem"},
+{"w":"vulnerable","p":"adj.","g":"脆弱的；容易受傷害的","f":"adj.脆弱的；容易受傷害的","s":"L8","d":[307,356,227],"v":"5","k":"ˋvʌlnərəbḷ"},
+{"w":"permanent","p":"adj.","g":"永久的","f":"adj.永久的","s":"L8","d":[293,291,124],"v":"4","k":"ˋpɝmənənt"},
+{"w":"adequate","p":"adj.","g":"充足的；足夠的","f":"adj.充足的；足夠的","s":"L8","d":[476,312,288],"v":"4","k":"ˋædəkwɪt"},
+{"w":"exhaustion","p":"n.","g":"筋疲力盡","f":"n.[U]筋疲力盡","s":"L8","d":[105,351,303],"v":"超","k":"ɪgˋzɔstʃən"},
+{"w":"exhaust","p":"v.","g":"使筋疲力盡","f":"vt.使筋疲力盡","s":"L8","d":[404,64,93],"v":"4","k":"ɪgˋzɔst"},
+{"w":"complex","p":"adj.","g":"複雜的","f":"adj.複雜的","s":"L8","d":[85,175,309],"v":"2","k":"kəmˋplɛks"},
+{"w":"intelligent","p":"adj.","g":"聰明的；有才智的","f":"adj.聰明的；有才智的","s":"L8","d":[306,145,147],"v":"3","k":"ɪnˋtɛlədʒənt"},
+{"w":"intelligence","p":"n.","g":"智力；才智","f":"n.[U]智力；才智","s":"L8","d":[7,20,165],"v":"4","k":"ɪnˋtɛlədʒəns"},
+{"w":"lead to","p":"片語","g":"導致；造成","f":"導致；造成","s":"L8","d":[76,117,116]},
+{"w":"what’s more","p":"片語","g":"此外","f":"此外","s":"L8","d":[118,40,38]},
+{"w":"worse still","p":"片語","g":"更糟的是","f":"更糟的是","s":"L8","d":[37,39,38]},
+{"w":"deal with","p":"片語","g":"解決；處理","f":"解決；處理","s":"L8","d":[73,120,77]},
+{"w":"take pleasure in","p":"片語","g":"以……為樂；喜歡做……","f":"以……為樂；喜歡做……","s":"L8","d":[73,36,76]},
+{"w":"go about","p":"片語","g":"做……；忙碌於……","f":"做……；忙碌於……","s":"L8","d":[73,117,118]},
+{"w":"pilgrimage","p":"n.","g":"朝聖之旅","f":"n.[C]朝聖之旅","s":"L9","d":[468,97,2],"v":"超","k":"ˋpɪlgrəmɪdʒ"},
+{"w":"pilgrim","p":"n.","g":"朝聖者；香客","f":"n.[C]朝聖者；香客","s":"L9","d":[86,343,280],"v":"6","k":"ˋpɪlgrɪm"},
+{"w":"unify","p":"v.","g":"使……成為一體；凝聚","f":"vt.使……成為一體；凝聚","s":"L9","d":[509,150,192],"v":"6","k":"ˋjunəˏfaɪ"},
+{"w":"exaggeration","p":"n.","g":"誇張；誇大","f":"n.[U, C]誇張；誇大","s":"L9","d":[5,321,265],"v":"5","k":"ɪgˏzædʒəˋreʃən"},
+{"w":"exaggerate","p":"v.","g":"誇張；誇大","f":"vi.誇張；誇大","s":"L9","d":[4,129,6],"v":"4","k":"ɪgˋzædʒəˏret"},
+{"w":"undoubtedly","p":"adv.","g":"無疑地","f":"adv.無疑地","s":"L9","d":[477,134,103],"v":"5","k":"ʌnˋdaʊtɪdlɪ","x":{"s":"Sue would undoubtedly have followed the majority if she didn't want to get into an argument.","z":"如果蘇不想陷入爭執，她無疑會選擇跟隨多數人的意見。","src":"92 年學測補考詞彙題第 6 題","form":"undoubtedly"}},
+{"w":"exact","p":"adj.","g":"精確的","f":"adj.精確的","s":"L9","d":[70,408,289],"v":"2","k":"ɪgˋzækt"},
+{"w":"authorities","p":"n.","g":"當局；掌權者","f":"n.pl.當局；掌權者","s":"L9","d":[292,80,156],"v":"4","k":"əˋθɔrətɪz"},
+{"w":"authority","p":"n.","g":"權力","f":"n.[U]權力","s":"L9","d":[223,495,113],"v":"4","k":"əˋθɔrətɪ"},
+{"w":"cast","p":"v.","g":"擲；拋","f":"vt.擲；拋　n.[C]擲；拋　n.[C]（一齣戲劇或一部電影的）全體演員","s":"L9","d":[387,204,59],"v":"3","k":"kæst"},
+{"w":"devotion","p":"n.","g":"虔誠；致力；投入","f":"n.[U]虔誠　n.[U]致力；投入","s":"L9","d":[148,165,321],"v":"5","k":"dɪˋvoʃən","x":{"s":"Mr. Wise received an award for his devotion to the needy children and the elderly in the neighborhood.","z":"懷斯先生因其對鄰里貧困兒童和老人的奉獻而獲獎。","src":"109 年指考詞彙題第 5 題","form":"devotion"}},
+{"w":"devote","p":"v.","g":"致力；投入","f":"vt.致力；投入","s":"L9","d":[498,54,109],"v":"4","k":"dɪˋvot"},
+{"w":"throng","p":"n.","g":"聚集的人群；一大群人","f":"n.[C]聚集的人群；一大群人","s":"L9","d":[100,163,492],"v":"超","k":"θrɔŋ"},
+{"w":"explosive","p":"adj.","g":"震耳欲聾的","f":"adj.震耳欲聾的\n這是課本這一課的意思，另一個常見的意思是「爆炸性的」。","s":"L9","d":[8,476,218],"v":"4","k":"ɪkˋsplosɪv"},
+{"w":"explode","p":"v.","g":"爆炸；引爆","f":"vi.vt.爆炸；引爆","s":"L9","d":[235,273,384],"v":"3","k":"ɪkˋsplod"},
+{"w":"explosion","p":"n.","g":"爆炸；爆裂","f":"n.[C]爆炸；爆裂","s":"L9","d":[55,131,526],"v":"4","k":"ɪkˋsploʒən"},
+{"w":"pierce","p":"v.","g":"（光線、聲音等）穿過；扎；刺穿","f":"vt.vi.（光線、聲音等）穿過　vt.扎；刺穿","s":"L9","d":[517,129,311],"v":"超","k":"pɪrs"},
+{"w":"emerge","p":"v.","g":"出現","f":"vi.出現","s":"L9","d":[337,472,363],"v":"4","k":"ɪˋmɝdʒ"},
+{"w":"blessing","p":"n.","g":"神的祝福","f":"n.sing.神的祝福","s":"L9","d":[256,457,63],"v":"4","k":"ˋblɛsɪŋ"},
+{"w":"bless","p":"v.","g":"祝福","f":"vt.祝福","s":"L9","d":[300,406,264],"v":"3","k":"blɛs"},
+{"w":"kneel","p":"v.","g":"跪","f":"vi.跪","s":"L9","d":[95,205,139],"v":"4","k":"nil"},
+{"w":"pavement","p":"n.","g":"（鋪過的）路面","f":"n.[U]（鋪過的）路面","s":"L9","d":[310,328,325],"v":"3","k":"ˋpevmənt"},
+{"w":"hospitality","p":"n.","g":"好客","f":"n.[U]好客","s":"L9","d":[255,351,191],"v":"6","k":"ˏhɑspɪˋtælətɪ"},
+{"w":"hospitable","p":"adj.","g":"好客的","f":"adj.好客的","s":"L9","d":[52,459,245],"v":"6","k":"ˋhɑspɪtəbḷ"},
+{"w":"enthusiastically","p":"adv.","g":"熱情地","f":"adv.熱情地","s":"L9","d":[374,84,47],"v":"5","k":"ɪnˏθuzɪˋæstɪklɪ"},
+{"w":"enthusiastic","p":"adj.","g":"熱情的","f":"adj.熱情的","s":"L9","d":[268,135,190],"v":"5","k":"ɪnˏθuzɪˋæstɪk"},
+{"w":"enthusiasm","p":"n.","g":"熱情；熱忱","f":"n.[U]熱情；熱忱","s":"L9","d":[68,136,304],"v":"4","k":"ɪnˋθuzɪˏæzəm"},
+{"w":"facilities","p":"n.","g":"設施","f":"n.pl.設施","s":"L9","d":[226,180,162],"v":"4","k":"fəˋsɪlətɪz"},
+{"w":"facility","p":"n.","g":"場所","f":"n.[C]場所","s":"L9","d":[310,100,143],"v":"4","k":"fəˋsɪlətɪ"},
+{"w":"accommodations","p":"n.","g":"住宿","f":"n.pl.住宿","s":"L9","d":[310,100,471],"v":"5","k":"əˏkɑməˋdeʃənz"},
+{"w":"accommodate","p":"v.","g":"容納","f":"vt.容納","s":"L9","d":[286,216,499],"v":"5","k":"əˋkɑməˏdet"},
+{"w":"religious","p":"adj.","g":"宗教的","f":"adj.宗教的","s":"L9","d":[48,433,443],"v":"3","k":"rɪˋlɪdʒəs"},
+{"w":"religion","p":"n.","g":"宗教","f":"n.[C]宗教","s":"L9","d":[500,508,18],"v":"2","k":"rɪˋlɪdʒən"},
+{"w":"humanity","p":"n.","g":"人道；仁慈","f":"n.[U]人道；仁慈","s":"L9","d":[495,61,46],"v":"4","k":"hjuˋmænətɪ"},
+{"w":"ritual","p":"n.","g":"宗教儀式","f":"n.[C]宗教儀式","s":"L9","d":[87,278,468],"v":"5","k":"ˋrɪtʃʊəl"},
+{"w":"designate","p":"v.","g":"指定；認定","f":"vt.指定；認定","s":"L9","d":[161,83,10],"v":"超","k":"ˋdɛzɪgˏnet"},
+{"w":"heritage","p":"n.","g":"（一國家或社會所形成的）遺產","f":"n.usually sing.（一國家或社會所形成的）遺產","s":"L9","d":[492,230,428],"v":"5","k":"ˋhɛrətɪdʒ"},
+{"w":"set out","p":"片語","g":"出發","f":"出發","s":"L9","d":[117,34,38]},
+{"w":"send…off","p":"片語","g":"送行","f":"送行","s":"L9","d":[116,73,74]},
+{"w":"in the meantime","p":"片語","g":"在這段期間；同時","f":"在這段期間；同時","s":"L9","d":[35,119,78]},
+{"w":"all manner of","p":"片語","g":"各式各樣的","f":"各式各樣的","s":"L9","d":[35,37,34]},
+{"w":"be looking to...","p":"片語","g":"試圖……","f":"試圖……","s":"L9","d":[38,40,73]},
+{"w":"elementary","p":"adj.","g":"基本的；初級的，基礎的","f":"adj.基本的；初級的，基礎的","s":"U17","d":[287,432,307],"v":"4","k":"ˏɛləˋmɛntərɪ","t":1},
+{"w":"element","p":"n.","g":"元素；要素，成分","f":"n.元素；要素，成分","s":"U17","d":[173,492,155],"v":"3","k":"ˋɛləmənt","t":3},
+{"w":"basic","p":"adj.","g":"基本的","f":"adj.基本的","s":"U17","d":[496,313,293],"v":"2","k":"ˋbesɪk","t":3},
+{"w":"fundamental","p":"adj.","g":"基礎的","f":"adj.基礎的","s":"U17","d":[291,496,312],"v":"4","k":"ˏfʌndəˋmɛntl","t":3},
+{"w":"intermediate","p":"adj.","g":"中等程度的","f":"adj.中等程度的&n.中級程度的人&[ˏɪntəˋmidɪˏet]vi.作中間人","s":"U17","d":[23,450,312],"v":"4","k":"ˏɪntəˋmidɪət","t":2},
+{"w":"circular","p":"adj.","g":"圓形的","f":"adj.圓形的&n.傳單，通知","s":"U17","d":[234,424,258],"v":"4","k":"ˋsɝkjəlɚ","t":1},
+{"w":"circle","p":"n.","g":"圓，圓圈","f":"n.圓，圓圈&vt.環繞；圈選&vi.繞圈子，盤旋","s":"U17","d":[275,487,435],"v":"1","k":"ˋsɝkḷ","t":3},
+{"w":"flyer","p":"n.","g":"傳單","f":"n.傳單","s":"U17","d":[417,440,171],"v":"超","k":"ˋflaɪɚ","t":3},
+{"w":"circulate","p":"v.","g":"(使)循環；(使)散布，傳播","f":"vt.&vi.(使)循環；(使)散布，傳播","s":"U17","d":[472,335,387],"v":"4","k":"ˋsɝkjəˏlet","t":2},
+{"w":"spread","p":"v.","g":"傳播","f":"vt.傳播","s":"U17","d":[388,360,299],"v":"2","k":"sprɛd","t":3},
+{"w":"circulation","p":"n.","g":"循環；流通；發行量","f":"n.循環；流通；發行量","s":"U17","d":[236,340,521],"v":"4","k":"ˏsɝkjəˋleʃən","t":2,"x":{"s":"If you exercise regularly, your blood circulation will be improved, and you will feel more energetic.","z":"如果你定期運動，你的血液循環會得到改善，你會感覺更有活力。","src":"94 年指考詞彙題第 5 題","form":"circulation"}},
+{"w":"flow","p":"n.","g":"流動","f":"n.流動","s":"U17","d":[528,395,322],"v":"2","k":"flo","t":3},
+{"w":"reluctant","p":"adj.","g":"勉強的；不情願的","f":"adj.勉強的；不情願的","s":"U17","d":[194,190,271],"v":"4","k":"rɪˋlʌktənt","t":1,"x":{"s":"Betty was reluctant to accept her friend's suggestion because she thought she could come up with a better idea herself.","z":"貝蒂不太願意接受朋友的建議，因為她認為自己能想出更好的點子。","src":"102 年學測詞彙題第 5 題","form":"reluctant"}},
+{"w":"reluctantly","p":"adv.","g":"不情願地","f":"adv.不情願地","s":"U17","d":[374,308,477],"v":"超","k":"rɪˋlʌktəntlɪ","t":3},
+{"w":"unwilling","p":"adj.","g":"不願意的","f":"adj.不願意的","s":"U17","d":[196,104,271],"v":"超","k":"ʌnˋwɪlɪŋ","t":3},
+{"w":"reluctance","p":"n.","g":"勉強；不情願","f":"n.勉強；不情願","s":"U17","d":[187,200,229],"v":"超","k":"rɪˋlʌktəns","t":2},
+{"w":"fame","p":"n.","g":"名氣，名聲","f":"n.名氣，名聲(不可數)","s":"U17","d":[277,397,152],"v":"4","k":"fem","t":1},
+{"w":"famous","p":"adj.","g":"出名的","f":"adj.出名的","s":"U17","d":[190,399,464],"v":"1","k":"ˋfeməs","t":3},
+{"w":"frown","p":"v.","g":"皺眉頭","f":"vi.&n.皺眉頭","s":"U17","d":[206,472,99],"v":"4","k":"fraʊn","t":1},
+{"w":"margin","p":"n.","g":"頁邊空白；邊緣；利潤；差數","f":"n.頁邊空白；邊緣；利潤；差數","s":"U17","d":[279,131,513],"v":"4","k":"ˋmɑrdʒɪn","t":1},
+{"w":"marginal","p":"adj.","g":"頁邊的；邊緣的","f":"adj.頁邊的；邊緣的","s":"U17","d":[436,432,446],"v":"6","k":"ˋmɑrdʒɪnḷ","t":3},
+{"w":"edge","p":"n.","g":"邊緣","f":"n.邊緣","s":"U17","d":[492,513,421],"v":"2","k":"ɛdʒ","t":3},
+{"w":"brim","p":"n.","g":"邊緣","f":"n.邊緣","s":"U17","d":[533,319,310],"v":"超","k":"brɪm","t":3},
+{"w":"mild","p":"adj.","g":"(天氣)溫暖的；(個性)溫和的；(食物)味道淡的","f":"adj.(天氣)溫暖的；(個性)溫和的；(食物)味道淡的","s":"U17","d":[476,179,372],"v":"4","k":"maɪld","t":1},
+{"w":"gentle","p":"adj.","g":"(個性)溫柔的","f":"adj.(個性)溫柔的","s":"U17","d":[249,202,366],"v":"2","k":"ˋdʒɛntḷ","t":3},
+{"w":"dynamic","p":"adj.","g":"充滿活力的","f":"adj.充滿活力的","s":"U17","d":[252,456,386],"v":"4","k":"daɪˋnæmɪk","t":1},
+{"w":"energetic","p":"adj.","g":"充滿精力的","f":"adj.充滿精力的","s":"U17","d":[254,305,456],"v":"3","k":"ˏɛnɚˋdʒɛtɪk","t":3},
+{"w":"popularity","p":"n.","g":"聲望；普及，流行","f":"n.聲望；普及，流行","s":"U17","d":[201,314,504],"v":"4","k":"ˏpɑpjəˋlærətɪ","t":1},
+{"w":"popular","p":"adj.","g":"受歡迎的；大眾的，普遍的","f":"adj.受歡迎的；大眾的，普遍的","s":"U17","d":[514,342,121],"v":"1","k":"ˋpɑpjəlɚ","t":3},
+{"w":"popularize","p":"v.","g":"使流行，使大眾化","f":"vt.使流行，使大眾化","s":"U17","d":[368,158,169],"v":"超","k":"ˋpɑpjələˏraɪz","t":3},
+{"w":"reputation","p":"n.","g":"名聲","f":"n.名聲","s":"U17","d":[153,500,449],"v":"4","k":"ˏrɛpjəˋteʃən","t":3},
+{"w":"accent","p":"n.","g":"口音，腔調","f":"n.口音，腔調","s":"U17","d":[357,489,428],"v":"4","k":"ˋæksɛnt","t":1,"x":{"s":"The newcomer speaks with a strong Irish accent; he must be from Ireland.","z":"這位新來的人講話帶有濃厚的愛爾蘭腔，他一定是愛爾蘭人。","src":"105 年學測詞彙題第 3 題","form":"accent"}},
+{"w":"pronunciation","p":"n.","g":"發音","f":"n.發音","s":"U17","d":[238,212,159],"v":"4","k":"prəˏnʌnsɪˋeʃən","t":2},
+{"w":"pronounce","p":"v.","g":"發出……的聲音；發音","f":"vt.發出……的聲音&vi.發音","s":"U17","d":[355,158,430],"v":"3","k":"prəˋnaʊns","t":3},
+{"w":"syllable","p":"n.","g":"音節","f":"n.音節","s":"U17","d":[489,357,238],"v":"4","k":"ˋsɪləbḷ","t":2},
+{"w":"amateur","p":"n.","g":"業餘人士","f":"n.業餘人士&adj.業餘的","s":"U17","d":[157,295,467],"v":"4","k":"ˋæməˏtʃɚ","t":1},
+{"w":"professional","p":"n.","g":"專業人士","f":"n.專業人士&adj.專業的","s":"U17","d":[156,269,494],"v":"4","k":"prəˋfɛʃənḷ","t":3},
+{"w":"portray","p":"v.","g":"描述，描繪","f":"vt.描述，描繪","s":"U17","d":[355,418,439],"v":"4","k":"pɔrˋtre","t":1},
+{"w":"portrait","p":"n.","g":"肖像，畫像","f":"n.肖像，畫像","s":"U17","d":[415,326,164],"v":"3","k":"ˋpɔrtrɪt","t":3},
+{"w":"depict","p":"v.","g":"描述","f":"vt.描述","s":"U17","d":[418,430,114],"v":"5","k":"dɪˋpɪkt","t":3},
+{"w":"describe","p":"v.","g":"描述","f":"vt.描述","s":"U17","d":[430,439,114],"v":"2","k":"dɪˋskraɪb","t":3},
+{"w":"catalog","p":"n.","g":"(商品)型錄","f":"n.(商品)型錄(=catalogue〔英〕)&vt.為……編目","s":"U17","d":[325,427,233],"v":"4","k":"ˋkætəlɔg","t":1},
+{"w":"bulletin","p":"n.","g":"告示，公告；新聞快報","f":"n.告示，公告；新聞快報","s":"U17","d":[172,359,427],"v":"4","k":"ˋbʊlətən","t":1},
+{"w":"notice","p":"n.","g":"公告","f":"n.公告","s":"U17","d":[239,444,417],"v":"1","k":"ˋnotɪs","t":3},
+{"w":"instinct","p":"n.","g":"本性；本能；直覺","f":"n.本性；本能；直覺","s":"U17","d":[304,136,266],"v":"4","k":"ˋɪnstɪŋkt","t":1},
+{"w":"instinctive","p":"adj.","g":"本能的；直覺的","f":"adj.本能的；直覺的","s":"U17","d":[450,394,432],"v":"6","k":"ɪnˋstɪŋktɪv","t":3},
+{"w":"surrender","p":"n.","g":"投降","f":"n.投降&vi.&vt.(使)投降","s":"U17","d":[530,455,203],"v":"4","k":"səˋrɛndɚ","t":1},
+{"w":"glimpse","p":"v.","g":"瞥見","f":"n.&vt.瞥見","s":"U17","d":[286,458,297],"v":"4","k":"glɪmps","t":1},
+{"w":"memorize","p":"v.","g":"背熟，熟記","f":"vt.背熟，熟記","s":"U17","d":[281,16,260],"v":"4","k":"ˋmɛməˏraɪz","t":1},
+{"w":"memory","p":"n.","g":"記憶；回憶","f":"n.記憶；回憶","s":"U17","d":[0,261,321],"v":"2","k":"ˋmɛmərɪ","t":3},
+{"w":"memorial","p":"n.","g":"紀念碑","f":"n.紀念碑&adj.紀念的","s":"U17","d":[440,323,162],"v":"4","k":"məˋmorɪəl","t":2},
+{"w":"memoir","p":"n.","g":"傳記；回憶錄，自傳","f":"n.傳記；回憶錄，自傳","s":"U17","d":[163,324,359],"v":"超","k":"ˋmɛmwar","t":3},
+{"w":"monument","p":"n.","g":"紀念碑；紀念館","f":"n.紀念碑；紀念館","s":"U17","d":[359,231,159],"v":"4","k":"ˋmɑnjəmənt","t":3,"x":{"s":"The townspeople built a monument in memory of the brave teacher who sacrificed her life to save her students from a burning bus.","z":"鎮民建了一座紀念碑，紀念那位為了從燃燒的公車中救出學生而犧牲性命的勇敢老師。","src":"109 年學測詞彙題第 6 題","form":"monument"}},
+{"w":"memorable","p":"adj.","g":"值得紀念的；難忘的","f":"adj.值得紀念的；難忘的","s":"U17","d":[307,211,227],"v":"4","k":"ˋmɛmərəbḷ","t":2},
+{"w":"unforgettable","p":"adj.","g":"難忘的","f":"adj.難忘的","s":"U17","d":[309,353,199],"v":"超","k":"ˏʌnfəˋgɛtəbḷ","t":3},
+{"w":"oval","p":"adj.","g":"卵形的，橢圓形的","f":"adj.卵形的，橢圓形的&n.橢圓","s":"U17","d":[344,369,479],"v":"4","k":"ˋovḷ","t":1},
+{"w":"explosion","p":"n.","g":"爆炸；(感情、笑聲等的)爆發","f":"n.爆炸；(感情、笑聲等的)爆發","s":"U17","d":[521,277,131],"v":"4","k":"ɪkˋsplozən","t":1},
+{"w":"explode","p":"v.","g":"炸掉；爆炸","f":"vt.炸掉&vi.爆炸","s":"U17","d":[235,387,273],"v":"3","k":"ɪkˋsplod","t":3},
+{"w":"explosive","p":"adj.","g":"爆炸(性)的；爆發的；(局面等)一觸即發的","f":"adj.爆炸(性)的；爆發的；(局面等)一觸即發的&n.炸藥，爆炸物(可數，常用複數)","s":"U17","d":[501,258,287],"v":"4","k":"ɪkˋsplosɪv","t":2,"x":{"s":"To prevent terrorist attacks, the security guards at the airport check all luggage carefully to see if there are any explosive items or other dangerous objects.","z":"為了防止恐怖攻擊，機場的安檢人員會仔細檢查所有行李，看是否有任何易爆物品或其他危險物品。","src":"102 年指考詞彙題第 8 題","form":"explosive"}},
+{"w":"dynamite","p":"n.","g":"炸藥","f":"n.炸藥(不可數)","s":"U17","d":[414,275,226],"v":"超","k":"ˋdaɪnəˏmaɪt","t":3},
+{"w":"damp","p":"adj.","g":"潮溼的","f":"adj.潮溼的&n.溼氣(不可數)&vt.使潮溼","s":"U17","d":[371,413,434],"v":"4","k":"dæmp","t":1},
+{"w":"dampness","p":"n.","g":"潮溼，溼氣","f":"n.潮溼，溼氣(不可數)","s":"U17","d":[453,257,478],"v":"超","k":"ˋdæmpnəs","t":3},
+{"w":"dampen","p":"v.","g":"弄溼","f":"vt.弄溼","s":"U17","d":[332,360,178],"v":"超","k":"ˋdæmpən","t":3},
+{"w":"moist","p":"adj.","g":"潮溼的","f":"adj.潮溼的","s":"U17","d":[186,220,434],"v":"3","k":"mɔɪst","t":3,"x":{"s":"Since many of our house plants are from humid jungle environments, they need moist air to keep them green and healthy.","z":"由於我們許多室內植物都來自潮濕的叢林環境，它們需要濕潤的空氣才能保持翠綠健康。","src":"110 年學測詞彙題第 4 題","form":"moist"}},
+{"w":"humid","p":"adj.","g":"潮溼的","f":"adj.潮溼的","s":"U17","d":[186,219,371],"v":"3","k":"ˋhjumɪd","t":3},
+{"w":"dry","p":"adj.","g":"乾的","f":"adj.乾的&vt.使乾燥","s":"U17","d":[181,413,234],"v":"1","k":"draɪ","t":3},
+{"w":"rage","p":"n.","g":"憤怒；狂熱","f":"n.憤怒；狂熱&vi.發怒；肆虐","s":"U17","d":[302,136,267],"v":"4","k":"redʒ","t":1},
+{"w":"raging","p":"adj.","g":"狂暴而又猛烈的","f":"adj.狂暴而又猛烈的","s":"U17","d":[199,407,259],"v":"超","k":"ˋredʒɪŋ","t":3},
+{"w":"outrage","p":"v.","g":"使憤慨","f":"vt.使憤慨&n.憤慨；令人憤慨的事","s":"U17","d":[263,298,192],"v":"6","k":"ˋaʊtˏredʒ","t":3},
+{"w":"furious","p":"adj.","g":"憤怒的","f":"adj.憤怒的","s":"U17","d":[195,396,271],"v":"4","k":"ˋf(j)ʊrɪəs","t":1},
+{"w":"fury","p":"n.","g":"震怒","f":"n.震怒","s":"U17","d":[303,200,255],"v":"6","k":"ˋfjʊrɪ","t":3},
+{"w":"frustrate","p":"v.","g":"使灰心，使氣餒","f":"vt.使灰心，使氣餒","s":"U17","d":[298,404,244],"v":"4","k":"ˋfrʌsˏtret","t":1},
+{"w":"upset","p":"v.","g":"使難過","f":"vt.使難過","s":"U17","d":[228,330,405],"v":"2","k":"ʌpˋsɛt","t":3},
+{"w":"frustrated","p":"adj.","g":"感到灰心的，感到沮喪的","f":"adj.感到灰心的，感到沮喪的","s":"U17","d":[133,396,250],"v":"超","k":"ˋfrʌstretɪd","t":2,"x":{"s":"Though Kevin failed in last year's singing contest, he did not feel frustrated. This year he practiced day and night and finally won first place in the competition.","z":"儘管凱文去年在歌唱比賽中落敗，他並沒有感到氣餒。今年他日夜苦練，終於贏得比賽冠軍。","src":"102 年學測詞彙題第 14 題","form":"frustrated"}},
+{"w":"depressed","p":"adj.","g":"沮喪的","f":"adj.沮喪的","s":"U17","d":[396,104,190],"v":"超","k":"dɪˋprɛst","t":3},
+{"w":"discouraged","p":"adj.","g":"灰心的","f":"adj.灰心的","s":"U17","d":[396,271,190],"v":"超","k":"dɪsˋkɝɪdʒd","t":3},
+{"w":"frustrating","p":"adj.","g":"令人灰心的，令人沮喪的","f":"adj.令人灰心的，令人沮喪的","s":"U17","d":[398,214,409],"v":"超","k":"ˋfrʌstretɪŋ","t":2},
+{"w":"depressing","p":"adj.","g":"令人沮喪的","f":"adj.令人沮喪的","s":"U17","d":[408,419,398],"v":"超","k":"dɪˋprɛsɪŋ","t":3},
+{"w":"discouraging","p":"adj.","g":"令人灰心的","f":"adj.令人灰心的","s":"U17","d":[419,398,214],"v":"超","k":"dɪsˋkɝɪdʒɪŋ","t":3},
+{"w":"frustration","p":"n.","g":"挫折，挫敗","f":"n.挫折，挫敗","s":"U17","d":[302,229,255],"v":"4","k":"frʌˋstreʃən","t":2},
+{"w":"cruelty","p":"n.","g":"虐待；殘酷，殘暴","f":"n.虐待；殘酷，殘暴","s":"U17","d":[321,376,148],"v":"4","k":"ˋkruəltɪ","t":1},
+{"w":"cruel","p":"adj.","g":"殘酷的，無情的","f":"adj.殘酷的，無情的","s":"U17","d":[505,385,400],"v":"3","k":"ˋkruəl","t":3},
+{"w":"unkindness","p":"n.","g":"不仁慈","f":"n.不仁慈","s":"U17","d":[182,167,412],"v":"超","k":"ʌnˋkaɪndnəs","t":3},
+{"w":"scratch","p":"v.","g":"抓","f":"vt.抓&n.抓痕","s":"U17","d":[205,472,311],"v":"4","k":"skrætʃ","t":1,"x":{"s":"It is not easy for old people to scratch their backs, so they need help when their backs itch.","z":"老年人要抓自己的背並不容易，所以背癢時需要別人幫忙。","src":"97 年學測詞彙題第 2 題","form":"scratch"}},
+{"w":"retreat","p":"v.","g":"撤退","f":"vi.&n.撤退","s":"U17","d":[204,139,472],"v":"4","k":"rɪˋtrit","t":1},
+{"w":"withdraw","p":"v.","g":"撤退","f":"vi.撤退","s":"U17","d":[204,139,472],"v":"4","k":"wɪθˋdrɔ","t":3},
+{"w":"rescue","p":"v.","g":"拯救","f":"vt.&n.拯救","s":"U17","d":[498,334,262],"v":"4","k":"ˋrɛskju","t":1},
+{"w":"save","p":"v.","g":"拯救","f":"vt.拯救","s":"U17","d":[299,193,130],"v":"1","k":"sev","t":3},
+{"w":"globe","p":"n.","g":"地球儀；地球","f":"n.地球儀；地球","s":"U17","d":[142,275,513],"v":"4","k":"glob","t":1},
+{"w":"global","p":"adj.","g":"全球的","f":"adj.全球的","s":"U17","d":[447,345,433],"v":"3","k":"ˋglobḷ","t":3},
+{"w":"profitable","p":"adj.","g":"有利潤的；有益的","f":"adj.有利潤的；有益的","s":"U17","d":[227,174,420],"v":"4","k":"ˋprɑfɪtəbḷ","t":1,"x":{"s":"Selling fried chicken at the night market doesn't seem to be a decent business, but it is actually quite profitable.","z":"在夜市賣炸雞看似不是什麼體面的生意，但其實相當賺錢。","src":"95 年學測詞彙題第 8 題","form":"profitable"}},
+{"w":"profit","p":"n.","g":"利潤","f":"n.利潤&vi.獲利&vt.對……有利","s":"U17","d":[221,153,315],"v":"3","k":"ˋprɑfɪt","t":3},
+{"w":"profitably","p":"adv.","g":"有利地；有益地","f":"adv.有利地；有益地","s":"U17","d":[461,308,25],"v":"超","k":"ˋprɑfɪtəblɪ","t":3},
+{"w":"lucrative","p":"adj.","g":"有利可圖的","f":"adj.有利可圖的","s":"U17","d":[198,309,65],"v":"6","k":"ˋlukrətɪv","t":3},
+{"w":"prosper","p":"v.","g":"繁榮，興隆","f":"vi.繁榮，興隆","s":"U17","d":[498,276,286],"v":"4","k":"ˋprɑspɚ","t":1},
+{"w":"thrive","p":"v.","g":"興盛","f":"vi.興盛","s":"U17","d":[237,499,96],"v":"5","k":"θraɪv","t":3},
+{"w":"flourish","p":"v.","g":"茂盛","f":"vi.茂盛","s":"U17","d":[276,499,50],"v":"6","k":"ˋflɝɪʃ","t":3},
+{"w":"prosperous","p":"adj.","g":"興隆的，繁榮的","f":"adj.興隆的，繁榮的","s":"U17","d":[342,479,176],"v":"4","k":"ˋprɑspərəs","t":2},
+{"w":"thriving","p":"adj.","g":"興盛的","f":"adj.興盛的","s":"U17","d":[185,259,371],"v":"超","k":"ˋθraɪvɪŋ","t":3},
+{"w":"flourishing","p":"adj.","g":"茂盛的","f":"adj.茂盛的","s":"U17","d":[274,184,259],"v":"超","k":"ˋflɝɪʃɪŋ","t":3},
+{"w":"prosperity","p":"n.","g":"繁榮","f":"n.繁榮","s":"U17","d":[223,466,468],"v":"4","k":"prɑsˋpɛrətɪ","t":2,"x":{"s":"Many countries have been in recession for a long time; therefore, a lot of people look forward to economic prosperity in the coming year.","z":"許多國家長期處於衰退之中；因此，很多人期盼來年經濟繁榮。","src":"93 年敏督利颱風受災地區考生補救考試詞彙題第 3 題","form":"prosperity"}},
+{"w":"affluence","p":"n.","g":"富裕","f":"n.富裕","s":"U17","d":[223,508,63],"v":"超","k":"ˋæfluəns","t":3},
+{"w":"poverty","p":"n.","g":"貧窮","f":"n.貧窮","s":"U17","d":[221,455,346],"v":"3","k":"ˋpɑvɚtɪ","t":3},
+{"w":"infant","p":"n.","g":"嬰兒","f":"n.嬰兒","s":"U17","d":[367,338,295],"v":"4","k":"ˋɪnfənt","t":1},
+{"w":"baby","p":"n.","g":"嬰兒，小寶寶","f":"n.嬰兒，小寶寶","s":"U17","d":[429,467,294],"v":"1","k":"ˋbebɪ","t":3},
+{"w":"satellite","p":"n.","g":"衛星","f":"n.衛星","s":"U18","d":[365,483,421],"v":"4","k":"ˋsætlˏaɪt","t":1},
+{"w":"preferable","p":"adj.","g":"更合意的，更好的","f":"adj.更合意的，更好的(與介詞 to 並用)","s":"U18","d":[211,307,174],"v":"4","k":"ˋprɛfərəbl","t":1},
+{"w":"prefer","p":"v.","g":"比較喜歡","f":"vt.比較喜歡","s":"U18","d":[193,262,405],"v":"2","k":"prɪˋfɝ","t":3},
+{"w":"preference","p":"n.","g":"偏好，偏愛","f":"n.偏好，偏愛","s":"U18","d":[270,302,502],"v":"5","k":"ˋprɛfərəns","t":3,"x":{"s":"Among the high-risk group of heart disease are people with a preference for fat-rich foods.","z":"心臟病的高風險群體中包括對富含脂肪的食物有所偏好的人。","src":"89 年聯考詞彙題第 7 題","form":"preference"}},
+{"w":"ingredient","p":"n.","g":"(食品)成分；(成功的)要素","f":"n.(食品)成分；(成功的)要素","s":"U18","d":[428,422,115],"v":"4","k":"ɪnˋgridɪənt","t":1},
+{"w":"component","p":"n.","g":"構成要素；零件","f":"n.構成要素；零件","s":"U18","d":[173,435,209],"v":"5","k":"kəmˋponənt","t":3},
+{"w":"herd","p":"n.","g":"一群","f":"n.一群&vt.放牧","s":"U18","d":[364,520,471],"v":"4","k":"hɝd","t":1},
+{"w":"curl","p":"n.","g":"(一根)捲髮","f":"n.(一根)捲髮&vt.使捲曲","s":"U18","d":[162,422,435],"v":"4","k":"kɝl","t":1},
+{"w":"curly","p":"adj.","g":"捲曲的","f":"adj.捲曲的","s":"U18","d":[424,126,220],"v":"超","k":"ˋkɝlɪ","t":3},
+{"w":"enclose","p":"v.","g":"圍住；封入，附寄","f":"vt.圍住；封入，附寄","s":"U18","d":[178,333,384],"v":"4","k":"ɪnˋkloz","t":1},
+{"w":"enclosure","p":"n.","g":"圍住；(信函)附件","f":"n.圍住；(信函)附件","s":"U18","d":[233,484,285],"v":"超","k":"ɪnˋkloʒɚ","t":3},
+{"w":"include","p":"v.","g":"包含","f":"vt.包含","s":"U18","d":[216,297,393],"v":"2","k":"ɪnˋklud","t":3},
+{"w":"photography","p":"n.","g":"攝影","f":"n.攝影","s":"U18","d":[153,444,415],"v":"4","k":"fəˋtɑgrəfɪ","t":1},
+{"w":"photograph","p":"n.","g":"照片","f":"n.照片(=photo[ˋfoto])","s":"U18","d":[440,164,415],"v":"1","k":"ˋfotəˏgræf","t":3},
+{"w":"photographer","p":"n.","g":"攝影師","f":"n.攝影師","s":"U18","d":[445,343,402],"v":"3","k":"fəˋtɑgrəfɚ","t":3},
+{"w":"photographic","p":"adj.","g":"攝影的","f":"adj.攝影的","s":"U18","d":[443,485,401],"v":"5","k":"ˏfotəˋgræfɪk","t":3},
+{"w":"photogenic","p":"adj.","g":"很上相的，很適合拍照的","f":"adj.很上相的，很適合拍照的","s":"U18","d":[306,146,194],"v":"超","k":"ˏfotəˋdʒɛnɪk","t":3},
+{"w":"haste","p":"n.","g":"匆忙，急促","f":"n.匆忙，急促(不可數)","s":"U18","d":[454,411,523],"v":"4","k":"hest","t":1},
+{"w":"hasten","p":"v.","g":"催促","f":"vt.催促","s":"U18","d":[264,406,301],"v":"4","k":"ˋhesn","t":2},
+{"w":"hasty","p":"adj.","g":"急忙的","f":"adj.急忙的","s":"U18","d":[464,399,379],"v":"3","k":"ˋhestɪ","t":3},
+{"w":"nonsense","p":"n.","g":"胡說八道，廢話","f":"n.胡說八道，廢話(不可數)","s":"U18","d":[426,358,451],"v":"4","k":"ˋnɑnsəns","t":1},
+{"w":"gifted","p":"adj.","g":"有天賦的","f":"adj.有天賦的","s":"U18","d":[386,145,366],"v":"4","k":"ˋgɪftɪd","t":1},
+{"w":"gift","p":"n.","g":"天賦；禮物","f":"n.天賦；禮物","s":"U18","d":[378,267,20],"v":"1","k":"gɪft","t":3},
+{"w":"talented","p":"adj.","g":"有天賦的","f":"adj.有天賦的","s":"U18","d":[305,250,385],"v":"超","k":"ˋtæləntɪd","t":3},
+{"w":"brutal","p":"adj.","g":"殘酷的，殘忍的","f":"adj.殘酷的，殘忍的","s":"U18","d":[400,377,249],"v":"4","k":"ˋbrutl","t":1},
+{"w":"brute","p":"n.","g":"野獸","f":"n.野獸&adj.野蠻的","s":"U18","d":[512,383,224],"v":"超","k":"brut","t":3},
+{"w":"merciless","p":"adj.","g":"殘酷的","f":"adj.殘酷的","s":"U18","d":[399,379,247],"v":"超","k":"ˋmɝsɪləs","t":3},
+{"w":"kind","p":"adj.","g":"仁慈的","f":"adj.仁慈的","s":"U18","d":[247,366,386],"v":"1","k":"kaɪnd","t":3},
+{"w":"benevolent","p":"adj.","g":"仁慈的，厚道的","f":"adj.仁慈的，厚道的","s":"U18","d":[147,306,372],"v":"超","k":"bəˋnɛvələnt","t":3},
+{"w":"brutality","p":"n.","g":"殘酷","f":"n.殘酷","s":"U18","d":[191,200,101],"v":"超","k":"bruˋtælətɪ","t":2},
+{"w":"benevolence","p":"n.","g":"仁慈，厚道","f":"n.仁慈，厚道","s":"U18","d":[373,523,497],"v":"超","k":"bəˋnɛvələns","t":3},
+{"w":"kindness","p":"n.","g":"仁慈","f":"n.仁慈","s":"U18","d":[303,270,15],"v":"超","k":"ˋkaɪndnəs","t":3},
+{"w":"acid","p":"adj.","g":"酸(性)的；尖酸苛薄的","f":"adj.酸(性)的；尖酸苛薄的&n.酸(性)","s":"U18","d":[259,436,126],"v":"4","k":"ˋæsɪd","t":1},
+{"w":"alkaline","p":"adj.","g":"鹼性的","f":"adj.鹼性的","s":"U18","d":[258,344,476],"v":"超","k":"ˋælkəˏlaɪn","t":3},
+{"w":"motivate","p":"v.","g":"促使，激發","f":"vt.促使，激發","s":"U18","d":[281,169,448],"v":"4","k":"ˋmotəˏvet","t":1},
+{"w":"motive","p":"n.","g":"動機","f":"n.動機","s":"U18","d":[378,457,170],"v":"5","k":"ˋmotɪv","t":3},
+{"w":"inspire","p":"v.","g":"激勵","f":"vt.激勵","s":"U18","d":[301,329,228],"v":"4","k":"ɪnˋspaɪr","t":3},
+{"w":"encourage","p":"v.","g":"鼓勵","f":"vt.鼓勵","s":"U18","d":[301,405,189],"v":"2","k":"ɪnˋkɝɪdʒ","t":3},
+{"w":"stimulate","p":"v.","g":"刺激","f":"vt.刺激","s":"U18","d":[298,244,192],"v":"5","k":"ˋstɪmjəˏlet","t":3},
+{"w":"motivation","p":"n.","g":"動機；幹勁","f":"n.動機；幹勁","s":"U18","d":[376,5,170],"v":"4","k":"ˏmotəˋveʃən","t":2},
+{"w":"incentive","p":"n.","g":"動機","f":"n.動機","s":"U18","d":[529,457,165],"v":"5","k":"ɪnˋsɛntɪv","t":3},
+{"w":"drive","p":"n.","g":"幹勁，衝勁","f":"n.幹勁，衝勁","s":"U18","d":[187,397,502],"v":"1","k":"draɪv","t":3},
+{"w":"pessimistic","p":"adj.","g":"悲觀的","f":"adj.悲觀的","s":"U18","d":[271,104,135],"v":"4","k":"ˏpɛsəˋmɪstɪk","t":1},
+{"w":"pessimist","p":"n.","g":"悲觀者","f":"n.悲觀者","s":"U18","d":[157,494,318],"v":"4","k":"ˋpɛsəmɪst","t":3},
+{"w":"pessimism","p":"n.","g":"悲觀","f":"n.悲觀","s":"U18","d":[257,229,105],"v":"5","k":"ˋpɛsəmɪzəm","t":3},
+{"w":"optimistic","p":"adj.","g":"樂觀的","f":"adj.樂觀的","s":"U18","d":[268,135,104],"v":"3","k":"ˏɑptəˋmɪstɪk","t":3,"x":{"s":"Research suggests that people with outgoing personalities tend to be more optimistic, often expecting that good things will happen.","z":"研究顯示，性格外向的人往往較為樂觀，常常期待好事會發生。","src":"101 年學測詞彙題第 7 題","form":"optimistic"}},
+{"w":"frost","p":"n.","g":"霜","f":"n.霜&vt.&vi.結霜","s":"U18","d":[320,520,414],"v":"4","k":"frɑst","t":1},
+{"w":"defrost","p":"v.","g":"將……除霜","f":"vt.將……除霜","s":"U18","d":[183,387,332],"v":"超","k":"diˋfrɑst","t":3},
+{"w":"frosty","p":"adj.","g":"結霜的","f":"adj.結霜的","s":"U18","d":[184,516,220],"v":"超","k":"ˋfrɑstɪ","t":3},
+{"w":"container","p":"n.","g":"容器","f":"n.容器","s":"U18","d":[365,486,127],"v":"4","k":"kənˋtenɚ","t":1,"x":{"s":"If you put a container under a leaking faucet, you will be surprised at the amount of water collected in 24 hours.","z":"如果你在漏水的水龍頭下放一個容器，24 小時內接到的水量會讓你大吃一驚。","src":"114 年學測詞彙題第 1 題","form":"container"}},
+{"w":"contain","p":"v.","g":"包含","f":"vt.包含","s":"U18","d":[217,499,282],"v":"2","k":"kənˋten","t":3},
+{"w":"farewell","p":"n.","g":"告別；送別會","f":"n.告別；送別會","s":"U18","d":[137,106,410],"v":"4","k":"ˏfɛrˋwɛl","t":1},
+{"w":"capitalism","p":"n.","g":"資本主義","f":"n.資本主義(不可數)","s":"U18","d":[495,113,466],"v":"4","k":"ˋkæpɪtlˏɪzəm","t":1},
+{"w":"capital","p":"n.","g":"首都，首府；大寫字母；資本","f":"n.首都，首府；大寫字母；資本&adj.大寫的","s":"U18","d":[140,230,173],"v":"2","k":"ˋkæpətl","t":3},
+{"w":"capitalist","p":"n.","g":"資本家；資本主義者","f":"n.資本家；資本主義者","s":"U18","d":[294,463,493],"v":"4","k":"ˋkæpɪtlɪst","t":2},
+{"w":"imitate","p":"v.","g":"模仿，仿效","f":"vt.模仿，仿效","s":"U18","d":[169,336,264],"v":"4","k":"ˋɪməˏtet","t":1},
+{"w":"copy","p":"v.","g":"模仿","f":"vt.模仿","s":"U18","d":[16,458,297],"v":"1","k":"ˋkɑpɪ","t":3},
+{"w":"mimic","p":"v.","g":"模仿","f":"vt.模仿","s":"U18","d":[16,458,297],"v":"6","k":"ˋmɪmɪk","t":3},
+{"w":"imitation","p":"n.","g":"模仿；仿製品","f":"n.模仿(不可數)；仿製品(可數)","s":"U18","d":[340,322,449],"v":"4","k":"ˏɪməˋteʃən","t":2},
+{"w":"fake","p":"n.","g":"假貨，贗品，仿製品","f":"n.假貨，贗品，仿製品(可數)","s":"U18","d":[421,487,414],"v":"3","k":"fek","t":3},
+{"w":"disguise","p":"v.","g":"假扮，喬裝","f":"vt.&n.假扮，喬裝","s":"U18","d":[192,139,169],"v":"4","k":"dɪsˋgaɪz","t":1},
+{"w":"singular","p":"adj.","g":"單數的；奇特的；非凡的","f":"adj.單數的；奇特的；非凡的&n.(文法)單數形","s":"U18","d":[291,197,121],"v":"4","k":"ˋsɪŋgjəlɚ","t":1},
+{"w":"single","p":"adj.","g":"單一的；單身的","f":"adj.單一的；單身的&n.單身者","s":"U18","d":[123,313,342],"v":"2","k":"ˋsɪŋgl","t":3},
+{"w":"strange","p":"adj.","g":"奇怪的","f":"adj.奇怪的","s":"U18","d":[408,398,175],"v":"1","k":"strendʒ","t":3},
+{"w":"remarkable","p":"adj.","g":"非凡的，了不起的","f":"adj.非凡的，了不起的","s":"U18","d":[198,307,211],"v":"4","k":"rɪˋmɑrkəbl","t":3},
+{"w":"plural","p":"adj.","g":"複數的","f":"adj.複數的&n.(文法)複數形","s":"U18","d":[287,124,496],"v":"5","k":"ˋplurəl","t":3},
+{"w":"ancestor","p":"n.","g":"祖先；前身","f":"n.祖先；前身","s":"U18","d":[390,490,383],"v":"4","k":"ˋænsɛstɚ","t":1},
+{"w":"ancient","p":"adj.","g":"古老的","f":"adj.古老的","s":"U18","d":[462,123,313],"v":"2","k":"ˋenʃənt","t":3},
+{"w":"ancestry","p":"n.","g":"祖先，祖宗；血統","f":"n.祖先，祖宗；血統","s":"U18","d":[280,339,463],"v":"超","k":"ˋænsɛstrɪ","t":3},
+{"w":"forefather","p":"n.","g":"祖先","f":"n.祖先(常用複數)","s":"U18","d":[512,318,224],"v":"超","k":"ˋfɔrˏfɑðɚ","t":3},
+{"w":"influential","p":"adj.","g":"有影響力的","f":"adj.有影響力的","s":"U18","d":[506,250,460],"v":"4","k":"ˏɪnflʊˋɛnʃəl","t":1},
+{"w":"influence","p":"v.","g":"影響","f":"n.&vt.影響","s":"U18","d":[286,237,393],"v":"2","k":"ˋɪnfluəns","t":3},
+{"w":"tolerate","p":"v.","g":"容忍","f":"vt.容忍","s":"U18","d":[329,264,244],"v":"4","k":"ˋtɑləˏret","t":1,"x":{"s":"Since our classroom is not air-conditioned, we have to tolerate the heat during the hot summer days.","z":"由於教室沒有冷氣，炎熱的夏天我們只能忍受高溫。","src":"97 年學測詞彙題第 4 題","form":"tolerate"}},
+{"w":"stand","p":"v.","g":"忍耐","f":"vt.忍耐","s":"U18","d":[193,264,244],"v":"1","k":"stænd","t":3},
+{"w":"bear","p":"v.","g":"忍耐","f":"vt.忍耐","s":"U18","d":[263,406,98],"v":"1","k":"bɛr","t":3},
+{"w":"endure","p":"v.","g":"忍耐","f":"vt.忍耐","s":"U18","d":[263,405,329],"v":"4","k":"ɪnˋd(j)ʊr","t":3},
+{"w":"tolerance","p":"n.","g":"容忍","f":"n.容忍","s":"U18","d":[187,229,524],"v":"4","k":"ˋtɑlərəns","t":2,"x":{"s":"The teacher showed tolerance for the noise in the classroom and continued with his lecture as if he had not heard anything.","z":"老師對教室裡的吵鬧聲展現了包容，繼續講課，彷彿什麼都沒聽到。","src":"92 年學測補考詞彙題第 10 題","form":"tolerance"}},
+{"w":"endurance","p":"n.","g":"忍耐","f":"n.忍耐","s":"U18","d":[191,257,412],"v":"6","k":"ɪnˋd(j)ʊrəns","t":3},
+{"w":"intolerance","p":"n.","g":"不寬容；無法容忍","f":"n.不寬容；無法容忍","s":"U18","d":[165,136,321],"v":"超","k":"ɪnˋtɑlərəns","t":3},
+{"w":"tolerant","p":"adj.","g":"容忍的","f":"adj.容忍的","s":"U18","d":[249,379,375],"v":"4","k":"ˋtɑlərənt","t":2},
+{"w":"intolerant","p":"adj.","g":"不寬容的，無法容忍的","f":"adj.不寬容的，無法容忍的","s":"U18","d":[254,372,71],"v":"超","k":"ɪnˋtɑlərənt","t":3},
+{"w":"tolerable","p":"adj.","g":"可容忍的；尚可的","f":"adj.可容忍的；尚可的","s":"U18","d":[290,65,420],"v":"4","k":"ˋtɑlərəbl","t":2},
+{"w":"tolerably","p":"adv.","g":"可容忍地","f":"adv.可容忍地","s":"U18","d":[213,461,134],"v":"超","k":"ˋtɑlərəblɪ","t":3},
+{"w":"intolerable","p":"adj.","g":"不可容忍的","f":"adj.不可容忍的","s":"U18","d":[408,290,198],"v":"超","k":"ɪnˋtɑlərəbl","t":3},
+{"w":"arch","p":"n.","g":"拱門","f":"n.拱門&vt.&vi.(使)成弓形","s":"U18","d":[107,143,100],"v":"4","k":"ɑrtʃ","t":1},
+{"w":"curve","p":"v.","g":"(使)彎曲","f":"vt.&vi.(使)彎曲&n.彎曲；曲線","s":"U18","d":[95,387,333],"v":"4","k":"kɝv","t":3},
+{"w":"diverse","p":"adj.","g":"多樣的","f":"adj.多樣的","s":"U18","d":[125,460,293],"v":"4","k":"daɪˋvɝs","t":1},
+{"w":"various","p":"adj.","g":"各式各樣的","f":"adj.各式各樣的","s":"U18","d":[123,26,288],"v":"3","k":"ˋvɛrɪəs","t":3},
+{"w":"diversity","p":"n.","g":"多樣性；差異","f":"n.多樣性；差異","s":"U18","d":[451,478,284],"v":"4","k":"daɪˋvɝsətɪ","t":2},
+{"w":"variety","p":"n.","g":"多樣化","f":"n.多樣化","s":"U18","d":[354,212,389],"v":"3","k":"vəˋraɪətɪ","t":3},
+{"w":"guardian","p":"n.","g":"守護者，保衛者；(法定)監護人","f":"n.守護者，保衛者；(法定)監護人","s":"U18","d":[292,338,512],"v":"4","k":"ˋgɑrdɪən","t":1},
+{"w":"guard","p":"n.","g":"守衛","f":"n.守衛","s":"U18","d":[349,488,240],"v":"2","k":"gɑrd","t":3},
+{"w":"defender","p":"n.","g":"防衛者","f":"n.防衛者","s":"U18","d":[390,512,295],"v":"超","k":"dɪˋfɛndɚ","t":3},
+{"w":"broom","p":"n.","g":"掃把","f":"n.掃把","s":"U18","d":[272,503,518],"v":"4","k":"brum","t":1},
+{"w":"broomstick","p":"n.","g":"帚柄","f":"n.帚柄","s":"U18","d":[272,483,518],"v":"超","k":"ˋbrumˏstɪk","t":3},
+{"w":"confusion","p":"n.","g":"混亂；混淆，困惑","f":"n.混亂；混淆，困惑","s":"U18","d":[89,243,200],"v":"4","k":"kənˋfjuʒən","t":1},
+{"w":"destruction","p":"n.","g":"破壞","f":"n.破壞(不可數)","s":"U18","d":[370,527,392],"v":"4","k":"dɪˋstrʌkʃən","t":1},
+{"w":"diagram","p":"n.","g":"圖解，示意圖","f":"n.圖解，示意圖","s":"U18","d":[417,162,171],"v":"4","k":"ˋdaɪəˏgræm","t":1},
+{"w":"graph","p":"n.","g":"(直線或曲線表示的)圖表","f":"n.(直線或曲線表示的)圖表","s":"U18","d":[427,162,357],"v":"4","k":"græf","t":2},
+{"w":"chart","p":"n.","g":"(塊狀)圖表","f":"n.(塊狀)圖表","s":"U18","d":[162,428,233],"v":"2","k":"tʃɑrt","t":3},
+{"w":"statistic","p":"n.","g":"統計資料，統計數據","f":"n.統計資料，統計數據(常用複數)","s":"U18","d":[172,159,163],"v":"4","k":"stəˋtɪstɪk","t":2},
+{"w":"statistics","p":"n.","g":"統計學","f":"n.統計學(不可數)","s":"U18","d":[222,226,500],"v":"4","k":"stəˋtɪstɪks","t":2},
+{"w":"workplace","p":"n.","g":"職場，工作場所","f":"n.職場，工作場所","s":"U18","d":[209,100,533],"v":"4","k":"ˋwɝkˏples","t":1},
+{"w":"torture","p":"v.","g":"折磨","f":"vt.&n.折磨","s":"U18","d":[298,262,28],"v":"4","k":"ˋtɔrtʃɚ","t":1},
+{"w":"abuse","p":"v.","g":"虐待","f":"vt.&[əˋbjus]n.虐待","s":"U18","d":[404,193,244],"v":"5","k":"əˋbjuz","t":3},
+{"w":"sprinkle","p":"v.","g":"撒","f":"vt.撒","s":"U18","d":[360,311,335],"v":"4","k":"ˋsprɪŋkl","t":1},
+{"w":"spray","p":"v.","g":"噴灑","f":"vt.噴灑","s":"U18","d":[360,311,335],"v":"3","k":"spre","t":3},
+{"w":"loosen","p":"v.","g":"鬆開；放鬆(限制等)；變鬆","f":"vt.鬆開；放鬆(限制等)&vi.變鬆","s":"U18","d":[335,311,129],"v":"4","k":"ˋlusn","t":1,"x":{"s":"These warm-up exercises are designed to help people loosen their muscles and prevent injuries.","z":"這些暖身運動是為了幫助人們放鬆肌肉、預防受傷而設計的。","src":"103 年學測詞彙題第 4 題","form":"loosen"}},
+{"w":"relax","p":"v.","g":"(使)放鬆","f":"vt.&vi.(使)放鬆","s":"U18","d":[207,311,129],"v":"3","k":"rɪˋlæks","t":3},
+{"w":"tighten","p":"v.","g":"(使)變緊","f":"vt.&vi.(使)變緊","s":"U18","d":[333,129,311],"v":"3","k":"ˋtaɪtn","t":3},
+{"w":"immigrate","p":"v.","g":"移民（由外移入）","f":"vi.移民（由外移入）","s":"U19","d":[337,362,96],"v":"4","k":"ˋɪməˏgret","t":1},
+{"w":"emigrate","p":"v.","g":"移民（由內移出）","f":"vi.移民（由內移出）","s":"U19","d":[336,363,96],"v":"6","k":"ˋɛməˏgret","t":3},
+{"w":"immigrant","p":"n.","g":"移民者（由外移入）","f":"n.移民者（由外移入）","s":"U19","d":[339,269,224],"v":"4","k":"ˋɪməgrənt","t":2},
+{"w":"emigrant","p":"n.","g":"移民者（由內移出）","f":"n.移民者（由內移出）","s":"U19","d":[338,467,463],"v":"6","k":"ˋɛməˏgrənt","t":3},
+{"w":"immigration","p":"n.","g":"移居（由外移入）","f":"n.移居（由外移入）","s":"U19","d":[341,131,426],"v":"4","k":"ˏɪməˋgreʃən","t":2},
+{"w":"emigration","p":"n.","g":"移居（由內移出）","f":"n.移居（由內移出）","s":"U19","d":[340,370,524],"v":"6","k":"ˏɛməˋgreʃən","t":3},
+{"w":"portable","p":"adj.","g":"可攜帶的，手提的","f":"adj.可攜帶的，手提的","s":"U19","d":[344,369,176],"v":"4","k":"ˋpɔrtəbl̩","t":1,"x":{"s":"Julie wants to buy a portable computer so that she can carry it around when she travels.","z":"茱莉想買一台可攜式電腦，這樣她旅行時就能隨身攜帶。","src":"93 年學測詞彙題第 3 題","form":"portable"}},
+{"w":"porter","p":"n.","g":"搬運工，挑夫","f":"n.搬運工，挑夫","s":"U19","d":[423,402,361],"v":"6","k":"ˋpɔrtɚ","t":3},
+{"w":"potable","p":"adj.","g":"可飲用的","f":"adj.可飲用的","s":"U19","d":[342,218,176],"v":"超","k":"ˋpotəbl̩","t":3},
+{"w":"technological","p":"adj.","g":"科技的","f":"adj.科技的","s":"U19","d":[446,485,210],"v":"4","k":"ˏtɛknəˋlɑdʒɪkl̩","t":1},
+{"w":"technology","p":"n.","g":"科技","f":"n.科技","s":"U19","d":[43,111,222],"v":"2","k":"tɛkˋnɑlədʒɪ","t":3},
+{"w":"technical","p":"adj.","g":"技術的","f":"adj.技術的","s":"U19","d":[433,442,241],"v":"3","k":"ˋtɛknɪkl̩","t":3},
+{"w":"technician","p":"n.","g":"技師","f":"n.技師","s":"U19","d":[532,431,519],"v":"4","k":"tɛkˋnɪʃən","t":2},
+{"w":"engineer","p":"n.","g":"工程師","f":"n.工程師","s":"U19","d":[532,488,317],"v":"1","k":"ˏɛndʒəˋnɪr","t":3},
+{"w":"mechanic","p":"n.","g":"機械工","f":"n.機械工","s":"U19","d":[488,519,532],"v":"4","k":"məˋkænɪk","t":3},
+{"w":"hardship","p":"n.","g":"艱苦","f":"n.艱苦","s":"U19","d":[397,243,255],"v":"4","k":"ˋhɑrdʃɪp","t":1},
+{"w":"difficulty","p":"n.","g":"困難","f":"n.困難","s":"U19","d":[528,132,284],"v":"2","k":"ˋdɪfəˏkʌltɪ","t":3},
+{"w":"glorious","p":"adj.","g":"榮耀的","f":"adj.榮耀的","s":"U19","d":[199,175,214],"v":"4","k":"ˋglɔrɪəs","t":1},
+{"w":"glory","p":"n.","g":"榮耀","f":"n.榮耀","s":"U19","d":[530,132,243],"v":"3","k":"ˋglɔrɪ","t":3},
+{"w":"glorify","p":"v.","g":"頌揚，發揚光大","f":"vt.頌揚，發揚光大","s":"U19","d":[158,509,154],"v":"超","k":"ˋglɔrəˏfaɪ","t":3},
+{"w":"honorable","p":"adj.","g":"光榮的；值得尊敬的","f":"adj.光榮的；值得尊敬的","s":"U19","d":[65,307,394],"v":"5","k":"ˋɑnərəbl̩","t":3},
+{"w":"usage","p":"n.","g":"(字的)用法","f":"n.(字的)用法","s":"U19","d":[155,325,489],"v":"4","k":"ˋjusɪdʒ","t":1},
+{"w":"use","p":"n.","g":"(某物的)用途","f":"n.(某物的)用途","s":"U19","d":[528,523,246],"v":"1","k":"ˋjus","t":3},
+{"w":"sculpture","p":"n.","g":"雕刻；雕刻作品","f":"n.雕刻（不可數）；雕刻作品（可數）&vi.雕刻","s":"U19","d":[326,173,128],"v":"4","k":"ˋskʌlptʃɚ","t":1},
+{"w":"sculpt","p":"v.","g":"雕刻","f":"vi.&vt.雕刻","s":"U19","d":[332,273,183],"v":"超","k":"skʌlpt","t":3},
+{"w":"sculptor","p":"n.","g":"雕刻師；雕刻家","f":"n.雕刻師；雕刻家","s":"U19","d":[343,423,445],"v":"6","k":"ˋskʌlptɚ","t":3},
+{"w":"bloom","p":"v.","g":"(觀賞植物的花)開花","f":"n.&vi.(觀賞植物的花)開花","s":"U19","d":[336,183,168],"v":"4","k":"blum","t":1},
+{"w":"blossom","p":"v.","g":"(果樹的花)開花","f":"n.&vi.(果樹的花)開花","s":"U19","d":[336,334,311],"v":"4","k":"ˋblɑsəm","t":2},
+{"w":"hardware","p":"n.","g":"硬體","f":"n.硬體（不可數）","s":"U19","d":[365,525,319],"v":"4","k":"ˋhɑrdˏwɛr","t":1},
+{"w":"software","p":"n.","g":"軟體","f":"n.軟體（不可數）","s":"U19","d":[364,483,275],"v":"4","k":"ˋsɔftˏwɛr","t":2},
+{"w":"idle","p":"adj.","g":"遊手好閒的","f":"adj.遊手好閒的&vt.虛度（光陰）（與副詞 away 並用）&vi.閒蕩（與副詞around 並用）","s":"U19","d":[253,456,146],"v":"4","k":"ˋaɪdl̩","t":1},
+{"w":"idol","p":"n.","g":"偶像","f":"n.偶像","s":"U19","d":[391,157,493],"v":"4","k":"ˋaɪdl̩","t":2},
+{"w":"idolize","p":"v.","g":"把……當偶像崇拜","f":"vt.把……當偶像崇拜","s":"U19","d":[150,509,192],"v":"超","k":"ˋaɪdl̩ˏaɪz","t":3},
+{"w":"durable","p":"adj.","g":"持久的；耐用的","f":"adj.持久的；耐用的","s":"U19","d":[181,413,342],"v":"4","k":"ˋd(j)ʊrəbl̩","t":1},
+{"w":"duration","p":"n.","g":"持久","f":"n.持久；持續的時間","s":"U19","d":[322,524,341],"v":"6","k":"d(j)ʊˋreʃən","t":3},
+{"w":"hard-wearing","p":"adj.","g":"耐久的","f":"adj.耐久的〔英〕","s":"U19","d":[219,185,476],"v":"超","k":"ˏhɑrdˋwɛrɪŋ","t":3},
+{"w":"elegant","p":"adj.","g":"高雅的，有氣質的；漂亮的","f":"adj.高雅的，有氣質的；漂亮的","s":"U19","d":[306,511,147],"v":"4","k":"ˋɛləgənt","t":1},
+{"w":"elegance","p":"n.","g":"高雅","f":"n.高雅","s":"U19","d":[151,256,389],"v":"超","k":"ˋɛləgəns","t":3},
+{"w":"elegantly","p":"adv.","g":"高雅地","f":"adv.高雅地","s":"U19","d":[134,477,308],"v":"超","k":"ˋɛləgəntlɪ","t":3},
+{"w":"graceful","p":"adj.","g":"優雅的","f":"adj.優雅的","s":"U19","d":[252,247,377],"v":"4","k":"ˋgresfəl","t":3,"x":{"s":"The ballet dancers' graceful movements delighted all the audience.","z":"芭蕾舞者優雅的動作讓所有觀眾都感到欣喜。","src":"90 年學測詞彙題第 1 題","form":"graceful"}},
+{"w":"remedy","p":"n.","g":"治療法；補救","f":"n.治療法；補救（皆為可數，與介詞 for 並用）&vt.補救","s":"U19","d":[526,523,513],"v":"4","k":"ˋrɛmədɪ","t":1},
+{"w":"thoughtful","p":"adj.","g":"體貼的；沉思的","f":"adj.體貼的；沉思的","s":"U19","d":[202,305,375],"v":"4","k":"ˋθɔtfəl","t":1},
+{"w":"thought","p":"n.","g":"思想","f":"n.思想","s":"U19","d":[261,2,457],"v":"2","k":"θɔt","t":3},
+{"w":"considerate","p":"adj.","g":"體貼的","f":"adj.體貼的","s":"U19","d":[459,305,245],"v":"5","k":"kənˋsɪdərət","t":3,"x":{"s":"When dining at a restaurant, we need to be considerate of other customers and keep our conversations at an appropriate noise level.","z":"在餐廳用餐時，我們需要顧及其他顧客，並將談話保持在適當的音量。","src":"103 年指考詞彙題第 1 題","form":"considerate"}},
+{"w":"youthful","p":"adj.","g":"年輕人的；年輕的","f":"adj.年輕人的；年輕的","s":"U19","d":[377,133,510],"v":"4","k":"ˋjuθfəl","t":1},
+{"w":"young","p":"adj.","g":"青春的，年輕的","f":"adj.青春的，年輕的","s":"U19","d":[138,242,253],"v":"1","k":"jʌŋ","t":3},
+{"w":"youth","p":"n.","g":"青春，年輕；青年時期；年輕人","f":"n.青春，年輕；青年時期；年輕人","s":"U19","d":[504,177,321],"v":"2","k":"juθ","t":3},
+{"w":"youngster","p":"n.","g":"年輕人","f":"n.年輕人","s":"U19","d":[494,292,429],"v":"3","k":"ˋjʌŋstɚ","t":3},
+{"w":"breed","p":"v.","g":"繁殖；產生（惡果）","f":"vt.繁殖；產生（惡果）&vi.繁殖&n.品種","s":"U19","d":[235,387,178],"v":"4","k":"brid","t":1},
+{"w":"well-bred","p":"adj.","g":"有教養的","f":"adj.有教養的","s":"U19","d":[456,252,400],"v":"超","k":"ˏwɛlˋbrɛd","t":3},
+{"w":"ill-bred","p":"adj.","g":"沒教養的","f":"adj.沒教養的","s":"U19","d":[366,247,505],"v":"超","k":"ˏɪlˋbrɛd","t":3},
+{"w":"drill","p":"v.","g":"鑽（洞）；訓練","f":"vi.&vt.鑽（洞）；訓練&n.鑽頭；訓練","s":"U19","d":[331,384,273],"v":"4","k":"drɪl","t":1},
+{"w":"train","p":"v.","g":"訓練","f":"vi.&vt.訓練","s":"U19","d":[130,207,160],"v":"1","k":"tren","t":3},
+{"w":"exercise","p":"n.","g":"練習","f":"n.練習","s":"U19","d":[527,522,322],"v":"1","k":"ˋɛksɚˏsaɪz","t":3},
+{"w":"newcomer","p":"n.","g":"新手","f":"n.新手","s":"U19","d":[367,318,429],"v":"4","k":"ˋn(j)uˏkʌmɚ","t":1},
+{"w":"novice","p":"n.","g":"新手","f":"n.新手","s":"U19","d":[493,367,429],"v":"6","k":"ˋnɑvɪs","t":3},
+{"w":"infection","p":"n.","g":"感染","f":"n.感染","s":"U19","d":[529,524,322],"v":"4","k":"ɪnˋfɛkʃən","t":1},
+{"w":"infect","p":"v.","g":"感染","f":"vt.感染","s":"U19","d":[448,509,160],"v":"5","k":"ɪnˋfɛkt","t":3},
+{"w":"infectious","p":"adj.","g":"傳染性的","f":"adj.傳染性的","s":"U19","d":[166,450,353],"v":"6","k":"ɪnˋfɛkʃəs","t":3,"x":{"s":"People with an infectious illness should avoid going to public places to keep the diseases from spreading.","z":"患有傳染性疾病的人應避免去公共場所，以防疾病傳播。","src":"110 年指考詞彙題第 9 題","form":"infectious"}},
+{"w":"contagion","p":"n.","g":"感染","f":"n.感染","s":"U19","d":[528,370,524],"v":"超","k":"kənˋtedʒən","t":3},
+{"w":"ashamed","p":"adj.","g":"感到可恥的","f":"adj.感到可恥的","s":"U19","d":[195,104,190],"v":"4","k":"əˋʃemd","t":1},
+{"w":"shame","p":"n.","g":"恥辱","f":"n.恥辱","s":"U19","d":[351,302,267],"v":"2","k":"ʃem","t":3},
+{"w":"shameful","p":"adj.","g":"令人感到可恥的","f":"adj.令人感到可恥的","s":"U19","d":[289,407,32],"v":"4","k":"ˋʃemfəl","t":2},
+{"w":"shameless","p":"adj.","g":"無恥的","f":"adj.無恥的","s":"U19","d":[252,245,385],"v":"超","k":"ˋʃemləs","t":2},
+{"w":"brazen","p":"adj.","g":"肆無忌憚的","f":"adj.肆無忌憚的","s":"U19","d":[250,379,249],"v":"超","k":"ˋbrezən","t":3},
+{"w":"athletic","p":"adj.","g":"運動的","f":"adj.運動的","s":"U19","d":[447,485,347],"v":"4","k":"æθˋlɛtɪk","t":1},
+{"w":"athlete","p":"n.","g":"運動員","f":"n.運動員","s":"U19","d":[348,441,240],"v":"3","k":"ˋæθlit","t":3},
+{"w":"athletics","p":"n.","g":"體育活動","f":"n.體育活動（不可數）","s":"U19","d":[152,454,41],"v":"5","k":"æθˋlɛtɪks","t":3},
+{"w":"amuse","p":"v.","g":"使娛樂，使快樂；使發笑","f":"vt.使娛樂，使快樂；使發笑","s":"U19","d":[330,192,298],"v":"4","k":"əˋmjuz","t":1},
+{"w":"entertain","p":"v.","g":"使娛樂","f":"vt.使娛樂","s":"U19","d":[301,263,228],"v":"4","k":"ˏɛntɚˋten","t":3},
+{"w":"please","p":"v.","g":"取悅","f":"vt.取悅","s":"U19","d":[300,98,330],"v":"1","k":"pliz","t":3},
+{"w":"amusing","p":"adj.","g":"好笑的；有趣的","f":"adj.好笑的；有趣的","s":"U19","d":[197,19,398],"v":"超","k":"əˋmjuzɪŋ","t":2},
+{"w":"interesting","p":"adj.","g":"有趣的","f":"adj.有趣的","s":"U19","d":[309,289,198],"v":"1","k":"ˋɪnt(ə)rɪstɪŋ","t":3},
+{"w":"funny","p":"adj.","g":"滑稽逗笑的","f":"adj.滑稽逗笑的","s":"U19","d":[420,197,353],"v":"1","k":"ˋfʌnɪ","t":3},
+{"w":"amusement","p":"n.","g":"娛樂；消遣，娛樂活動","f":"n.娛樂；消遣，娛樂活動","s":"U19","d":[265,277,201],"v":"4","k":"əˋmjuzmənt","t":2},
+{"w":"pastime","p":"n.","g":"消遣","f":"n.消遣","s":"U19","d":[243,151,284],"v":"6","k":"ˋpæsˏtaɪm","t":3},
+{"w":"entertainment","p":"n.","g":"娛樂","f":"n.娛樂","s":"U19","d":[31,395,524],"v":"4","k":"ˏɛntɚˋtenmənt","t":3,"x":{"s":"Movies, sports and reading are forms of entertainment. They help us relax.","z":"電影、運動和閱讀是娛樂的形式。它們幫助我們放鬆。","src":"82 年聯考詞彙題第 3 題","form":"entertainment"}},
+{"w":"dusty","p":"adj.","g":"蒙上灰塵的","f":"adj.蒙上灰塵的","s":"U19","d":[516,274,181],"v":"4","k":"ˋdʌstɪ","t":1},
+{"w":"dust","p":"n.","g":"灰塵","f":"n.灰塵","s":"U19","d":[180,320,272],"v":"3","k":"dʌst","t":3},
+{"w":"telegraph","p":"n.","g":"電報，電信","f":"n.電報，電信&vt.用電報發送","s":"U19","d":[324,239,444],"v":"4","k":"ˋtɛləˏgræf","t":1},
+{"w":"telecommunications","p":"n.","g":"電信；電訊","f":"n.電信；電訊（恆用複數）","s":"U19","d":[323,171,444],"v":"6","k":"ˏtɛləkəˏmjunəˋkeʃənz","t":3},
+{"w":"telegram","p":"n.","g":"電報","f":"n.電報","s":"U19","d":[323,128,239],"v":"超","k":"ˋtɛləˏgræm","t":2},
+{"w":"mislead","p":"v.","g":"誤導","f":"vt.誤導","s":"U19","d":[161,439,430],"v":"4","k":"mɪsˋlid","t":1},
+{"w":"misleading","p":"adj.","g":"誤導人的","f":"adj.誤導人的","s":"U19","d":[199,407,70],"v":"超","k":"mɪsˋlidɪŋ","t":2},
+{"w":"false","p":"adj.","g":"錯誤的，不真實的","f":"adj.錯誤的，不真實的","s":"U19","d":[409,227,356],"v":"2","k":"fɔls","t":3},
+{"w":"sledge","p":"n.","g":"雪橇","f":"n.雪橇〔英〕(=sled[slɛd]〔美〕)","s":"U19","d":[503,226,515],"v":"4","k":"slɛdʒ","t":1},
+{"w":"sleigh","p":"n.","g":"(由馬、馴鹿等拉的)大型敞篷雪橇","f":"n.(由馬、馴鹿等拉的)大型敞篷雪橇","s":"U19","d":[435,233,428],"v":"超","k":"sle","t":2},
+{"w":"plumber","p":"n.","g":"水管工（人）","f":"n.水管工（人）","s":"U19","d":[343,431,532],"v":"4","k":"ˋplʌmɚ","t":1},
+{"w":"crunchy","p":"adj.","g":"清脆的","f":"adj.清脆的","s":"U19","d":[234,434,219],"v":"4","k":"ˋkrʌntʃɪ","t":1},
+{"w":"crunch","p":"v.","g":"清脆地咬嚼","f":"vt.清脆地咬嚼","s":"U19","d":[24,438,281],"v":"超","k":"krʌntʃ","t":3},
+{"w":"alternative","p":"n.","g":"選擇，替代方案","f":"n.選擇，替代方案&adj.替代的","s":"U19","d":[497,523,341],"v":"4","k":"ɔlˋtɝnətɪv","t":1},
+{"w":"autograph","p":"n.","g":"(尤指名人的)親筆簽名","f":"n.(尤指名人的)親筆簽名&vt.(名人)簽名於","s":"U19","d":[324,444,162],"v":"4","k":"ˋɔtəˏgræf","t":1},
+{"w":"signature","p":"n.","g":"(簽在公文等上的)簽名，簽署","f":"n.(簽在公文等上的)簽名，簽署","s":"U19","d":[324,230,422],"v":"4","k":"ˋsɪgnətʃɚ","t":3},
+{"w":"beggar","p":"n.","g":"乞丐","f":"n.乞丐","s":"U19","d":[225,251,390],"v":"4","k":"ˋbɛgɚ","t":1},
+{"w":"beg","p":"v.","g":"乞求","f":"vi.&vt.乞求","s":"U19","d":[161,418,300],"v":"2","k":"bɛg","t":3},
+{"w":"tramp","p":"n.","g":"流浪漢，乞丐","f":"n.流浪漢，乞丐","s":"U19","d":[348,445,361],"v":"超","k":"træmp","t":3},
+{"w":"experimental","p":"adj.","g":"實驗性的","f":"adj.實驗性的","s":"U19","d":[141,442,401],"v":"4","k":"ɪkˏspɛrəˋmɛntl̩","t":1},
+{"w":"trial","p":"adj.","g":"試驗的","f":"adj.試驗的","s":"U19","d":[347,446,210],"v":"2","k":"ˋtraɪəl","t":3},
+{"w":"muddy","p":"adj.","g":"泥濘的","f":"adj.泥濘的","s":"U19","d":[185,424,234],"v":"4","k":"ˋmʌdɪ","t":1},
+{"w":"cube","p":"n.","g":"立方體；方塊物","f":"n.立方體；方塊物&vt.把（食物）切成小方塊","s":"U20","d":[414,233,484],"v":"4","k":"ˋkjub","t":1},
+{"w":"cubic","p":"adj.","g":"立方體的；（數學）立方的","f":"adj.立方體的；（數學）立方的","s":"U20","d":[413,516,234],"v":"超","k":"ˋkjubɪk","t":2},
+{"w":"murmur","p":"n.","g":"低語聲","f":"n.低語聲&vi.&vt.低語說&vi.私下抱怨","s":"U20","d":[167,453,284],"v":"4","k":"ˋmɝmɚ","t":1},
+{"w":"whisper","p":"v.","g":"低語，耳語","f":"vt.&vi.低語，耳語","s":"U20","d":[168,332,206],"v":"2","k":"ˋ(h)wɪspɚ","t":3},
+{"w":"complain","p":"v.","g":"抱怨","f":"vt.&vi.抱怨","s":"U20","d":[160,418,276],"v":"3","k":"kəmˋplen","t":3},
+{"w":"biography","p":"n.","g":"傳記","f":"n.傳記","s":"U20","d":[239,415,323],"v":"4","k":"baɪˋɑgrəfɪ","t":1},
+{"w":"biographer","p":"n.","g":"傳記作家","f":"n.傳記作家","s":"U20","d":[240,532,402],"v":"超","k":"baɪˋɑgrəfɚ","t":3},
+{"w":"biographical","p":"adj.","g":"傳記的","f":"adj.傳記的","s":"U20","d":[241,345,401],"v":"超","k":"ˏbaɪəˋgræfɪkḷ","t":3},
+{"w":"biographic","p":"adj.","g":"傳記的","f":"adj.傳記的","s":"U20","d":[241,432,485],"v":"超","k":"ˏbaɪəˋgræfɪk","t":3},
+{"w":"autobiography","p":"n.","g":"自傳","f":"n.自傳","s":"U20","d":[427,238,417],"v":"4","k":"ˏɔtəbaɪˋɑgrəfɪ","t":2},
+{"w":"autobiographer","p":"n.","g":"自傳作者","f":"n.自傳作者","s":"U20","d":[350,402,431],"v":"超","k":"ˏɔtəbaɪˋɑgrəfɚ","t":3},
+{"w":"autobiographical","p":"adj.","g":"自傳的","f":"adj.自傳的","s":"U20","d":[345,241,401],"v":"超","k":"ˏɔtəˏbaɪəˋgræfɪkḷ","t":3},
+{"w":"autobiographic","p":"adj.","g":"自傳的","f":"adj.自傳的","s":"U20","d":[1,241,347],"v":"超","k":"ˏɔtəˏbaɪəˋgræfɪk","t":3},
+{"w":"interact","p":"v.","g":"互動","f":"vi.互動","s":"U20","d":[393,237,262],"v":"4","k":"ˏɪntɚˋækt","t":1,"x":{"s":"John should interact more often with his friends and family after work, instead of staying in his room to play computer games.","z":"約翰下班後應該多和朋友、家人互動，而不是待在房間裡打電腦遊戲。","src":"104 年學測詞彙題第 14 題","form":"interact"}},
+{"w":"interaction","p":"n.","g":"互動","f":"n.互動（常與介詞with 或 between 並用）","s":"U20","d":[392,266,284],"v":"4","k":"ˏɪntɚˋækʃən","t":2,"x":{"s":"To encourage classroom interaction, the teacher divided the class into groups and asked them to solve a problem together with their partners.","z":"為了鼓勵學生在課堂上互動，老師將全班分組，讓他們與同伴一起解決問題。","src":"110 年學測詞彙題第 7 題","form":"interaction"}},
+{"w":"interactive","p":"adj.","g":"相互作用的","f":"adj.相互作用的","s":"U20","d":[125,394,166],"v":"超","k":"ˏɪntɚˋæktɪv","t":2},
+{"w":"disorder","p":"n.","g":"無秩序，雜亂","f":"n.無秩序，雜亂&vt.使混亂","s":"U20","d":[314,182,528],"v":"4","k":"dɪsˋɔrdɚ","t":1,"x":{"s":"Fleming had long been known for having an untidy laboratory. One morning in 1928, this disorder proved very fortunate.","z":"弗萊明的實驗室一向以凌亂出名。1928 年的一個早上，這種凌亂卻帶來了好運。","src":"109 年指考克漏字第 16 題","form":"disorder"}},
+{"w":"disorderly","p":"adj.","g":"混亂的，雜亂的","f":"adj.混亂的，雜亂的","s":"U20","d":[196,469,133],"v":"超","k":"dɪsˋɔrdɚlɪ","t":3},
+{"w":"mess","p":"n.","g":"雜亂","f":"n.雜亂","s":"U20","d":[489,203,182],"v":"3","k":"mɛs","t":3},
+{"w":"chaos","p":"n.","g":"混亂，雜亂","f":"n.混亂，雜亂","s":"U20","d":[403,395,354],"v":"5","k":"ˋkeɑs","t":3},
+{"w":"order","p":"n.","g":"秩序","f":"n.秩序","s":"U20","d":[223,346,63],"v":"1","k":"ˋɔrdɚ","t":3},
+{"w":"learned","p":"adj.","g":"學問淵博的","f":"adj.學問淵博的","s":"U20","d":[385,464,147],"v":"4","k":"ˋlɝnɪd","t":1},
+{"w":"learning","p":"n.","g":"學識","f":"n.學識","s":"U20","d":[378,17,261],"v":"3","k":"ˋlɝnɪŋ","t":3},
+{"w":"learn","p":"v.","g":"學習","f":"vt.學習","s":"U20","d":[297,282,16],"v":"1","k":"lɝn","t":3},
+{"w":"knowledgeable","p":"adj.","g":"有知識的","f":"adj.有知識的","s":"U20","d":[102,146,385],"v":"6","k":"ˋnɑlɪdʒəbḷ","t":3},
+{"w":"passive","p":"adj.","g":"被動的","f":"adj.被動的","s":"U20","d":[462,465,312],"v":"4","k":"ˋpæsɪv","t":1,"x":{"s":"The child was passive. He just sat there and waited for something to happen.","z":"這個孩子很被動，他只是坐在那裡等事情發生。","src":"86 年學測詞彙題第 6 題","form":"passive"}},
+{"w":"passively","p":"adv.","g":"被動地","f":"adv.被動地","s":"U20","d":[477,213,374],"v":"超","k":"ˋpæsɪvlɪ","t":3,"x":{"s":"Do not just sit and wait passively for a good chance to come to you. You have to take the initiative and create chances for yourself.","z":"不要只是坐著被動等待好機會來找你。你必須主動出擊，為自己創造機會。","src":"95 年指考詞彙題第 3 題","form":"passively"}},
+{"w":"active","p":"adj.","g":"主動的","f":"adj.主動的","s":"U20","d":[460,507,293],"v":"2","k":"ˋæktɪv","t":3},
+{"w":"freshman","p":"n.","g":"大一學生；高一學生","f":"n.大一學生；高一學生","s":"U20","d":[316,294,339],"v":"4","k":"ˋfrɛʃmən","t":1},
+{"w":"harsh","p":"adj.","g":"嚴厲的","f":"adj.嚴厲的","s":"U20","d":[245,399,505],"v":"4","k":"hɑrʃ","t":1},
+{"w":"severe","p":"adj.","g":"嚴厲的","f":"adj.嚴厲的","s":"U20","d":[296,460,506],"v":"4","k":"səˋvɪr","t":3},
+{"w":"partnership","p":"n.","g":"合夥關係","f":"n.合夥關係","s":"U20","d":[221,278,426],"v":"4","k":"ˋpɑrtnɚˏʃɪp","t":1},
+{"w":"partner","p":"n.","g":"合夥人，搭檔","f":"n.合夥人，搭檔","s":"U20","d":[225,490,361],"v":"2","k":"ˋpɑrtnɚ","t":3},
+{"w":"privacy","p":"n.","g":"隱私，私生活","f":"n.隱私，私生活","s":"U20","d":[466,148,221],"v":"4","k":"ˋpraɪvəsɪ","t":1,"x":{"s":"Bobby cared a lot about his privacy at home and asked his parents not to go through his things without his permission.","z":"巴比非常重視自己在家中的隱私，要求父母未經他同意不要翻他的東西。","src":"108 年學測詞彙題第 1 題","form":"privacy"}},
+{"w":"private","p":"adj.","g":"私人的，個人的","f":"adj.私人的，個人的","s":"U20","d":[218,452,141],"v":"2","k":"ˋpraɪvɪt","t":3},
+{"w":"privately","p":"adv.","g":"私下","f":"adv.私下","s":"U20","d":[461,481,22],"v":"超","k":"ˋpraɪvɪtlɪ","t":3},
+{"w":"ferry","p":"n.","g":"渡輪","f":"n.渡輪&vt.（定時）運送","s":"U20","d":[486,503,520],"v":"4","k":"ˋfɛrɪ","t":1},
+{"w":"sway","p":"v.","g":"搖擺；影響","f":"vi.搖擺&vt.影響&n.動搖，影響","s":"U20","d":[204,206,387],"v":"4","k":"swe","t":1},
+{"w":"nowadays","p":"adv.","g":"現今","f":"adv.現今","s":"U20","d":[470,482,84],"v":"4","k":"ˋnaʊəˏdez","t":1},
+{"w":"today","p":"adv.","g":"今天","f":"adv.&n.今天","s":"U20","d":[482,480,22],"v":"1","k":"təˋde","t":3},
+{"w":"now","p":"adv.","g":"現在","f":"adv.現在","s":"U20","d":[13,470,480],"v":"1","k":"naʊ","t":3},
+{"w":"dense","p":"adj.","g":"稠密的","f":"adj.稠密的","s":"U20","d":[479,181,92],"v":"4","k":"dɛns","t":1},
+{"w":"densely","p":"adv.","g":"稠密地","f":"adv.稠密地","s":"U20","d":[461,84,374],"v":"超","k":"ˋdɛnslɪ","t":3},
+{"w":"density","p":"n.","g":"密度","f":"n.密度","s":"U20","d":[352,527,314],"v":"5","k":"ˋdɛnsətɪ","t":3},
+{"w":"sparse","p":"adj.","g":"（人口）稀少的","f":"adj.（人口）稀少的","s":"U20","d":[476,218,369],"v":"超","k":"spɑrs","t":3},
+{"w":"overnight","p":"adv.","g":"一夕之間；整晚","f":"adv.&adj.一夕之間；整晚","s":"U20","d":[213,134,56],"v":"4","k":"ˏovɚˋnaɪt","t":1},
+{"w":"instantly","p":"adv.","g":"頃刻間","f":"adv.頃刻間","s":"U20","d":[22,84,470],"v":"超","k":"ˋɪnstəntlɪ","t":3},
+{"w":"suddenly","p":"adv.","g":"突然間","f":"adv.突然間","s":"U20","d":[473,477,84],"v":"超","k":"ˋsʌdṇlɪ","t":3},
+{"w":"socket","p":"n.","g":"插座","f":"n.插座","s":"U20","d":[365,421,319],"v":"4","k":"ˋsɑkɪt","t":1},
+{"w":"alcohol","p":"n.","g":"酒；酒精","f":"n.酒；酒精（指各種含酒精的酒類，如啤酒、烈酒或葡萄酒）","s":"U20","d":[435,503,525],"v":"4","k":"ˋælkəˏhɔl","t":1},
+{"w":"alcoholic","p":"adj.","g":"含酒精的","f":"adj.含酒精的&n.酗酒者","s":"U20","d":[447,394,3],"v":"5","k":"ˏælkəˋhɔlɪk","t":3},
+{"w":"liquor","p":"n.","g":"烈酒","f":"n.烈酒（如白蘭地、威士忌、金門高粱酒）","s":"U20","d":[525,503,471],"v":"4","k":"ˋlɪkɚ","t":3},
+{"w":"wine","p":"n.","g":"葡萄酒，水果酒","f":"n.葡萄酒，水果酒","s":"U20","d":[127,518,285],"v":"2","k":"waɪn","t":3},
+{"w":"messenger","p":"n.","g":"送信者","f":"n.送信者","s":"U20","d":[350,317,519],"v":"4","k":"ˋmɛsṇdʒɚ","t":1},
+{"w":"message","p":"n.","g":"訊息","f":"n.訊息","s":"U20","d":[453,357,155],"v":"2","k":"ˋmɛsɪdʒ","t":3},
+{"w":"settler","p":"n.","g":"墾荒者，移居者","f":"n.墾荒者，移居者","s":"U20","d":[467,383,292],"v":"4","k":"ˋsɛtlɚ","t":1},
+{"w":"settle","p":"v.","g":"解決（紛爭）；定居；安頓","f":"vt.解決（紛爭）&vi.定居；安頓","s":"U20","d":[129,498,333],"v":"2","k":"ˋsɛtḷ","t":3},
+{"w":"settlement","p":"n.","g":"定居點","f":"n.定居點","s":"U20","d":[142,533,122],"v":"2","k":"ˋsɛtḷmənt","t":3},
+{"w":"colonizer","p":"n.","g":"殖民地開拓者","f":"n.殖民地開拓者","s":"U20","d":[280,156,86],"v":"超","k":"ˋkɑləˏnaɪzɚ","t":3},
+{"w":"pioneer","p":"n.","g":"拓荒者","f":"n.拓荒者","s":"U20","d":[269,157,383],"v":"4","k":"ˏpaɪəˋnɪr","t":3},
+{"w":"equality","p":"n.","g":"平等，同等","f":"n.平等，同等","s":"U20","d":[112,508,87],"v":"4","k":"ɪˋkwɑlətɪ","t":1},
+{"w":"equal","p":"adj.","g":"相等的","f":"adj.相等的&vt.匹敵，比得上；等於&n.可與匹敵的人，地位相等的人","s":"U20","d":[124,291,313],"v":"2","k":"ˋikwəl","t":3},
+{"w":"bargain","p":"n.","g":"很划算的東西","f":"n.很划算的東西（可數）&vi.講價，討價還價","s":"U20","d":[426,162,524],"v":"4","k":"ˋbɑrgən","t":1},
+{"w":"resign","p":"v.","g":"辭職；順從","f":"vi.辭職&vt.順從","s":"U20","d":[215,83,286],"v":"4","k":"rɪˋzaɪn","t":1},
+{"w":"quit","p":"v.","g":"辭職","f":"vi.&vt.辭職（三態同形）","s":"U20","d":[217,276,30],"v":"3","k":"kwɪt","t":3},
+{"w":"resignation","p":"n.","g":"辭職","f":"n.辭職","s":"U20","d":[111,508,18],"v":"4","k":"ˏrɛzɪgˋneʃən","t":2,"x":{"s":"Steve will quit his job next week. His resignation is completely unexpected, especially after his promotion and pay raise two months ago.","z":"史提夫下週將辭職。他的辭職完全出乎意料，尤其是在他兩個月前升職加薪之後。","src":"110 年指考詞彙題第 8 題","form":"resignation"}},
+{"w":"miserable","p":"adj.","g":"痛苦的，悲慘的；（天氣）陰霾的，不好的","f":"adj.痛苦的，悲慘的；（天氣）陰霾的，不好的","s":"U20","d":[287,174,144],"v":"4","k":"ˋmɪzərəbḷ","t":1},
+{"w":"misery","p":"n.","g":"不幸，悲慘","f":"n.不幸，悲慘","s":"U20","d":[267,304,397],"v":"3","k":"ˋmɪzərɪ","t":3},
+{"w":"perfume","p":"n.","g":"香水","f":"n.香水（不可數）&vt.使充滿香氣","s":"U20","d":[319,515,471],"v":"4","k":"ˋpɝfjum/pɚˋfjum","t":1},
+{"w":"charity","p":"n.","g":"慈善；慈善機構；慈善事業","f":"n.慈善（不可數）；慈善機構（可數）；慈善事業（不可數）","s":"U20","d":[513,265,495],"v":"4","k":"ˋtʃærətɪ","t":1},
+{"w":"charitable","p":"adj.","g":"仁慈的，慈善的","f":"adj.仁慈的，慈善的","s":"U20","d":[202,459,511],"v":"6","k":"ˋtʃærətəbḷ","t":3},
+{"w":"civilian","p":"adj.","g":"平民的","f":"adj.平民的&n.平民","s":"U20","d":[48,432,296],"v":"4","k":"səˋvɪljən","t":1},
+{"w":"civil","p":"adj.","g":"平民的","f":"adj.平民的","s":"U20","d":[110,433,462],"v":"3","k":"ˋsɪvḷ","t":3},
+{"w":"civilization","p":"n.","g":"文明","f":"n.文明（不可數）","s":"U20","d":[500,322,346],"v":"4","k":"ˏsɪvḷaɪˋzeʃən","t":2},
+{"w":"civilize","p":"v.","g":"將……文明化","f":"vt.將……文明化","s":"U20","d":[368,273,192],"v":"6","k":"ˋsɪvəˏlaɪz","t":3},
+{"w":"civilized","p":"adj.","g":"文明的；開化的","f":"adj.文明的；開化的","s":"U20","d":[380,296,505],"v":"超","k":"ˋsɪvəˏlaɪzd","t":3},
+{"w":"uncivilized","p":"adj.","g":"未開化的；不文明的","f":"adj.未開化的；不文明的","s":"U20","d":[57,145,62],"v":"超","k":"ʌnˋsɪvəˏlaɪzd","t":3},
+{"w":"refugee","p":"n.","g":"難民","f":"n.難民","s":"U20","d":[519,318,295],"v":"4","k":"ˏrɛfjuˋdʒi","t":1},
+{"w":"refuge","p":"n.","g":"避難；避難所","f":"n.避難；避難所","s":"U20","d":[173,209,142],"v":"5","k":"ˋrɛfjudʒ","t":3},
+{"w":"solar","p":"adj.","g":"太陽的；與太陽有關的","f":"adj.太陽的；與太陽有關的","s":"U20","d":[345,436,259],"v":"4","k":"ˋsolɚ","t":1},
+{"w":"spear","p":"n.","g":"矛","f":"n.矛&vt.&vi.刺","s":"U20","d":[503,483,421],"v":"4","k":"spɪr","t":1},
+{"w":"rusty","p":"adj.","g":"生鏽的；（技術等）生疏的","f":"adj.生鏽的；（技術等）生疏的","s":"U20","d":[413,258,436],"v":"4","k":"ˋrʌstɪ","t":1},
+{"w":"seize","p":"v.","g":"抓住；突然感到……；奪取，占領","f":"vt.抓住；突然感到……；奪取，占領","s":"U20","d":[129,472,95],"v":"4","k":"siz","t":1},
+{"w":"bin","p":"n.","g":"垃圾桶","f":"n.垃圾桶〔英〕（=trash can〔美〕）","s":"U20","d":[320,487,180],"v":"4","k":"bɪn","t":1},
+{"w":"commander","p":"n.","g":"指揮官","f":"n.指揮官","s":"U20","d":[441,350,53],"v":"4","k":"kəˋmændɚ","t":1},
+{"w":"overcoat","p":"n.","g":"大衣","f":"n.大衣","s":"U20","d":[486,319,275],"v":"4","k":"ˋovɚˏkot","t":1},
+{"w":"orientation","p":"n.","g":"走向，目標；新生／新員工的訓練","f":"n.走向，目標；新生／新員工的訓練","s":"U20","d":[177,131,55],"v":"4","k":"ˏorɪɛnˋteʃən","t":1,"x":{"s":"All the students are required to attend the two-day orientation program so that they can have a complete understanding of the university they are admitted to.","z":"所有學生都必須參加為期兩天的新生訓練課程，以便他們能對所錄取的大學有全面的了解。","src":"93 年指考詞彙題第 2 題","form":"orientation"}},
+{"w":"aim","p":"n.","g":"目標","f":"n.目標","s":"U20","d":[529,389,497],"v":"2","k":"em","t":3},
+{"w":"tendency","p":"n.","g":"趨勢，走向","f":"n.趨勢，走向","s":"U20","d":[265,376,243],"v":"4","k":"ˋtɛndənsɪ","t":3},
+{"w":"training","p":"n.","g":"訓練","f":"n.訓練","s":"U20","d":[395,370,322],"v":"超","k":"ˋtrenɪŋ","t":3},
+{"w":"knob","p":"n.","g":"門把","f":"n.門把","s":"U20","d":[518,319,486],"v":"4","k":"nɑb","t":1},
+{"w":"reduction","p":"n.","g":"減少；折扣","f":"n.減少；折扣","s":"U20","d":[376,321,131],"v":"4","k":"rɪˋdʌkʃən","t":1},
+{"w":"decrease","p":"n.","g":"減少","f":"n.減少&vi.&vt.[dɪˋkris]減少","s":"U20","d":[529,389,322],"v":"3","k":"ˋdikris","t":3},
+{"w":"discount","p":"n.","g":"折扣","f":"n.折扣","s":"U20","d":[392,370,522],"v":"3","k":"ˋdɪskaʊnt","t":3},
+{"w":"increase","p":"n.","g":"增加","f":"n.增加&vi.&vt.[ɪnˋkris]增加","s":"U20","d":[527,392,522],"v":"2","k":"ˋɪnkris","t":3},
+{"w":"gender","p":"n.","g":"性別","f":"n.性別","s":"U20","d":[167,354,12],"v":"4","k":"ˋdʒɛndɚ","t":1},
+{"w":"sex","p":"n.","g":"性別；性（愛）","f":"n.性別；性（愛）","s":"U20","d":[358,246,523],"v":"2","k":"sɛks","t":3},
+{"w":"librarian","p":"n.","g":"圖書館員","f":"n.圖書館員","s":"U20","d":[348,441,53],"v":"4","k":"laɪˋbrɛrɪən","t":1},
+{"w":"library","p":"n.","g":"圖書館","f":"n.圖書館","s":"U20","d":[143,492,100],"v":"1","k":"ˋlaɪˏbrɛrɪ","t":3}
+];
+/* m 練習種類（O 排句子、T 打字），l 課次，z 中文，t 語塊，x 用不到的語塊，n 特定錯誤排法的說明，s 挖空的句子，g 答案，c 重點，e 說明 */
+var Q=[
+{"m":"O","l":"L7","z":"遊客在任何情況下都絕對不可以餵這裡的猴子。","t":["Under no circumstances","are visitors","allowed to","feed the monkeys","here."],"x":["visitors are"],"n":{},"c":[["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"Under no circumstances 放在句首要倒裝。這句的動詞是 be allowed to，所以把 are 移到主詞 visitors 前面。"},
+{"m":"O","l":"L7","z":"這座老橋對村民來說非常重要。","t":["The old bridge","is","of","great","significance","to the villagers."],"x":["significant"],"n":{},"c":[["of great significance","非常重要","龍騰 L7"]],"e":"of + 抽象名詞的作用和形容詞一樣，of great significance 的意思等於 very significant。of 後面要接名詞 significance。"},
+{"m":"O","l":"L7","z":"直到大家都笑了，我才意識到自己的錯誤。","t":["I","did not become","conscious","of","my mistake","until everyone laughed."],"x":["to"],"n":{},"c":[["become conscious of…","意識到……","龍騰 L7"]],"e":"become conscious of 是「意識到」，介系詞用 of。not… until 是「直到……才」。"},
+{"m":"O","l":"L7","z":"無論在什麼情況下，你都絕對不應該把密碼告訴別人。","t":["Under no circumstances","should you","tell","anyone","your password."],"x":["you should"],"n":{},"c":[["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"Under no circumstances 有否定的意思，放在句首時要倒裝，助動詞 should 移到主詞 you 前面。"},
+{"m":"O","l":"L7","z":"我對這隻陪我長大的狗有很深的感情。","t":["I","have","a deep","affection","for","the dog I grew up with."],"x":["to"],"n":{},"c":[["have a deep affection for…","對……有深厚感情","龍騰 L7"]],"e":"have a deep affection for 是「對……有深厚的感情」，介系詞用 for。"},
+{"m":"O","l":"L7","z":"店員向客人示範怎麼用這台新相機。","t":["The clerk","gave","the customers","a demonstration","of","the new camera."],"x":["demonstrate"],"n":{},"c":[["give… a demonstration of…","向某人示範……","龍騰 L7"]],"e":"give + 人 + a demonstration of + 東西，意思是「向某人示範某樣東西」。前面有冠詞 a，所以用名詞 demonstration，不用動詞 demonstrate。"},
+{"m":"O","l":"L7","z":"我妹妹對這首歌的最後一句有不同的解釋。","t":["My sister","has","a different","interpretation","of","the last line in the song."],"x":["interpret"],"n":{},"c":[["have a different interpretation of…","對……有不同的解釋","龍騰 L7"]],"e":"have a different interpretation of 是「對……有不同的解釋」。a different 後面要接名詞 interpretation。"},
+{"m":"O","l":"L7","z":"這些舊地圖會在圖書館展示到星期天。","t":["The old maps","will be on","exhibition","at the library until Sunday."],"x":["will be in"],"n":{},"c":[["on exhibition","展示中","龍騰 L7"]],"e":"on exhibition 是「展示中」，介系詞固定用 on。"},
+{"m":"O","l":"L7","z":"我們班上女生佔了六成。","t":["Girls","account","for","sixty percent","of","our class."],"x":["to"],"n":{},"c":[["account for","（數量上）佔……","龍騰 L7"]],"e":"account for 是「（數量上）佔……」，後面先接比例 sixty percent，再用 of 接整體 our class。"},
+{"m":"O","l":"L7","z":"這位跑者倒地幾分鐘後恢復了意識。","t":["The runner","regained","consciousness","a few minutes","after","falling to the ground."],"x":["conscious"],"n":{},"c":[["regain consciousness","恢復意識","龍騰 L7"]],"e":"regain 是及物動詞，後面接名詞 consciousness。conscious 是形容詞，不能當受詞。"},
+{"m":"O","l":"L8","z":"爺爺非常樂於教鄰居的小孩下西洋棋。","t":["My grandfather","takes","great","pleasure","in","teaching the neighbors’ children chess."],"x":["of"],"n":{},"c":[["take pleasure in","以……為樂；喜歡做……","龍騰 L8"]],"e":"take pleasure in 是「以……為樂」，in 後面的動詞用動名詞 teaching。"},
+{"m":"O","l":"L8","z":"這隻警犬隨時都服從訓練員。","t":["The police dog","is","obedient","to","the trainer","at all times."],"x":["obeys"],"n":{},"c":[["be obedient to…","服從於……","龍騰 L8"]],"e":"be obedient to 是「服從於」。前面已經有 is，所以用形容詞 obedient，不用動詞 obeys。"},
+{"m":"O","l":"L8","z":"這家小茶店沒辦法滿足週末顧客的需求。","t":["The small tea shop","cannot","satisfy","the demand","of","its weekend customers."],"x":["satisfied"],"n":{},"c":[["satisfy the demand of customers","滿足顧客的需求","龍騰 L8"]],"e":"satisfy the demand of 是「滿足……的需求」。cannot 後面用原形動詞 satisfy。"},
+{"m":"O","l":"L8","z":"老年人特別容易受到高溫的傷害。","t":["Older people","are particularly","vulnerable","to","extreme heat."],"x":["by"],"n":{},"c":[["be particularly vulnerable to…","特別容易受到……（傷害/疾病）","龍騰 L8"]],"e":"be vulnerable to 是「容易受到……傷害」，中文有「受到」，但介系詞是 to，不是 by。"},
+{"m":"O","l":"L8","z":"店長知道怎麼處理客人的抱怨。","t":["The store manager","knows","how to","deal","with","customers’ complaints."],"x":["for"],"n":{},"c":[["deal with","解決；處理","龍騰 L8"]],"e":"deal with 是「處理」，介系詞用 with。"},
+{"m":"O","l":"L8","z":"這間廚房對一家六口來說不夠用。","t":["This kitchen","is not","adequate","for","a family","of six."],"x":["to"],"n":{},"c":[["be adequate for…","對……來說足夠","龍騰 L8"]],"e":"be adequate for + 人，意思是「對……來說足夠」，介系詞用 for。a family of six 是「一家六口」。"},
+{"m":"O","l":"L8","z":"市政府希望新機場會帶來經濟成長。","t":["The city government","hopes that","the new airport","will bring","economic","growth."],"x":["grow"],"n":{},"c":[["economic growth","經濟成長","龍騰 L8"]],"e":"economic 是形容詞，後面接名詞 growth。grow 是動詞，不能放在這裡。"},
+{"m":"O","l":"L8","z":"我弟弟無法抵擋夾娃娃機的誘惑。","t":["My brother","cannot","resist","the lure","of","claw machines."],"x":["to"],"n":{},"c":[["cannot resist the lure of…","無法抵擋……的誘惑","龍騰 L8"]],"e":"resist 是及物動詞，後面直接接 the lure。the lure of 是「……的誘惑」。"},
+{"m":"O","l":"L8","z":"所有球員都承諾每天早上練習。","t":["All the players","made","a commitment","to","practicing","every morning."],"x":["did"],"n":{},"c":[["make a commitment","做出承諾","龍騰 L8"]],"e":"「做出承諾」的動詞用 make，不用 do。a commitment to 的 to 是介系詞，後面接 practicing。"},
+{"m":"O","l":"L8","z":"剛出爐的麵包香味把幾個肚子餓的學生引進店裡。","t":["The smell of fresh bread","lured","several","hungry students","into","the bakery."],"x":[],"n":{},"c":[["lure A into B","引誘……進入……(某處)","龍騰 L8"]],"e":"lure A into B 是「引誘 A 進入 B」。被吸引的人放在 lured 後面，進入的地方放在 into 後面。"},
+{"m":"O","l":"L9","z":"這家公司正打算在台中開第一家店。","t":["The company","is","looking","to","open","its first store in Taichung."],"x":["opening"],"n":{},"c":[["be looking to…","打算……；試圖……","龍騰 L9"]],"e":"be looking to + 原形動詞，意思是「打算做、試圖做」。這裡的 to 後面接原形 open，和 look forward to + 動名詞不同。"},
+{"m":"O","l":"L9","z":"我阿姨退休後致力於照顧流浪貓。","t":["After retiring,","my aunt","devoted","herself","to","caring for homeless cats."],"x":["in"],"n":{},"c":[["devote oneself to…","致力於……","龍騰 L9"]],"e":"devote oneself to 是「致力於」。這裡的 to 是介系詞，所以後面接動名詞 caring。"},
+{"m":"O","l":"L9","z":"雨停後，一隻小貓從鄰居的車底下出現。","t":["A small cat","emerged","from","under our neighbor’s car","after","the rain stopped."],"x":["emerge"],"n":{},"c":[["emerge from…","從……出現","龍騰 L9"]],"e":"emerge from 是「從……出現」，事情已經發生，所以用過去式 emerged。from 後面可以接 under the car 這種表示地點的說法。"},
+{"m":"O","l":"L9","z":"說這是全世界最好吃的麵店，實在是太誇大其詞了。","t":["It is","such","an exaggeration","to say","that","this is the best noodle shop in the world."],"x":["so"],"n":{},"c":[["It is such an exaggeration to…","說……實在是太誇大其詞了","龍騰 L9"]],"e":"such 後面接名詞 an exaggeration，so 後面接形容詞或副詞。It 是虛主詞，真正的主詞是 to say 開頭的整個不定詞片語。"},
+{"m":"O","l":"L9","z":"上課的日子，我姊姊很少在家吃早餐。","t":["Rarely","does","my sister","eat breakfast at home","on school days."],"x":["eats breakfast at home"],"n":{},"c":[["Rarely + 倒裝","很少……","龍騰 L9"]],"e":"Rarely 是否定副詞，放在句首要倒裝。前面已經有助動詞 does，後面的動詞用原形 eat。"},
+{"m":"O","l":"L9","z":"暴風雨過後，一道陽光穿過烏雲。","t":["A beam of sunlight","pierced","through","the dark clouds","after the storm."],"x":["across"],"n":{},"c":[["pierce through…","穿過……","龍騰 L9"]],"e":"pierce through 是「穿過」。across 指從表面的一邊到另一邊，不表示穿透。"},
+{"m":"O","l":"L9","z":"我從來沒有在這個車站看過這麼多人。","t":["Never","have","I","seen","so many people","at this station."],"x":["saw"],"n":{},"c":[["Never + 倒裝","從來沒有……","龍騰 L9"]],"e":"Never 放在句首要倒裝，把 have 移到主詞 I 前面。have 後面用過去分詞 seen。"},
+{"m":"O","l":"L9","z":"只有校長有權力取消園遊會。","t":["Only","the principal","has","the authority","to cancel","the school fair."],"x":["canceling"],"n":{},"c":[["have the authority to…","有權力做某事","龍騰 L9"]],"e":"have the authority to + 原形動詞，意思是「有權力做某事」。"},
+{"m":"O","l":"L9","z":"這個市集賣各式各樣的手工禮物。","t":["The market","sells","all","manner","of","handmade gifts."],"x":["manners"],"n":{},"c":[["all manner of","各式各樣的","龍騰 L9"]],"e":"all manner of 是「各式各樣的」，manner 固定用單數。manners 是「禮貌」。"},
+{"m":"O","l":"L9","z":"在吵雜的車站裡，爺爺幾乎聽不到廣播。","t":["Hardly","could","Grandpa","hear","the announcement","in the noisy station."],"x":["heard"],"n":{},"c":[["Hardly + 倒裝","幾乎不……","龍騰 L9"]],"e":"Hardly 是「幾乎不」，放在句首要倒裝，把 could 移到主詞 Grandpa 前面，後面的動詞用原形 hear。"},
+{"m":"T","l":"L7","z":"自然老師向我們示範了這個實驗。不過，每個人對結果有不同的解釋。","s":"The science teacher {g} us a {demon} {} the experiment. However, each of us had a different {in} {} the result.","g":[["gave demonstration of",[]],["interpretation of",[]]],"c":[["give… a demonstration of…","向某人示範……","龍騰 L7"],["have a different interpretation of…","對……有不同的解釋","龍騰 L7"]],"e":"demonstration 和 interpretation 都是名詞，後面都用 of，接示範或解釋的對象。"},
+{"m":"T","l":"L7","z":"昨天晚上，媽媽匆匆看了電費單一眼。光是冷氣就佔了一半的費用。","s":"Last night, Mom {ga} a {gla} {} the electricity bill. The air conditioner alone {ac} {} half of the cost.","g":[["gave glance at",[]],["accounted for",["accounts for"]]],"c":[["give a glance at…","匆匆看……一眼","龍騰 L7"],["account for","（數量上）佔……","龍騰 L7"]],"e":"glance 在這裡是名詞，所以前面要有動詞 gave 和冠詞 a。account for 後面接所佔的比例，跟著 gave 用過去式 accounted，或用現在式 accounts 說明帳單上的事實，都可以。"},
+{"m":"T","l":"L7","z":"打掃了一整天之後，我的肩膀又僵硬又酸痛，背也在痛。","s":"After a day of cleaning, my shoulders were {st} {} {so}. My back hurt {} {w}.","g":[["stiff and sore",[]],["as well",[]]],"c":[["stiff and sore","僵硬且酸痛","龍騰 L7"],["as well","此外；也","龍騰 L7"]],"e":"stiff and sore 常一起形容肌肉。as well 是「也」，通常放在句尾。"},
+{"m":"T","l":"L7","z":"我們每週五都和安養院的老人互動。最棒的是，他們會教我們說台語。","s":"We {i} {} the elderly at the nursing home every Friday. {B} {} {}, they teach us to speak Taiwanese.","g":[["interact with",[]],["Best of all",[]]],"c":[["interact with… / interaction with…","與……互動","龍騰 L7"],["best of all","最棒的是","龍騰 L7"]],"e":"interact 後面接 with。Best of all 放在句首，用來帶出最好的一點。"},
+{"m":"T","l":"L7","z":"這位病人還在觀察中。她今天無論什麼情況下都不可以出院。","s":"The patient is still {} {ob}. {} {} {ci} can she leave the hospital today.","g":[["under observation",[]],["Under no circumstances",["In no circumstances"]]],"c":[["under observation","觀察中","龍騰 L7"],["under no circumstances","無論什麼情況下都不……","龍騰 L7"]],"e":"under observation 是「觀察中」，介系詞用 under。Under no circumstances 有否定的意思，放在句首，所以後面倒裝成 can she leave。"},
+{"m":"T","l":"L7","z":"我弟弟會直接表現出他不喜歡蔬菜。拿青椒來說，他甚至會離開餐桌。","s":"My brother openly {exh} his {d} of vegetables. {} {} {c} {} green peppers, he even leaves the table.","g":[["exhibits dislike",[]],["In the case of",[]]],"c":[["exhibit one’s dislike","表示不喜歡","龍騰 L7"],["in the case of…","關於；在……的情況下","龍騰 L7"]],"e":"主詞 My brother 是第三人稱單數，所以用 exhibits。In the case of 後面接名詞，在這裡是「拿……來說」。"},
+{"m":"T","l":"L7","z":"不要抓腿上被蚊子叮得發癢的地方。除了擦藥之外，你也可以冰敷。","s":"Do not {sc} the {it} mosquito bite on your leg. {A} {} applying ointment, you can put ice on it.","g":[["scratch itchy",["scratch itching"]],["Aside from",["Apart from","Along with"]]],"c":[["scratch an itchy mosquito bite","抓被蚊子叮得發癢的地方","龍騰 L7"],["aside from","除了……之外","龍騰 L7"]],"e":"scratch 是「抓」，itchy 和 itching 都是「發癢的」，在這裡都可以。Aside from 的 from 是介系詞，所以後面接 applying。apply ointment 是「擦藥膏」。"},
+{"m":"T","l":"L7","z":"醫生帶來的消息對這家人非常重要：奶奶已經恢復意識了。","s":"The doctor’s news was {} great {s} to the family: Grandma had {reg} {c}.","g":[["of significance",[]],["regained consciousness",[]]],"c":[["of great significance","非常重要","龍騰 L7"],["regain consciousness","恢復意識","龍騰 L7"]],"e":"of great significance 是「非常重要」，of 後面接名詞。had 後面用過去分詞 regained。"},
+{"m":"T","l":"L7","z":"班長匆匆看了時鐘一眼，就開始收東西。沒多久，全班也跟著照做。","s":"The class leader {g} {} the clock and started packing up. Soon, the whole class {f} {s}.","g":[["glanced at",[]],["followed suit",[]]],"c":[["glance at…","匆匆看……一眼","龍騰 L7"],["follow suit","照著做","龍騰 L7"]],"e":"glance 當動詞，後面接 at。follow suit 是「照著做」，suit 前面不加冠詞。整段說的是過去的事，started 就是線索，所以 glanced 和 followed 也用過去式。"},
+{"m":"T","l":"L7","z":"圖書館裡非常安靜。在這種情況下，老師只能對我們做手勢。","s":"The library was very quiet. {} the {c}, our teacher could only {m} a {g} {} us.","g":[["Under circumstances",["In circumstances"]],["make gesture at",["make gesture to","make gesture toward","make gesture towards"]]],"c":[["under the circumstances","在這種情況下","龍騰 L7"],["make a gesture at…","對……做手勢","龍騰 L7"]],"e":"Under the circumstances 的 circumstances 固定用複數。could 後面用原形 make，make a gesture at 是「對……做手勢」，這裡以課本的 at 為主，用 to 或 toward 也可以。"},
+{"m":"T","l":"L8","z":"員工遵從經理的指示，安靜地做自己的工作。","s":"{} {ob} {} the manager’s orders, the workers quietly {we} {} their jobs.","g":[["In obedience to",[]],["went about",[]]],"c":[["in obedience to…","遵從……","龍騰 L8"],["go about","做……；忙碌於……","龍騰 L8"]],"e":"In obedience to 的 obedience 是名詞，後面用 to 接要遵從的對象。go about one’s job 是「做自己的工作」，過去式是 went about。"},
+{"m":"T","l":"L8","z":"那個人犯了罪。法官對他毫不留情。","s":"The man had {com} a {cri} act. The judge {sh} him no {m}.","g":[["committed criminal",[]],["showed mercy",[]]],"c":[["commit a criminal act","犯罪","龍騰 L8"],["show no mercy","毫不留情","龍騰 L8"]],"e":"「犯罪」的動詞用 commit，過去式和過去分詞要重複字尾的 t。show no mercy 是「毫不留情」。"},
+{"m":"T","l":"L8","z":"小孩特別容易感染流感，所以學校必須盡快處理這個問題。","s":"Young children are particularly {v} {} the flu, so the school must {d} {} the problem quickly.","g":[["vulnerable to",[]],["deal with",[]]],"c":[["be particularly vulnerable to…","特別容易受到……（傷害/疾病）","龍騰 L8"],["deal with","解決；處理","龍騰 L8"]],"e":"be vulnerable to 是「容易受到……傷害」，後面接疾病時，意思是「容易感染」。must 後面用原形動詞 deal。"},
+{"m":"T","l":"L8","z":"動保團體發現這些狗遭受虐待，於是向律師尋求法律建議。","s":"An animal protection group found that the dogs had {suf} {ab}. It then asked a lawyer for {l} {ad}.","g":[["suffered abuse",[]],["legal advice",[]]],"c":[["suffer abuse","遭受虐待","龍騰 L8"],["legal advice","法律建議","龍騰 L8"]],"e":"suffer 後面接不好的經歷，had 後面用過去分詞。advice 是不可數名詞，不加 s。"},
+{"m":"T","l":"L8","z":"我承諾要存錢，卻無法抵擋夜市的誘惑。","s":"I {m} a {com} to saving money, but I could not {r} the {l} {} the night market.","g":[["made commitment",[]],["resist lure of",[]]],"c":[["make a commitment","做出承諾","龍騰 L8"],["cannot resist the lure of…","無法抵擋……的誘惑","龍騰 L8"]],"e":"make a commitment to 的 to 是介系詞，所以後面接 saving。lure 在這裡是名詞「誘惑」。"},
+{"m":"T","l":"L8","z":"新工廠為小鎮帶來經濟成長，也讓公司能滿足顧客的需求。","s":"The new factory brought {ec} {gr} to the town. It also helped the company {sa} the {d} of its customers.","g":[["economic growth",[]],["satisfy demand",["satisfy demands"]]],"c":[["economic growth","經濟成長","龍騰 L8"],["satisfy the demand of customers","滿足顧客的需求","龍騰 L8"]],"e":"economic 是形容詞，growth 是名詞。help + 受詞，後面可以直接接原形動詞 satisfy。"},
+{"m":"T","l":"L8","z":"有些人以遛狗為樂。訓練有素的狗會服從主人。","s":"Some people {t} {pl} {} walking their dogs. Well-trained dogs are {ob} {} their owners.","g":[["take pleasure in",[]],["obedient to",[]]],"c":[["take pleasure in","以……為樂；喜歡做……","龍騰 L8"],["be obedient to…","服從於……","龍騰 L8"]],"e":"take pleasure in 後面的動詞用動名詞。be obedient to 的 obedient 是形容詞。"},
+{"m":"T","l":"L8","z":"在大太陽下練習太久可能導致中暑。三個小時後，球員都累到動彈不得。","s":"Training too long under the hot sun can {l} {} heatstroke. After three hours, the players were {st} {} {ex}.","g":[["lead to",[]],["stiff with exhaustion",["stiff from exhaustion"]]],"c":[["lead to","導致；造成","龍騰 L8"],["stiff with exhaustion","筋疲力盡而動彈不得","龍騰 L8"]],"e":"lead to 後面接結果。stiff with exhaustion 的 with 表示原因，後面接名詞 exhaustion。"},
+{"m":"T","l":"L8","z":"公車司機已經罷工三天了。更糟的是，今天還下大雨。","s":"The bus drivers have been {} {} for three days. {W} {s}, it is raining heavily today.","g":[["on strike",[]],["Worse still",[]]],"c":[["be on strike","罷工","龍騰 L8"],["worse still","更糟的是","龍騰 L8"]],"e":"on strike 是「罷工中」，介系詞用 on。Worse still 用來帶出更糟的情況。"},
+{"m":"T","l":"L8","z":"章魚聰明絕頂。此外，牠們還會打開罐子拿食物。","s":"Octopuses are {h} {in}. {W} {m}, they can open jars to get food.","g":[["highly intelligent",[]],["What’s more",[]]],"c":[["highly intelligent","聰明絕頂","龍騰 L8"],["what’s more","此外","龍騰 L8"]],"e":"highly 是副詞「非常」，用來修飾形容詞 intelligent。What’s more 用來補充另一點，要記得撇號。"},
+{"m":"T","l":"L9","z":"這部電影的卡司陣容強大。一大群影迷在電影院外面等著看演員。","s":"The movie has a {spl} {c}. {} {th} {} fans waited outside the theater to see the actors.","g":[["splendid cast",[]],["A throng of",[]]],"c":[["have a splendid cast","某部作品卡司陣容強大","龍騰 L9"],["a throng of…","一大群……","龍騰 L9"]],"e":"cast 是「全體演員」。a throng of 後面接複數名詞，表示擠在一起的一大群人。"},
+{"m":"T","l":"L9","z":"攝影師打算拍一張月亮的照片。月亮終於從雲後面出現了。","s":"The photographer was {l} {} take a picture of the moon. At last, it {em} {} behind the clouds.","g":[["looking to",[]],["emerged from",[]]],"c":[["be looking to…","打算……；試圖……","龍騰 L9"],["emerge from…","從……出現","龍騰 L9"]],"e":"be looking to 後面接原形動詞，表示「打算、試圖」。emerge from 是「從……出現」，from behind the clouds 要一起看，就是「從雲後面」。"},
+{"m":"T","l":"L9","z":"只有老師有權力打開這個櫃子。裡面有各式各樣的工具。","s":"Only the teacher has the {au} {} open this cabinet. Inside it are all {m} {} tools.","g":[["authority to",[]],["manner of",[]]],"c":[["have the authority to…","有權力做某事","龍騰 L9"],["all manner of","各式各樣的","龍騰 L9"]],"e":"have the authority to 後面接原形動詞。all manner of 的 manner 固定用單數。"},
+{"m":"T","l":"L9","z":"昨晚工廠發生一場可怕的爆炸。一位消防員跪下來幫助受傷的工人。","s":"There was a {horrib} {ex} at the factory last night. A firefighter {kn} {} to help an injured worker.","g":[["horrible explosion",[]],["knelt down",["kneeled down"]]],"c":[["a horrible explosion","一場可怕的爆炸","龍騰 L9"],["kneel down","跪下","龍騰 L9"]],"e":"explosion 是名詞，動詞是 explode。kneel 的過去式是 knelt 或 kneeled。"},
+{"m":"T","l":"L9","z":"颱風讓火車全部停駛，許多遊客必須尋找住宿。村民熱情地招待他們。","s":"The typhoon stopped all the trains, so many tourists had to {see} {ac}. The villagers {of} them {h}.","g":[["seek accommodations",["seek accommodation"]],["offered hospitality",[]]],"c":[["seek accommodations","尋找住宿","龍騰 L9"],["offer sb. hospitality","熱情招待某人","龍騰 L9"]],"e":"seek 是「尋找」。accommodations 指住宿時，美式英文多用複數。offer + 人 + hospitality 是「熱情招待某人」，hospitality 是不可數名詞。"},
+{"m":"T","l":"L9","z":"十年來，美玲對小提琴一直保持熱忱。她每個週末都全心投入練習。","s":"Mei-ling has {m} her {en} for the violin for ten years. She {dev} {h} {} practicing every weekend.","g":[["maintained enthusiasm",[]],["devotes herself to",[]]],"c":[["maintain one’s enthusiasm","保持熱忱","龍騰 L9"],["devote oneself to…","致力於……","龍騰 L9"]],"e":"has 後面用過去分詞 maintained。devote oneself to 是「致力於、全心投入」，這裡的 to 是介系詞，所以後面接 practicing。every weekend 說的是現在的習慣，所以用現在式 devotes。"},
+{"m":"T","l":"L9","z":"每年三月，我的祖父母因為宗教的緣故走很遠的路去廟裡。他們清晨五點出發。","s":"Every March, my grandparents go on a long walk to a temple {} {r} {r}. They {se} {} at five in the morning.","g":[["for religious reasons",[]],["set out",["set off","set forth"]]],"c":[["for religious reasons","因為宗教的緣故","龍騰 L9"],["set out","出發","龍騰 L9"]],"e":"for… reasons 是「因為……的緣故」，religious 是形容詞。set out 是「出發」，set off 也可以，set forth 則比較正式。"},
+{"m":"T","l":"L9","z":"我弟弟對棒球很有熱情。校隊名單下週才公布；在這段期間，他還是每天練習。","s":"My brother is {en} {} baseball. The school will not announce who made the team until next week. {} {} {m}, he keeps practicing every day.","g":[["enthusiastic about",["enthused about"]],["In the meantime",["In the meanwhile"]]],"c":[["be enthusiastic about","對……有熱情","龍騰 L9"],["in the meantime","在這段期間；同時","龍騰 L9"]],"e":"be enthusiastic about 是「對……有熱情」。In the meantime 指兩件事中間的那段時間。"},
+{"m":"T","l":"L9","z":"這座廟是國家遺產的一部分。每年春天，村民會在那裡舉行一場儀式。","s":"The temple is part of our {n} {h}. Every spring, the villagers {p} a {ritu} there.","g":[["national heritage",[]],["perform ritual",["practice ritual"]]],"c":[["national heritage","國家遺產","龍騰 L9"],["perform a ritual","舉行儀式","龍騰 L9"]],"e":"heritage 通常用單數，不加 s。「舉行儀式」的動詞最常用 perform，用 practice 也可以。"},
+{"m":"T","l":"L9","z":"說那根刺差點要了我弟弟的命，實在是太誇大其詞了。它只是穿過他的手套，沒有刺到手。","s":"It is {su} an {ex} to say that the thorn almost killed my brother. It only {pi} {} his glove and never touched his hand.","g":[["such exaggeration",[]],["pierced through",[]]],"c":[["It is such an exaggeration to…","說……實在是太誇大其詞了","龍騰 L9"],["pierce through…","穿過……","龍騰 L9"]],"e":"such an 後面接單數可數名詞，這裡是 exaggeration。pierce through 是「穿過」，常用在尖銳的東西上。"}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* 不能寫入時先記在記憶體裡，關掉頁面就沒有了 */
+const mem={},KEY='lt3cv4_';
+const store={get(k,d){try{const v=JSON.parse(k in mem?mem[k]:localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(KEY+k,s);delete mem[k];return true}catch(e){mem[k]=s;return false}}};
+let canSave=store.set('test',1);
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const T0=60,CAP=75,BONUS=2,PER=5;
+const LS=['L7','L8','L9'],US=['U17','U18','U19','U20'],ALL=LS.concat(US);
+const CORE={1:['主要字彙','主要字彙：各單元列出編號的單字。'],2:['主要字彙和粗體字','粗體字：書上印成粗體的衍生字。'],3:['全部字彙','全部字彙：再加上其他衍生字、近義字和反義字。']};
+const KIND={W:'選意思',O:'排句子',T:'打字'},NAME={W:'看英文，選中文意思',O:'把語塊排成句子',T:'看中文，把英文補完整'};
+const HOW={W:'看英文選中文',O:'把語塊排成句',T:'看中文打英文'},NUM={W:W.length,O:Q.filter(o=>o.m==='O').length,T:Q.filter(o=>o.m==='T').length};
+W.forEach((o,i)=>o.i=i);Q.forEach((o,i)=>o.i=i);
+let sel=store.get('range',null),core=+store.get('core',2),run=null,last=null,tick=null,sound=false,tab='W';
+if(!Array.isArray(sel)||!(sel=ALL.filter(k=>sel.includes(k))).length)sel=ALL.slice();
+if(!CORE[core])core=2;
+let seen=store.get('seen',{});if(!isObj(seen))seen={};
+const poolOf=ks=>W.filter(o=>ks.includes(o.s)&&(!o.t||o.t<=core));
+const pool=()=>poolOf(sel);
+const qOf=(m,l)=>Q.filter(o=>o.m===m&&(l==='all'||o.l===l));
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const QUICK=[['全部',ALL],['龍騰課本',LS],['《核心字彙》',US]];
+const srcName=o=>o.s[0]==='L'?'龍騰第三冊 '+o.s:'《核心字彙》第 4 冊 '+o.s;
+const lvName=o=>!o.v?'':o.v==='超'?'超出參考詞彙表':'第 '+o.v+' 級';
+/* 紀錄依範圍分開記；沒選核心字彙時，分類不影響範圍 */
+const bestKey=()=>'best:'+sel.join('.')+(sel.some(k=>US.includes(k))?'-'+core:'');
+const best=k=>{const v=store.get(k,0);return int(v,1,W.length)?v:0};
+const wk=w=>{const s=w.toLowerCase().replace(/[^a-z ]/g,'').trim();if(s.includes(' '))return s;return s.replace(/(ing|ed|es|s|d)$/,'').replace(/e$/,'').replace(/(.)\1$/,'$1')};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 做到一半的練習，每一種各存一份；壞掉的紀錄、題目改版前的紀錄不採用 */
+const SIG=[W.map(o=>o.w+o.p),Q.map(o=>o.z)].map(a=>[...a.join()].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)).join();
+function goAll(){const o={};['W','O','T'].forEach(m=>{const g=store.get('go'+m,null),D=m==='W'?W:Q;
+  if(isObj(g)&&g.v===SIG&&Array.isArray(g.o)&&g.o.length&&new Set(g.o).size===g.o.length&&g.o.every(i=>int(i,0,D.length-1)&&(m==='W'||D[i].m===m))&&Array.isArray(g.a)&&g.a.length&&g.a.length<g.o.length&&g.a.every(x=>x===0||x===1)&&typeof g.n==='string'&&(m==='W'||g.pr==='all'||LS.includes(g.pr)))o[m]=g});return o}
+function goSet(m,g){canSave=store.set('go'+m,g)}
+
+function chip(k,on,label,small,cls){return '<button class="chip '+(cls||'')+'" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+label+(small?'<small>'+small+'</small>':'')+'</button>'}
+function renderHome(){
+  const G=goAll();
+  $('tabs').innerHTML=['W','O','T'].map(m=>'<button data-t="'+m+'" aria-pressed="'+(tab===m)+'">'+KIND[m]+'<small>'+HOW[m]+'</small><small class="n">'+NUM[m]+' 題</small></button>').join('');
+  ['W','O','T'].forEach(m=>$('p'+m).classList.toggle('hide',tab!==m));
+  [['W','goW'],['O','goO'],['T','goY']].forEach(([m,id])=>{const g=G[m];$(id).innerHTML=g?'<button class="big dark" data-go="'+m+'" style="margin-bottom:10px">接著做上次的練習<small>'+esc(g.n)+'，做到 '+g.a.length+'/'+g.o.length+'</small></button><p class="note" style="margin:-2px 0 12px">'+(m==='W'?'如果另外開始「全部練一次」':'如果另外選一課開始')+'，答了第一題之後，這份進度就會換成新的。</p>':''});
+  [['O','lO'],['T','lT']].forEach(([m,id])=>$(id).innerHTML=LS.map(l=>'<button class="big" data-l="'+l+'">龍騰 '+l+'（'+qOf(m,l).length+' 題）</button>').join('')+'<button class="big" data-l="all">三課一起練（'+qOf(m,'all').length+' 題）</button>');
+  $('quick').innerHTML=QUICK.map((q,i)=>chip(i,same(sel,q[1]),q[0],'','quick')).join('')+(sel.length?'<button class="chip quick" data-k="x">全部取消</button>':'');
+  const c=k=>chip(k,sel.includes(k),k,poolOf([k]).length+' 題');
+  $('gL').innerHTML=LS.map(c).join('');$('gU').innerHTML=US.map(c).join('');
+  $('core').innerHTML=[1,2,3].map(n=>chip(n,core===n,CORE[n][0])).join('');
+  $('pick').textContent=sel.length===ALL.length?'現在全部都選了。只想練其中一課，直接點那一課。':'黑底的是已經選的，點一下就會取消。';
+  $('coreNote').textContent=CORE[core][1];
+  const n=pool().length,b=best(bestKey());
+  $('tot').innerHTML=n?'所選範圍共 <b>'+n+'</b> 題'+(n<W.length?'<small>（「選意思」總共有 '+W.length+' 題）</small>':''):'還沒有選範圍，請至少選一個。';
+  $('goT').disabled=$('goP').disabled=$('goA').disabled=!n;
+  $('goP').textContent='練習 '+Math.min(10,n||10)+' 題';
+  $('goA').textContent='所選範圍全部練一次（'+n+' 題）';$('goA').classList.toggle('hide',n<=10);
+  $('bestNote').textContent=!n?'請先在下面選範圍。':'範圍：'+rangeName()+'，共 '+n+' 題。'+(b?'最高紀錄：答對 '+b+' 題。':'');
+}
+function rangeName(){const q=QUICK.find(q=>same(sel,q[1]));if(q)return q[0]==='全部'?'龍騰 L7–L9 和《核心字彙》U17–U20':q[0]==='龍騰課本'?'龍騰 L7–L9':'《核心字彙》U17–U20';return sel.join('、')}
+const onChip=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;f(k);store.set('range',sel);store.set('core',core);renderHome();const nb=$(id).querySelector('[data-k="'+k+'"]');if(nb)nb.focus({preventScroll:true})};
+onChip('quick',k=>{sel=k==='x'?[]:QUICK[k][1].slice()});
+/* 一開始全部都選了，這時點某一課，是只要那一課 */
+['gL','gU'].forEach(g=>onChip(g,k=>{sel=sel.length===ALL.length?[k]:sel.includes(k)?sel.filter(x=>x!==k):ALL.filter(x=>x===k||sel.includes(x))}));
+onChip('core',k=>{core=+k});
+/* 網址加上 #word、#order、#type，可以直接打開那一種練習 */
+const HASH={word:'W',order:'O',type:'T'},toHash=m=>Object.keys(HASH).find(k=>HASH[k]===m);
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||held())return;tab=b.dataset.t;store.set('tab',tab);syncHash();renderHome();$('tabs').querySelector('[data-t="'+tab+'"]').focus({preventScroll:true})};
+const syncHash=()=>{try{history.replaceState(history.state,'','#'+toHash(tab))}catch(e){}};
+const fromHash=()=>HASH[location.hash.slice(1)];
+addEventListener('hashchange',()=>{const t=fromHash();if(t&&t!==tab){tab=t;renderHome()}});
+{const t=store.get('tab','W');tab=fromHash()||(KIND[t]?t:'W')}
+$('lO').onclick=$('lT').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!held())startQ(tab,b.dataset.l)};
+function startQ(m,l){start(m,'A',shuf(qOf(m,l)),{pr:l,n:l==='all'?'三課一起練':'龍騰 '+l})}
+$('goW').onclick=$('goO').onclick=$('goY').onclick=e=>{const b=e.target.closest('[data-go]');if(!b||held())return;const m=b.dataset.go,g=goAll()[m];if(!g)return renderHome();const D=m==='W'?W:Q;start(m,'A',g.o.map(i=>D[i]),{pr:g.pr,n:g.n,done:g.a,ks:Array.isArray(g.ks)?ALL.filter(k=>g.ks.includes(k)):null,core:CORE[g.c]?+g.c:0})};
+
+/* 手機的「上一頁」：作答中先暫停，結算畫面回首頁 */
+let deep=false,later=false;const push=()=>{if(!deep)try{history.pushState({p:1},'');deep=true}catch(e){}};
+addEventListener('popstate',()=>{if(later){later=false;syncHash()}if(!deep)return;deep=false;if(run){push();if(!run.paused)$('pause').onclick()}else if($('home').classList.contains('hide'))goHome()});
+function show(id){if(id!=='home')push();else if(deep){deep=false;try{history.back()}catch(e){}}document.body.classList.toggle('playing',id==='play');['home','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function goHome(){show('home');renderHome();lock(400);$('hh').focus({preventScroll:true})}
+/* 先出這台裝置上出現次數最少的題目，範圍內都出過一次才會重複 */
+function drawOne(P,used){
+  const L=P.filter(o=>!used.has(wk(o.w)));if(!L.length)return null;
+  const cnt=o=>+seen[o.i]||0,m=Math.min(...L.map(cnt)),C=L.filter(o=>cnt(o)===m);
+  return C[Math.random()*C.length|0];
+}
+function mark(o){seen[o.i]=(+seen[o.i]||0)+1;store.set('seen',seen)}
+function drawN(P,n){const out=[],u=new Set();while(out.length<n){const o=drawOne(P,u);if(!o)break;out.push(o);u.add(wk(o.w))}return out}
+/* 練得特別多的範圍，不會因此一直不再出現 */
+function level(P){const m=Math.min(...P.map(o=>+seen[o.i]||0));P.forEach(o=>{if((+seen[o.i]||0)>m+1)seen[o.i]=m+1})}
+const stageOf=n=>1+Math.floor(n/PER);
+/* 剛換畫面、換題或作答時，短時間內的連點不算 */
+let hold=0;const lock=ms=>{hold=Date.now()+ms},held=()=>Date.now()<hold;
+/* 換題時停止發音，也收起單字本的提示，才不會蓋住下一題的選項 */
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.mwToast.show').forEach(t=>t.classList.remove('show'))};
+function start(m,kind,items,x){
+  x=x||{};run={m,kind,timed:kind==='T',pool:pool(),items:items||[],i:0,res:[],score:0,combo:0,maxc:0,left:T0,used:new Set(),paused:false,locked:false,cur:null,key:bestKey(),pr:x.pr||null,n:x.n||'',ks:x.ks||null,core:x.core||0};
+  /* 題目多、做得完一半的練習才存進度 */
+  run.save=kind==='A';
+  if(x.done){run.res=x.done.map((v,j)=>({it:items[j],ok:!!v,sec:0}));run.i=x.done.length;x.done.forEach(v=>{if(v){run.score++;run.combo++;run.maxc=Math.max(run.maxc,run.combo)}else run.combo=0})}
+  show('play');$('htk').textContent=run.timed?'剩餘秒數':'進度';$('barw').classList.remove('low');$('hcw').classList.toggle('hide',m!=='W');$('hud').classList.toggle('s',m!=='W');
+  $('word').classList.toggle('hide',m!=='W');$('sub').classList.toggle('hide',m!=='W');$('stem').classList.toggle('hide',m==='W');
+  clearInterval(tick);next();
+  if(run&&run.timed){let t=Date.now();tick=setInterval(()=>{const n=Date.now(),d=(n-t)/1000;t=n;if(!run||run.paused||run.locked)return;run.left-=Math.min(d,1);if(run.left<=0){run.left=0;upd();finish('時間到')}else upd()},100)}
+}
+function save(){if(!run.save)return;if(run.res.length>=run.items.length)goSet(run.m,null);else goSet(run.m,{o:run.items.map(o=>o.i),a:run.res.map(x=>x.ok?1:0),pr:run.pr,n:run.n,ks:run.ks,c:run.core,v:SIG})}
+function hud(){$('hs').textContent=run.score;$('hc').textContent=run.combo}
+function upd(){
+  if(run.timed){$('ht').textContent=Math.ceil(run.left);$('bar').style.width=Math.min(100,run.left/CAP*100)+'%';$('barw').classList.toggle('low',run.left<=10)}
+  else{$('ht').textContent=(run.i+1)+'/'+run.items.length;$('bar').style.width=run.i/run.items.length*100+'%'}
+  hud();
+}
+const kkHtml=k=>!k?'':'<span class="kk">'+k.split('　').map(x=>{const m=/^（(.+?)）(.+)$/.exec(x);return m?esc(m[1])+' ['+esc(m[2])+']':'['+esc(x)+']'}).join('　')+'</span>';
+/* 詞性和中文之間空一格，不同詞性分行，只動顯示 */
+const posGap=f=>f.replace(/([\u4e00-\u9fff）)])&(?=\[)/g,'$1\n').replace(/&\[/g,' & [').replace(/([\u4e00-\u9fff）)])[\u3000 ]+(?=[a-z]+\.)/g,'$1\n').replace(/([^.\]\s])&(?=\[|[a-z]+\.)/g,'$1\n').replace(/\](?=[a-z]+\.)/g,'] ').replace(/(^|[\s\u3000&\].])((?:n|v|vt|vi|a|adj|adv|prep|conj|pron|phr)\.(?:usually )?(?:(?:sing|pl)\.)?(?:\[[^\]]*\])?)(?=[^\x00-\x7f\u3000]|\()/g,'$1$2 ').replace(/\.\[(?=[^\]]*[ˋˏ])/g,'. [');
+const say=w=>w.replace(/’/g,"'").replace(/[….]+/g,' ').trim();
+function next(){
+  const it=run.timed?drawOne(run.pool,run.used):run.items[run.i];
+  if(!it){finish(run.timed?'這一輪能出的題目都出完了':'練習完成');return}
+  lock(300);hush();run.cur=it;run.locked=false;run.at=Date.now();$('fb').innerHTML='';$('nextw').innerHTML='';
+  $('stg').textContent=run.timed?'第 '+stageOf(run.score)+' 關':run.m==='W'?'練習':KIND[run.m];
+  if(run.m==='W')nextW(it);else if(run.m==='O')nextO(it);else nextT(it);
+  upd();barH();window.scrollTo(0,0);$(run.m==='W'?'word':'stem').focus({preventScroll:true});
+}
+function nextW(it){
+  if(run.timed)run.used.add(wk(it.w));if(run.kind!=='R')mark(it);
+  $('srcl').textContent=[srcName(it),lvName(it)].filter(Boolean).join('　');
+  $('word').textContent=it.w;$('word').classList.toggle('long',/[^ ]{14}/.test(it.w));
+  $('sub').innerHTML='<span class="pos">'+esc(it.p)+'</span>'+kkHtml(it.k)+(window.SPK?SPK.html(say(it.w),true):'');
+  run.opts=shuf([it].concat(it.d.map(j=>W[j])));
+  $('opts').innerHTML=run.opts.map((o,n)=>'<button class="opt" data-n="'+n+'"><span class="n">'+(n+1)+'.</span><span>'+esc(o.g)+'</span></button>').join('');
+}
+function beep(f,d){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},d)}catch(e){}}
+function bump(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function sentHtml(x){const re=new RegExp('\\b('+x.form.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i');return '<div class="sent"><p lang="en">'+esc(x.s).replace(re,'<u>$1</u>')+'</p><p>'+esc(x.z)+'</p><p class="note">出處：'+esc(x.src)+'</p></div>'}
+/* 固定在底部的按鈕列高度當場量，內容才不會被蓋住；解釋太長時，從解釋的開頭看起 */
+function barH(){document.body.style.setProperty('--nh',Math.ceil($('nextw').getBoundingClientRect().height)+'px')}
+function showFb(){
+  barH();const b=$('nextw').getBoundingClientRect(),f=$('fb').getBoundingClientRect();
+  const d=Math.min(f.bottom+14-b.top,f.top-10);if(d>0)window.scrollTo(0,window.pageYOffset+Math.ceil(d));
+}
+/* 字型晚一點才載入、框變高時再補一次；學生自己開始捲動，就不再幫忙捲 */
+let fbPin=false;['touchstart','wheel','keydown'].forEach(k=>document.addEventListener(k,()=>{fbPin=false},{passive:true}));
+if(window.ResizeObserver)new ResizeObserver(()=>{if(fbPin&&run&&run.locked&&!run.paused&&$('nx'))showFb()}).observe($('fb'));
+/* 三種練習共用：記下對錯、列出解釋、換成「下一題」 */
+function done(ok,html){
+  run.locked=true;lock(300);const it=run.cur,old=stageOf(run.score);
+  run.res.push({it,ok,sec:(Date.now()-run.at)/1000});
+  if(ok){run.score++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);bump($('hs'));bump($('hc'));beep(660,120)}else{run.combo=0;beep(180,200)}
+  save();hud();fbPin=true;
+  $('fb').innerHTML='<div class="fb '+(ok?'':'ng')+'"><p><b>'+(ok?'答對了。':'答錯了。')+'</b></p>'+html+'</div>';
+  const end=!run.timed&&run.i+1>=run.items.length,up=ok&&run.timed&&stageOf(run.score)>old;
+  $('nextw').innerHTML='<button class="big dark" id="nx">'+(end?'看結算':ok&&run.timed&&run.left<=CAP-BONUS?'下一題（加 '+BONUS+' 秒）':'下一題')+'</button>';
+  $('nx').onclick=()=>{
+    if(!run||!run.locked||run.paused||held())return;
+    if(ok&&run.timed){const b=run.left;run.left=Math.min(CAP,b+BONUS);if(run.left>b){const s=document.createElement('span');s.className='bonus';s.textContent='+'+Math.max(1,Math.round(run.left-b))+' 秒';$('barp').appendChild(s);setTimeout(()=>s.remove(),1000)}}
+    run.i++;if(up){bump($('stg'));beep(880,250)}next();
+  };
+  showFb();$('nx').focus({preventScroll:true});
+}
+function answer(n){
+  if(!run||run.m!=='W'||run.locked||run.paused||held())return;const it=run.cur,o=run.opts[n];if(!o)return;const ok=o===it;
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(run.opts[j]===it){b.classList.add('ok');b.lastChild.insertAdjacentHTML('beforeend','<em>答案</em>')}else if(j===n){b.classList.add('ng');b.lastChild.insertAdjacentHTML('beforeend','<em>你選的</em>')}});
+  const mk=it.w.replace(/’/g,"'").replace(/\s*(\.{3}|…)$/,''),mw=window.MW&&/^[A-Za-z][A-Za-z' .\-]*[A-Za-z]$/.test(mk)&&!/\.\./.test(mk)?'　'+MW.btn(mk,''):'';
+  done(ok,'<p><b lang="en">'+esc(it.w)+'</b>'+mw+'</p><p style="white-space:pre-line">'+esc(posGap(it.f))+'</p>'+(ok?'':'<p>你選的是 <b lang="en">'+esc(o.w)+'</b> 的意思。</p>')+(it.x?sentHtml(it.x):''));
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.n)});
+document.addEventListener('keydown',e=>{if(e.repeat&&e.key==='Enter'&&document.body.classList.contains('playing'))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(run&&!run.paused&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
+$('goT').onclick=()=>{if(held())return;level(pool());start('W','T')};
+$('goP').onclick=()=>{if(held())return;level(pool());start('W','P',drawN(pool(),10))};
+$('goA').onclick=()=>{if(held())return;start('W','A',shuf(pool()),{n:rangeName(),ks:sel.slice(),core})};
+
+/* ---------- 排句子、打字 ---------- */
+const why=it=>'<p>'+esc(it.e)+'</p><div class="key">'+it.c.map(c=>'<p>重點：<b class="en" lang="en">'+esc(c[0])+'</b>　'+esc(c[1])+'（'+esc(c[2])+'）</p>').join('')+'</div>';
+const parts=it=>it.s.split(/\{.*?\}/),hints=it=>[...it.s.matchAll(/\{(.*?)\}/g)].map(m=>m[1]),words=it=>it.g.flatMap(g=>g[0].split(' '));
+const fullT=it=>{const p=parts(it),w=words(it);return p.map((x,j)=>esc(x)+(j<w.length?'<span class="fill">'+esc(w[j])+'</span>':'')).join('')};
+const fullQ=it=>it.m==='T'?fullT(it):esc(it.t.join(' '));
+function tip(t,on){$('tip').textContent=t;$('tip').classList.toggle('on',!!on);barH()}
+function nextO(it){
+  $('srcl').textContent='龍騰第三冊 '+it.l+(it.x.length?'　有一塊用不到':'　每一塊都要用');$('stem').textContent=it.z;
+  let b=shuf(it.t.concat(it.x));for(let q=1;q<10&&b.join('|').startsWith(it.t.slice(0,3).join('|'));q++)b=shuf(b);
+  run.bank=b;
+  $('opts').innerHTML='<div class="ans" id="ans" role="group" aria-label="排好的句子"></div><div class="bank" id="bank" role="group" aria-label="可以用的語塊"></div><span class="vh" id="say" role="status"></span>';
+  $('nextw').innerHTML='<p class="tip" id="tip" role="status"></p><div class="act"><button class="big" id="clr">清除</button><button class="big dark" id="okb"></button></div>';
+  run.put=it.t.map(t=>b.indexOf(t));tiles();$('ans').style.minHeight=Math.ceil($('ans').getBoundingClientRect().height)+'px';run.put=[];
+  const ok=()=>!run.locked&&!run.paused&&!held();
+  $('clr').onclick=()=>{if(!ok())return;run.put=[];tiles()};$('okb').onclick=subO;
+  $('bank').onclick=e=>{const b=e.target.closest('.tile');if(!b||!ok())return;const n=+b.dataset.n;if(run.put.includes(n))return;if(run.put.length>=it.t.length){tip('已經排滿了。想換一塊，先點上面的語塊拿下來。',true);return}run.put.push(n);tiles();const nb=$('bank').querySelector('[data-n="'+n+'"]');if(nb)nb.focus({preventScroll:true})};
+  $('ans').onclick=e=>{const b=e.target.closest('.tile');if(!b||!ok()||Date.now()-(run.off||0)<300)return;run.off=Date.now();const n=+b.dataset.n,at=run.put.indexOf(n);run.put.splice(at,1);tiles();const f=$('ans').querySelectorAll('.tile')[at]||$('bank').querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true})};
+  tiles();
+}
+function tiles(){
+  const it=run.cur,N=it.t.length,k=run.put.length;
+  $('ans').innerHTML=k?run.put.map(n=>'<button class="tile" lang="en" data-n="'+n+'" aria-label="'+esc(run.bank[n])+'，點一下拿掉">'+esc(run.bank[n])+'</button>').join(''):'<p>依序點下面的語塊，就會排進這裡。點錯了，點一下排好的那一塊，就會拿掉。</p>';
+  $('ans').classList.toggle('full',k===N);
+  $('bank').innerHTML=run.bank.map((t,n)=>'<button class="tile" lang="en" data-n="'+n+'" aria-disabled="'+run.put.includes(n)+'">'+esc(t)+'</button>').join('');
+  $('okb').disabled=k<N;$('okb').textContent=k<N?'還差 '+(N-k)+' 塊':'確定';$('clr').disabled=!k;tip('');$('say').textContent=k?run.put.map(n=>run.bank[n]).join(' '):'';
+}
+/* 順序和答案一致的語塊（最長的共同順序），其餘標成不對 */
+function lcs(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const k=new Set();for(let i=0,j=0;i<n&&j<m;)if(a[i]===b[j]){k.add(i);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++;return k}
+function subO(){
+  if(!run||run.locked||run.paused||held())return;const it=run.cur,a=run.put.map(n=>run.bank[n]);if(a.length<it.t.length)return;
+  const ok=a.join(' ')===it.t.join(' '),sp=ok?'':it.n[a.join(' ')]||'',keep=lcs(a,it.t),ex=a.filter(t=>it.x.includes(t));
+  [...$('ans').children].forEach((b,j)=>{const g=keep.has(j);b.disabled=true;b.setAttribute('aria-label',a[j]+(g?'':'，位置不對或用不到'));b.classList.add(g?'r':'w')});
+  $('ans').classList.toggle('bad',!ok);$('bank').classList.add('hide');$('ans').style.minHeight='0';$('say').textContent='';
+  done(ok,(ok?'':'<p>你排的：<span class="en" lang="en">'+esc(a.join(' '))+'</span></p><p>答案：<b class="en" lang="en">'+esc(it.t.join(' '))+'</b></p>'+ex.map(t=>'<p>用不到的那一塊是 <span class="en" lang="en">'+esc(t)+'</span>。</p>').join(''))+(sp?'<p>'+esc(sp)+'</p>':'')+why(it));
+}
+const half=v=>v.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[\s\u3000]+/g,' ').trim();
+const norm=v=>half(v).toLowerCase().replace(/[\u2018\u2019\u201B\u02B9\u02BC\u2032\u0060\u00B4]/g,"'").replace(/[.,;:!?"\u3002\uFF0C]+$/,'').trim();
+/* 只補打提示後面的字母，也算對 */
+const hit=(v,w,h)=>{const a=norm(v),b=norm(w);return a===b||(!!h&&!!a&&norm(h)+a===b)};
+function nextT(it){
+  $('srcl').textContent='龍騰第三冊 '+it.l;$('stem').textContent=it.z;const p=parts(it),h=hints(it);
+  $('opts').innerHTML='<form id="gf" novalidate autocomplete="off"><div class="stem gap" lang="en">'+p.map((x,j)=>esc(x)+(j<h.length?'<input data-j="'+j+'" class="'+(h[j]?'':'s')+'" placeholder="'+(h[j]?esc(h[j])+'…':'')+'" aria-label="第 '+(j+1)+' 格'+(h[j]?'，開頭是 '+esc(h[j]):'')+'" maxlength="24" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="'+(j<h.length-1?'next':'done')+'">':'')).join('')+'</div><p class="tip" id="tip" role="status">一格一個單字，有提示的也要把整個單字打出來。</p><button class="big dark" type="submit" id="okb">確定</button></form>';
+  const I=[...$('opts').querySelectorAll('input')];
+  I.forEach((x,j)=>x.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&j<I.length-1){e.preventDefault();I[j+1].focus()}});
+  $('gf').onsubmit=e=>{e.preventDefault();subT()};
+}
+function subT(){
+  if(!run||run.locked||run.paused||held())return;const it=run.cur,I=[...$('opts').querySelectorAll('input')],h=hints(it),V=I.map(x=>x.value);
+  const e=V.findIndex(v=>!norm(v));if(e>=0){tip('還有空格沒填。不會的話，先猜一個也可以。',true);I[e].focus();return}
+  let j=0,all=true;const ms=[],no=[],P=parts(it);
+  it.g.forEach(g=>{const n=g[0].split(' ').length,at=j,A=[g[0]].concat(g[1]);j+=n;
+    const m=A.find(a=>a.split(' ').every((w,q)=>hit(V[at+q],w,h[at+q])));if(!m)all=false;
+    const sc=a=>a.split(' ').filter((w,q)=>hit(V[at+q],w,h[at+q])).length,w=(m||A.reduce((x,y)=>sc(y)>sc(x)?y:x)).split(' ');for(let q=0;q<n;q++){const r=hit(V[at+q],w[q],h[at+q]);I[at+q].classList.add(r?'r':'w');if(!r)no.push('<span class="en" lang="en">'+esc(half(V[at+q]))+' → <b>'+esc(w[q])+'</b></span>')};
+    if(m&&m!==g[0])ms.push('你寫的 '+w.map((x,q)=>x+(q<n-1?P[at+q+1]:'')).join('')+' 也可以。')});
+  I.forEach(x=>x.disabled=true);$('okb').classList.add('hide');$('tip').classList.add('hide');
+  done(all,(no.length&&no.length<I.length?'<p>要改的：'+no.join('、')+'</p>':'')+'<p>'+(all?'':'答案：')+'<span class="en" lang="en">'+fullT(it)+'</span></p>'+ms.map(x=>'<p>'+esc(x)+'</p>').join('')+why(it));
+}
+
+/* 暫停時把題目藏起來 */
+function hideQ(h){$('play').inert=h;$('play').style.visibility=h?'hidden':'visible'}
+function closeAll(){$('cov').classList.remove('on');$('pov').classList.remove('on');hideQ(false);$('nextw').innerHTML=''}
+$('pause').onclick=()=>{if(!run)return;hush();run.paused=true;run.pat=Date.now();const all=run.save&&run.res.length>=run.items.length,s=run.save&&run.res.length&&!all;
+  $('ptxt').textContent=run.timed?'題目先藏起來，時間也暫停了。':!s?'題目先藏起來。':canSave?'題目先藏起來。做過的 '+run.res.length+' 題已經存在這台裝置上。':'題目先藏起來。這個瀏覽器不能儲存紀錄，關掉頁面就要從頭做。';
+  $('pleave').classList.toggle('hide',!s);$('pend').textContent=all?'看結算':'結束這一輪';hideQ(true);$('pov').classList.add('on');$('resume').focus()};
+$('resume').onclick=()=>{if(!run)return;lock(400);run.paused=false;run.at+=Date.now()-run.pat;hideQ(false);$('pov').classList.remove('on');$('pause').focus({preventScroll:true})};
+/* 進度已經存好，不進結算 */
+$('pleave').onclick=()=>{if(held())return;clearInterval(tick);tab=run.m;run=null;hush();closeAll();goHome()};
+$('pend').onclick=()=>{if(run.save&&run.res.length>=run.items.length)return finish('練習完成');$('pov').classList.remove('on');$('cov').classList.add('on');lock(500);$('cno').focus()};
+$('cno').onclick=()=>{$('cov').classList.remove('on');$('resume').onclick()};
+$('cyes').onclick=()=>{if(held())return;if(run.save&&run.res.length)goSet(run.m,null);finish('這一輪結算')};
+/* 離開畫面的時間不算進作答時間；限時挑戰直接暫停 */
+document.addEventListener('visibilitychange',()=>{if(!run||run.locked||run.paused)return;if(document.hidden){if(run.timed)$('pause').onclick();else run.hid=Date.now()}else if(run.hid){run.at+=Date.now()-run.hid;run.hid=0}});
+function pct(a){let v=Math.round(a*1000)/10;[90,80,70,60].forEach(t=>{if(a*100<t&&v>=t)v=t-.1});return v.toFixed(v%1?1:0)+'%'}
+function rate(n,a,m){if(!n)return[-1,'尚未作答，不評星級'];if(n<m)return[-1,'答題少於 '+m+' 題，不評星級'];return a>=.9?[3,'單字高手']:a>=.8?[2,'單字達人']:a>=.6?[1,'穩定進步']:[0,'繼續加油']}
+function finish(t){
+  clearInterval(tick);if(!run)return;const r=run,w=r.m==='W';run=null;hush();closeAll();
+  const ds=new Set(r.res.map(x=>x.it)),un=r.timed?(r.cur&&!ds.has(r.cur)?[r.cur]:[]):r.items.filter(o=>!ds.has(o));
+  const n=r.res.length,ok=r.res.filter(x=>x.ok).length,a=n?ok/n:0,T=r.res.filter(x=>x.sec),rt=rate(n,a,r.timed?10:5);
+  $('eh').textContent=t;$('e1').textContent=ok;$('e2').textContent=n-ok;$('e3').textContent=un.length;$('e4').textContent=n?pct(a):'無';
+  $('e5').textContent=T.length?(T.reduce((s,x)=>s+x.sec,0)/T.length).toFixed(1):'無';$('e6').textContent=r.maxc;
+  $('stat').classList.toggle('s',!w);document.querySelectorAll('.wo').forEach(e=>e.classList.toggle('hide',!w));
+  $('stars').textContent=!w||rt[0]<0?'':'★★★'.slice(0,rt[0])+'☆☆☆'.slice(rt[0]);if(w)$('stars').setAttribute('aria-label',rt[0]<0?'不評星級':rt[0]+' 顆星，滿分 3 顆');else $('stars').removeAttribute('aria-label');
+  $('tn').textContent=w?rt[1]:NAME[r.m];
+  $('tnote').textContent=r.timed?'進到第 '+stageOf(ok)+' 關。':r.kind==='R'?'這一輪只練答錯或未作答的題目。':r.n;
+  const m=[];
+  if(r.timed){const b=best(r.key);if(ok>b){store.set(r.key,ok);m.push(b?'打破這個範圍的最高紀錄，原本是 '+b+' 題。':'這個範圍的第一筆紀錄：答對 '+ok+' 題。')}else if(b)m.push('這個範圍的最高紀錄：答對 '+b+' 題。')}
+  if(n&&un.length)m.push('正確率只算已作答的題目。');
+  $('e7').textContent=m.join('\n');
+  const row=(o,c,s)=>'<div class="res"><span class="t '+c+'">'+s+'</span><span>'+(w?'<b lang="en">'+esc(o.w)+'</b>　<span class="note">'+esc(srcName(o))+'</span><br>'+esc(o.g):'<span class="en" lang="en">'+fullQ(o)+'</span>'+o.c.map(c=>'<br><span class="note"><span lang="en">'+esc(c[0])+'</span>　'+esc(c[1])+'</span>').join(''))+'</span></div>';
+  /* 沒作答的題目不先給答案，只有限時挑戰最後停在畫面上的那一題會列出來 */
+  $('tb').innerHTML=r.res.map(x=>row(x.it,x.ok?'':'x',x.ok?'答對':'答錯')).join('')+(r.timed?un.map(o=>row(o,'x','未作答')).join(''):un.length?'<p class="note" style="margin:8px 0 0">還有 '+un.length+' 題沒有作答。</p>':'')||'這一輪沒有作答。';
+  r.redo=r.res.filter(x=>!x.ok).map(x=>x.it).concat(un);
+  $('redo').textContent=(un.length&&n-ok?'只練答錯和未作答的（':un.length?'只練未作答的（':'只練答錯的（')+r.redo.length+' 題）';
+  $('redo').classList.toggle('hide',!r.redo.length);$('again').textContent=r.kind==='R'?'同樣的題目再練一次':'再來一輪';$('back').textContent=w?'回練習選單換範圍':'回練習選單';tab=r.m;last=r;$('nexts').innerHTML=['W','O','T'].filter(m=>m!==r.m).map(m=>'<button class="big" data-t="'+m+'">接著練'+KIND[m]+'<small>'+HOW[m]+'，'+NUM[m]+' 題</small></button>').join('');show('end');lock(600);$('eh').focus({preventScroll:true});
+}
+$('again').onclick=()=>{if(held())return;const r=last;if(r.kind==='R')return start(r.m,'R',shuf(r.items),{pr:r.pr,n:r.n});if(r.m!=='W')return startQ(r.m,r.pr);
+  if(r.kind==='A'&&r.ks&&r.ks.length){sel=r.ks;if(r.core)core=r.core} /* 接著上次做的那一輪，範圍以那一輪為準 */
+  $({T:'goT',P:'goP',A:'goA'}[r.kind]).onclick()};
+$('redo').onclick=()=>held()?0:start(last.m,'R',shuf(last.redo),{pr:last.pr,n:last.n});
+$('back').onclick=()=>held()?0:goHome();
+/* 從結算直接到另一種練習；網址的 # 等退回上一頁之後再改，才不會改到別的紀錄 */
+$('nexts').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||held())return;tab=b.dataset.t;store.set('tab',tab);later=deep;goHome();if(!later)syncHash()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&run&&run.paused)$($('cov').classList.contains('on')?'cno':'resume').onclick()});
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent='音效：'+(sound?'開':'關');$('snd').setAttribute('aria-pressed',sound);beep(520,100)};
+try{history.scrollRestoration='manual'}catch(e){}
+renderHome();
+if(history.state&&history.state.p)try{history.back()}catch(e){}
+
+}
+</script>
+<script src="backbar.js" defer></script>
+</body></html>
