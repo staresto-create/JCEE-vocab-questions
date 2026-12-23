@@ -99,7 +99,7 @@ var KEYOK=/^[A-Za-z0-9_.:,|\-\u4e00-\u9fff]{1,60}$/;
 /* 合併時要特別處理的鍵：最高紀錄取較高的；範圍設定留這台的；關卡成績逐關合併 */
 var BEST=/^(lt3cv4_best:|qmk3_best_v1:|xsyBest2-)/,STAY=/^(lt3cv4_range|qmk3_range_v2)$/,LEVEL=/^(qmk3|qmadv3)_lv_v1:/;
 var NAMES={'vocab-gsat':'學測單字','vocab-zhikao':'指考單字','gsat-cloze':'學測克漏字','zhikao-cloze':'指考克漏字','passage':'文意選填','discourse':'篇章結構','reading':'閱讀測驗','mixed':'混合題','vocab-translate':'中譯英','idiom-bank':'片語'};
-var LIM={keys:200,val:600000,total:2000000};
+var LIM={keys:2000,val:600000,total:2000000};
 function $(i){return document.getElementById(i)}
 function msg(id,cls,html){var b=$(id);b.innerHTML=html?'<div class="msg '+cls+'">'+html+'</div>':''}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -160,7 +160,7 @@ function union(a,b){var seen={},r=[];(a||[]).concat(b||[]).forEach(function(x){v
 function isO(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
 /* 關卡成績：每一關留較好的一次，第一次通過的時間取較早的；做到一半的以這台為準，這台沒做過的關卡才用備份的 */
 function mergeLevel(a,b){
-  var o={};Object.keys(b).concat(Object.keys(a)).forEach(function(x){o[x]=isO(a[x])?Object.assign({},a[x]):(x in a?a[x]:(isO(b[x])?{}:b[x]))});
+  var o={};Object.keys(b).concat(Object.keys(a)).forEach(function(x){o[x]=isO(a[x])?Object.assign({},a[x]):(isO(b[x])?{}:(x in a?a[x]:b[x]))});
   var A=function(x,id){return isO(a[x])?a[x][id]:undefined},ids={};
   ['pass','go','last','q'].forEach(function(x){if(isO(b[x]))Object.keys(b[x]).forEach(function(id){ids[id]=1})});
   Object.keys(ids).forEach(function(id){
@@ -178,7 +178,7 @@ function mergeLevel(a,b){
 function mergeVal(k,local,inc){
   var a=parse(local),b=parse(inc);
   if(STAY.test(k))return local;
-  if(BEST.test(k))return Number(b)>(Number(a)||0)?inc:local;
+  if(BEST.test(k))return typeof b==='number'&&b>0&&b%1===0&&b>(Number(a)||0)?inc:local;
   if(LEVEL.test(k)&&isO(b))return isO(a)?JSON.stringify(mergeLevel(a,b)):inc;
   if(k==='scProgressV1'&&a&&b&&a.s&&b.s){var s={};Object.keys(a.s).concat(Object.keys(b.s)).forEach(function(x){s[x]=union(a.s[x],b.s[x]).slice(0,5000)});return JSON.stringify({v:1,s:s})}
   if(k==='mywordsV1'&&b&&Array.isArray(b.w)&&!(a&&Array.isArray(a.w)))return inc;
@@ -192,7 +192,7 @@ function applyImport(d,mode){
   Object.keys(d).forEach(function(k){
     var cur=localStorage.getItem(k);
     if(mode==='replace'||cur===null){localStorage.setItem(k,d[k]);n++}
-    else{var m=mergeVal(k,cur,d[k]);if(m!==cur){localStorage.setItem(k,m);n++}}
+    else{var m=cur;try{m=mergeVal(k,cur,d[k])}catch(e){}if(m!==cur){localStorage.setItem(k,m);n++}}
   });
   return n;
 }

@@ -813,7 +813,8 @@ var Q=[
 <script>
 {
 const $=i=>document.getElementById(i);
-const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* 英文裡的彎撇號換成直的，中文字型才不會把它畫成全形寬 */
+const esc=s=>String(s==null?'':s).replace(/([A-Za-z])\u2019/g,"$1'").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 /* 不能寫入時先記在記憶體裡，關掉頁面就沒有了 */
 const mem={},KEY='lt3cv4_';
 const store={get(k,d){try{const v=JSON.parse(k in mem?mem[k]:localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(KEY+k,s);delete mem[k];return true}catch(e){mem[k]=s;return false}}};
@@ -865,7 +866,7 @@ function renderHome(){
   $('goT').disabled=$('goP').disabled=$('goA').disabled=!n;
   $('goP').textContent='練習 '+Math.min(10,n||10)+' 題';
   $('goA').textContent='所選範圍全部練一次（'+n+' 題）';$('goA').classList.toggle('hide',n<=10);
-  $('bestNote').textContent=!n?'請先在下面選範圍。':'範圍：'+rangeName()+'，共 '+n+' 題。'+(b?'最高紀錄：答對 '+b+' 題。':'');
+  $('bestNote').innerHTML=!n?'請先在下面選範圍。':'範圍：'+esc(rangeName()).replace(/[LU]\d+–[LU]\d+/g,'<span class="nw">$&</span>')+'，共 '+n+' 題。'+(b?'最高紀錄：答對 '+b+' 題。':'');
 }
 function rangeName(){const q=QUICK.find(q=>same(sel,q[1]));if(q)return q[0]==='全部'?'龍騰 L7–L9 和《核心字彙》U17–U20':q[0]==='龍騰課本'?'龍騰 L7–L9':'《核心字彙》U17–U20';return sel.join('、')}
 const onChip=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;f(k);store.set('range',sel);store.set('core',core);renderHome();const nb=$(id).querySelector('[data-k="'+k+'"]');if(nb)nb.focus({preventScroll:true})};

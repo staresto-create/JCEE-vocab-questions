@@ -490,7 +490,9 @@ function rank(ids,terms){var sc={};ids.forEach(function(i){var r=D[i],nm=norm(r[
 function near(t){var c=norm(clean(t)).replace(/[\s,，、]+/g,'');var g=[],i;for(i=0;i<c.length-1;i++)g.push(c.slice(i,i+2));if(!g.length)return [];var sc=D.map(function(r,k){var n=0,th=0,ti=norm(r[1]);g.forEach(function(x){if(ti.indexOf(x)>=0){n+=3;th++}if(HAY[k].indexOf(x)>=0)n++});return th?n:0}),mx=Math.max.apply(null,sc);if(mx<1)return [];var r=[];sc.forEach(function(n,k){if(n===mx)r.push(k)});return r.length>10?[]:r}
 function findByHref(suf){var i,h;for(i=0;i<D.length;i++){if(D[i][2]===suf)return i}for(i=0;i<D.length;i++){h=D[i][2];if(h.length>suf.length&&h.slice(-suf.length)===suf&&h.charAt(h.length-suf.length-1)==='/')return i}if(window.console&&console.warn)console.warn('找不到：'+suf);return -1}
 function hl(text,terms){if(!terms||!terms.length)return esc(text);var re=new RegExp('('+terms.map(reEsc).join('|')+')','gi'),parts=String(text).split(re),o='',i;for(i=0;i<parts.length;i++){o+=(i%2===1)?'<mark class="hl">'+esc(parts[i])+'</mark>':esc(parts[i])}return o}
-function item(i,showCat,terms){var r=D[i];return '<li><a href="'+esc(r[2])+'"><span class="n">'+hl(r[1],terms)+(isNew(r)?'<i class="fd-nw">新</i>':'')+(r[7]?'<i class="fd-sf">自編</i>':'')+'</span><span class="d">'+hl(r[3],terms)+'</span>'+(showCat?'<span class="c">'+(ICON[r[0]]||'')+' '+esc(r[0])+'</span>':'')+'</a></li>'}
+/* 「L7–L9」「U17–U20」這類範圍不拆成兩行 */
+function rg(h){return h.replace(/[A-Z]?\d+–[A-Z]?\d+/g,'<span style="white-space:nowrap">$&</span>')}
+function item(i,showCat,terms){var r=D[i];return '<li><a href="'+esc(r[2])+'"><span class="n">'+rg(hl(r[1],terms))+(isNew(r)?'<i class="fd-nw">新</i>':'')+(r[7]?'<i class="fd-sf">自編</i>':'')+'</span><span class="d">'+hl(r[3],terms)+'</span>'+(showCat?'<span class="c">'+(ICON[r[0]]||'')+' '+esc(r[0])+'</span>':'')+'</a></li>'}
 function chips(home){var any=D.some(isNew);return '<ul class="fd-hint">'+H.filter(function(x){return x[3]?(home&&any):true}).map(function(x){return '<li'+(x[2]?' class="'+x[2]+'"':'')+'><button type="button" '+(x[3]?'data-go="hnew"':'data-q="'+esc(x[1])+'"')+'>'+esc(x[0])+'</button></li>'}).join('')+'</ul>'}
 function catHTML(g,k){
  var ids=[];D.forEach(function(r,i){if(r[0]===g)ids.push(i)});if(!ids.length)return '';
@@ -508,7 +510,7 @@ function home(){
  var ft=findByHref('puzzle/y115.html');
  if(ft>=0)h+='<a class="fd-feat" href="'+esc(D[ft][2])+'"><span class="k">特色功能</span><span class="n">'+esc(D[ft][1])+'</span><span class="d">'+esc(D[ft][3])+'</span></a>';
  var nw=D.filter(isNew).sort(function(a,b){return a[5]<b[5]?1:a[5]>b[5]?-1:0}).slice(0,5);
- if(nw.length)h+='<section class="fd-new" aria-labelledby="hnew"><h2 id="hnew" tabindex="-1">最近新增</h2>'+nw.map(function(r){var m=r[5].split('-');return '<a href="'+esc(r[2])+'"><span class="n">'+esc(r[1])+'<i class="fd-nw"><span class="vh">新增於 </span>'+(+m[1])+'/'+(+m[2])+'</i></span><span class="d">'+esc(r[3])+'</span></a>'}).join('')+'<p class="fd-more"><a href="index.html#recent">看全部最近新增</a></p></section>';
+ if(nw.length)h+='<section class="fd-new" aria-labelledby="hnew"><h2 id="hnew" tabindex="-1">最近新增</h2>'+nw.map(function(r){var m=r[5].split('-');return '<a href="'+esc(r[2])+'"><span class="n">'+rg(esc(r[1]))+'<i class="fd-nw"><span class="vh">新增於 </span>'+(+m[1])+'/'+(+m[2])+'</i></span><span class="d">'+esc(r[3])+'</span></a>'}).join('')+'<p class="fd-more"><a href="index.html#recent">看全部最近新增</a></p></section>';
  h+='<section class="fd-sec" aria-labelledby="hall"><h2 id="hall">全部功能<small>點分類展開</small></h2>'+allCats().map(catHTML).join('')+GF.map(function(g,k){return catHTML(g,'f'+k)}).join('')+'</section>';
  h+='<div class="fd-help">找不到想要的功能？可以回<a href="https://staresto-create.github.io/JCEE-vocab-questions/">題庫首頁</a>，從各題庫進去找；第一次使用的話，也可以先看<a href="howto.html">怎麼使用這個題庫</a>。</div>';
  return h}
