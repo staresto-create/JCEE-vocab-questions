@@ -295,7 +295,13 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     var li = document.createElement('li');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'cl';
     b.innerHTML = '<span class="no">' + w.no + '</span><span class="tx">' + esc(w.clue) + ' <span class="len">（' + w.len + '）</span></span>';
-    b.addEventListener('click', function(){ sel = w.cells[0]; dir = w.dir; draw(); });
+    b.addEventListener('click', function(){
+      /* 同一個字打到一半再點提示就接著打，其他情況從第一格開始 */
+      var i = w.cells.indexOf(sel);
+      var go = cont === w && dir === w.dir && i > 0 && w.cells.slice(0,i).every(function(c){ return c.u; }) && w.cells.some(function(c){ return !c.u; });
+      if(!go){ sel = w.cells[0]; cont = w; }
+      dir = w.dir; draw(); showWord(w);
+    });
     li.appendChild(b); $(w.dir==='A' ? 'clA' : 'clD').appendChild(li); w.btn = b;
   });
 })();
@@ -326,7 +332,19 @@ function curWord(){
   if(wi === undefined){ wi = sel.w[dir==='A' ? 'D' : 'A']; }
   return wi === undefined ? null : W[wi];
 }
+var cont = null; /* 點提示後從第一格一路打字中的那個字 */
+/* 格子或鍵盤不在畫面裡時，捲到看得見的位置 */
+function showWord(w){
+  var bar = $('bar').offsetHeight + 8, a = w.cells[0].el.getBoundingClientRect(), z = w.cells[w.cells.length-1].el.getBoundingClientRect();
+  var k = $('kbd').getBoundingClientRect(), vh = window.innerHeight;
+  if(a.top >= bar && z.bottom <= vh && k.bottom <= vh) return;
+  var g = $('grid').getBoundingClientRect();
+  var y = g.top - bar;
+  if(k.bottom - y > vh) y = Math.min(k.bottom - vh, a.top - bar); /* 盡量讓鍵盤也露出來 */
+  window.scrollBy(0, y);
+}
 function pick(ce){
+  cont = null;
   if(sel === ce){
     var other = dir==='A' ? 'D' : 'A';
     if(ce.w[other] !== undefined) dir = other;
@@ -344,6 +362,7 @@ function typeLetter(ch){
   if(!sel) return;
   setLetter(sel, ch);
   var w = curWord();
+  if(w !== cont) cont = null;
   if(w){
     var i = w.cells.indexOf(sel);
     if(i >= 0 && i < w.cells.length - 1) sel = w.cells[i+1];
@@ -362,6 +381,7 @@ function backspace(){
 }
 function move(dr, dc){
   if(!sel) return;
+  cont = null;
   var r = sel.r + dr, c = sel.c + dc;
   while(r>=0 && c>=0 && r<N && c<N){
     var ce = byRC[r+','+c];
@@ -429,21 +449,24 @@ $('bHint').addEventListener('click', function(){
   unsay();
   if(!sel){ say('先點一個格子，再按「提示一個字母」。'); return; }
   if(sel.g || sel.u === sel.ans){ say('這一格已經填對了。'); return; }
-  sel.u = sel.ans; sel.bad = false; hints++; save(); draw(); maybeDone();
+  sel.u = sel.ans; sel.bad = false; cont = null; hints++; save(); draw(); maybeDone();
 });
+var tClear, tReveal;
 $('bClear').addEventListener('click', function(){
   var b = $('bClear');
-  if(b.getAttribute('data-arm') !== '1'){ b.setAttribute('data-arm','1'); b.textContent = '再按一次，就會清空重來'; setTimeout(function(){ b.removeAttribute('data-arm'); b.textContent = '重新開始'; }, 3000); return; }
+  if(b.getAttribute('data-arm') !== '1'){ b.setAttribute('data-arm','1'); b.textContent = '再按一次，就會清空重來'; tClear = setTimeout(function(){ b.removeAttribute('data-arm'); b.textContent = '重新開始'; }, 3000); return; }
+  clearTimeout(tClear);
   b.removeAttribute('data-arm'); b.textContent = '重新開始';
   cells.forEach(function(c){ if(!c.g) c.u = ''; c.bad = false; }); W.forEach(function(w){ w.good = false; });
-  hints = 0; revealed = false; $('panel').hidden = true; save(); unsay(); draw();
+  cont = null; hints = 0; revealed = false; $('panel').hidden = true; save(); unsay(); draw();
 });
 $('bReveal').addEventListener('click', function(){
   var b = $('bReveal');
-  if(b.getAttribute('data-arm') !== '1'){ b.setAttribute('data-arm','1'); b.textContent = '再按一次，就會顯示答案'; setTimeout(function(){ b.removeAttribute('data-arm'); b.textContent = '顯示答案'; }, 3000); return; }
+  if(b.getAttribute('data-arm') !== '1'){ b.setAttribute('data-arm','1'); b.textContent = '再按一次，就會顯示答案'; tReveal = setTimeout(function(){ b.removeAttribute('data-arm'); b.textContent = '顯示答案'; }, 3000); return; }
+  clearTimeout(tReveal);
   b.removeAttribute('data-arm'); b.textContent = '顯示答案';
   cells.forEach(function(c){ if(!c.blk){ c.u = c.ans; c.bad = false; } }); W.forEach(function(w){ w.good = true; });
-  revealed = true; save(); unsay(); draw(); showPanel(true);
+  cont = null; revealed = true; save(); unsay(); draw(); showPanel(true);
 });
 $('bPrint').addEventListener('click', function(){ window.print(); });
 
