@@ -192,6 +192,25 @@
   .po-row b{color:var(--ad-vcrimson-fg);}
   .po-ref{margin-top:12px; font-size:12.5px; color:var(--ad-vinksoft-fg); line-height:1.8;}
   .po-ref a{color:var(--ad-vcrimson-fg); text-decoration:underline;}
+  /* 插圖卡：左右兩格圖、文字上下排列 */
+  .po-img{display:block; width:100%; height:auto; aspect-ratio:2/1; border-radius:6px; margin:12px 0 0;}
+  .po-img[hidden]{display:none;}
+  .po-note{display:block; font-size:12.5px; font-weight:400; color:var(--ad-vinksoft-fg); line-height:1.6;}
+  .po-col{margin-top:16px; padding-left:12px; border-left:5px solid var(--ad-vsage-border); word-break:break-word;}
+  .po-col.new{border-left-color:var(--ad-vcrimson-fg);}
+  .po-col .lab{font-size:12px; color:var(--ad-vinksoft-fg);}
+  .po-col .po-zh{font-size:19px; font-weight:700; line-height:1.4; margin:0;}
+  .po-col .po-ch{font-family:'Noto Serif TC',serif; font-size:16px; font-weight:700; line-height:1.4; margin:2px 0 8px;}
+  .po-col.new .po-zh, .po-col .bk-en b, .po-col.new .po-ch{color:var(--ad-vcrimson-fg);}
+  .po-col .bk-src{display:block; margin-top:6px;}
+  .po-fold{margin-top:14px; border:1px solid var(--ad-vrule-border); border-radius:6px; padding:0 12px;}
+  .po-fold summary{cursor:pointer; font-weight:700; font-size:14px; min-height:44px; line-height:44px;}
+  .po-fold p{margin:0 0 10px; font-size:14px; line-height:1.85; word-break:break-word;}
+  #gvCard .opts{margin-top:10px;}
+  .po-msg{min-height:1.7em; margin:8px 0 0; font-weight:700; font-size:14px;}
+  .po-skip{background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--ad-vinksoft-fg); text-decoration:underline; min-height:44px; cursor:pointer;}
+  .po-copy{width:100%; margin-top:14px;}
+  .po-url{font-size:12px; word-break:break-all; color:var(--ad-vinksoft-fg); -webkit-user-select:all; user-select:all; margin:8px 0 0;}
   .bk-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px;}
   .bk-word{font-family:'Noto Serif TC',serif; font-weight:700; font-size:22px;}
   .bk-kk{font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12.5px; color:var(--ad-vinksoft-fg);}
@@ -1536,19 +1555,71 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     window.scrollTo(0, 0);
   }
 
-  /* ---------------- 一字多義的整張卡 ---------------- */
-  // variant：'1' 原題、'2' 中文選字、'' 看整張卡（沒有作答）
-  function poHTML(x, variant) {
-    var h = '<div class="bk-head"><span class="bk-word">' + esc(x.w) + '</span>' + (x.ns ? '' : spkBtn(x.w)) +
-            '<span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span>' + (TIER_LABEL[x.tier] ? '<span class="lvtag">' + TIER_LABEL[x.tier] + '</span>' : '') + (x.tg ? '<span class="lvtag">' + esc(x.tg) + '</span>' : '') + '</div>';
-    if (variant === '1') {
-      h += '<p class="po-row"><span class="lab">答案</span>' + esc(x.q1.o[x.q1.a]) + '</p>';
-    } else if (variant === '2') {
-      h += '<p class="po-row"><span class="lab">答案</span>' + esc(x.ans) + '</p>' +
-           '<p class="po-row"><span class="lab">其他選項的意思</span>' + esc(x.t2.x) + '</p>';
+  /* ---------------- 一字多義的插圖卡（資料有 pic 欄的卡） ---------------- */
+  function boldHTML(s) {   // 只認資料裡的 <b>…</b>，其他一律跳脫
+    return String(s).split(/<\/?b>/).map(function (t, i) { return i % 2 ? '<b>' + esc(t) + '</b>' : esc(t); }).join('');
+  }
+  function poRefs(x) {
+    var rl = []; for (var ri = 0; ri + 1 < x.ref.length; ri += 2) rl.push('<a href="' + esc(x.ref[ri + 1]) + '" target="_blank" rel="noopener">' + esc(x.ref[ri]) + '</a>');
+    return '<p class="po-ref">依據：' + rl.join('、') + '</p>';
+  }
+  function poPicHTML(x, en, rt, link) {
+    var l = x.pic.l, r = x.pic.r, q = x.q1;
+    // 意思後面的插圖補充說明另起一行小字，圖片替代文字只用意思本身
+    function split(t) {
+      var m = /^(.*?)([（；。])(插圖.*)）$/.exec(t);
+      return m ? [m[1] + (m[2] === '（' ? '' : '）'), '<span class="po-note">（' + esc(m[3]) + '）</span>'] : [t, ''];
     }
-    h += '<p class="po-row"><span class="lab">' + (x.fl ? esc(x.fl) : '你最熟的大概是') + '</span>' + esc(x.fam) + '</p>';
-    h += '<p class="po-row"><span class="lab">' + (x.q1 ? '原題考的是' : '另一個意思是') + '</span><b>' + esc(x.test) + '</b></p>';
+    var ls = split(l[0]), rs = split(r[0]);
+    var h = '<img class="po-img" src="img/po/' + encodeURIComponent(x.w) + '.webp" width="1200" height="600" alt="左圖：' + esc(ls[0]) + '。右圖：' + esc(rs[0]) + '。" onerror="this.hidden=true">';
+    h += '<div class="po-col"><div class="lab">左圖：熟悉的意思</div><p class="po-zh">' + esc(ls[0]) + ls[1] + '</p><p class="po-ch">' + esc(l[1]) + '</p>' +
+         '<p class="bk-en">' + boldHTML(l[2]) + '</p><p class="bk-zh">' + esc(l[3]) + '</p></div>';
+    h += '<div class="po-col new"><div class="lab">' + (x.tier === 'com' ? '右圖：另一個意思' : '右圖：歷屆試題中的意思') + '</div><p class="po-zh">' + esc(rs[0]) + rs[1] + '</p><p class="po-ch">' + esc(r[1]) + '</p>' +
+         '<p class="bk-en">' + en + '</p><p class="bk-zh">' + esc(x.ex.z) + '</p>' +
+         '<span class="bk-src"><span class="seg">' + esc(x.ex.src) + '</span>' + rt + '</span>' + link + '</div>';
+    h += '<details class="po-fold"><summary>常見搭配</summary><p>' + colHTML(x.col) + '</p></details>';
+    h += '<details class="po-fold"><summary>怎麼看出來</summary>';
+    if (q) h += '<p>' + frameHTML(q.s) + '<br>' + Object.keys(q.o).map(function (k) { return '(' + esc(k) + ') ' + esc(q.o[k]); }).join('　') + '</p>';
+    h += '<p>' + esc(x.why) + '</p><p>中文選字題的其他選項：' + esc(x.t2.x) + '</p></details>';
+    h += poRefs(x);
+    h += '<button type="button" class="minor-btn po-copy" data-n="' + x.n + '">複製這張卡的連結</button><p class="po-url" hidden></p>';
+    return h;
+  }
+  // 直接開一張插圖卡時先猜字：答對或按「直接看答案」之前，畫面上不出現這個字、例句和插圖
+  function poGuess(x) {
+    $('gvScope').textContent = '一字多義　·　先猜字';
+    $('gvCard').innerHTML = '<div class="bk-head"><span class="bk-word">猜猜看</span><span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span></div>' +
+      '<p class="po-q">' + esc(x.t2.q) + '</p><ul class="opts">' +
+      x.t2.o.map(function (o) { return '<li><button type="button" class="opt">' + esc(o) + '</button></li>'; }).join('') +
+      '</ul><p class="po-msg" aria-live="polite"></p><button type="button" class="po-skip">直接看答案</button><div class="po-answer"></div>';
+    var btns = $('gvCard').querySelectorAll('.opt'), msg = $('gvCard').querySelector('.po-msg'), skip = $('gvCard').querySelector('.po-skip');
+    function reveal() {
+      Array.prototype.forEach.call(btns, function (b, i) { b.disabled = true; b.classList.remove('wrong'); b.classList.add(i === x.t2.a ? 'right' : 'dim'); });
+      skip.hidden = true;
+      $('gvScope').textContent = '一字多義　·　' + x.w;
+      $('gvCard').querySelector('.po-answer').innerHTML = poHTML(x, '');
+      var head = $('gvCard').querySelector('.po-answer .bk-head');   // 按鈕停用後焦點移到答案區，鍵盤和報讀接得上
+      head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true });
+    }
+    Array.prototype.forEach.call(btns, function (b, i) {
+      b.addEventListener('click', function () {
+        if (i === x.t2.a) { msg.textContent = '答對了！'; reveal(); return; }
+        Array.prototype.forEach.call(btns, function (o) { o.classList.remove('wrong'); });
+        b.classList.add('wrong'); msg.textContent = '再想想看';
+      });
+    });
+    skip.addEventListener('click', function () { msg.textContent = ''; reveal(); });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.po-copy') : null;
+    if (!b) return;
+    var url = location.origin + location.pathname + '#deck=po&view=' + b.getAttribute('data-n'), out = b.nextElementSibling;
+    function fail() { out.textContent = url; out.hidden = false; }
+    try { navigator.clipboard.writeText(url).then(function () { b.textContent = '✓ 已複製'; }, fail); } catch (e) { fail(); }
+  });
+
+  /* ---------------- 一字多義的整張卡 ---------------- */
+  function poSentence(x) {   // 例句：考的那個字（或搭配詞）標粗體
     var e = x.ex, en = esc(e.s);
     if (x.q1) {
       var ans = x.q1.o[x.q1.a];
@@ -1557,21 +1628,39 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       var eb = esc(e.b), at = en.indexOf(eb);
       if (at >= 0) en = en.slice(0, at) + '<b>' + eb + '</b>' + en.slice(at + eb.length);
     }
+    return en;
+  }
+  // variant：'1' 原題、'2' 中文選字、'' 看整張卡（沒有作答）
+  function poHTML(x, variant) {
+    var h = '<div class="bk-head"><span class="bk-word">' + esc(x.w) + '</span>' + (x.ns ? '' : spkBtn(x.w)) +
+            '<span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span>' + (TIER_LABEL[x.tier] ? '<span class="lvtag">' + TIER_LABEL[x.tier] + '</span>' : '') + (x.tg ? '<span class="lvtag">' + esc(x.tg) + '</span>' : '') + '</div>';
     var rt = (x.q1 && typeof x.q1.rate === 'number') ? '<span class="seg po-rate">全體考生答對率 ' + x.q1.rate + '%</span>' : '';
+    var link = x.ex.url ? '<a class="bk-link" href="' + esc(x.ex.url) + '" target="_blank" rel="noopener">' + (/題幹/.test(x.ex.src) ? '看原題' : (x.tier === 'pas' ? '看原文章' : '看原題')) + ' →</a>' : '';
+    if (x.pic) return h + poPicHTML(x, poSentence(x), rt, link);
+    if (variant === '1') {
+      h += '<p class="po-row"><span class="lab">答案</span>' + esc(x.q1.o[x.q1.a]) + '</p>';
+    } else if (variant === '2') {
+      h += '<p class="po-row"><span class="lab">答案</span>' + esc(x.ans) + '</p>' +
+           '<p class="po-row"><span class="lab">其他選項的意思</span>' + esc(x.t2.x) + '</p>';
+    }
+    h += '<p class="po-row"><span class="lab">' + (x.fl ? esc(x.fl) : '你最熟的大概是') + '</span>' + esc(x.fam) + '</p>';
+    h += '<p class="po-row"><span class="lab">' + (x.q1 ? '原題考的是' : '另一個意思是') + '</span><b>' + esc(x.test) + '</b></p>';
+    var e = x.ex, en = poSentence(x);
     h += '<div class="bk-sec"><span class="bk-src"><span class="seg">' + esc(e.src) + '</span>' + rt + '</span>' +
          '<p class="bk-en">' + en + '</p><p class="bk-zh">' + esc(e.z) + '</p></div>';
     h += '<p class="po-row"><span class="lab">怎麼看出來</span>' + esc(x.why) + '</p>';
     h += '<p class="po-row"><span class="lab">常見搭配</span>' + colHTML(x.col) + '</p>';
-    var rl = []; for (var ri = 0; ri + 1 < x.ref.length; ri += 2) rl.push('<a href="' + esc(x.ref[ri + 1]) + '" target="_blank" rel="noopener">' + esc(x.ref[ri]) + '</a>');
-    h += '<p class="po-ref">依據：' + rl.join('、') + '</p>';
-    if (e.url) h += '<a class="bk-link" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + (/題幹/.test(e.src) ? '看原題' : (x.tier === 'pas' ? '看原文章' : '看原題')) + ' →</a>';
-    return h;
+    h += poRefs(x);
+    return h + link;
   }
   function renderPOView() {
     var x = POW[scope.view];
     if (!x) { scope.view = 0; renderHome(); return; }
-    $('gvScope').textContent = '一字多義　·　' + x.w;
-    $('gvCard').innerHTML = poHTML(x, '');
+    if (x.pic) poGuess(x);
+    else {
+      $('gvScope').textContent = '一字多義　·　' + x.w;
+      $('gvCard').innerHTML = poHTML(x, '');
+    }
     hide('home'); hide('quiz'); hide('done'); hide('stats'); hide('plan'); hide('loading'); show('gview');
     window.scrollTo(0, 0);
   }
@@ -1875,7 +1964,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       box.appendChild(document.createTextNode('分類依據每個意思在歷屆試題裡的出現情形。當過答案：這個意思當過歷屆試題的答案。試題裡出現：這個意思出現在歷屆試題的文章或題幹裡，但不是答案。歷屆試題沒出現：這個意思沒有在歷屆試題出現過。「歷屆試題出現過」包含前兩類。'));
       box.appendChild(document.createElement('br'));
       box.appendChild(document.createTextNode('先看範例卡：'));
-      [['當過答案', 1, 'book'], ['試題裡出現', 440, 'author'], ['歷屆試題沒出現', 455, 'say']].forEach(function (r, i) {
+      [['當過答案', 1, '插圖卡，先猜字'], ['試題裡出現', 440, 'author'], ['歷屆試題沒出現', 455, 'say']].forEach(function (r, i) {
         if (i) box.appendChild(document.createTextNode('、'));
         var a = document.createElement('a');
         a.className = 'rg'; a.setAttribute('href', '#deck=po&view=' + r[1]); a.textContent = r[0] + '（' + r[2] + '）';
@@ -2369,7 +2458,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=67', { cache: 'default' })
+    fetch('polysemy_data.json?v=68', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
