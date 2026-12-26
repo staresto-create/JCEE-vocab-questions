@@ -1571,7 +1571,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       return m ? [m[1] + (m[2] === '（' ? '' : '）'), '<span class="po-note">（' + esc(m[3]) + '）</span>'] : [t, ''];
     }
     var ls = split(l[0]), rs = split(r[0]);
-    var h = '<img class="po-img" src="img/po/' + encodeURIComponent(x.w) + '.webp?v=4" width="1200" height="600" alt="左圖：' + esc(ls[0].split(' [')[0]) + '。右圖：' + esc(rs[0].split(' [')[0]) + '。" onerror="this.hidden=true">';
+    var h = '<img class="po-img" src="img/po/' + encodeURIComponent(x.w) + '.webp?v=5" width="1200" height="600" alt="左圖：' + esc(ls[0].split(' [')[0]) + '。右圖：' + esc(rs[0].split(' [')[0]) + '。" onerror="this.hidden=true">';
     h += '<div class="po-col"><div class="lab">左圖：熟悉的意思</div><p class="po-zh">' + esc(ls[0]) + ls[1] + '</p><p class="po-ch">' + esc(l[1]) + '</p>' +
          '<p class="bk-en">' + boldHTML(l[2]) + '</p><p class="bk-zh">' + esc(l[3]) + '</p></div>';
     h += '<div class="po-col new"><div class="lab">' + (x.tier === 'com' ? '右圖：另一個意思' : '右圖：歷屆試題中的意思') + '</div><p class="po-zh">' + esc(rs[0]) + rs[1] + '</p><p class="po-ch">' + esc(r[1]) + '</p>' +
@@ -2459,7 +2459,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=72', { cache: 'default' })
+    fetch('polysemy_data.json?v=73', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
