@@ -150,7 +150,7 @@ function card(x){
  return '<article class="vc"><div class="l1"><span class="w" lang="en">'+e(x.d)+'</span>'+spk(x.w)+'<span class="lvb">'+(x.l?'第 '+x.l+' 級':'不在大考詞彙表')+'</span>'+kk(x.kk)+'</div>'+
  '<p class="zh">'+e(x.z)+'</p><p class="co" lang="en"><span lang="zh-Hant">常用搭配</span>'+e(x.c)+'</p>'+
  '<p class="ex" lang="en">'+hl(x.s,x.f)+'</p><div class="ft">'+a(first)+also+
- (x.p?'<a class="pl" href="'+SITE+'cards/#deck=po&amp;view='+x.p+'" target="_blank" rel="noopener">看 '+e(x.w)+' 的其他意思（一字多義卡）→</a>':'')+'</div></article>'}
+ (x.p?'<a class="pl" href="'+SITE+'cards/#deck=po&amp;view='+x.p+'&amp;ans=1" target="_blank" rel="noopener">看 '+e(x.w)+' 的其他意思（一字多義卡）→</a>':'')+'</div></article>'}
 function sort(p,q){return q.n-p.n||(p.l||9)-(q.l||9)||(p.w<q.w?-1:1)}
 function more(id,n,lim){$(id).hidden=n<=lim;$(id).textContent='再看 '+Math.min(N,n-lim)+' 個（還有 '+(n-lim)+' 個）'}
 function key(x){if(!x.k){var f=x.o.map(function(o){var m=/#hl=([^&]+)/.exec(o[1]);return m?decodeURIComponent(m[1]):''});x.forms=[x.w,x.d,x.f].concat(f).join('|').toLowerCase().split('|');x.k=(x.forms.join(' ')+' '+x.z+' '+x.c).toLowerCase()}return x.k}

@@ -139,7 +139,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="../speaker.js"></script>
 <script src="../mywords.js"></script>
 <script src="../kk.js"></script>
-<script src="../passage-vocab.js?v=20261226b"></script>
+<script src="../passage-vocab.js?v=20261226c"></script>
 <script>
 (function(){
 'use strict';
@@ -306,7 +306,7 @@ function polySec(key,typed){
   if(!p)return '';
   var h='<div class="sec"><h3>一字多義</h3><p>這個字有不只一個意思，'+(p.lv?'上方的中文列出了其中幾個意思。':'上方只列出歷屆試題中的意思，另一個常見的意思是「'+esc((p.fam||'').replace(/^[^（]*（[^）]*）/,''))+'」。')+'</p>';
   if(p.col)h+='<dl class="kv"><dt>常見搭配</dt><dd lang="en">'+colHTML(p.col)+'</dd></dl>';
-  return h+'<p class="tnote"><a href="./#deck=po&amp;view='+p.n+'">到一字多義卡看完整說明與歷屆試題 →</a></p></div>';
+  return h+'<p class="tnote"><a href="./#deck=po&amp;view='+p.n+'&amp;ans=1">到一字多義卡看完整說明與歷屆試題 →</a></p></div>';
 }
 function confSec(key,typed){
   var out=[];
