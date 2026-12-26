@@ -542,7 +542,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   </section>
 
   <footer class="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="word.html">查單字</a>　·　<a href="adjectives.html">形容詞分組</a>　·　<a href="verbs.html">動詞分組</a>　·　<a href="nouns.html">名詞分組</a>　·　<a href="adverbs.html">副詞分組</a>　·　<a href="zh-en.html">中譯英用字</a>　·　<a href="../mywords.html">我的單字本</a>　·　<a href="teacher.html">老師：產生指定連結</a>　·　<a href="poly_rank.html">一字多義答對率排行</a>　·　<a href="../heteronym.html">同字異音</a>　·　
+    <a href="../">回題庫首頁</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="word.html">查單字</a>　·　<a href="../lookalike.html">易混淆字</a>　·　<a href="adjectives.html">形容詞分組</a>　·　<a href="verbs.html">動詞分組</a>　·　<a href="nouns.html">名詞分組</a>　·　<a href="adverbs.html">副詞分組</a>　·　<a href="zh-en.html">中譯英用字</a>　·　<a href="../mywords.html">我的單字本</a>　·　<a href="teacher.html">老師：產生指定連結</a>　·　<a href="poly_rank.html">一字多義答對率排行</a>　·　<a href="../heteronym.html">同字異音</a>　·　
     字源是本題庫學測 500 題、指考 343 題詞彙題。免費、無廣告的非營利自學題庫。<br>
     很多人英文「看得懂、卻聽不懂」，問題常常不在單字，而在連音、消音和弱讀。想練這一塊，可以用<a href="../listening/liaison.html">英聽連音卡</a>。
   <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
@@ -707,7 +707,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       if (!Object.keys(gs).length) gs = null;
     }
     var view = (p.view && /^\d{1,3}$/.test(p.view)) ? +p.view : 0;
-    var kind = (p.kind === 'sn' || view >= 400) ? 'sn' : 'sp';   // sp 拼字相近，sn 字義相近
+    var kind = (p.kind === 'sn' || (view >= 400 && view < 700)) ? 'sn' : 'sp';   // sp 拼字相近，sn 字義相近（內部組號 401–699；701 起是後來加的拼字相近組）
     // 單字卡：n=3 表示只出在範圍內出現 3 次以上的字（答案和誘答都算，一題算一次）
     var mn = (p.n && /^[2-9]$/.test(p.n)) ? +p.n : 1;
     var tb = p.tb === '3';               // 只出課本三版皆有的字（龍騰、三民乙版含 115 改、三民舊版）
@@ -1422,7 +1422,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       return '第 ' + linked + ' 組';
     });
   }
-  function cfLevel(lv) { return lv + ' 級'; }
+  function cfLevel(lv) { return lv ? lv + ' 級' : '不在字表'; }
   function cfExample(e, notes, who) {
     var h = '<div class="bk-sec">';
     h += '<span class="bk-src">' + (who ? '<span class="cf-wl">' + esc(who) + '</span>' : '') +
@@ -1449,7 +1449,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   function groupHTML(g, target, blk, newTab) {
     var h = g.k === 'sn' ? '<p class="cf-no">字義相近　第 ' + g.dn + ' 組　·　' + esc(g.z) + '</p>'
                          : '<p class="cf-no">第 ' + g.n + ' 組</p>';
-    h += '<div class="cf-mem"><span class="lab">記憶點</span>' + linkGroups(esc(g.m), newTab) + '</div>';
+    h += '<div class="cf-mem"><span class="lab">記憶點</span>' + linkGroups(esc(g.m), newTab).replace(/\n/g, '<br>') + '</div>';
     h += '<ul class="cf-list">' + g.w.map(function (w, i) {
       return '<li' + (i === target ? ' class="me"' : '') + '><span class="cf-w">' + esc(w.w) + '</span>' + spkBtn(w.w) +
              '<span class="cf-kk">' + ((window.KK && KK.parts(w.w)) || []).map(function (p) {
@@ -1481,7 +1481,12 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         ? '<details class="cf-x cf-xd"><summary><b>換了就不對的情況</b>（這一組怎麼分，點開看）</summary>' + xs + '</details>'
         : '<div class="cf-x"><span class="lab">換了就不對的情況</span>' + xs + '</div>';
     } else {
-      h += '<div class="cf-x"><span class="lab">怎麼分</span>' + linkGroups(esc(g.x), newTab) + '</div>';
+      h += '<div class="cf-x"><span class="lab">怎麼分</span>' + linkGroups(esc(g.x), newTab).replace(/\n/g, '<br>') + '</div>';
+      // 有完整比較卡的組：例句、搭配詞、小練習都在那一頁
+      if (g.d) h += '<p class="cf-full">' + g.d.map(function (n, i) {
+        return '<a class="gref" href="../lookalike.html#g' + n + '"' + (newTab ? ' target="_blank" rel="noopener"' : '') + '>看比較卡' +
+               (g.d.length > 1 ? '（' + (i + 1) + '）' : '') + '：唸法、搭配詞、例句、小練習 →</a>';
+      }).join('<br>') + '</p>';
     }
 
     // 其餘的例題與依據
@@ -2415,7 +2420,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     cfLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入易混淆字組中…';
-    fetch('confusables_data.json?v=3', { cache: 'default' })
+    fetch('confusables_data.json?v=4', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         CF = d; CFG = CFG || {};
