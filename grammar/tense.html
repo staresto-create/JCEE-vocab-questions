@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時態 · 高中英文文法</title>
+<meta name="description" content="高中英文文法：時態。看時間詞決定時態、if 和 when 子句、do／does／did 否定與疑問句、常見錯誤，附歷屆試題句子和三題練習。">
+<style>
+:root{--paper:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--soft:#5B5648;--rule:#DCD3BB;--red:#AE3626;--green:#2F5E43;--gold:#EFE3C4;--serif:"Times New Roman",Times,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:40rem;margin:0 auto;padding:1rem .9rem 3rem}
+h1{font-size:1.5rem;margin:0;line-height:1.3}
+.sub{color:var(--soft);font-size:.9rem;margin:.2rem 0 1rem;border-bottom:3px double var(--ink);padding-bottom:.6rem}
+section{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.9rem .9rem 1rem;margin:0 0 1rem}
+h2{font-size:1.1rem;margin:0 0 .5rem}
+.en{font-family:var(--serif);font-size:1.15rem;line-height:1.55}
+.ln{display:block;margin:0}
+.nb{white-space:nowrap}
+dd .en,dd .zh{line-height:1.45}
+dt{line-height:1.5}
+.zh{color:var(--soft);font-size:.9rem}
+p{margin:.4rem 0}
+.no{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}
+.s{border-bottom:2px solid var(--ink)}
+.v{background:var(--gold);font-weight:700;padding:0 .15em}
+.x{color:var(--soft)}
+.q{margin:.8rem 0 0;padding-top:.7rem;border-top:1px dashed var(--rule)}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+button{font:inherit;min-height:44px;padding:.35rem 1rem;border:1px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;margin:.3rem .4rem 0 0}
+button.pick{font-family:var(--serif);font-size:1.1rem;min-width:6rem}
+button.right{background:var(--green);border-color:var(--green);color:#fff}
+button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea{font-family:var(--serif);font-size:1.1rem;width:100%;padding:.5rem;border:1px solid var(--soft);border-radius:6px;background:#fff;color:var(--ink);margin-top:.3rem}
+.fb{margin-top:.5rem;padding:.5rem .7rem;background:var(--gold);border-radius:6px}
+[hidden]{display:none!important}
+dl{margin:0}dt{font-weight:700;margin-top:.7rem}dd{margin:0}
+summary{list-style:none;cursor:pointer;color:var(--red);font-weight:700;min-height:44px;display:flex;align-items:center}
+a{color:var(--red)}
+.ex{margin:.6rem 0;padding-left:.7rem;border-left:3px solid var(--rule)}
+footer{font-size:.8rem;color:var(--soft);margin-top:1.5rem}
+@media print{
+ .noprint{display:none!important}
+ body{background:#fff;font-size:11pt}
+ .wrap{max-width:none;padding:0}
+ section{border:0;border-top:1px solid #999;border-radius:0;padding:.4rem 0;margin:0;background:#fff}
+ button,.fb,.ans,#printbtn,summary{display:none!important}
+ .q .opts{display:inline}
+ .print-only{display:inline!important}
+ input,textarea{border:0;border-bottom:1px solid #000;border-radius:0}
+ #try,#compare,#core,#if,#neg,#words,#more{display:none}
+ a{color:#000}
+}
+.print-only{display:none}
+</style>
+<style id="pt-fold">
+details.pt{border-top:1px solid rgba(0,0,0,.12)}
+details.pt>summary{color:inherit;font-weight:700;min-height:52px;display:flex;align-items:center}
+details.pt>summary::after{color:var(--red)}
+details.pt[open]{padding-bottom:.6rem}
+details.pt>dl{margin-top:0}
+</style><style id="fold-cue">
+details>summary{list-style:none;cursor:pointer;position:relative;padding-right:92px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::marker{content:""}
+details>summary::after{content:"＋ 展開";position:absolute;right:0;top:50%;transform:translateY(-50%);padding:2px 10px;border:1px solid currentColor;border-radius:999px;font-weight:400;font-size:12.5px;line-height:1.5;white-space:nowrap}
+details[open]>summary::after{content:"－ 收合"}
+.foldall{font:inherit;font-size:14px;min-height:44px;padding:0 14px;margin:0 0 .5rem;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;cursor:pointer}
+@media print{details>summary::after,.foldall{display:none!important}details.hint{display:none!important}}
+</style><style id="anti-copy">
+/* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
+.cc-note{font-size:12px;line-height:1.8;color:var(--soft);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
+</style>
+<style id="site">
+.topnav{margin:0 0 .4rem;font-size:.9rem}.topnav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.cc-note a{display:inline;min-height:0}
+@media screen and (prefers-color-scheme:dark){
+:root{--paper:#1B1916;--card:#26231F;--ink:#F2F0EE;--soft:#CFCBC3;--rule:#514A37;--red:#F0A79B;--green:#A9D3B8;--gold:#4A3D1E;color-scheme:dark}
+input,textarea{background:#2D2A25}
+button.right{background:#3E6E52;border-color:#3E6E52;color:#fff}
+button.wrong{background:#AE3626;border-color:#AE3626;color:#fff}
+details.pt{border-top-color:var(--rule)}
+a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
+}
+@media print{.topnav,.printrow{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav"><a href="./">← 文法目錄</a></nav>
+<h1>時態</h1>
+<div class="sub">中文的動詞不會因為時間改變，英文會。寫句子前先看時間詞和前後文，再決定動詞的形式。</div>
+
+<section id="compare">
+<h2>先看一組對照</h2>
+<span class="en ln"><span class="no">✗</span> I have seen that movie yesterday.</span>
+<span class="en ln"><span class="ok">✓</span> <span class="s">I</span> <span class="v">saw</span> that movie <b>yesterday</b>.</span>
+<p>yesterday 是已經過完的時間，要用過去式，不能用現在完成式。</p>
+<p class="zh">有標記的句子：底線是主詞，黃底是動詞。</p>
+</section>
+
+<section id="try">
+<h2>先猜猜看（答錯沒關係）</h2>
+<div class="q" data-a="drinks"><p class="en">She ______ coffee every morning.</p><div class="opts"><button class="pick" type="button">drinks</button><button class="pick" type="button">is drinking</button></div><div class="fb" role="status" hidden><p class="en">She drinks coffee every morning.</p><b>every morning</b> 表示固定的習慣，用現在簡單式。</div></div>
+<div class="q" data-a="like"><p class="en">He doesn’t ______ coffee.</p><div class="opts"><button class="pick" type="button">like</button><button class="pick" type="button">likes</button></div><div class="fb" role="status" hidden><p class="en">He doesn’t like coffee.</p><b>does</b> 已經表示主詞是他，後面的動詞用原形。</div></div>
+</section>
+
+<section id="core">
+<h2>常用的七種</h2>
+<dl><dt>(1) 現在簡單式</dt><dd><span class="zh">習慣、固定會做的事、一般的事實。主詞是 he、she、it 或單數名詞時，動詞加 -s 或 -es（如 drinks、studies）。<br>常見時間詞：every day、usually、often、always</span><span class="en ln"><span class="s">My dad</span> <span class="v">drinks</span> coffee every morning.</span><details><summary>歷屆例句：現在簡單式</summary><div class="ex"><p class="en">Mr. Lin is a very productive writer; <span class="s">he</span> <span class="v">publishes</span> at least five novels every year.</p><p class="zh">林先生是位非常多產的作家，他每年至少出版五本小說。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0271" target="_blank" rel="noopener">99 學測詞彙題第 1 題</a></p></div></details></dd><dt>(2) 過去簡單式</dt><dd><span class="zh">過去某個時間發生、已經結束的事。<br>常見時間詞：yesterday、last week、two days ago、in 2020</span><span class="en ln"><span class="s">I</span> <span class="v">saw</span> that movie last night.</span><details><summary>歷屆例句：過去簡單式</summary><div class="ex"><p class="en">On a sunny afternoon last month, <span class="s">we</span> all <span class="v">took</span> off our shoes and <span class="v">walked</span> on the grass with bare feet.</p><p class="zh">上個月一個晴朗的下午，我們都脫了鞋，赤腳走在草地上。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0332" target="_blank" rel="noopener">103 學測詞彙題第 2 題</a></p></div></details></dd><dt>(3) 現在進行式：am／is／are + V-ing</dt><dd><span class="zh">現在正在做，或這一陣子的暫時情況。<br>常見時間詞：now、right now、at the moment、these days</span><span class="en ln"><span class="s">She</span> <span class="v">is taking</span> a shower now.</span><details><summary>歷屆例句：現在進行式</summary><div class="ex"><p class="en"><span class="s">Peter</span> <span class="v">is</span> now <span class="v">living</span> on a budget of NT$100 per day.</p><p class="zh">彼得現在每天靠新台幣 100 元的預算過活。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0231" target="_blank" rel="noopener">96 學測詞彙題第 6 題</a></p></div></details></dd><dt>(4) 過去進行式：was／were + V-ing</dt><dd><span class="zh">過去某個時候正在做的事。做到一半的事用 was／were + V-ing，突然發生的事用過去簡單式。<br>常見時間詞：when、while、at that time</span><span class="en ln"><span class="s">I</span> <span class="v">was sleeping</span> when you called.</span><details><summary>歷屆例句：過去進行式</summary><div class="ex"><p class="en"><span class="s">Becky</span> <span class="v">twisted</span> her ankle while <span class="s">she</span> <span class="v">was playing</span> tennis last week.</p><p class="zh">貝琪上週打網球時扭傷了腳踝。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0395" target="_blank" rel="noopener">107 學測詞彙題第 5 題</a></p></div></details></dd><dt>(5) 現在完成式：have／has + p.p.（過去分詞）</dt><dd><span class="zh">過去發生、和現在還有關係：一直持續到現在、做過的經驗、結果現在看得到。<br>常見時間詞：since、for、already、yet、ever、never、so far、in recent years、in the last … years</span><span class="en ln"><span class="s">I</span> <span class="v">have lost</span> my keys.（鑰匙現在還沒找到）</span><details><summary>歷屆例句：現在完成式</summary><div class="ex"><p class="en">In the last twenty years, <span class="s">our country’s birthrate</span> <span class="v">has</span> sharply <span class="v">declined</span>.</p><p class="zh">近二十年來我國的出生率快速下滑。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-182" target="_blank" rel="noopener">99 指考中譯英（大考中心公布的參考答案）</a></p></div></details><span class="zh">since 接起點（since 2020）；for 接一段時間（for two years）。事情已經結束就用過去式：I lived there for two years.（現在不住那裡了）</span></dd><dt>(6) 過去完成式：had + p.p.</dt><dd><span class="zh">講到過去某個時間，要說在那之前已經發生的事。如果照先後順序講，或用 before、after 就看得出先後，用過去簡單式就可以。<br>常見時間詞：by the time（到…的時候）、already</span><span class="en ln"><span class="s">The train</span> <span class="v">had left</span> when <span class="s">we</span> <span class="v">got</span> there.（先開走，我們才到）</span><details><summary>歷屆例句：過去完成式</summary><div class="ex"><p class="en"><span class="s">John</span> <span class="v">had failed</span> to pay his phone bills for months, so <span class="s">his telephone</span> <span class="v">was disconnected</span> last week.</p><p class="zh">約翰好幾個月沒繳電話費，所以他的電話上週被停話了。<br>先：沒繳費（had failed）→ 後：被停話（was disconnected）<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0187" target="_blank" rel="noopener">93 學測詞彙題第 7 題</a></p></div></details></dd><dt>(7) 未來：will 或 be going to + 原形</dt><dd><span class="zh">will 常用在預測（包括認為一定會有的結果）和當下決定；be going to 常用在已經打算好的事，或看得出快要發生的事。<br>常見時間詞：tomorrow、next week、soon</span><span class="en ln"><span class="s">I</span> <span class="v">am going to visit</span> my grandma this weekend.</span><details><summary>歷屆例句：will 表未來</summary><div class="ex"><p class="en">History proves time and again that <span class="s">wars</span> <span class="v">will cause</span> extremely terrible disasters.</p><p class="zh">歷史一再證明，戰爭會造成極為可怕的災難。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-138" target="_blank" rel="noopener">112 學測中譯英（大考中心公布的參考答案）</a></p></div></details></dd></dl>
+</section>
+
+<section id="if">
+<h2>if、when 那一半，不用 will</h2>
+<div class="q" data-a="rains"><p class="en">If it ______ tomorrow, we will stay home.</p><div class="opts"><button class="pick" type="button">rains</button><button class="pick" type="button">will rain</button></div><div class="fb" role="status" hidden><p class="en">If it rains tomorrow, we will stay home.</p>講的是明天，但 <b>if</b> 這一半用現在式，will 放在另一半。</div></div>
+<p>表示時間或條件的那一半（if、when、before、after、until、as soon as），通常用現在式講未來的事，will 放在另一半。</p>
+<span class="en ln"><span class="s">I</span> <span class="v">will call</span> you <b>when</b> <span class="s">I</span> <span class="v">get</span> home.</span>
+<details><summary>歷屆例句：if 子句用現在式</summary><div class="ex"><p class="en"><b>If</b> <span class="s">we</span> <span class="v">live</span> only for ourselves, <span class="s">we</span> <span class="v">will not feel</span> truly happy.</p><p class="zh">如果我們只為自己而活，就不會真正地感到快樂。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-164" target="_blank" rel="noopener">96 學測中譯英（大考中心公布的參考答案）</a></p></div></details>
+</section>
+
+<section id="neg">
+<h2>否定句和疑問句</h2>
+<dl>
+<dt>一般動詞：用 do／does／did，後面接原形</dt>
+<dd><span class="en ln">She <b>doesn’t like</b> milk.</span><span class="en ln"><b>Did</b> you <b>go</b> to school yesterday?</span></dd>
+<dt>be 動詞：直接加 not，或搬到主詞前面</dt>
+<dd><span class="en ln">He <b>isn’t</b> busy.</span><span class="en ln"><b>Are</b> you ready?</span></dd>
+<dt>句子裡有 have／has（完成式）、will、can：直接加 not，或搬到主詞前面，不用再加 do</dt><dd><span class="en ln">I <b>haven’t</b> finished yet.</span><span class="en ln"><b>Will</b> you come?</span></dd>
+<dd><span class="zh">注意：have 的意思是「有」時是一般動詞，要用 do／does／did：<b>Do</b> you <b>have</b> a car? I <b>don’t have</b> a car.</span></dd>
+</dl>
+</section>
+
+<section id="words">
+<h2>常犯的錯</h2>
+<dl>
+<dt>講過去的事，動詞忘了改</dt><dd><span class="en ln"><span class="no">✗</span> Yesterday I go to the library.</span><span class="en ln"><span class="ok">✓</span> Yesterday I <b>went</b> to the library.</span></dd>
+<dt>did 後面又用過去式</dt><dd><span class="en ln"><span class="no">✗</span> Did you went there?</span><span class="en ln"><span class="ok">✓</span> Did you <b>go</b> there?</span></dd>
+<dt>agree 本身就是動詞，不加 be（這是動詞用法的錯，不是時態）</dt><dd><span class="en ln"><span class="no">✗</span> I am agree with you.</span><span class="en ln"><span class="ok">✓</span> I <b>agree</b> with you.</span></dd>
+<dt>know、like、want、believe、own、belong 和表示「有」的 have，講的是狀態，通常不用進行式</dt><dd><span class="en ln"><span class="no">✗</span> I am knowing the answer.</span><span class="en ln"><span class="ok">✓</span> I <b>know</b> the answer.</span></dd>
+</dl>
+</section>
+
+<section id="practice">
+<h2>動手 3 題</h2>
+<div class="q">
+<p><b>1. 改錯：有一個動詞用錯了。</b></p>
+<p class="en">I live in Taipei since I was five.</p>
+<input type="text" id="p1" aria-label="第 1 題答案" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="show">對答案</button>
+<div class="fb ans" role="status" hidden><p class="en">I <b>have lived</b> in Taipei since I was five.</p>since 在這裡是「自從」，從那時一直住到現在，用現在完成式。寫 I’ve lived 或 have been living 也可以。since 後面那一半講五歲時的事，用過去式 was。</div>
+</div>
+<div class="q">
+<p><b>2. 填寫：把括號裡的動詞改成正確的形式。</b></p>
+<p class="en">If the weather ______ (be) nice tomorrow, we ______ (go) hiking.</p>
+<input type="text" id="p2" aria-label="第 1 格答案" placeholder="第 1 格" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input type="text" id="p2b" aria-label="第 2 格答案" placeholder="第 2 格" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="show">對答案</button>
+<div class="fb ans" role="status" hidden><p class="en">If the weather <b>is</b> nice tomorrow, we <b>will go</b> hiking.</p>if 那一半用現在式，另一半用 will。寫 are going to go、can go、may go、might go 也可以。</div>
+</div>
+<div class="q">
+<p><b>3. 中譯英（101 學測）</b></p>
+<p>近年來，許多臺灣製作的影片已經受到國際的重視。</p>
+<p class="zh">本頁提示字（可以換別的字）：<br>films、international attention、made in Taiwan</p>
+<textarea rows="2" id="p3" aria-label="第 3 題答案" spellcheck="false"></textarea>
+<button type="button" class="show">看參考答案</button>
+<div class="fb ans" role="status" hidden><p class="en">In recent years, many Taiwan-made films have gained international attention.</p><span class="zh">大考中心公布的參考答案</span><p>自己檢查：寫 films made in Taiwan 也可以。這一句的「近年來」「已經」表示從過去到現在，用現在完成式；films 是複數，所以用 <b>have</b>。gained 換成 received、attracted 也可以。</p><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-190" target="_blank" rel="noopener">看這一題的完整解析</a></div>
+</div>
+</section>
+
+<section id="more">
+<h2>延伸：句型對照表</h2>
+<p><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#F2" target="_blank" rel="noopener">F2：現在完成式、現在完成進行式</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#F3" target="_blank" rel="noopener">F3：過去完成式</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#F5" target="_blank" rel="noopener">F5：進行式、未來式</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C8" target="_blank" rel="noopener">C8：時間副詞子句（when、until 等）</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C10" target="_blank" rel="noopener">C10：條件句</a></p>
+<p><a href="https://staresto-create.github.io/JCEE-vocab-questions/auxiliaries.html" target="_blank" rel="noopener">助動詞整理頁</a></p>
+</section>
+<p class="zh printrow"><button type="button" onclick="window.print()">列印練習</button><br>印出來只有練習題，不含答案。</p>
+<footer><a href="./">文法目錄</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/">回題庫首頁</a><br>staresto-create ZZSH<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p></footer>
+</div>
+<script>
+document.querySelectorAll('#try .q,#if .q').forEach(function(q){
+  q.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      q.querySelectorAll('.pick').forEach(function(x){
+        x.classList.remove('right','wrong');
+        x.textContent=x.textContent.replace(/^[✓✗] /,'');
+      });
+      var ok=b.textContent===q.dataset.a;
+      b.classList.add(ok?'right':'wrong');
+      b.textContent=(ok?'✓ ':'✗ ')+b.textContent;
+      q.querySelector('.fb').hidden=false;
+    });
+  });
+});
+document.querySelectorAll('.show').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=b.parentNode.querySelector('.fb');
+    f.hidden=!f.hidden;
+  });
+});
+</script>
+<script id="fold-js">
+(function(){
+  document.querySelectorAll('.show').forEach(function(b){
+    var open=b.textContent, shut=open==='對答案'?'收起答案':'收起參考答案';
+    b.addEventListener('click',function(){b.textContent=b.parentNode.querySelector('.fb').hidden?open:shut;});
+  });
+  var num=/^\(\d+\)/;
+  [].slice.call(document.querySelectorAll('dl')).forEach(function(dl){
+    var kids=[].slice.call(dl.children);
+    if(!kids.length||kids[0].tagName!=='DT'||!num.test(kids[0].textContent.trim()))return;
+    var box=null,n=0;
+    kids.forEach(function(k){
+      if(k.tagName==='DT'&&num.test(k.textContent.trim())){
+        var d=document.createElement('details'); d.className='pt'; d.open=(n++===0);
+        var s=document.createElement('summary'); s.innerHTML=k.innerHTML;
+        box=document.createElement('dl'); d.appendChild(s); d.appendChild(box);
+        dl.parentNode.insertBefore(d,dl); k.remove();
+      } else box.appendChild(k);
+    });
+    dl.remove();
+  });
+  document.querySelectorAll('section').forEach(function(sec){
+    if(sec.querySelectorAll('details.pt').length<3)return;
+    var d=[].slice.call(sec.querySelectorAll('details:not(.hint)'));
+    var a=document.createElement('button'); a.type='button'; a.className='foldall';
+    function all(){return d.every(function(x){return x.open})}
+    function label(){a.textContent=all()?'全部收合':'全部展開';}
+    a.addEventListener('click',function(){var o=!all();d.forEach(function(x){x.open=o});label();});
+    d.forEach(function(x){x.addEventListener('toggle',label)});
+    sec.insertBefore(a,sec.querySelector('h2').nextSibling); label();
+  });
+})();
+</script>
+<script src="../backbar.js" defer></script>
+</body>
+</html>
