@@ -582,7 +582,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       setOut('', true);
       if (!poLoading) {
         poLoading = true;
-        fetch('polysemy_data.json?v=66', { cache: 'default' })
+        fetch('polysemy_data.json?v=67', { cache: 'default' })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (d) { PO = d; poLoading = false; drawPOTiers(); drawPOPs(); if (deck === 'po') refresh(); })
           .catch(function () { poLoading = false; box.innerHTML = '<span class="warn">一字多義載入失敗，請重新整理頁面試試。</span>'; });
@@ -819,7 +819,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     $('app').classList.remove('hide');
   }
 
-  fetch('cards_data.json?v=7', { cache: 'default' })
+  fetch('cards_data.json?v=8', { cache: 'default' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
       // 字義相近的索引很小，抓不到也不影響其他兩副卡
