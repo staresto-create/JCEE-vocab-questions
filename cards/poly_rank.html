@@ -106,14 +106,14 @@ function famShort(f){
 function shortSrc(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);return m?m[1]+' '+m[2]+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]:src;}
 function srcHtml(src){var m=src.match(/^(\d+) 年(學測|指考)(詞彙題|文意選填|克漏字)/);if(!m)return esc(src);return '<span>'+m[1]+' '+m[2]+'</span><wbr><span>'+({'詞彙題':'詞彙','文意選填':'文意','克漏字':'克漏字'})[m[3]]+'</span>';}
 function examOf(src){return src.indexOf('指考')>=0?'指考':'學測';}
-fetch('polysemy_data.json?v=71',{cache:'default'}).then(function(r){if(!r.ok) throw new Error('load');return r.json();}).then(function(P){
+fetch('polysemy_data.json?v=72',{cache:'default'}).then(function(r){if(!r.ok) throw new Error('load');return r.json();}).then(function(P){
   var rows=P.w.filter(function(x){return x.q1 && typeof x.q1.rate==='number';}).map(function(x){
     return {n:x.n,w:x.w,fam:famShort(x.fam),m:x.m,rate:x.q1.rate,src:x.q1.src,url:x.q1.url,exam:examOf(x.q1.src)};
   });
   rows.sort(function(a,b){return a.rate-b.rate||(a.w<b.w?-1:1);});
   var n30=rows.filter(function(r){return r.rate<30;}).length;
   var n50=rows.filter(function(r){return r.rate<50;}).length;
-  $('#lede').innerHTML='認得的字，考題裡用的卻是另一個意思，是詞彙題、克漏字和文意選填容易失分的地方。下面是歷屆學測、指考裡這類字的 '+rows.length+' 題，依大考中心公布的答對率由低到高排列：答對率不到 30% 的有 '+n30+' 題，不到 50% 的有 '+n50+' 題。點單字可以看該字的一字多義卡，點出處可以回到原題與解析。';
+  $('#lede').innerHTML='認得的字，考題裡用的卻是另一個意思，是詞彙題、克漏字和文意選填容易失分的地方。下面是歷屆學測、指考裡這類字的 '+rows.length+' 題，依大考中心公布的答對率由低到高排列：答對率不到 30% 的有 '+n30+' 題，不到 50% 的有 '+n50+' 題。點單字可以看該字的一字多義卡，點出處可以回到原題與解析。沒有答對率資料的題目沒有列入。';
   function chips(rowId,items,get,set){
     var row=$(rowId);
     items.forEach(function(it,i){

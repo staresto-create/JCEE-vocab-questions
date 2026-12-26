@@ -139,7 +139,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="../speaker.js"></script>
 <script src="../mywords.js"></script>
 <script src="../kk.js"></script>
-<script src="../passage-vocab.js?v=20261226e"></script>
+<script src="../passage-vocab.js?v=20261226f"></script>
 <script>
 (function(){
 'use strict';
@@ -304,7 +304,7 @@ function exSec(key,typed){
 function polySec(key,typed){
   var P=PV.ctx().POLY,p=P[key]||P[typed];
   if(!p)return '';
-  var h='<div class="sec"><h3>一字多義</h3><p>這個字有不只一個意思，'+(p.lv?'上方的中文列出了其中幾個意思。':'上方只列出歷屆試題中的意思，另一個常見的意思是「'+esc((p.fam||'').replace(/^[^（]*（[^）]*）/,''))+'」。')+'</p>';
+  var h='<div class="sec"><h3>一字多義</h3><p>這個'+(p.w.indexOf(' ')>0?'片語':'字')+'有不只一個意思，'+(p.lv?'上方的中文列出了其中幾個意思。':'上方只列出歷屆試題中的意思，另一個常見的意思是「'+esc((p.fam||'').replace(/^[^（]*（[^）]*）/,''))+'」。')+'</p>';
   if(p.col)h+='<dl class="kv"><dt>常見搭配</dt><dd lang="en">'+colHTML(p.col)+'</dd></dl>';
   return h+'<p class="tnote"><a href="./#deck=po&amp;view='+p.n+'&amp;ans=1">到一字多義卡看完整說明與歷屆試題 →</a></p></div>';
 }
@@ -376,6 +376,8 @@ function missHtml(t,cam){
 function search(raw,quiet){
   var toks=String(raw).match(/[A-Za-z][A-Za-z'’-]*/g);
   if(!toks){show('<p class="empty">請輸入英文單字。</p>');return;}
+  var ph=phraseHit(toks);
+  if(ph){phraseShow(ph,quiet);return;}
   var typed=toks[0].toLowerCase().replace(/[’]/g,"'"),note='';
   if(toks.length>1)note='<p class="notice">一次只查一個字，這次查的是第一個字 <b lang="en">'+esc(toks[0])+'</b>。</p>';
   var hy=/-/.test(typed),LX=PV.ctx().LEX,whole=hy&&(has.call(LX,typed)||(WLOK&&(has.call(window.WL.c,typed)||has.call(window.WL.g,typed)||has.call(window.WL.zc,typed))));
@@ -412,6 +414,26 @@ function search(raw,quiet){
   h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">單字分級查詢</a></p></div>';
   show(h);
   if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(key));}catch(x){}}
+}
+/* 片語卡（turn to、break down 等）：整個片語查得到，不要只拿第一個字去查 */
+function phraseHit(toks){
+  if(toks.length<2)return '';
+  var P=PV.ctx().POLY,raw=toks.join(' ').toLowerCase();
+  if(has.call(P,raw))return raw;
+  var irr={broke:'break',broken:'break'}[toks[0].toLowerCase()];
+  if(irr){var b=[irr].concat(toks.slice(1)).join(' ').toLowerCase();if(has.call(P,b))return b;}
+  var e=PV.analyze(toks[0]).order[0];
+  if(!e)return '';
+  var base=[e.key].concat(toks.slice(1)).join(' ').toLowerCase();
+  return has.call(P,base)?base:'';
+}
+function phraseShow(ph,quiet){
+  var p=PV.ctx().POLY[ph],seen=[];
+  [p.fam,p.test].forEach(function(t){var z=String(t||'').replace(/^[^（]*（[^）]*）/,'');if(z&&seen.indexOf(z)<0)seen.push(z);});
+  show('<div class="hw"><span class="w" lang="en">'+esc(p.w)+'</span><span class="p">片語</span></div><div class="zh">'+esc(seen.join('；'))+'</div>'+polySec(ph,ph)+
+    '<div class="sec"><p class="tnote"><a href="'+PV.camUrl(ph)+'" target="_blank" rel="noopener">到劍橋英漢字典看更多</a></p></div>');
+  $('st').textContent='已查到 '+p.w;
+  if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(ph));}catch(x){}}
 }
 function fromHash(){
   var m=/(?:^|[#&])w=([^&]+)/.exec(location.hash),w='';
