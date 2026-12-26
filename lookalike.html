@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>易混淆字：拼法相近的字怎麼分 · 學測、指考英文題庫</title>
+<title>形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫</title>
 <meta name="description" content="490 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
 <style>
 :root{--paper:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--soft:#5B5648;--rule:#DCD3BB;--red:#AE3626;--sage:#3E6E52;--sagebg:#E6EEE4;--gold:#8A6720;color-scheme:light dark;--paper-card:#FFFDF7;--crimson:#AE3626}
@@ -94,7 +94,7 @@ mark{background:none;color:var(--red);font-weight:700}
 </style>
 <div class="wrap">
 <div id="listview">
-<h1>易混淆字</h1>
+<h1>形似字辨析</h1>
 <p class="intro"><mark>拼法很像、一看就搞混的字</mark>，放在一起比：唸法、意思、搭配詞各差在哪裡。查一個字，跟它像的字一次看到。</p>
 <div class="bar">
 <div class="sbox"><input id="q" type="search" placeholder="英文、中文或組號" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="查字組"><button id="clr" type="button">清除</button></div>
@@ -115,7 +115,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=1')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=2')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -223,9 +223,9 @@ function route(){
     var L=current.indexOf(g)>=0?current:all,i=L.indexOf(g),p=L[i-1],n=L[i+1];
     var nav='<div class="nav"><button type="button" data-back="1">← 清單</button><button type="button" '+(p?'data-step="'+p.id+'"':'disabled')+'>上一組</button><button type="button" '+(n?'data-step="'+n.id+'"':'disabled')+'>下一組</button></div>';
     $('cardview').innerHTML=nav+'<p class="gn">第 '+g.n+' 組</p>'+(g.new?newCard(g):oldCard(g));
-    document.title=g.t.join('／')+'｜易混淆字';
+    document.title=g.t.join('／')+'｜形似字辨析';
     var t=$('cardview').querySelector('h2');t.tabIndex=-1;t.focus({preventScroll:true});scrollTo(0,0)}
-  else{document.title='易混淆字：拼法相近的字怎麼分 · 學測、指考英文題庫';scrollTo(0,lastY);if(k&&k!=='list')$('count').textContent='找不到這一組，以下是全部字組。'}
+  else{document.title='形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫';scrollTo(0,lastY);if(k&&k!=='list')$('count').textContent='找不到這一組，以下是全部字組。'}
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-go],[data-back],[data-more],[data-step],[data-opt],[data-reset],[data-q]');if(!t)return;
