@@ -83,21 +83,21 @@ button.wrong{background:#AE3626;border-color:#AE3626;color:#fff}
 details.pt{border-top-color:var(--rule)}
 a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 }
-@media print{.topnav,.printrow{display:none!important}}
+@media print{.topnav,.printrow{display:none!important}body::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:auto!important;bottom:1%!important;font-size:16pt!important;line-height:1.5!important;transform:rotate(-8deg)!important}.sub{display:none!important}textarea{resize:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="topnav"><a href="./">← 文法目錄</a></nav>
 <h1>主詞動詞一致</h1>
-<div class="sub">動詞用單數還是複數，要看真正的主詞，不一定是最靠近動詞的字。</div>
+<div class="sub">動詞用單數還是複數，要看真正的主詞，不一定是最靠近動詞的名詞。</div>
 
 <section id="compare">
 <h2>先看一組對照</h2>
 <p class="en"><span class="no">✗</span> The students in my class <span class="v">likes</span> music.</p>
 <p class="en"><span class="ok">✓</span> <span class="s">The students</span> <span class="x">(in my class)</span> <span class="v">like</span> music.</p>
 <p>喜歡音樂的是 <b>students</b>（複數）。<b>in my class</b> 只是說明哪些學生，class 不是主詞。</p>
-<p>現在式：he、she、it 和單數名詞，動詞加 s（he likes）；I、you、we、they 和複數名詞不加（I like、they like）。be 和 have 另外記（is／are、has／have）。</p>
+<p>現在式：he、she、it 和單數名詞，動詞加 -s 或 -es（he likes、she watches、he studies）；I、you、we、they 和複數名詞不加（I like、they like）。be 和 have 另外記（is／are、has／have）。</p>
 <p class="zh">有標記的句子：底線是主詞，黃底是動詞；其他例句的動詞用粗體。</p>
 </section>
 
@@ -111,15 +111,15 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <div class="q" data-a="has">
 <p class="en">Each of my classmates ______ a phone.</p>
 <div class="opts"><button class="pick" type="button">has</button><button class="pick" type="button">have</button></div>
-<div class="fb" role="status" hidden><p class="en"><span class="s">Each</span> <span class="x">(of my classmates)</span> <span class="v">has</span> a phone.</p>主詞是 <b>each</b>（每一個），each 指的是「每一個」，所以動詞用單數 <b>has</b>。</div>
+<div class="fb" role="status" hidden><p class="en"><span class="s">Each</span> <span class="x">(of my classmates)</span> <span class="v">has</span> a phone.</p>主詞是 <b>each</b>，意思是一個一個看，所以動詞用單數 <b>has</b>。</div>
 </div>
 </section>
 
 <section id="why">
 <h2>怎麼判斷？先看這幾點</h2>
 <dl>
-<dt>(1) 把介系詞片語先括起來</dt>
-<dd>of、in、under、with 帶出的部分通常不決定動詞（most of、half of 這一類例外，見下面）。<span class="en ln"><span class="s">The color</span> <span class="x">(of these shoes)</span> <span class="v">is</span> nice.</span></dd>
+<dt>(1) 把介系詞片語和 who、that 子句先括起來</dt>
+<dd>of、in、under、with 帶出的部分通常不決定動詞（most of、half of 這一類例外，見下面）。who、that 帶出的子句也一樣括起來。<span class="en ln"><span class="s">The books</span> <span class="x">[that I bought last week]</span> <span class="v">are</span> on the desk.</span><span class="en ln"><span class="s">The color</span> <span class="x">(of these shoes)</span> <span class="v">is</span> nice.</span></dd>
 <dt>(2) each、every、everyone、one of：用單數</dt>
 <dd>講的是「每一個」或「其中一個」。every 後面接單數名詞（every student）；each of、one of 後面接 my、the 這類字加複數名詞（one of my friends），動詞仍用單數。everybody、someone、nobody 也用單數。<span class="en ln"><span class="s">One</span> <span class="x">(of my friends)</span> <span class="v">lives</span> in Tainan.</span></dd>
 <dt>(3) 一件事當主詞（V-ing、to V、how 子句）：用單數</dt>
@@ -137,7 +137,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dl>
 <dt>不可數名詞：用單數，也不加 s</dt>
 <dd><span class="en ln">This information <b>is</b> useful.</span><span class="en ln">My homework <b>is</b> done.</span><span class="zh">advice、furniture 也是。</span></dd>
-<dt>看起來單複數相反的字</dt>
+<dt>字形容易誤導單複數的名詞</dt>
 <dd><span class="en ln">The news <b>is</b> good.</span><span class="en ln">Mathematics <b>is</b> fun.</span><span class="en ln">The police <b>are</b> looking for the man.</span><span class="en ln">Many people <b>are</b> waiting.</span><span class="zh">一個警察是 <span class="nb">a police officer</span>。</span></dd>
 <dt>most、half、all、some、a lot + of：<br>看 of 後面的名詞</dt>
 <dd><span class="en ln">Most of the water <b>is</b> clean.</span><span class="en ln">Most of the students <b>are</b> here.</span></dd>
@@ -149,15 +149,15 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dl>
 <dt>family、team、class 當一個單位（美式）：用單數</dt>
 <dd><span class="en ln">Our class <b>is</b> going on a trip.</span></dd>
-<dt>A as well as B、A with B、A along with B：動詞看 A</dt>
+<dt>A as well as B、A with B、A along with B：動詞視 A 而定</dt>
 <dd><span class="en ln">The teacher, along with her students, <b>is</b> here.</span></dd>
 <dt>成對的東西（scissors、眼鏡 glasses、pants、shorts）：用複數</dt>
 <dd><span class="en ln">These scissors <b>are</b> dull.</span><span class="en ln">This pair of scissors <b>is</b> dull.</span><span class="zh">有 a pair of（一把、一副、一條），動詞看 pair。</span></dd>
 <dt>錢、時間當一個總量：用單數</dt>
-<dd><span class="en ln">Five hundred dollars <b>is</b> a lot of money.</span><span class="en ln">Ten years <b>is</b> a long time.</span><span class="zh">指一張一張的鈔票時用複數。</span></dd>
+<dd><span class="en ln">Five hundred dollars <b>is</b> a lot of money.</span><span class="en ln">Ten years <b>is</b> a long time.</span></dd>
 <dt>and 連接兩個人或兩件事通常用複數；合起來只講一件事才用單數</dt>
-<dd><span class="en ln">Tom and Amy <b>are</b> in the same class.</span><span class="en ln">Slow and steady <b>wins</b> the race.</span><span class="zh">穩紮穩打才會贏。</span></dd>
-<dt>either A or B、neither A nor B：看靠近動詞的 B</dt>
+<dd><span class="en ln">Tom and Amy <b>are</b> in the same class.</span><span class="en ln">Bread and butter <b>is</b> my usual breakfast.</span><span class="zh">奶油麵包是我常吃的早餐。</span></dd>
+<dt>either A or B、neither A nor B、not only A but also B：動詞視靠近的 B 而定</dt>
 <dd><span class="en ln">Either my parents or my sister <b>is</b> going to pick me up.</span><span class="en ln">Either my sister or my parents <b>are</b> going to pick me up.</span></dd>
 </dl>
 </details>
@@ -205,7 +205,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <div class="q">
 <p><b>3. 中譯英</b>（97 學測）</p>
 <p>聽音樂是一個你可以終生享受的嗜好。</p>
-<p class="zh">提示字：listen、hobby、lifetime</p>
+<p class="zh">本頁提示字（可以換別的字）：<br>listen、hobby、lifetime</p>
 <textarea rows="2" id="p3" aria-label="第 3 題答案" spellcheck="false"></textarea>
 <button type="button" class="show">看參考答案</button>
 <div class="fb ans" role="status" hidden>
