@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫</title>
-<meta name="description" content="580 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
+<meta name="description" content="610 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
 <style>
 :root{--paper:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--soft:#5B5648;--rule:#DCD3BB;--red:#AE3626;--sage:#3E6E52;--sagebg:#E6EEE4;--gold:#8A6720;color-scheme:light dark;--paper-card:#FFFDF7;--crimson:#AE3626}
 @media screen and (prefers-color-scheme:dark){:root{--paper:#1B1916;--card:#25221d;--paper-card:#25221d;--ink:#F2F0EE;--soft:#DAD8D3;--rule:#4a4437;--red:#F0A89E;--crimson:#E4B6B0;--sage:#8cc2a1;--sagebg:#26332a;--gold:#D9B56A}}
@@ -127,7 +127,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=5')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=6')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -144,9 +144,9 @@ var forms=Object.create(null);
 function addForm(f,id,base){(forms[f]=forms[f]||[]).push([id,base])}
 all.forEach(function(g){g.t.forEach(function(w){
   var e=w.replace(/e$/,''),y=w.replace(/y$/,'i');
-  [w+'s',w+'es',w+'d',w+'ed',w+'ing',w+'ly',e+'ing',e+'ed',y+'es',y+'ed',y+'ly',w+w.slice(-1)+'ed',w+w.slice(-1)+'ing'].forEach(function(f){if(f!==w)addForm(f,g.id,w)});
+  [w+'s',w+'es',w+'d',w+'ed',w+'ing',w+'ly',e+'ing',e+'ed',y+'es',y+'ed',y+'ly',w+w.slice(-1)+'ed',w+w.slice(-1)+'ing'].forEach(function(f){var bad={plan:/^(planed|planes)$/,past:/^(pastes|pasted|pasting)$/,these:/^theses$/,come:/^comely$/,port:/^portly$/,like:/^likely$/};if(f!==w&&!(/^(to|too|two|them|they|these|there|three|most|almost)$/.test(w)&&f!=='mostly')&&!(Object.prototype.hasOwnProperty.call(bad,w)&&bad[w].test(f)))addForm(f,g.id,w)});
 })});
-Object.keys(D.al).forEach(function(f){var a=D.al[f];addForm(f,a[0],a[1]);if(!/^(rode|ridden|rose|risen|left|meant|woke|woken|wove|woven)$/.test(f))addForm(f+'s',a[0],a[1])});
+Object.keys(D.al).forEach(function(f){var a=D.al[f];var G=(byWord[a[1]]||[]).map(function(g){return g.id});if(G.indexOf(a[0])<0)G.unshift(a[0]);G.forEach(function(id){addForm(f,id,a[1])});if(!/^(rode|ridden|rose|risen|left|meant|woke|woken|wove|woven|came|began|begun|brought|fought|hung|made|sent|stood|wrote|written|tore|torn|learnt|leant|beaten|wives|loaves|truly|wholly)$/.test(f))G.forEach(function(id){addForm(f+'s',id,a[1])})});
 all.forEach(function(g){g.zhs=(g.rows.map(function(r){return r.zh+(r.col?r.col.join(''):'')}).join(' ')+(g.one||'')).replace(/（(名詞|動詞|形容詞|副詞|介系詞|連接詞)）/g,'')});
 function words(q){return q.split(/\s*(?:[\/,、;]|\bvs\.?(?=\s|$)|\s)\s*/).filter(Boolean)}
 function one(g,q){
@@ -176,7 +176,7 @@ function render(){
   if(q){L=search(q);}
   else{L=all.filter(function(g){return !tierv||String(g.tier)===tierv});L.sort(function(a,b){return minl(a)-minl(b)||a.n-b.n})}
   [].forEach.call($('tiers').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',!q&&b.dataset.t===tierv)});
-  if(lvf)L=L.filter(function(g){return g.rows.some(function(r){return lvKey(r.lv)===lvf})});
+  if(lvf)L=L.filter(function(g){return g.rows.some(function(r){return lvKey(r.lv)===lvf&&r.lv!=='不分級'})});
   current=L;
   $('count').textContent=(q?'找到 ':'共 ')+L.length+' 組'+(lvf?'（組內有'+(lvf==='0'?'不在字表的字':'第 '+lvf+' 級單字')+'）':'');
   var h=L.slice(0,limit).map(function(g){var f=(forms[q]||[]).filter(function(a){return a[0]===g.id})[0];
@@ -184,6 +184,7 @@ function render(){
     return '<div class="item" data-go="'+g.id+'">'+'<b lang="en">'+g.t.map(function(w,i){return '<i><button type="button" class="open" data-go="'+g.id+'">'+names[i]+'</button>'+(prons(w,rawKK(g,w))?lvTag(g,w)+(SAY[w]?'':SPK.html(w))+prons(w,rawKK(g,w)):'<span class="kk">'+kkOf(g,w)+'</span>'+lvTag(g,w)+SPK.html(w))+mk(g,w)+'</i>'}).join('')+'</b><span>'+(f&&g.t.indexOf(q)<0?'<em lang="en">'+esc(q)+'</em> 和 '+esc(f[1])+' 有關　':'')+esc(gist(g))+'</span></div>'}).join('');
   if(L.length>limit)h+='<button type="button" class="more" data-more="1">看更多</button>';
   if(!L.length&&!q){h='<p>沒有符合的字組，請換一個級別。</p>'}
+  else if(!L.length&&lvf&&search(q).length){h='<p>這個級別裡沒有符合的字組，請把級別改成「全部」。</p>'}
   else if(!L.length){
     var ws=words(q),sg=[];
     if(/^[a-z ]+$/.test(q))Object.keys(byWord).map(function(w){return[dist(ws[0],w),w]}).filter(function(a){return a[0]<=2}).sort(function(a,b){return a[0]-b[0]}).slice(0,3).forEach(function(a){sg.push('<button type="button" class="chip" data-q="'+a[1]+'">'+a[1]+'</button>')});
@@ -192,7 +193,7 @@ function render(){
   $('list').innerHTML=h;
 }
 /* 這些字大考詞彙表和考題資料都沒有，查單字頁查不到，不放連結 */
-var NOREF=['adept','compliant','currant','meddle','raze','revel','revere','revile','sever'];
+var NOREF=['adept','compliant','currant','meddle','raze','revel','revere','revile','sever','allusion','cymbal','knead','mole','teem','planing'];
 function chips(w,self){
   var h=(byWord[w]||[]).filter(function(g){return g.id!==self.id}).map(function(g){return '<button type="button" class="chip" data-go="'+g.id+'">也在：'+esc(g.t.join('／'))+'</button>'}).join('');
   (Object.prototype.hasOwnProperty.call(D.sn,w)?D.sn[w]:[]).forEach(function(s){h+=ext(SITE+'cards/#deck=cf&kind=sn&view='+s[0],'字義相近：'+esc(s[1]),'chip')});
@@ -201,10 +202,10 @@ function chips(w,self){
 }
 function kkParts(k){return String(k||'').split('　').map(function(p){var m=p.match(/^(（[^）]*）)?(.*?)(（[^）]*）)?$/);return '<span>'+(m[1]?'<small>'+esc(m[1])+'</small>':'')+(m[2]?'['+esc(m[2])+']':'')+(m[3]?'<small>'+esc(m[3])+'</small>':'')+'</span>'}).join(' ')}
 function lvKey(v){var m=/(\d)/.exec(v||'');return m?m[1]:'0'}
-function lvTag(g,w){var r=g.rows.filter(function(x){return x.w===w})[0];if(!r)return '';var k=lvKey(r.lv);return '<span class="lv'+(k===lvf?' on':'')+'">'+(k==='0'?'不在字表':k+' 級')+'</span>'}
+function lvTag(g,w){var r=g.rows.filter(function(x){return x.w===w})[0];if(!r)return '';var k=lvKey(r.lv);return '<span class="lv'+(k===lvf?' on':'')+'">'+(k==='0'?(r.lv==='不分級'?'不分級':'不在字表'):k+' 級')+'</span>'}
 function kkOf(g,w){var r=g.rows.filter(function(x){return x.w===w})[0];return r&&r.kk?kkParts(r.kk):''}
 /* 依唸法放喇叭：瀏覽器只唸單字會分不出詞性，所以唸短語（沿用「同字異音」頁與 speaker.js 的寫法） */
-var SAY={"abstract":{"ˈæbˌstrækt":"abstract art"},"accent":{"ˈækˌsɛnt":"an accent"},"attribute":{"əˈtrɪbjut":"to attribute","ˈætrəˌbjut":"an attribute"},"close":{"kloʊz":"to close","kloʊs":"very close"},"concert":{"ˈkɑnsɚt":"a concert"},"conflict":{"ˈkɑnˌflɪkt":"a conflict","kənˈflɪkt":"to conflict"},"construct":{"kənˈstrʌkt":"to construct","ˈkɑnˌstrʌkt":"a construct"},"content":{"ˈkɑnˌtɛnt":"the content","kənˈtɛnt":"feel kun-tent"},"contest":{"ˈkɑnˌtɛst":"a contest","kənˈtɛst":"to contest"},"contract":{"ˈkɑnˌtrækt":"a contract","kənˈtrækt":"to contract"},"contrary":{"ˈkɑnˌtrɛri":"on the contrary","kənˈtrɛri":"a contrary child"},"contrast":{"ˈkɑnˌtræst":"a contrast","kənˈtræst":"to contrast"},"converse":{"kənˈvɝs":"to converse","ˈkɑnˌvɝs":"the converse"},"convert":{"kənˈvɝt":"to convert","ˈkɑnˌvɝt":"a convert"},"delegate":{"ˈdɛləgət":"a delegate","ˈdɛləˌgeɪt":"to delegate"},"desert":{"ˈdɛzɚt":"the desert","dɪˈzɝt":"to de-zert"},"export":{"ˈɛkˌspɔrt":"an export","ɛkˈspɔrt":"to ik-sport"},"extract":{"ɪkˈstrækt":"to extract","ˈɛkˌstrækt":"an extract"},"house":{"haʊs":"a house","haʊz":"to house"},"impact":{"ˈɪmˌpækt":"an impact","ɪmˈpækt":"to ihm-pact"},"import":{"ˈɪmˌpɔrt":"an import","ɪmˈpɔrt":"to import"},"insert":{"ɪnˈsɝt":"to insert","ˈɪnˌsɝt":"an insert"},"insult":{"ɪnˈsʌlt":"to insult","ˈɪnˌsʌlt":"an insult"},"intimate":{"ˈɪntəmət":"very intimate"},"lead":{"lid":"to lead","lɛd":"a led pipe"},"live":{"lɪv":"to live","laɪv":"a live show"},"lower":{"ˈloʊɚ":"to lower"},"object":{"ˈɑbʤɪkt":"a strange object","əbˈʤɛkt":"to object"},"permit":{"pɚˈmɪt":"to permit","ˈpɝˌmɪt":"a permit"},"present":{"ˈprɛzənt":"a birthday present","prɪˈzɛnt":"to present"},"produce":{"prəˈdus":"to produce","ˈproʊdus":"fresh proh-doos"},"progress":{"ˈprɑˌgrɛs":"some progress","prəˈgrɛs":"to progress"},"project":{"ˈprɑˌʤɛkt":"a project","prəˈʤɛkt":"to project"},"protest":{"ˈproʊˌtɛst":"a protest","prəˈtɛst":"to pruh-test"},"rebel":{"rɪˈbɛl":"to rebel","ˈrɛbəl":"a rebel"},"refuse":{"rɪˈfjuz":"to refuse"},"reject":{"rɪˈʤɛkt":"to reject"},"resume":{"rɪˈzum":"to resume","ˈrɛzəˌmeɪ":"a rez-uh-may"},"sake":{"seɪk":"for the sake of"},"sow":{"soʊ":"to sow seeds"},"subject":{"ˈsʌbʤɪkt":"a subject","səbˈʤɛkt":"to subject"},"suspect":{"səˈspɛkt":"to suh-spect","ˈsʌˌspɛkt":"a suspect"},"transfer":{"trænsˈfɝ":"to transfer","ˈtrænsfɚ":"a transfer"},"underline":{"ˈʌndɚˌlaɪn":"to underline"},"wind":{"wɪnd":"the wind","waɪnd":"to wind a clock"}};
+var SAY={"tear":{"tɪr":"tears in her eyes","tɛr":"tear paper"},"presents":{"ˈprɛzənts":"birthday presents","prɪˈzɛnts":"she presents"},"abstract":{"ˈæbˌstrækt":"abstract art"},"accent":{"ˈækˌsɛnt":"an accent"},"attribute":{"əˈtrɪbjut":"to attribute","ˈætrəˌbjut":"an attribute"},"close":{"kloʊz":"to close","kloʊs":"very close"},"concert":{"ˈkɑnsɚt":"a concert"},"conflict":{"ˈkɑnˌflɪkt":"a conflict","kənˈflɪkt":"to conflict"},"construct":{"kənˈstrʌkt":"to construct","ˈkɑnˌstrʌkt":"a construct"},"content":{"ˈkɑnˌtɛnt":"the content","kənˈtɛnt":"feel kun-tent"},"contest":{"ˈkɑnˌtɛst":"a contest","kənˈtɛst":"to contest"},"contract":{"ˈkɑnˌtrækt":"a contract","kənˈtrækt":"to contract"},"contrary":{"ˈkɑnˌtrɛri":"on the contrary","kənˈtrɛri":"a contrary child"},"contrast":{"ˈkɑnˌtræst":"a contrast","kənˈtræst":"to contrast"},"converse":{"kənˈvɝs":"to converse","ˈkɑnˌvɝs":"the converse"},"convert":{"kənˈvɝt":"to convert","ˈkɑnˌvɝt":"a convert"},"delegate":{"ˈdɛləgət":"a delegate","ˈdɛləˌgeɪt":"to delegate"},"desert":{"ˈdɛzɚt":"the desert","dɪˈzɝt":"to de-zert"},"export":{"ˈɛkˌspɔrt":"an export","ɛkˈspɔrt":"to ik-sport"},"extract":{"ɪkˈstrækt":"to extract","ˈɛkˌstrækt":"an extract"},"house":{"haʊs":"a house","haʊz":"to house"},"impact":{"ˈɪmˌpækt":"an impact","ɪmˈpækt":"to ihm-pact"},"import":{"ˈɪmˌpɔrt":"an import","ɪmˈpɔrt":"to import"},"insert":{"ɪnˈsɝt":"to insert","ˈɪnˌsɝt":"an insert"},"insult":{"ɪnˈsʌlt":"to insult","ˈɪnˌsʌlt":"an insult"},"intimate":{"ˈɪntəmət":"very intimate"},"lead":{"lid":"to lead","lɛd":"a led pipe"},"live":{"lɪv":"to live","laɪv":"a live show"},"lower":{"ˈloʊɚ":"to lower"},"object":{"ˈɑbʤɪkt":"a strange object","əbˈʤɛkt":"to object"},"permit":{"pɚˈmɪt":"to permit","ˈpɝˌmɪt":"a permit"},"present":{"ˈprɛzənt":"a birthday present","prɪˈzɛnt":"to present"},"produce":{"prəˈdus":"to produce","ˈproʊdus":"fresh proh-doos"},"progress":{"ˈprɑˌgrɛs":"some progress","prəˈgrɛs":"to progress"},"project":{"ˈprɑˌʤɛkt":"a project","prəˈʤɛkt":"to project"},"protest":{"ˈproʊˌtɛst":"a protest","prəˈtɛst":"to pruh-test"},"rebel":{"rɪˈbɛl":"to rebel","ˈrɛbəl":"a rebel"},"refuse":{"rɪˈfjuz":"to refuse"},"reject":{"rɪˈʤɛkt":"to reject"},"resume":{"rɪˈzum":"to resume","ˈrɛzəˌmeɪ":"a rez-uh-may"},"sake":{"seɪk":"for the sake of"},"sow":{"soʊ":"to sow seeds"},"subject":{"ˈsʌbʤɪkt":"a subject","səbˈʤɛkt":"to subject"},"suspect":{"səˈspɛkt":"to suh-spect","ˈsʌˌspɛkt":"a suspect"},"transfer":{"trænsˈfɝ":"to transfer","ˈtrænsfɚ":"a transfer"},"underline":{"ˈʌndɚˌlaɪn":"to underline"},"wind":{"wɪnd":"the wind","waɪnd":"to wind a clock"}};
 function bare(t){return t.replace(/（[^）]*）|[\[\]\s]|^(v|n|adj)\./g,'')}
 function sayBtn(w,say){return SPK.html('zz').split('data-w="zz"').join('data-w="'+say+'"').split('聽 zz ').join('聽 '+w+' ')}
 function prons(w,kk){var m=Object.prototype.hasOwnProperty.call(SAY,w)?SAY[w]:null,a=String(kk||'').split('　');if(!m){if(a.length<2)return '';m={}}return a.map(function(p){var s=m[bare(p)];return '<span class="pr"><span class="kk">'+kkParts(p)+'</span>'+(s?sayBtn(w+((/（[^）]*）/.exec(p)||[''])[0]||(/^v\./.test(p)?'（動詞）':/^n\./.test(p)?'（名詞）':'')),s):'')+'</span>'}).join('')}
