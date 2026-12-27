@@ -1605,6 +1605,12 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       $('gvCard').querySelector('.po-answer').innerHTML = poHTML(x, '');
       var head = $('gvCard').querySelector('.po-answer .bk-head');   // 按鈕停用後焦點移到答案區，鍵盤和報讀接得上
       head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true });
+      // 手機上圖在畫面外時，捲到「答對了！」的位置，學生才看得到圖
+      if (head.getBoundingClientRect().top > window.innerHeight * 0.5) {
+        var to = msg.textContent ? msg : head;
+        to.style.scrollMarginTop = '12px';
+        to.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
     }
     Array.prototype.forEach.call(btns, function (b, i) {
       b.addEventListener('click', function () {
@@ -2464,7 +2470,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=83', { cache: 'default' })
+    fetch('polysemy_data.json?v=84', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
