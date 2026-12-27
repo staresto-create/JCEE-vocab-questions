@@ -361,5 +361,5 @@ window.addEventListener('afterprint',done);
 var im=[].slice.call(box.querySelectorAll("img"));var wait=Promise.all(im.map(function(i){return i.complete?1:new Promise(function(r){i.onload=i.onerror=r;});}));Promise.race([wait,new Promise(function(r){setTimeout(r,6000);})]).then(function(){setTimeout(function(){window.print();},200);});
 };
 var pb=document.getElementById('printBk');if(pb)pb.addEventListener('click',BKJS);
-</script><script>document.addEventListener('play',function(e){document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause();});},true);</script></body>
+</script><script>document.addEventListener('play',function(e){document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause();});},true);</script><script src="follow.js?v=1"></script></body>
 </html>
