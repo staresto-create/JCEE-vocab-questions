@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫</title>
-<meta name="description" content="490 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
+<meta name="description" content="550 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
 <style>
 :root{--paper:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--soft:#5B5648;--rule:#DCD3BB;--red:#AE3626;--sage:#3E6E52;--sagebg:#E6EEE4;--gold:#8A6720;color-scheme:light dark;--paper-card:#FFFDF7;--crimson:#AE3626}
 @media screen and (prefers-color-scheme:dark){:root{--paper:#1B1916;--card:#25221d;--paper-card:#25221d;--ink:#F2F0EE;--soft:#DAD8D3;--rule:#4a4437;--red:#F0A89E;--crimson:#E4B6B0;--sage:#8cc2a1;--sagebg:#26332a;--gold:#D9B56A}}
@@ -117,7 +117,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=3')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=4')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -241,6 +241,7 @@ function route(){
   else{document.title='形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫';scrollTo(0,lastY);if(k&&k!=='list')$('count').textContent='找不到這一組，以下是當過答案的字組。'}
 }
 document.addEventListener('click',function(e){
+  if(e.target.closest('.spk'))return;
   var t=e.target.closest('[data-go],[data-back],[data-more],[data-step],[data-opt],[data-reset],[data-q]');if(!t)return;
   var d=t.dataset;
   if(d.go){if(!$('listview').hidden)lastY=scrollY;location.hash=d.go}
