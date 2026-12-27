@@ -98,6 +98,8 @@ mark{background:none;color:var(--red);font-weight:700}
 <p class="intro"><mark>拼法很像、一看就搞混的字</mark>，放在一起比：唸法、意思、搭配詞各差在哪裡。查一個字，跟它像的字一次看到。</p>
 <div class="bar">
 <div class="sbox"><input id="q" type="search" placeholder="英文、中文或組號" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="查字組"><button id="clr" type="button">清除</button></div>
+<div class="tabs" id="tiers" role="group" aria-label="按歷屆試題分類" style="flex-wrap:wrap"></div>
+<p style="font-size:.85em;margin:.2em 0 .8em">分類依<b>詞彙題</b>和<b>文意選填</b>（含參考試卷、試辦考試），不含克漏字。範圍：學測 83–115、指考 91–110，聯考 81–90 只有詞彙題。</p>
 <div class="lvs" id="lvs" role="group" aria-label="按級別篩選"><span>級別</span><button type="button" data-lv="" aria-pressed="true">全部</button><button type="button" data-lv="1" aria-pressed="false">1</button><button type="button" data-lv="2" aria-pressed="false">2</button><button type="button" data-lv="3" aria-pressed="false">3</button><button type="button" data-lv="4" aria-pressed="false">4</button><button type="button" data-lv="5" aria-pressed="false">5</button><button type="button" data-lv="6" aria-pressed="false">6</button><button type="button" data-lv="0" aria-pressed="false">不在字表</button></div>
 </div>
 <p class="note" id="count" aria-live="polite"></p>
@@ -115,8 +117,8 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=2')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
-var SITE='';
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=3')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
 var newIds=Object.create(null);D.cards.forEach(function(c){c.new=1;newIds[c.id]=c});
@@ -126,7 +128,7 @@ all.forEach(function(g){byId[g.id]=g;g.t.forEach(function(w){(byWord[w]=byWord[w
 function title(g){return g.new?g.tr.map(function(r){return esc(r).replace(/\x01/g,'<span class="red">').replace(/\x02/g,'</span>')}).join('／'):esc(g.t.join('／'))}
 function gist(g){var a=g.rows.map(function(r){return r.zh.split('\n')[0].replace(/（[^）]*）/g,'').split(/[、；，]/)[0]});
   return a.map(function(x,i){return a.indexOf(x)!==a.lastIndexOf(x)?x+'（'+({'n.':'名詞','v.':'動詞','adj.':'形容詞','adv.':'副詞'}[g.rows[i].pos.split(/[\/／（]/)[0]]||g.rows[i].pos)+'）':x}).join('・')}
-var tab='all',limit=40,lastY=0,lvf='';
+var tab='all',limit=20,lastY=0,lvf='';
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[.?!。？！]+/g,' ').trim()}
 var forms=Object.create(null);
 function addForm(f,id,base){(forms[f]=forms[f]||[]).push([id,base])}
@@ -155,17 +157,22 @@ function search(q){
 }
 function dist(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var d=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return p[b.length]}
 var current=[];
+function minl(g){return Math.min.apply(null,g.rows.map(function(r){return +lvKey(r.lv)||9}))}
+function mk(g,w){var m=(g.mk||{})[w]||[];return (m[0]?'<span class="tag">當過答案</span>':'')+(m[1]?'<span class="tag" style="border-color:var(--gold);color:var(--gold)">當過誘答</span>':'')}
+$('tiers').innerHTML=['1','2','3','4'].map(function(t){var n=all.filter(function(g){return String(g.tier)===t}).length;return '<button type="button" data-t="'+t+'">'+TN[t]+' <small>'+n+'</small></button>'}).join('');
+$('tiers').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tierv=b.dataset.t;$('q').value='';limit=20;render()});
 function render(){
   var q=norm($('q').value),L;
   if(q){L=search(q);}
-  else L=all.slice();
+  else{L=all.filter(function(g){return !tierv||String(g.tier)===tierv});L.sort(function(a,b){return minl(a)-minl(b)||a.n-b.n})}
+  [].forEach.call($('tiers').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',!q&&b.dataset.t===tierv)});
   if(lvf)L=L.filter(function(g){return g.rows.some(function(r){return lvKey(r.lv)===lvf})});
   current=L;
   $('count').textContent=(q?'找到 ':'共 ')+L.length+' 組'+(lvf?'（組內有'+(lvf==='0'?'不在字表的字':'第 '+lvf+' 級單字')+'）':'');
   var h=L.slice(0,limit).map(function(g){var f=(forms[q]||[]).filter(function(a){return a[0]===g.id})[0];
     var names=title(g).split('／');
-    return '<div class="item" data-go="'+g.id+'">'+'<b lang="en">'+g.t.map(function(w,i){return '<i><button type="button" class="open" data-go="'+g.id+'">'+names[i]+'</button><span class="kk">'+kkOf(g,w)+'</span>'+lvTag(g,w)+SPK.html(w)+'</i>'}).join('')+'</b><span>'+(f&&g.t.indexOf(q)<0?'<em lang="en">'+esc(q)+'</em> 和 '+esc(f[1])+' 有關　':'')+esc(gist(g))+'</span></div>'}).join('');
-  if(L.length>limit)h+='<button type="button" class="more" data-more="1">再看 40 組</button>';
+    return '<div class="item" data-go="'+g.id+'">'+'<b lang="en">'+g.t.map(function(w,i){return '<i><button type="button" class="open" data-go="'+g.id+'">'+names[i]+'</button><span class="kk">'+kkOf(g,w)+'</span>'+lvTag(g,w)+SPK.html(w)+mk(g,w)+'</i>'}).join('')+'</b><span>'+(f&&g.t.indexOf(q)<0?'<em lang="en">'+esc(q)+'</em> 和 '+esc(f[1])+' 有關　':'')+esc(gist(g))+'</span></div>'}).join('');
+  if(L.length>limit)h+='<button type="button" class="more" data-more="1">看更多</button>';
   if(!L.length&&!q){h='<p>沒有符合的字組，請換一個級別。</p>'}
   else if(!L.length){
     var ws=words(q),sg=[];
@@ -184,12 +191,19 @@ function kkParts(k){return String(k||'').split('　').map(function(p){var m=p.ma
 function lvKey(v){var m=/(\d)/.exec(v||'');return m?m[1]:'0'}
 function lvTag(g,w){var r=g.rows.filter(function(x){return x.w===w})[0];if(!r)return '';var k=lvKey(r.lv);return '<span class="lv'+(k===lvf?' on':'')+'">'+(k==='0'?'不在字表':k+' 級')+'</span>'}
 function kkOf(g,w){var r=g.rows.filter(function(x){return x.w===w})[0];return r&&r.kk?kkParts(r.kk):''}
-function say(g){return '<div class="say">'+g.rows.map(function(r){return '<div><strong lang="en">'+esc(r.w)+'</strong><span class="kk">'+kkParts(r.kk)+'</span>'+lvTag(g,r.w)+SPK.html(r.w,true)+'</div>'}).join('')+'</div>'}
+function say(g){return '<div class="say">'+g.rows.map(function(r){return '<div><strong lang="en">'+esc(r.w)+'</strong><span class="kk">'+kkParts(r.kk)+'</span>'+lvTag(g,r.w)+SPK.html(r.w,true)+mk(g,r.w.toLowerCase())+'</div>'}).join('')+'</div>'}
 function head(r){return '<div class="wh"><strong lang="en">'+esc(r.w)+'</strong>'+SPK.html(r.w,true)+'<span class="meta">'+esc([r.lv,r.pos].filter(Boolean).join('　'))+'</span></div>'+(r.kk?'<div class="kk big">'+kkParts(r.kk)+'</div>':'')+'<div class="zh">'+esc(r.zh)+'</div>'}
 function linkRefs(s,refs){var h=esc(s);Object.keys(refs).forEach(function(k){h=h.split(k).join(ext(SITE+refs[k],k))});return h}
 function linkGroups(s){return esc(s).replace(/第 (\d+)((?:、\d+)*) 組/g,function(m,n,r){var a=function(x){return byId['g'+x]?'<a href="#g'+x+'">'+x+'</a>':x};return '第 '+[n].concat(r.split('、').filter(Boolean)).map(a).join('、')+' 組'})}
 function quiz(g){if(!g.drill.length)return '';return '<h3 id="drill">小練習</h3>'+(g.hint?'<p class="note">'+esc(g.hint)+'</p>':'')+g.drill.map(function(d,i){return '<div class="q" data-a="'+esc([d.a].concat(d.alt||[]).join('|'))+'"><p lang="en">'+(i+1)+'. '+esc(d.q)+'</p><div class="opts">'+d.o.map(function(o){return '<button type="button" data-opt="'+esc(o)+'" lang="en">'+esc(o)+'</button>'}).join('')+'</div><p class="fb" aria-live="polite"></p><p class="t meta" hidden>'+esc(d.z)+'</p></div>'}).join('')+'<button type="button" class="more" data-reset="1">全部重做</button>'}
 function sent(e){var h='';e.en.forEach(function(p,i){h+=i%2?'<mark>'+esc(p)+'</mark>':esc(p)});return '<div class="ex"><p class="meta">'+(e.url?ext(e.url,esc(e.src)):esc(e.src))+'</p><p lang="en">'+h+'</p><p class="t">'+esc(e.zh)+'</p>'+(e.nt||[]).map(function(n){return '<p class="meta">'+esc(n)+'</p>'}).join('')+'</div>'}
+function records(g){
+  var h='';
+  h+='<h3>歷屆試題</h3>';
+  h+=g.hl.length?g.hl.map(function(x){return '<details><summary>'+x[0]+'（'+x[1].length+' 筆）</summary><ul class="plain">'+x[1].map(function(r){return '<li>'+(r[1]?ext(SITE+r[1],r[0]):esc(r[0]))+'</li>'}).join('')+'</ul></details>'}).join(''):'<p>詞彙題和文意選填沒有當過答案或誘答。</p>';
+  if(g.hist&&!g.isnew)h+='<details><summary>衍生字、片語、閱讀測驗、克漏字</summary><ul class="plain">'+g.hist.split(/[。；]/).filter(function(x){return x.trim()}).map(function(x){return '<li>'+linkRefs(x,g.refs)+'</li>'}).join('')+'</ul></details>';
+  return h;
+}
 function newCard(g){
   var h='<h2 lang="en">'+title(g)+'</h2><h3>唸法</h3>'+say(g)+'<p class="lead">'+esc(g.one)+'</p>'+(g.diff?'<p>'+esc(g.diff)+'</p>':'');
   g.rows.forEach(function(r){h+='<div class="w">'+head(r)+(r.col.length?'<ul>'+r.col.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+chips(r.w,g)+'</div>'});
@@ -199,9 +213,7 @@ function newCard(g){
   if(g.oldx)h+='<details><summary>更多辨析</summary><p>'+linkGroups(g.oldx)+'</p><p>'+linkGroups(g.oldm||'')+'</p></details>';
   if(g.see&&g.see.indexOf('無')!==0)h+='<h3>另見</h3><p>'+linkGroups(g.see)+'</p>';
   h+=quiz(g);
-  var parts=g.hist.split('。').filter(Boolean),li=function(s){return '<li>'+linkRefs(s,g.refs)+'。</li>'};
-  h+='<h3>歷屆試題</h3><ul class="plain">'+li(parts[0])+'</ul>';
-  if(parts.length>1)h+='<details><summary>其他題目、衍生字、其他題型</summary><ul class="plain">'+parts.slice(1).join('。').split(/[。；]/).filter(Boolean).map(li).join('')+'</ul></details>';
+  h+=records(g);
   if(g.old)h+='<details><summary>考題原句</summary>'+g.old.map(sent).join('')+'</details>';
   h+='<h3>字典</h3><div class="chips">'+g.urls.map(function(u){return ext(u,(u.indexOf('webster')>0?'韋氏 ':u.indexOf('cambridge')>0?'劍橋 ':'朗文 ')+esc(u.split('/').pop()),'chip')}).join('')+'</div>';
   return h;
@@ -213,6 +225,7 @@ function oldCard(g){
     if(r.e&&!real)lure.push(Object.assign({},r.e,{src:r.e.src+'（'+r.w+' 當過誘答）',nt:[]}));
     h+='<div class="w">'+head(r)+(real?sent(Object.assign({},r.e,{nt:r.nt})):'')+chips(r.w,g)+'</div>'});
   h+=quiz(g);
+  h+=records(g);
   if(g.b.length||lure.length)h+='<details><summary>相關考題（'+(g.b.length+lure.length)+' 題）</summary>'+g.b.concat(lure).map(sent).join('')+'</details>';
   return h;
 }
@@ -225,7 +238,7 @@ function route(){
     $('cardview').innerHTML=nav+'<p class="gn">第 '+g.n+' 組</p>'+(g.new?newCard(g):oldCard(g));
     document.title=g.t.join('／')+'｜形似字辨析';
     var t=$('cardview').querySelector('h2');t.tabIndex=-1;t.focus({preventScroll:true});scrollTo(0,0)}
-  else{document.title='形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫';scrollTo(0,lastY);if(k&&k!=='list')$('count').textContent='找不到這一組，以下是全部字組。'}
+  else{document.title='形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫';scrollTo(0,lastY);if(k&&k!=='list')$('count').textContent='找不到這一組，以下是當過答案的字組。'}
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-go],[data-back],[data-more],[data-step],[data-opt],[data-reset],[data-q]');if(!t)return;
@@ -236,12 +249,12 @@ document.addEventListener('click',function(e){
   else if(d.opt){var box=t.closest('.q'),ok=box.dataset.a.toLowerCase().split('|').indexOf(d.opt.toLowerCase())>=0;t.className=ok?'ok':'no';box.querySelector('.fb').textContent=ok?'答對了。':'再想想看。';if(ok)box.querySelector('.meta').hidden=false}
   else if(d.reset){$('cardview').querySelectorAll('.q').forEach(function(b){b.querySelectorAll('button').forEach(function(x){x.className=''});b.querySelector('.fb').textContent='';b.querySelector('.meta').hidden=true})}
   else if(d.back){history.replaceState(null,'',location.pathname+location.search);route()}
-  else if(d.more){limit+=40;render()}
+  else if(d.more){limit+=20;render()}
 });
-$('q').addEventListener('input',function(){limit=40;setLv('');render()});
+$('q').addEventListener('input',function(){limit=20;setLv('');render()});
 function setLv(v){lvf=v;[].forEach.call($('lvs').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.lv===v)})}
-$('lvs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setLv(b.dataset.lv);limit=40;render()});
-$('clr').addEventListener('click',function(){$('q').value='';limit=40;render();$('q').focus()});
+$('lvs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setLv(b.dataset.lv);limit=20;render()});
+$('clr').addEventListener('click',function(){$('q').value='';limit=20;render();$('q').focus()});
 addEventListener('hashchange',route);
 render();route();
 })();
