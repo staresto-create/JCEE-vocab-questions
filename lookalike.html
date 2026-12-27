@@ -127,7 +127,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=7')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=8')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
