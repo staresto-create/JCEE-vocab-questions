@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>助動詞 · 學測、指考歷屆試題中的</title>
-<meta name="description" content="整理學測、指考歷屆試題中的 18 條助動詞及相近用法（如 had better、must have + 過去分詞、Not only 倒裝），附中文意思、用法說明、考卷原句、歷屆試題出處與答對率。">
+<meta name="description" content="整理學測、指考歷屆試題中的 18 個助動詞及相近用法（如 had better、must have + 過去分詞、Not only 倒裝），附中文意思、用法說明、考卷原句、歷屆試題出處與答對率。">
 <style>
 :root{
   --paper:#F6F1E4; --paper-card:#FFFDF7; --ink:#221F1A; --ink-soft:#5B5648; --rule:#DCD3BB;
@@ -145,16 +145,16 @@ a{color:inherit;text-decoration:none}
     <div class="sub">學測 · 指考歷屆試題中的</div>
   </header>
 
-  <p class="lede"><b>had better</b>、<b>must have</b> 加過去分詞、<b>Not only</b> 後面的倒裝，這些用法中文沒有一一對應的說法，學生常憑語感寫，結果在克漏字、詞彙題和中譯英失分。這一頁整理歷屆試題的文章和題目中出現過的 <b>18</b> 條，每一條附中文意思、要記的用法、考卷原句、出現在哪幾份試卷，以及大考中心公布的答對率。</p>
+  <p class="lede"><b>had better</b>、<b>must have</b> 加過去分詞、<b>Not only</b> 後面的倒裝，這些用法中文沒有一一對應的說法，學生常憑語感寫，結果在克漏字、詞彙題和中譯英失分。這一頁整理歷屆試題的文章和題目中出現過的 <b>18</b> 個，每一個附中文意思、要記的用法、考卷原句、出現在哪幾份試卷，以及大考中心公布的答對率。</p>
 
   <section class="card" aria-labelledby="h-how">
     <h2 id="h-how">使用說明</h2>
-    <p class="tnote" style="margin-top:0">這一頁整理的是助動詞，以及功能和助動詞相近的用法，例如 had better、would rather、be supposed to。另外也收了容易寫錯的倒裝句（Not only am I …）和強調用的 do。每一條標題是這個用法的固定寫法，灰色小字說明意思、後面要接什麼，以及容易和什麼混淆。</p>
+    <p class="tnote" style="margin-top:0">這一頁整理的是助動詞，以及功能和助動詞相近的用法，例如 had better、would rather、be supposed to。另外也收了容易寫錯的倒裝句（Not only am I …）和強調用的 do。每一個標題是這個用法的固定寫法，灰色小字說明意思、後面要接什麼，以及容易和什麼混淆。</p>
     <details>
       <summary>收錄範圍與「出現在幾份試卷」的計算方式</summary>
       <p>範圍是學測、指考（含補考、參考試卷、試辦和研究用試卷）的克漏字、文意選填、篇章結構、閱讀測驗、混合題和詞彙題，以及大學聯考到學測、指考的中譯英參考答案。本題庫自己改編的練習題不算。</p>
       <p>同一份試卷裡出現多次，只算一份。只收實際用法和說明相同的句子：例如 must have 後面接名詞（The scientist must have a prepared and open mind）時，have 是「具備」的意思，不是 must have 加過去分詞，所以不收。</p>
-      <p>had better 和 would rather 在歷屆試題的文章裡出現得不多，但高中課本會教，所以一併收錄。各條下面列出的原句，是它們在歷屆試題中出現的地方。</p>
+      <p>had better 和 would rather 在歷屆試題的文章裡出現得不多，但高中課本會教，所以一併收錄。下面列出的原句，是各個用法在歷屆試題中出現的地方。</p>
     </details>
   </section>
 
@@ -217,9 +217,9 @@ function render(){
   });
   if(state.o==='a') list=list.slice().sort(function(a,b){return a.w.toLowerCase()<b.w.toLowerCase()?-1:1;});
   else list=list.slice().sort(function(a,b){return b.n-a.n||(a.w<b.w?-1:1);});
-  $('#count').textContent='共 '+list.length+' 條';
+  $('#count').textContent='共 '+list.length+' 個';
   var max=DATA.reduce(function(m,e){return Math.max(m,e.n);},1);
-  if(!list.length){ $('#body').innerHTML='<li class="empty">沒有符合的條目。</li>'; return; }
+  if(!list.length){ $('#body').innerHTML='<li class="empty">沒有符合的結果。</li>'; return; }
   $('#body').innerHTML=list.map(function(e){
     var h='<li id="'+e.id+'"><span class="w">'+esc(e.w)+'</span>'+(window.SPK?(SPK.html(e.hl[0])||''):'')+'<span class="tag tn">'+esc(e.cat)+'</span>';
     h+='<div class="gl">'+esc(e.gloss)+'</div>';
@@ -227,7 +227,7 @@ function render(){
     h+='<div class="cnt">出現在 <b>'+e.n+'</b> 份試卷<span class="mbar" style="width:'+Math.max(3,Math.round(e.n/max*100))+'%"></span></div>';
     if(e.rates&&e.rates.length) h+='<div class="cnt">曾作為題目答案：'+e.rates.map(function(r){return '<a href="'+r[2]+'" target="_blank" rel="noopener">'+esc(r[0])+'</a> 答對率 <b>'+r[1]+'%</b>';}).join('；')+'</div>';
     if(e.ex) h+='<div class="ex">'+hl(e.ex,e.hl)+'<span class="src">'+(e.exurl?'<a href="'+e.exurl+'" target="_blank" rel="noopener">'+esc(e.exsrc)+'</a>':esc(e.exsrc))+'</span></div>';
-    h+='<details><summary>出現在哪些試卷</summary><div class="yrs">'+ylist('大學聯考',e.yl['大學聯考']||[])+ylist('學測',e.yl['學測']||[])+ylist('指考',e.yl['指考']||[])+'<div class="ynote">數字是年度；補＝補考、辦＝試辦、研＝研究用試卷、參＝參考試卷（98參＝95 課綱、102參＝99 課綱，98、102 是施測年；107參＝107 年起施測；111參、115參＝111、115 學年度起適用）。有底線的年度可以點，會連到那份試卷裡出現這一條用法的那一題或那一篇（連到閱讀測驗的，會把這一條用法標成黃底）。</div></div></details>';
+    h+='<details><summary>出現在哪些試卷</summary><div class="yrs">'+ylist('大學聯考',e.yl['大學聯考']||[])+ylist('學測',e.yl['學測']||[])+ylist('指考',e.yl['指考']||[])+'<div class="ynote">數字是年度；補＝補考、辦＝試辦、研＝研究用試卷、參＝參考試卷（98參＝95 課綱、102參＝99 課綱，98、102 是施測年；107參＝107 年起施測；111參、115參＝111、115 學年度起適用）。有底線的年度可以點，會連到那份試卷裡出現這個用法的那一題或那一篇（連到閱讀測驗的，會把這個用法標成黃底）。</div></div></details>';
     return h+'</li>';
   }).join('');
   if(!window.__hashDone){ window.__hashDone=true; var id=decodeURIComponent((location.hash||'').slice(1)); var el=id&&document.getElementById(id); if(el){ el.style.background='var(--ad-vgoldsoft-bg)'; el.scrollIntoView(); } }

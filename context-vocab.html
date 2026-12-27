@@ -147,18 +147,18 @@ a{color:inherit;text-decoration:none}
     <div class="sub">學測 · 指考歷屆試題中的</div>
   </header>
 
-  <p class="lede">閱讀測驗常問「文章裡的某個詞或片語是什麼意思」，混合題的最後一題也常要你從文章裡找出符合某個定義的單字或片語，例如 <b>does the trick</b>、<b>fostering empathy</b>。這一頁把歷屆試題中的 <b>68</b> 條整理在一起，每一條附中文意思、考卷裡的原句、出現在哪幾份試卷，以及大考中心公布的答對率。</p>
+  <p class="lede">閱讀測驗常問「文章裡的某個詞或片語是什麼意思」，混合題的最後一題也常要你從文章裡找出符合某個定義的單字或片語，例如 <b>does the trick</b>、<b>fostering empathy</b>。這一頁把歷屆試題中的 <b>68</b> 個整理在一起，每一個附中文意思、考卷裡的原句、出現在哪幾份試卷，以及大考中心公布的答對率。</p>
 
   <section class="card" aria-labelledby="h-how">
     <h2 id="h-how">使用說明</h2>
-    <p class="tnote" style="margin-top:0">做這類題目時，可以把選項代回原句，看哪一個放進去之後，句子的意思不變。這一頁的每一條都附上考卷裡的原句，方便對照。</p>
+    <p class="tnote" style="margin-top:0">做這類題目時，可以把選項代回原句，看哪一個放進去之後，句子的意思不變。這一頁的每一個都附上考卷裡的原句，方便對照。</p>
     <p class="tnote">類型分成<b>片語</b>（兩個以上的單字合起來才有意思，或是比喻、慣用語）、<b>單字</b>、<b>句子</b>（題目問的是整句或整段的意思）、<b>指代與專有名詞</b>（問的是 everything 這類字回頭指什麼，或是專有名詞是什麼）。
     <p class="tnote">點進原題之後，這個詞會標成黃底，頁面也會自動捲到那一行；不需要標示的話，按畫面下方的「取消標示」。</p>
     <details>
       <summary>收錄範圍與答對率</summary>
-      <p>閱讀測驗的字義題全部收錄（含補考、參考試卷和試辦），共 63 條；混合題收錄學測、參考試卷裡最後一題是「找出符合某個定義的單字或片語」的題目，共 5 條。本題庫自己改編的練習題不算。</p>
-      <p>同一個詞在不同試卷出現過，合併成一條，並列出每一次的出處；同一份試卷只算一份。</p>
-      <p>答對率是大考中心公布的數字。混合題的簡答和填充是人工閱卷，大考中心沒有公布答對率，所以混合題這幾條不顯示；補考、參考試卷和較早年度的部分試題，同樣沒有公布，也不顯示。</p>
+      <p>閱讀測驗的字義題全部收錄（含補考、參考試卷和試辦），共 63 個；混合題收錄學測、參考試卷裡最後一題是「找出符合某個定義的單字或片語」的題目，共 5 個。本題庫自己改編的練習題不算。</p>
+      <p>同一個詞在不同試卷出現過，合併成一個，並列出每一次的出處；同一份試卷只算一份。</p>
+      <p>答對率是大考中心公布的數字。混合題的簡答和填充是人工閱卷，大考中心沒有公布答對率，所以混合題這幾個不顯示；補考、參考試卷和較早年度的部分試題，同樣沒有公布，也不顯示。</p>
     </details>
   </section>
 
@@ -215,7 +215,7 @@ function avg(e){var r=rates(e); if(!r.length) return 999; return r.reduce(functi
 function ol(o){return (/參考試卷/.test(o.lab)?'':o.ex+' ')+o.lab+' 第 '+o.no+' 題';}
 var LAST=[];
 function veTxt(t){return String(t==null?'':t).replace(/\s+/g,' ').trim();}
-if(window.VE)VE.mount(document.getElementById('veBox'),function(){return LAST.filter(function(e){return e.tag==='單字'||e.tag==='片語';}).map(function(e){return {w:e.head,d:veTxt(e.zh)};});},{unit:'條',scope:'畫面上目前列出的單字與片語（用上面的類型或搜尋篩選後，只匯出留下來的；句子、指代與專有名詞不匯出）',file:'context-vocab',kk:false,title:'選擇匯出方式'});
+if(window.VE)VE.mount(document.getElementById('veBox'),function(){return LAST.filter(function(e){return e.tag==='單字'||e.tag==='片語';}).map(function(e){return {w:e.head,d:veTxt(e.zh)};});},{unit:'個',noun:'單字與片語',scope:'畫面上目前列出的單字與片語（用上面的類型或搜尋篩選後，只匯出留下來的；句子、指代與專有名詞不匯出）',file:'context-vocab',kk:false,title:'選擇匯出方式'});
 function render(){
   var q=state.q.trim().toLowerCase();
   var list=DATA.filter(function(e){
@@ -229,9 +229,9 @@ function render(){
   else if(state.o==='r') list=list.slice().sort(function(a,b){return avg(a)-avg(b)||cmpA(a,b);});
   else if(state.o==='n') list=list.slice().sort(function(a,b){return b.occ.length-a.occ.length||cmpA(a,b);});
   else list=list.slice().sort(function(a,b){return TORD[a.tag]-TORD[b.tag]||b.occ.length-a.occ.length||cmpA(a,b);});
-  $('#count').textContent='共 '+list.length+' 條';
+  $('#count').textContent='共 '+list.length+' 個';
   LAST=list;
-  if(!list.length){ $('#body').innerHTML='<li class="empty">沒有符合的條目。</li>'; return; }
+  if(!list.length){ $('#body').innerHTML='<li class="empty">沒有符合的結果。</li>'; return; }
   $('#body').innerHTML=list.map(function(e){
     var h='<li id="'+e.id+'"><span class="w">'+esc(e.head)+'</span>'+((window.SPK&&e.tag!=='句子')?(SPK.html(e.head)||''):'')+'<span class="tag tn">'+esc(e.tag)+'</span>';
     h+='<div class="gl">'+esc(e.zh)+'</div>';

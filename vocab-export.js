@@ -112,8 +112,8 @@
   function bar(opt) {
     opt = opt || {};
     var helpUrl = opt.help === undefined ? HELP : opt.help;
-    /* 說明裡稱呼清單內容的名詞跟著 unit 走：單字頁叫「字」，片語、用法頁叫「條目」，同一段說明前後一致 */
-    var noun = opt.unit === '條' ? '條目' : '字';
+    /* 說明裡稱呼清單內容的名詞跟著 unit 走：單字頁叫「字」，片語、用法頁叫「片語」「用法」，同一段說明前後一致 */
+    var noun = opt.noun || (opt.unit === '條' ? '條目' : opt.unit === '個' ? '片語' : '字');
     var scope = opt.scope ? '匯出的是' + opt.scope + '。' : '';
     var help = helpUrl ? '<li>第一次用？請看 <a href="' + helpUrl + '">Quizlet、Anki 的使用說明</a>。</li>' : '';
     return '<div class="veBar" data-ve data-ve-file="' + (opt.file || 'vocab') + '" data-ve-unit="' + (opt.unit || '字') + '">' +
@@ -173,7 +173,7 @@
       else { var root = bar_.closest('[data-ve-root]'); items = root ? itemsFromDom(root) : []; }
       var r = build(items, withKk);
       var U = bar_.getAttribute('data-ve-unit') || '字';
-      if (!r.rows.length) { say(U === '條' ? '目前沒有可匯出的條目。' : '目前沒有可匯出的字。'); return; }
+      if (!r.rows.length) { say(U !== '字' ? '目前沒有可匯出的內容。' : '目前沒有可匯出的字。'); return; }
       var tail = r.skip ? '（另有 ' + N(r.skip) + ' ' + U + '沒有中文意思，沒有放進去）' : '';
       var text = r.rows.join('\n');
       if (what === 'anki') {
