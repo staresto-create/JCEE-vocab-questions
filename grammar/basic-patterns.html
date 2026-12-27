@@ -85,12 +85,33 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 }
 @media print{.topnav,.printrow{display:none!important}body::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:auto!important;bottom:1%!important;font-size:16pt!important;line-height:1.5!important;transform:rotate(-8deg)!important}.sub{display:none!important}textarea{resize:none!important}}
 </style>
+<style id="unit-extra">
+details.pt>summary{display:block;padding-top:13px;padding-bottom:13px}
+.tag{font-size:.75rem;font-weight:400;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:0 .5em;margin-left:.4em;white-space:nowrap}
+.tag.later{border-color:var(--soft);color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.5;margin:.3rem 0}
+th,td{border:1px solid var(--rule);padding:.3rem .35rem;text-align:left;vertical-align:top}
+td .en{font-size:1rem}
+.terms p{margin:.35rem 0}
+.ex a,.ans a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin-top:1rem}
+#more a{display:inline-flex;align-items:center;min-height:44px}
+.pn a{display:inline-flex;align-items:center;min-height:44px}
+.pn a+a{margin-left:auto}.zh+.zh{display:block}
+@media screen{.pgnav{display:inline-flex!important;margin-right:1.2rem!important;vertical-align:middle}.topnav{display:inline-block;vertical-align:middle}}
+@media print{#terms,#table,.pn{display:none!important}footer{margin-top:4px!important;padding-top:0!important}#try~section .q,section .q{padding-top:5px!important;padding-bottom:5px!important;margin-top:0!important;margin-bottom:0!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
 <nav class="topnav"><a href="./">← 文法目錄</a></nav>
 <h1>基本句型</h1>
-<div class="sub">英文句子先找主詞和動詞。一個簡單句只有一組「主詞 + 動詞」。同一句裡要再放一組，通常要用連接詞。<br>（Tom and Amy are happy. 兩個人合起來當主詞，還是一組。）</div>
+<div class="sub">英文句子先找主詞和動詞。一個簡單句只有一組「主詞 + 動詞」。同一句裡要再放一組，通常要用連接詞。<br>（Tom and Amy are happy. 兩個人合起來當主詞，還是一組。）<br>叫人做事的祈使句是例外：主詞 you 省略，直接用原形開頭，例如 Open the window.；否定在前面加 Don’t，例如 Don’t be late.</div>
+
+<section id="terms" class="terms">
+<h2>先認識幾個詞</h2>
+<p><b>主詞</b>：做動作或被說明的人或事物，<u>Amy</u> sings. 的 Amy。</p><p><b>受詞</b>：動作的對象，I like <u>music</u>. 的 music。</p><p><b>補語</b>：說明主詞或受詞的部分，She is <u>happy</u>. 的 happy。</p><p><b>子句</b>：有自己的主詞和動詞的一段話。</p><p><b>介系詞</b>：例如 in、on、about，後面要接名詞或相當於名詞的東西。</p><p><b>連接詞</b>：把兩段話接起來的字，例如 and、but、because。</p>
+</section>
 
 <section id="compare">
 <h2>先看一組對照</h2>
@@ -110,7 +131,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <div class="q" data-a="good">
 <p class="en">The soup smells ______.</p>
 <div class="opts"><button class="pick" type="button">good</button><button class="pick" type="button">well</button></div>
-<div class="fb" role="status" hidden><p class="en"><span class="s">The soup</span> <span class="v">smells</span> good.</p>smell 在這裡是「聞起來」，後面用形容詞 good 說明湯。well 多半是副詞「做得好」；當形容詞是「身體好」，都不能用來說湯的味道。</div>
+<div class="fb" role="status" hidden><p class="en"><span class="s">The soup</span> <span class="v">smells</span> good.</p>smell 在這裡是「聞起來」，後面接形容詞，所以用 good 說明湯聞起來怎麼樣。well 當副詞是「做得好」，當形容詞多半是「身體好」，兩個意思都不適合用來說湯的味道。</div>
 </div>
 </section>
 
@@ -122,7 +143,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dt>(2) 逗號 + and、but、so、or + 另一個完整句子</dt>
 <dd><span class="en ln"><span class="s">I</span> <span class="v">was</span> tired, <b>so</b> <span class="s">I</span> <span class="v">went</span> to bed.</span><span class="zh">主詞相同、後面只接動詞時，不加逗號：I was tired and went to bed.</span></dd>
 <dt>(3) 用 although、because、when、if</dt>
-<dd><span class="en ln"><span class="s">I</span> <span class="v">went</span> to bed <b>because</b> <span class="s">I</span> <span class="v">was</span> tired.</span><span class="zh">because 和 so、although 和 but，各選一個就好。because、although、when、if 帶出的子句放句首時，後面加逗號；放在後面通常不加。</span></dd>
+<dd><span class="en ln"><span class="s">I</span> <span class="v">went</span> to bed <b>because</b> <span class="s">I</span> <span class="v">was</span> tired.</span><span class="zh">because 和 so、although 和 but，各選一個就好。because、although、when、if 帶出的子句放句首時，後面加逗號；放在後面通常不加。although 的對比很強時，前面可以加逗號。</span></dd>
 </dl>
 </section>
 
@@ -138,13 +159,13 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 </dl>
 <p>「某個地方有」用 there is／are，看後面的名詞：There <b>is</b> a dog. There <b>are</b> two dogs.<br>「某人有」用 have／has。<br>天氣、時間用 It is：<b>It is</b> hot.</p>
 <details>
-<summary>更多常犯的錯（3 個）</summary>
+<summary>更多常犯的錯（4 個）</summary>
 <dl>
 <dt>look、feel、sound 用來說明主詞時，接形容詞</dt>
 <dd><span class="en ln"><span class="no">✗</span> You look happily.</span><span class="en ln"><span class="ok">✓</span> You look <b>happy</b>.</span></dd>
-<dt>discuss 直接接受詞</dt>
+<dt>discuss 後面直接加受詞，不用介系詞</dt>
 <dd><span class="en ln"><span class="no">✗</span> We discussed about the plan.</span><span class="en ln"><span class="ok">✓</span> We <b>discussed the plan</b>.</span><span class="zh">mention（提到）、reach（到達）也不加介系詞。</span></dd>
-<dt>because 子句不能單獨成句</dt><dd><span class="en ln"><span class="no">✗</span> I went to bed. Because I was tired.</span><span class="en ln"><span class="ok">✓</span> I went to bed <b>because</b> I was tired.</span></dd>
+<dt>寫作時，because 子句不能單獨成句</dt><dd><span class="en ln"><span class="no">✗</span> I went to bed. Because I was tired.</span><span class="en ln"><span class="ok">✓</span> I went to bed <b>because</b> I was tired.</span></dd><dt>however 不能像 but 那樣只用逗號接句子</dt><dd><span class="en ln"><span class="no">✗</span> I was tired, however, I kept working.</span><span class="en ln"><span class="ok">✓</span> I was tired. <b>However</b>, I kept working.</span><span class="en ln"><span class="ok">✓</span> I was tired, <b>but</b> I kept working.</span><span class="zh">however 是副詞，不是連接詞，接不起兩個句子。therefore 也一樣。</span></dd>
 </dl>
 </details>
 </section>
@@ -154,49 +175,50 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <p>動詞的意思決定後面要接什麼，同一個動詞可能有不只一種用法。先看生活短句，再看歷屆例句。</p>
 <dl>
 <dt>(1) 主詞 + 動詞</dt>
-<dd><span class="en ln"><span class="s">The baby</span> <span class="v">is sleeping</span>.</span><span class="zh">動詞後面不用接受詞（動作的對象）。</span><details><summary>歷屆例句：主詞 + 動詞</summary><div class="ex"><p class="en"><span class="s">Languages</span> <span class="v">change</span> all the time.</p><p class="zh">語言總是在變化。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/zhikao/#q-ZK0174" target="_blank" rel="noopener">95 指考詞彙題第 2 題（節錄第一句）</a></p></div></details></dd>
+<dd><span class="en ln"><span class="s">The baby</span> <span class="v">is sleeping</span>.</span><span class="zh">動詞後面不用加受詞（動作的對象）。</span><details><summary>歷屆例句：主詞 + 動詞</summary><div class="ex"><p class="en"><span class="s">Languages</span> <span class="v">change</span> all the time.</p><p class="zh">語言總是在變化。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/zhikao/#q-ZK0174" target="_blank" rel="noopener">95 指考詞彙題第 2 題（節錄）</a></p></div></details></dd>
 <dt>(2) 主詞 + 動詞 + 主詞補語（說明主詞）</dt>
-<dd><span class="en ln"><span class="s">You</span> <span class="v">look</span> tired.</span><span class="zh">be、look（看起來）、sound（聽起來）、smell（聞起來）、feel（感覺）這類動詞後面接形容詞。be、become 後面也可以接名詞（He is a student.）。</span><details><summary>歷屆例句：主詞補語</summary><div class="ex"><p class="en"><span class="s">The postal special delivery service</span> <span class="v">is</span> very efficient.</p><p class="zh">郵局的限時專送服務非常有效率。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0125" target="_blank" rel="noopener">91 學測詞彙題第 5 題（節錄第一句）</a></p></div></details></dd>
+<dd><span class="en ln"><span class="s">You</span> <span class="v">look</span> tired.</span><span class="zh">be、look（看起來）、sound（聽起來）、smell（聞起來）、feel（感覺）這類動詞後面接形容詞。be、become 後面也可以接名詞（He is a student.）。</span><details><summary>歷屆例句：主詞補語</summary><div class="ex"><p class="en"><span class="s">The postal special delivery service</span> <span class="v">is</span> very efficient.</p><p class="zh">郵局的限時專送服務非常有效率。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0125" target="_blank" rel="noopener">91 學測詞彙題第 5 題（節錄）</a></p></div></details></dd>
 <dt>(3) 主詞 + 動詞 + 受詞（動作的對象）</dt>
-<dd><span class="en ln"><span class="s">I</span> <span class="v">like</span> music.</span><p>受詞也可以是一整個句子，用 that 接（可以省略）：</p><span class="en ln"><span class="s">I</span> <span class="v">know</span> (<b>that</b>) <span class="s">he</span> <span class="v">is</span> busy.</span><details><summary>歷屆例句：一個受詞</summary><div class="ex"><p class="en"><span class="s">Simon</span> <span class="v">loves</span> his work.</p><p class="zh">賽門熱愛他的工作。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0250" target="_blank" rel="noopener">97 學測詞彙題第 10 題（節錄第一句）</a></p></div></details></dd>
+<dd><span class="en ln"><span class="s">I</span> <span class="v">like</span> music.</span><p>受詞也可以是一整個句子，用 that 接（可以省略）：</p><span class="en ln"><span class="s">I</span> <span class="v">know</span> (<b>that</b>) <span class="s">he</span> <span class="v">is</span> busy.</span><details><summary>歷屆例句：一個受詞</summary><div class="ex"><p class="en"><span class="s">Simon</span> <span class="v">loves</span> his work.</p><p class="zh">賽門熱愛他的工作。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0250" target="_blank" rel="noopener">97 學測詞彙題第 10 題（節錄）</a></p></div></details></dd>
 <dt>(4) 主詞 + 動詞 + 人 + 東西</dt>
 <dd><span class="en ln"><span class="s">She</span> <span class="v">gave</span> [me] [a book].</span><span class="zh">give、send、tell 這類動詞。順序對調要加 to：She gave a book to me. buy、make 則用 for。</span><details><summary>歷屆例句：人 + 東西</summary><div class="ex"><p class="en">But <span class="s">being able to play an instrument</span> <span class="v">can bring</span> [you] [even more joy].</p><p class="zh">但能彈奏樂器可以為你帶來更多的喜悅。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-169" target="_blank" rel="noopener">97 學測中譯英（大考中心公布的參考答案）</a></p></div><span class="zh">being able to play an instrument 整段是主詞。</span></details></dd>
-<dt>(5) 主詞 + 動詞 + 受詞 + 受詞補語（說明受詞）</dt>
-<dd><span class="en ln"><span class="s">The news</span> <span class="v">made</span> [me] [happy].</span><span class="zh">受詞後面接什麼，看主要動詞：</span><span class="en ln">make me <b>happy</b>（形容詞）</span><span class="en ln">make／let me <b>go</b>（原形：不加 to）</span><span class="en ln">ask／tell／want me <b>to go</b>（to + 原形）</span><details><summary>歷屆例句：受詞補語</summary><div class="ex"><p class="en"><span class="s">The rise of oil prices</span> <span class="v">made</span> [scientists] [search for new energy resources to replace oil].</p><p class="zh">油價上漲促使科學家尋找能取代石油的新能源。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0206" target="_blank" rel="noopener">94 學測詞彙題第 11 題</a></p></div><span class="zh">主要動詞是 made，所以後面的 search 用原形。</span></details></dd>
+<dt>(5) 主詞 + 動詞 + 受詞 + 受詞補語（說明受詞怎麼樣或做什麼）</dt>
+<dd><span class="en ln"><span class="s">The news</span> <span class="v">made</span> [me] [happy].</span><span class="zh">受詞後面接什麼，看主要動詞：</span><span class="en ln">make me <b>happy</b>（形容詞）</span><span class="en ln">make／let me <b>go</b>（原形：不加 to）</span><span class="en ln">ask／tell／want me <b>to go</b>（to V，也就是 to + 原形）</span><details><summary>歷屆例句：受詞補語</summary><div class="ex"><p class="en"><span class="s">The rise of oil prices</span> <span class="v">made</span> [scientists] [search for new energy resources to replace oil].</p><p class="zh">油價上漲促使科學家尋找能取代石油的新能源。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/gsat/#q-V0206" target="_blank" rel="noopener">94 學測詞彙題第 11 題</a></p></div><span class="zh">主要動詞是 made，所以後面的 search 用原形。</span></details></dd>
 </dl>
 </section>
 
 <section id="practice">
-<h2>動手 3 題</h2>
+<h2>練習</h2>
 <div class="q">
-<p><b>1. 改錯：把句子接好。</b></p>
+<p><b>1. 改錯：把句子接好。（考「兩個句子怎麼接」）</b></p>
 <p class="en">My phone is dead, I can’t call my mom.</p>
 <input type="text" id="p1" aria-label="第 1 題答案" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="button" class="show">對答案</button>
-<div class="fb ans" role="status" hidden><p class="en">My phone is dead, <b>so</b> I can’t call my mom.</p>兩個句子不能只用逗號接。寫成 <b>Because</b> my phone is dead, I can’t call my mom. 也可以。用 and 也對，只是 so 更清楚。分成兩句，或寫 I can’t call my mom <b>because</b> my phone is dead. 也對。</div>
+<div class="fb ans" role="status" hidden><p class="en">My phone is dead, <b>so</b> I can’t call my mom.</p>兩個句子不能只用逗號接。下面的寫法也對：<br><b>Because</b> my phone is dead, I can’t call my mom.<br>I can’t call my mom <b>because</b> my phone is dead.<br>分成兩句也可以。用 and 文法沒錯，不過 so 更能表示因果。</div>
 </div>
 <div class="q">
-<p><b>2. 改錯：少了什麼字？補進去。</b></p>
+<p><b>2. 改錯：少了一個單字，請補上。（考「照中文直翻常犯的錯」）</b></p>
 <p class="en">The movie very interesting.</p>
 <input type="text" id="p2" aria-label="第 2 題答案" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="button" class="show">對答案</button>
 <div class="fb ans" role="status" hidden><p class="en">The movie <b>is</b> very interesting.</p>中文不用「是」，英文一定要有動詞。用 is 或 was 都可以。補 looks、sounds 句子也對，不過這題練的是 be。</div>
 </div>
 <div class="q">
-<p><b>3. 中譯英（95 學測）</b></p>
+<p><b>3. 中譯英（95 學測）（考五大句型 (3)）</b></p>
 <p>一般人都知道閱讀對孩子有益。</p>
 <p class="zh">本頁提示字（可以換別的字）：<br>beneficial、children</p>
 <textarea rows="2" id="p3" aria-label="第 3 題答案" spellcheck="false"></textarea>
 <button type="button" class="show">看參考答案</button>
-<div class="fb ans" role="status" hidden><p class="en">Most people know that reading is beneficial to children.</p><span class="zh">大考中心公布的參考答案</span><p>自己檢查：know 後面接的是不是完整的句子（reading is …）？前面的 that 可以省略。閱讀當主詞要寫 <b>reading</b>，不能寫 read。也可以寫 reading is good for children。</p><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-160" target="_blank" rel="noopener">看這一題的完整解析</a></div>
+<div class="fb ans" role="status" hidden><p class="en">Most people know that reading is beneficial to children.</p><span class="zh">大考中心公布的參考答案</span><p>自己檢查：know 後面接的是不是完整的句子（reading is …）？前面的 that 可以省略。閱讀當主詞要寫 <b>reading</b>，不能寫 read。也可以寫 reading is good for children。</p><a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-160" target="_blank" rel="noopener">到翻譯站練這一題（按「對答案」看解析）</a></div>
 </div>
 </section>
 
 <section id="more">
-<h2>延伸：句型對照表</h2>
-<p><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C14" target="_blank" rel="noopener">C14：and、but、so 這類連接詞</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C1" target="_blank" rel="noopener">C1：although、though</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#A1" target="_blank" rel="noopener">A1：受詞後接不定詞</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#A2" target="_blank" rel="noopener">A2：make、let、have 的用法</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#D1" target="_blank" rel="noopener">D1：that 帶的句子當受詞</a></p>
+<h2>延伸</h2>
+<p><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C14" target="_blank" rel="noopener">句型對照 C14：and、but、so 這類連接詞</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#C1" target="_blank" rel="noopener">句型對照 C1：although、though</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#A1" target="_blank" rel="noopener">句型對照 A1：受詞後接不定詞</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#A2" target="_blank" rel="noopener">句型對照 A2：使役動詞 make、let、have</a><br><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#D1" target="_blank" rel="noopener">句型對照 D1：that 帶的句子當受詞</a></p>
 </section>
-<p class="zh printrow"><button type="button" onclick="window.print()">列印練習</button><br>印出來只有練習題，不含答案。</p>
+<p class="zh printrow"><button type="button" onclick="window.scrollTo({top:0,behavior:'instant'});window.print()">列印練習</button><br>印出來只有練習題，不含答案。</p>
+<nav class="pn" aria-label="單元切換"><a href="agreement.html">下一單元：主詞動詞一致 →</a></nav>
 <footer><a href="./">文法目錄</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/">回題庫首頁</a><br>staresto-create ZZSH<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p></footer>
 </div>
 <script>
@@ -254,6 +276,7 @@ document.querySelectorAll('.show').forEach(function(b){
   });
 })();
 </script>
+<script>addEventListener('beforeprint',function(){scrollTo({top:0,behavior:'instant'})});</script>
 <script src="../backbar.js" defer></script>
 </body>
 </html>

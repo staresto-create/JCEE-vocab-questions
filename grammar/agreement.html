@@ -85,6 +85,22 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 }
 @media print{.topnav,.printrow{display:none!important}body::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:auto!important;bottom:1%!important;font-size:16pt!important;line-height:1.5!important;transform:rotate(-8deg)!important}.sub{display:none!important}textarea{resize:none!important}}
 </style>
+<style id="unit-extra">
+details.pt>summary{display:block;padding-top:13px;padding-bottom:13px}
+.tag{font-size:.75rem;font-weight:400;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:0 .5em;margin-left:.4em;white-space:nowrap}
+.tag.later{border-color:var(--soft);color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.5;margin:.3rem 0}
+th,td{border:1px solid var(--rule);padding:.3rem .35rem;text-align:left;vertical-align:top}
+td .en{font-size:1rem}
+.terms p{margin:.35rem 0}
+.ex a,.ans a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin-top:1rem}
+#more a{display:inline-flex;align-items:center;min-height:44px}
+.pn a{display:inline-flex;align-items:center;min-height:44px}
+.pn a+a{margin-left:auto}.zh+.zh{display:block}
+@media screen{.pgnav{display:inline-flex!important;margin-right:1.2rem!important;vertical-align:middle}.topnav{display:inline-block;vertical-align:middle}}
+@media print{#terms,#table,.pn{display:none!important}footer{margin-top:4px!important;padding-top:0!important}#try~section .q,section .q{padding-top:5px!important;padding-bottom:5px!important;margin-top:0!important;margin-bottom:0!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -97,7 +113,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <p class="en"><span class="no">✗</span> The students in my class <span class="v">likes</span> music.</p>
 <p class="en"><span class="ok">✓</span> <span class="s">The students</span> <span class="x">(in my class)</span> <span class="v">like</span> music.</p>
 <p>喜歡音樂的是 <b>students</b>（複數）。<b>in my class</b> 只是說明哪些學生，class 不是主詞。</p>
-<p>現在式：he、she、it 和單數名詞，動詞加 -s 或 -es（he likes、she watches、he studies）；I、you、we、they 和複數名詞不加（I like、they like）。be 和 have 另外記（is／are、has／have）。</p>
+<p>現在式：he、she、it 和單數名詞，動詞加 <span class="nb">-s</span> 或 <span class="nb">-es</span>（he likes、she watches、he studies）；I、you、we、they 和複數名詞不加（I like、they like）。be 和 have 另外記（is／are、has／have）。</p>
 <p class="zh">有標記的句子：底線是主詞，黃底是動詞；其他例句的動詞用粗體。</p>
 </section>
 
@@ -122,12 +138,12 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dd>of、in、under、with 帶出的部分通常不決定動詞（most of、half of 這一類例外，見下面）。who、that 帶出的子句也一樣括起來。<span class="en ln"><span class="s">The books</span> <span class="x">[that I bought last week]</span> <span class="v">are</span> on the desk.</span><span class="en ln"><span class="s">The color</span> <span class="x">(of these shoes)</span> <span class="v">is</span> nice.</span></dd>
 <dt>(2) each、every、everyone、one of：用單數</dt>
 <dd>講的是「每一個」或「其中一個」。every 後面接單數名詞（every student）；each of、one of 後面接 my、the 這類字加複數名詞（one of my friends），動詞仍用單數。everybody、someone、nobody 也用單數。<span class="en ln"><span class="s">One</span> <span class="x">(of my friends)</span> <span class="v">lives</span> in Tainan.</span></dd>
-<dt>(3) 一件事當主詞（V-ing、to V、how 子句）：用單數</dt>
+<dt>(3) 一件事當主詞（<span class="nb">V-ing</span>、to V、how 子句）：用單數</dt>
 <dd><span class="en ln"><span class="s">Getting up early</span> <span class="v">is</span> hard for me.</span>兩件事用 and 連起來，就用複數。<span class="en ln">Reading and writing <b>are</b> both important.</span></dd>
 <dt>(4) There is／are：看後面的名詞</dt>
 <dd>單數和不可數名詞用 is，複數用 are。<span class="en ln">There <span class="v">is</span> <span class="s">a park</span> near my home.</span><span class="en ln">There <span class="v">are</span> <span class="s">two parks</span> near my home.</span><span class="en ln">There <b>is</b> some water in the bottle.</span></dd>
-<dt>(5) who、which、that 當主詞：動詞看它指的名詞</dt>
-<dd><span class="en ln">I have a friend who <b>lives</b> in Tainan.</span><span class="en ln">I have two friends who <b>live</b> in Tainan.</span>小心 one of：who 指的常是後面的複數名詞。<span class="en ln">He is one of the students who <b>like</b> music.</span><span class="zh">喜歡音樂的學生不只一個，他是其中之一。</span></dd>
+<dt>(5) who、which、that 當主詞：動詞看它指涉的名詞</dt>
+<dd><span class="en ln">I have a friend who <b>lives</b> in Tainan.</span><span class="en ln">I have two friends who <b>live</b> in Tainan.</span>小心 one of：who 指涉的常是後面的複數名詞。<span class="en ln">He is one of the students who <b>like</b> music.</span><span class="zh">喜歡音樂的學生不只一個，他是其中之一。</span><span class="zh">如果是 the only one of，就只有一個，動詞用單數：</span><span class="en ln">He is the only one of the students who <b>likes</b> music.</span></dd>
 </dl>
 </section>
 
@@ -142,12 +158,12 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dt>most、half、all、some、a lot + of：<br>看 of 後面的名詞</dt>
 <dd><span class="en ln">Most of the water <b>is</b> clean.</span><span class="en ln">Most of the students <b>are</b> here.</span></dd>
 <dt><span class="nb">a number of</span> + 複數名詞：用複數<br><span class="nb">the number of</span> + 複數名詞：用單數</dt>
-<dd><span class="en ln">A number of students <b>are</b> absent.</span><span class="zh">不少學生缺席。</span><span class="en ln">The number of students <b>is</b> 35.</span><span class="zh">學生「人數」是 35。</span></dd>
+<dd><span class="en ln">A number of students <b>are</b> absent.</span><span class="zh">有好幾個學生缺席。</span><span class="en ln">The number of students <b>is</b> 35.</span><span class="zh">學生「人數」是 35。</span></dd>
 </dl>
 <details>
 <summary>更多規則（6 組）</summary>
 <dl>
-<dt>family、team、class 當一個單位（美式）：用單數</dt>
+<dt>family、team、class 當一個單位（美式英文）：用單數</dt>
 <dd><span class="en ln">Our class <b>is</b> going on a trip.</span></dd>
 <dt>A as well as B、A with B、A along with B：動詞視 A 而定</dt>
 <dd><span class="en ln">The teacher, along with her students, <b>is</b> here.</span></dd>
@@ -157,6 +173,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <dd><span class="en ln">Five hundred dollars <b>is</b> a lot of money.</span><span class="en ln">Ten years <b>is</b> a long time.</span></dd>
 <dt>and 連接兩個人或兩件事通常用複數；合起來只講一件事才用單數</dt>
 <dd><span class="en ln">Tom and Amy <b>are</b> in the same class.</span><span class="en ln">Bread and butter <b>is</b> my usual breakfast.</span><span class="zh">奶油麵包是我常吃的早餐。</span></dd>
+<dt>both A and B：一定用複數</dt><dd><span class="en ln">Both my brother and I <b>are</b> left-handed.</span></dd>
 <dt>either A or B、neither A nor B、not only A but also B：動詞視靠近的 B 而定</dt>
 <dd><span class="en ln">Either my parents or my sister <b>is</b> going to pick me up.</span><span class="en ln">Either my sister or my parents <b>are</b> going to pick me up.</span></dd>
 </dl>
@@ -164,7 +181,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 </section>
 
 <section id="examples">
-<h2>歷屆試題與參考答案中的句子</h2>
+<h2>歷屆例句</h2>
 <div class="ex">
 <p class="en"><span class="s">Each</span> <span class="x">(of the planets in the solar system)</span> <span class="v">circles</span> around the sun in its own orbit, and this prevents them from colliding with each other.</p>
 <p class="zh">太陽系中的每顆行星都在各自的軌道上繞著太陽運行，因此不會互相碰撞。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/zhikao/#q-ZK0128" target="_blank" rel="noopener">100 指考詞彙題第 6 題</a></p>
@@ -177,29 +194,29 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 </div>
 <div class="ex">
 <p class="en">In team sports, <span class="s">how all members work as a group</span> <span class="v">is</span> more important than how they perform individually.</p>
-<p class="zh">在團隊運動中，全體成員如何合作，比他們個別的表現更重要。<br>一整個 how 子句當主詞（規則 (3)），是一件事，用單數。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/zhikao/#q-ZK0126" target="_blank" rel="noopener">100 指考詞彙題第 4 題</a></p>
+<p class="zh">在團隊運動中，全體成員如何合作，比他們個別的表現更重要。<br>一整個 how 子句當主詞（見第 (3) 點），是一件事，用單數。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/zhikao/#q-ZK0126" target="_blank" rel="noopener">100 指考詞彙題第 4 題</a></p>
 </div>
 </details>
 </section>
 
 <section id="practice">
-<h2>動手 3 題</h2>
+<h2>練習</h2>
 <div class="q">
-<p><b>1. 改錯</b>：找出錯的字，寫出正確的。</p>
+<p><b>1. 改錯：找出用錯的單字，並改正。（考「怎麼判斷」(1)）</b></p>
 <p class="en">The information on the website are useful.</p>
 <input type="text" id="p1" aria-label="第 1 題答案" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="button" class="show">對答案</button>
 <div class="fb ans" role="status" hidden><p class="en"><span class="s">The information</span> <span class="x">(on the website)</span> <span class="v">is</span> useful.</p>are 改成 <b>is</b>。information 是不可數名詞。</div>
 </div>
 <div class="q">
-<p><b>2. 填 be 動詞</b>（現在式）</p>
+<p><b>2. 填 be 動詞（現在式）（考「容易弄錯單複數的主詞」）</b></p>
 <p class="en">The number of tourists in Tainan ______ growing.</p>
 <input type="text" id="p2" aria-label="第 2 題答案" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="button" class="show">對答案</button>
 <div class="fb ans" role="status" hidden><p class="en"><span class="s">The number</span> <span class="x">(of tourists in Tainan)</span> <span class="v">is</span> growing.</p>主詞是 the number（人數），不是 tourists，所以用 <b>is</b>。</div>
 </div>
 <div class="q">
-<p><b>3. 中譯英</b>（97 學測）</p>
+<p><b>3. 中譯英（97 學測）（考「怎麼判斷」(3)）</b></p>
 <p>聽音樂是一個你可以終生享受的嗜好。</p>
 <p class="zh">本頁提示字（可以換別的字）：<br>listen、hobby、lifetime</p>
 <textarea rows="2" id="p3" aria-label="第 3 題答案" spellcheck="false"></textarea>
@@ -208,7 +225,7 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <p class="en">Listening to music <span class="v">is</span> a hobby you can enjoy for a lifetime.</p><span class="zh">大考中心公布的參考答案</span>
 <p class="en">Listening to music <span class="v">is</span> a hobby that you can enjoy all your life.</p><span class="zh">另一種寫法</span>
 <p>自己檢查：主詞是「聽音樂」這件事，有沒有用 <b>is</b>？listen 後面有沒有加 <b>to</b>？</p>
-<a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-168" target="_blank" rel="noopener">看這一題的完整解析</a>
+<a href="https://staresto-create.github.io/JCEE-vocab-questions/translate/#q-168" target="_blank" rel="noopener">到翻譯站練這一題（按「對答案」看解析）</a>
 </div>
 </div>
 </section>
@@ -218,7 +235,8 @@ a.card{border-color:var(--rule)!important}a.card b{color:var(--red)!important}
 <p><a href="https://staresto-create.github.io/JCEE-vocab-questions/sentence-patterns.html#A12" target="_blank" rel="noopener">句型對照 A12：動名詞當主詞或補語</a>（有更多歷屆中譯英）</p>
 </section>
 
-<p class="zh printrow"><button type="button" onclick="window.print()">列印練習</button><br>印出來只有練習題，不含答案。</p>
+<p class="zh printrow"><button type="button" onclick="window.scrollTo({top:0,behavior:'instant'});window.print()">列印練習</button><br>印出來只有練習題，不含答案。</p>
+<nav class="pn" aria-label="單元切換"><a href="basic-patterns.html">← 上一單元：基本句型</a><a href="tense.html">下一單元：時態 →</a></nav>
 <footer><a href="./">文法目錄</a>　·　<a href="https://staresto-create.github.io/JCEE-vocab-questions/">回題庫首頁</a><br>staresto-create ZZSH<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p></footer>
 </div>
 <script>
@@ -276,6 +294,7 @@ document.querySelectorAll('.show').forEach(function(b){
   });
 })();
 </script>
+<script>addEventListener('beforeprint',function(){scrollTo({top:0,behavior:'instant'})});</script>
 <script src="../backbar.js" defer></script>
 </body>
 </html>
