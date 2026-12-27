@@ -56,6 +56,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kk small{font-size:12px;color:var(--soft)}
 .kk.big{font-size:19px;margin:2px 0 4px}
 .open{border:0;background:none;padding:0;text-align:left;font-weight:700}
+/* 每個字一列：喇叭固定靠右對齊第一行，「當過答案／誘答」固定排在下一行 */
+.item b>i,.say>div{position:relative;padding-right:52px;min-height:44px;align-content:center}
+.item b>i>.spk,.say>div>.spk{position:absolute;right:0;top:2px;margin:0}
+.say>div{padding-right:48px}
+.tags{display:flex;flex-basis:100%;gap:6px;padding-bottom:4px}
+.tags .tag{margin:0}
 .item>span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px;font-style:normal}
 .more{display:block;width:100%;padding:10px;border:1px dashed var(--soft);border-radius:10px;background:none}
@@ -159,7 +165,7 @@ function search(q){
 function dist(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var d=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return p[b.length]}
 var current=[];
 function minl(g){return Math.min.apply(null,g.rows.map(function(r){return +lvKey(r.lv)||9}))}
-function mk(g,w){var m=(g.mk||{})[w]||[];return (m[0]?'<span class="tag">當過答案</span>':'')+(m[1]?'<span class="tag" style="border-color:var(--gold);color:var(--gold)">當過誘答</span>':'')}
+function mk(g,w){var m=(g.mk||{})[w]||[],h=(m[0]?'<span class="tag">當過答案</span>':'')+(m[1]?'<span class="tag" style="border-color:var(--gold);color:var(--gold)">當過誘答</span>':'');return h?'<span class="tags">'+h+'</span>':''}
 $('tiers').innerHTML=['1','2','3','4'].map(function(t){var n=all.filter(function(g){return String(g.tier)===t}).length;return '<button type="button" data-t="'+t+'">'+TN[t]+' <small>'+n+'</small></button>'}).join('');
 $('tiers').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tierv=b.dataset.t;$('q').value='';limit=20;render()});
 function render(){
