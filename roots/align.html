@@ -74,6 +74,7 @@ summary{color:var(--ad-vrefexam-fg)}
 @media screen and (prefers-color-scheme: dark){.seg .p{color:#e0c07a}.seg .s{color:#d9b3e8}}
 [data-spk]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .al .spk{min-width:44px;min-height:44px}
+.al .sp.two{order:9;flex-basis:100%;justify-content:flex-start}.al .sp.two .spkset{margin-left:0}.al.tworow .pl{margin-left:59px}
 .toBar{position:fixed;right:12px;bottom:14px;z-index:5;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ad-vline-border);background:var(--ad-xfff-bg);color:var(--ad-vink-fg);font:inherit;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .foot{margin:24px 0 0;padding-top:10px;border-top:1px solid var(--ad-vline-border);font-size:14px}.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0}
 @media print{.spk,[data-spk],.toBar,.jd,.foot,.tlw{display:none!important}.fam{break-inside:avoid}}
@@ -135,7 +136,7 @@ body.mask .exw .exz{display:none}
 <script>
 KK.ready.then(function(){
  document.querySelectorAll('[data-kk]').forEach(function(x){x.innerHTML=KK.html(x.dataset.kk)});
- document.querySelectorAll('[data-spk]').forEach(function(x){var b=SPK.el(x.dataset.spk);if(b)x.appendChild(b)});
+ document.querySelectorAll('[data-spk]').forEach(function(x){var b=SPK.el(x.dataset.spk);if(b){x.appendChild(b);if(b.classList.contains('spkset')){x.classList.add('two');x.parentNode.classList.add('tworow')}}});
 });
 </script>
 <script>

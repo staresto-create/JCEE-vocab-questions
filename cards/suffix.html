@@ -177,7 +177,7 @@ function kkHTML(kk,kkt){
   var t=kkt||'';
   return '['+(t&&kk.slice(-t.length)===t ? kk.slice(0,-t.length)+'<b>'+t+'</b>' : kk)+']';
 }
-function kkCell(e,kkt){var v=KK.parts(e.w);return v.length>1?v.map(function(x){return '<span class="kkv">'+x.lab+' '+kkHTML(x.kk,kkt)+'</span>';}).join(''):(v.length?kkHTML(v[0].kk,kkt):'');}
+function kkCell(e,kkt){var v=KK.parts(e.w);return v.length>1?v.map(function(x){return '<span class="kkv">'+x.zh+' '+kkHTML(x.kk,kkt)+'</span>';}).join(''):(v.length?kkHTML(v[0].kk,kkt):'');}
 function sylHTML(e){
   var n=e.syl.length, start=e.w.length-e.tail.length, off=0;
   return e.syl.map(function(s,i){

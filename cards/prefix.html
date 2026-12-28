@@ -200,7 +200,7 @@ var cur=DATA.groups[0].id;
 function $(id){return document.getElementById(id);}
 function byId(id){for(var i=0;i<DATA.groups.length;i++)if(DATA.groups[i].id===id)return DATA.groups[i];}
 function kkHTML(kk){return '['+kk+']';}
-function kkCell(e){var v=KK.parts(e.w);return v.length>1?v.map(function(x){return '<span class="kkv">'+x.lab+' '+kkHTML(x.kk)+'</span>';}).join(''):(v.length?kkHTML(v[0].kk):'');}
+function kkCell(e){var v=KK.parts(e.w);return v.length>1?v.map(function(x){return '<span class="kkv">'+x.zh+' '+kkHTML(x.kk)+'</span>';}).join(''):(v.length?kkHTML(v[0].kk):'');}
 function wordHTML(e){
   var idx=0, a=e.i+e.fl-1, b=e.i+e.fl;
   return e.syl.map(function(s,k){

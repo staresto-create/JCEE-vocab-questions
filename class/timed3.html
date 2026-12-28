@@ -113,6 +113,7 @@ a{color:var(--crimson)}.hide{display:none!important}
 @media(max-width:380px){.stat.f{gap:6px}.stat.f div{padding:8px 0}.stat.f b{font-size:1.15rem;letter-spacing:-.02em}}
 .stat.f{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:300px){.menu small,.menu span{white-space:normal}}
+.qf .spkv:only-child .spkt{display:none}
 </style></head><body><div class="wrap">
 
 <section id="home">
@@ -225,10 +226,10 @@ a{color:var(--crimson)}.hide{display:none!important}
     "abuse", "addict", "address", "advocate", "affiliate", "appropriate", "associate", "attribute",
     "combine", "complement", "complex", "compliment", "conduct", "conflict", "console", "content",
     "contest", "contract", "contrast", "converse", "convict", "decrease", "defect", "delegate",
-    "desert", "digest", "discount", "document", "elaborate", "excuse", "experiment", "exploit",
+    "desert", "digest", "document", "elaborate", "excuse", "experiment", "exploit",
     "export", "extract", "impact", "implement", "import", "incline", "increase", "insult", "object",
-    "outright", "overflow", "overlap", "perfect", "precedent", "present", "produce", "progress",
-    "project", "protest", "rebel", "record", "refund", "refuse", "reject", "research", "resume",
+    "outright", "overflow", "overlap", "perfect", "present", "produce", "progress",
+    "project", "protest", "rebel", "record", "refund", "refuse", "reject", "resume",
     "subject", "supplement", "survey", "suspect", "torment", "transfer", "transplant", "transport",
     "ally",
     /* 同拼法、因詞性或意思而有不同唸法（2026-10-18 逐字對照 Merriam-Webster 查證，兩輪獨立複核）。
@@ -238,62 +239,201 @@ a{color:var(--crimson)}.hide{display:none!important}
     "buffet", "close", "combat", "compact", "compound", "concert", "construct", "contrary",
     "convert", "coordinate", "deliberate", "discard", "dove", "entrance", "escort", "estimate",
     "frequent", "graduate", "house", "insert", "intimate", "invite", "lead", "learned", "live",
-    "lower", "minute", "moderate", "ornament", "permit", "polish", "read", "row", "sake",
-    "segment", "separate", "sow", "tear", "underline", "update", "upgrade", "upset", "use", "used",
+    "lower", "minute", "moderate", "ornament", "permit", "read", "row", "sake",
+    "segment", "separate", "sow", "tear", "underline", "update", "upset", "use", "used",
     "wind", "wound"
   ];
 
   var NO = {};
   NOSPK.forEach(function (w) { NO[w] = 1; });
 
-  /* 唸法會因詞性或意思而不同的字：每一種唸法各放一個喇叭，按鈕上直接寫出要唸的短語
-   * （例如 a contest／to contest），語音引擎會依前後文選唸法。
-   * 只有頁面用 SPK.html(字, true) 才會出現；其他頁面照舊不放喇叭。
-   * 資料由查證結果產生，欄位：lab 詞性、say 唸的短語、kk 該唸法的音標。
+  /* 唸法會因詞性或意思而不同的字：每一種唸法各放一個喇叭，按鈕上直接寫出短語
+   * （例如 a contest／to contest）。全站只有這一份資料，每一頁的 SPK.html、SPK.el 都會用到。
+   * 欄位：lab 詞性或意思、say 按鈕上顯示的短語、tts 語音引擎實際朗讀的拼法（和 say 相同就省略）。
+   * 音標寫在 kk_data.json。
    * HET_SPK 設 false 時只顯示短語與音標，不放喇叭（例如試聽發現某裝置唸錯時）。 */
   var HET_SPK = true;
   var HET = {};
   /*HET-BEGIN*/
-  HET["entrance"] = [{lab:"n.",say:"an entrance"},{lab:"v.",say:"to entrance"}];
-  HET["frequent"] = [{lab:"adj.",say:"very frequent"},{lab:"v.",say:"to frequent"}];
-  HET["contrary"] = [{lab:"adj./n.",say:"on the contrary"},{lab:"adj.（倔強）",say:"a contrary child"}];
-  HET["accent"] = [{lab:"n.",say:"an accent"}];
-  HET["affiliate"] = [{lab:"v.",say:"to affiliate"},{lab:"n.",say:"an affiliate"}];
-  HET["ally"] = [{lab:"n.",say:"an ally"},{lab:"v.",say:"to ally"}];
-  HET["appropriate"] = [{lab:"adj.",say:"very appropriate"},{lab:"v.",say:"to appropriate"}];
-  HET["approximate"] = [{lab:"adj.",say:"very approximate"},{lab:"v.",say:"to approximate"}];
-  HET["associate"] = [{lab:"v.",say:"to associate"},{lab:"n.",say:"an associate"}];
-  HET["attribute"] = [{lab:"v.",say:"to attribute"},{lab:"n.",say:"an attribute"}];
-  HET["supplement"] = [{lab:"n.",say:"a supplement"},{lab:"v.",say:"to supplement"}];
-  HET["abstract"] = [{lab:"adj./n.",say:"abstract art"}];
-  HET["addict"] = [{lab:"n.",say:"an addict"},{lab:"v.",say:"to addict"}];
-  HET["compact"] = [{lab:"adj.",say:"very compact"},{lab:"n.",say:"a compact"}];
-  HET["construct"] = [{lab:"v.",say:"to construct"},{lab:"n.",say:"a construct"}];
-  HET["content"] = [{lab:"n.",say:"the content"},{lab:"adj.",say:"I am content"}];
-  HET["contest"] = [{lab:"n.",say:"a contest"},{lab:"v.",say:"to contest"}];
-  HET["contract"] = [{lab:"n.",say:"a contract"},{lab:"v.",say:"to contract"}];
-  HET["contrast"] = [{lab:"n.",say:"a contrast"},{lab:"v.",say:"to contrast"}];
-  HET["convert"] = [{lab:"v.",say:"to convert"},{lab:"n.",say:"a convert"}];
-  HET["delegate"] = [{lab:"n.",say:"a delegate"},{lab:"v.",say:"to delegate"}];
-  HET["deliberate"] = [{lab:"adj.",say:"very deliberate"},{lab:"v.",say:"to deliberate"}];
-  HET["estimate"] = [{lab:"v.",say:"to estimate"},{lab:"n.",say:"an estimate"}];
-  HET["extract"] = [{lab:"v.",say:"to extract"},{lab:"n.",say:"an extract"}];
-  HET["insert"] = [{lab:"v.",say:"to insert"},{lab:"n.",say:"an insert"}];
-  HET["intimate"] = [{lab:"adj.",say:"very intimate"},{lab:"v.",say:"to intimate"}];
-  HET["moderate"] = [{lab:"adj.",say:"very moderate"},{lab:"v.",say:"to moderate"}];
-  HET["object"] = [{lab:"n.",say:"an object"},{lab:"v.",say:"to object"}];
-  HET["produce"] = [{lab:"v.",say:"to produce"},{lab:"n.",say:"fresh produce"}];
-  HET["project"] = [{lab:"n.",say:"a project"},{lab:"v.",say:"to project"}];
-  HET["rebel"] = [{lab:"v.",say:"to rebel"},{lab:"n.",say:"a rebel"}];
-  HET["reject"] = [{lab:"v.",say:"to reject"},{lab:"n.",say:"a reject"}];
-  HET["separate"] = [{lab:"adj.",say:"two separate"},{lab:"v.",say:"to separate"}];
-  HET["subject"] = [{lab:"n./adj.",say:"a subject"},{lab:"v.",say:"to subject"}];
-  HET["suspect"] = [{lab:"v.",say:"to suspect"},{lab:"n./adj.",say:"a suspect"}];
-  HET["transfer"] = [{lab:"v.",say:"to transfer"},{lab:"n.",say:"a transfer"}];
-  HET["document"] = [{lab:"n.",say:"a document"},{lab:"v.",say:"to document"}];
+  HET["abstract"] = [{lab:"名詞",say:"an abstract"},{lab:"形容詞、動詞",say:"to abstract"}];
+  HET["abuse"] = [{lab:"動詞",say:"to abuse"},{lab:"名詞",say:"drug abuse"}];
+  HET["accent"] = [{lab:"名詞",say:"an accent"},{lab:"動詞",say:"to accent"}];
+  HET["addict"] = [{lab:"名詞",say:"an addict"},{lab:"動詞",say:"to addict"}];
+  HET["address"] = [{lab:"動詞",say:"to address"},{lab:"名詞",say:"an address"}];
+  HET["advocate"] = [{lab:"動詞",say:"to advocate"},{lab:"名詞",say:"an advocate"}];
+  HET["affiliate"] = [{lab:"動詞",say:"to affiliate"},{lab:"名詞",say:"an affiliate"}];
+  HET["ally"] = [{lab:"名詞",say:"an ally"},{lab:"動詞",say:"to ally"}];
+  HET["alternate"] = [{lab:"形容詞、名詞",say:"an alternate route"},{lab:"動詞",say:"to alternate"}];
+  HET["animate"] = [{lab:"形容詞",say:"animate beings",tts:"an-uh-mit beings"},{lab:"動詞",say:"to animate a cartoon"}];
+  HET["appropriate"] = [{lab:"形容詞",say:"very appropriate"},{lab:"動詞",say:"to appropriate"}];
+  HET["approximate"] = [{lab:"形容詞",say:"very approximate"},{lab:"動詞",say:"to approximate"}];
+  HET["arithmetic"] = [{lab:"名詞",say:"basic arithmetic"},{lab:"形容詞",say:"an arithmetic mean"}];
+  HET["associate"] = [{lab:"動詞",say:"to associate"},{lab:"名詞",say:"an associate"}];
+  HET["attribute"] = [{lab:"動詞",say:"to attribute"},{lab:"名詞",say:"an attribute"}];
+  HET["bass"] = [{lab:"低音",say:"a bass guitar"},{lab:"鱸魚",say:"a bass fish"}];
+  HET["blessed"] = [{lab:"形容詞",say:"a blessed day"},{lab:"bless 的過去式、過去分詞",say:"she was blessed"}];
+  HET["bow"] = [{lab:"鞠躬",say:"to bow"},{lab:"弓、蝴蝶結",say:"a bow tie"}];
+  HET["buffet"] = [{lab:"打擊",say:"to buffet"},{lab:"自助餐",say:"a lunch buffet"}];
+  HET["close"] = [{lab:"動詞",say:"to close"},{lab:"形容詞",say:"very close"}];
+  HET["combat"] = [{lab:"名詞",say:"in combat"},{lab:"動詞",say:"to combat"}];
+  HET["combine"] = [{lab:"名詞",say:"a combine"},{lab:"動詞",say:"to combine"}];
+  HET["compact"] = [{lab:"形容詞",say:"very compact"},{lab:"名詞",say:"a compact"}];
+  HET["complement"] = [{lab:"名詞",say:"a complement"},{lab:"動詞",say:"to complement"}];
+  HET["complex"] = [{lab:"形容詞",say:"very complex"},{lab:"名詞",say:"a sports complex"}];
+  HET["compliment"] = [{lab:"名詞",say:"a compliment"},{lab:"動詞",say:"to compliment"}];
+  HET["compound"] = [{lab:"名詞",say:"a compound"},{lab:"動詞",say:"to compound"}];
+  HET["concert"] = [{lab:"名詞",say:"a concert"},{lab:"動詞",say:"to concert"}];
+  HET["conduct"] = [{lab:"動詞",say:"to conduct"},{lab:"名詞",say:"good conduct"}];
+  HET["conflict"] = [{lab:"名詞",say:"a conflict"},{lab:"動詞",say:"to conflict"}];
+  HET["console"] = [{lab:"名詞",say:"a console"},{lab:"動詞",say:"to console"}];
+  HET["construct"] = [{lab:"動詞",say:"to construct"},{lab:"名詞",say:"a construct"}];
+  HET["content"] = [{lab:"名詞",say:"the content"},{lab:"形容詞",say:"feel content",tts:"feel kun-tent"}];
+  HET["contest"] = [{lab:"名詞",say:"a contest"},{lab:"動詞",say:"to contest"}];
+  HET["contract"] = [{lab:"名詞",say:"a contract"},{lab:"動詞",say:"to contract"}];
+  HET["contrary"] = [{lab:"形容詞、名詞",say:"on the contrary"},{lab:"形容詞（倔強）",say:"a contrary child"}];
+  HET["contrast"] = [{lab:"名詞",say:"a contrast"},{lab:"動詞",say:"to contrast"}];
+  HET["converse"] = [{lab:"動詞",say:"to converse"},{lab:"名詞、形容詞",say:"the converse"}];
+  HET["convert"] = [{lab:"動詞",say:"to convert"},{lab:"名詞",say:"a convert"}];
+  HET["convict"] = [{lab:"動詞",say:"to convict"},{lab:"名詞",say:"a convict"}];
+  HET["coordinate"] = [{lab:"名詞",say:"a coordinate"},{lab:"動詞",say:"to coordinate"}];
+  HET["decrease"] = [{lab:"動詞",say:"to decrease",tts:"to dih-krees"},{lab:"名詞",say:"a decrease"}];
+  HET["defect"] = [{lab:"名詞",say:"a defect"},{lab:"動詞",say:"to defect"}];
+  HET["delegate"] = [{lab:"名詞",say:"a delegate"},{lab:"動詞",say:"to delegate"}];
+  HET["deliberate"] = [{lab:"形容詞",say:"very deliberate"},{lab:"動詞",say:"to deliberate"}];
+  HET["desert"] = [{lab:"動詞",say:"to desert",tts:"to de-zert"},{lab:"名詞",say:"the desert"}];
+  HET["digest"] = [{lab:"動詞",say:"to digest",tts:"to dye jest"},{lab:"名詞",say:"a digest"}];
+  HET["discard"] = [{lab:"名詞",say:"a discard"},{lab:"動詞",say:"to discard"}];
+  HET["document"] = [{lab:"名詞",say:"a document"},{lab:"動詞",say:"to document"}];
+  HET["dove"] = [{lab:"鴿子",say:"a dove"},{lab:"dive 的過去式",say:"he dove in"}];
+  HET["duplicate"] = [{lab:"名詞、形容詞",say:"a duplicate"},{lab:"動詞",say:"to duplicate"}];
+  HET["elaborate"] = [{lab:"形容詞",say:"an elaborate plan"},{lab:"動詞",say:"to elaborate"}];
+  HET["entrance"] = [{lab:"名詞",say:"an entrance"},{lab:"動詞",say:"to entrance"}];
+  HET["escort"] = [{lab:"名詞",say:"an escort"},{lab:"動詞",say:"to escort"}];
+  HET["estimate"] = [{lab:"動詞",say:"to estimate"},{lab:"名詞",say:"an estimate"}];
+  HET["excuse"] = [{lab:"動詞",say:"to excuse"},{lab:"名詞",say:"a good excuse",tts:"a good ekskyoos"}];
+  HET["experiment"] = [{lab:"名詞",say:"an experiment"},{lab:"動詞",say:"to experiment"}];
+  HET["exploit"] = [{lab:"動詞",say:"to exploit"},{lab:"名詞",say:"an exploit"}];
+  HET["export"] = [{lab:"名詞",say:"an export"},{lab:"動詞",say:"to export",tts:"to ik-sport"}];
+  HET["extract"] = [{lab:"動詞",say:"to extract"},{lab:"名詞",say:"an extract"}];
+  HET["frequent"] = [{lab:"形容詞",say:"very frequent"},{lab:"動詞",say:"to frequent"}];
+  HET["graduate"] = [{lab:"名詞",say:"a graduate"},{lab:"動詞",say:"to graduate"}];
+  HET["house"] = [{lab:"名詞",say:"a house"},{lab:"動詞",say:"to house"}];
+  HET["impact"] = [{lab:"名詞",say:"an impact"},{lab:"動詞",say:"to impact",tts:"to ihm-pact"}];
+  HET["implement"] = [{lab:"動詞",say:"to implement"},{lab:"名詞",say:"an implement"}];
+  HET["import"] = [{lab:"名詞",say:"an import"},{lab:"動詞",say:"to import"}];
+  HET["incline"] = [{lab:"動詞",say:"to incline"},{lab:"名詞",say:"an incline"}];
+  HET["increase"] = [{lab:"名詞",say:"an increase"},{lab:"動詞",say:"to increase",tts:"to ihn-krees"}];
+  HET["insert"] = [{lab:"動詞",say:"to insert"},{lab:"名詞",say:"an insert"}];
+  HET["insult"] = [{lab:"動詞",say:"to insult"},{lab:"名詞",say:"an insult"}];
+  HET["intimate"] = [{lab:"形容詞",say:"very intimate"},{lab:"動詞",say:"to intimate"}];
+  HET["invite"] = [{lab:"名詞",say:"an invite"},{lab:"動詞",say:"to invite"}];
+  HET["lead"] = [{lab:"帶領",say:"to lead"},{lab:"鉛",say:"a lead pipe",tts:"a led pipe"}];
+  HET["learned"] = [{lab:"有學問的",say:"a learned professor"},{lab:"learn 的過去式、過去分詞",say:"I learned"}];
+  HET["live"] = [{lab:"動詞",say:"to live"},{lab:"形容詞",say:"a live show"}];
+  HET["lower"] = [{lab:"動詞",say:"to lower"}];
+  HET["minute"] = [{lab:"名詞",say:"one minute"},{lab:"形容詞",say:"a minute detail",tts:"a my-nyoot detail"}];
+  HET["moderate"] = [{lab:"形容詞",say:"very moderate"},{lab:"動詞",say:"to moderate"}];
+  HET["object"] = [{lab:"名詞",say:"a strange object"},{lab:"動詞",say:"to object"}];
+  HET["ornament"] = [{lab:"名詞",say:"an ornament"},{lab:"動詞",say:"to ornament"}];
+  HET["outright"] = [{lab:"副詞",say:"to win outright"},{lab:"形容詞",say:"an outright lie"}];
+  HET["overflow"] = [{lab:"動詞",say:"to overflow"},{lab:"名詞",say:"an overflow"}];
+  HET["overlap"] = [{lab:"動詞",say:"to overlap"},{lab:"名詞",say:"an overlap"}];
+  HET["presents"] = [{lab:"名詞",say:"birthday presents"},{lab:"動詞",say:"she presents"}];
+  HET["aged"] = [{lab:"年老的",say:"the aged"},{lab:"…歲的",say:"a child aged five"}];
+  HET["aggregate"] = [{lab:"名詞、形容詞",say:"the aggregate"},{lab:"動詞",say:"to aggregate"}];
+  HET["articulate"] = [{lab:"動詞",say:"to articulate"},{lab:"形容詞",say:"an articulate speaker"}];
+  HET["conserve"] = [{lab:"名詞",say:"a fruit conserve",tts:"a fruit kon-surv"},{lab:"動詞",say:"to conserve"}];
+  HET["correlate"] = [{lab:"名詞",say:"a correlate",tts:"a corra-lit"},{lab:"動詞",say:"to correlate"}];
+  HET["costume"] = [{lab:"名詞",say:"a costume"},{lab:"動詞",say:"to costume"}];
+  HET["degenerate"] = [{lab:"形容詞、名詞",say:"a degenerate"},{lab:"動詞",say:"to degenerate"}];
+  HET["diffuse"] = [{lab:"動詞",say:"to diffuse"},{lab:"形容詞",say:"diffuse light"}];
+  HET["essay"] = [{lab:"名詞",say:"an essay"},{lab:"動詞",say:"to essay",tts:"to eh-SAY"}];
+  HET["excerpt"] = [{lab:"名詞",say:"an excerpt"},{lab:"動詞",say:"to excerpt"}];
+  HET["farewell"] = [{lab:"名詞、動詞",say:"a fond farewell"},{lab:"形容詞",say:"a farewell party"}];
+  HET["initiate"] = [{lab:"名詞、形容詞",say:"an initiate"},{lab:"動詞",say:"to initiate"}];
+  HET["intercept"] = [{lab:"名詞",say:"an intercept"},{lab:"動詞",say:"to intercept"}];
+  HET["intrigue"] = [{lab:"名詞",say:"an intrigue"},{lab:"動詞",say:"to intrigue"}];
+  HET["misuse"] = [{lab:"動詞",say:"to misuse"},{lab:"名詞",say:"the misuse"}];
+  HET["mouth"] = [{lab:"名詞",say:"a mouth"},{lab:"動詞",say:"to mouth the words"}];
+  HET["orient"] = [{lab:"名詞",say:"the Orient"},{lab:"動詞",say:"to orient"}];
+  HET["overestimate"] = [{lab:"名詞",say:"an overestimate"},{lab:"動詞",say:"to overestimate"}];
+  HET["overlook"] = [{lab:"名詞",say:"a scenic overlook"},{lab:"動詞",say:"to overlook"}];
+  HET["overpass"] = [{lab:"名詞",say:"an overpass"},{lab:"動詞",say:"to overpass"}];
+  HET["overrun"] = [{lab:"動詞",say:"to overrun"},{lab:"名詞",say:"a cost overrun"}];
+  HET["oversupply"] = [{lab:"名詞",say:"an oversupply"},{lab:"動詞",say:"to oversupply"}];
+  HET["overuse"] = [{lab:"名詞",say:"the overuse"},{lab:"動詞",say:"to overuse"}];
+  HET["postulate"] = [{lab:"動詞",say:"to postulate"},{lab:"名詞",say:"a postulate"}];
+  HET["precipitate"] = [{lab:"動詞",say:"to precipitate"},{lab:"形容詞",say:"a precipitate decision"}];
+  HET["refill"] = [{lab:"動詞",say:"to refill"},{lab:"名詞",say:"a refill"}];
+  HET["regiment"] = [{lab:"名詞",say:"a regiment"},{lab:"動詞",say:"to regiment"}];
+  HET["replay"] = [{lab:"動詞",say:"to replay"},{lab:"名詞",say:"a replay"}];
+  HET["reset"] = [{lab:"名詞",say:"a reset"},{lab:"動詞",say:"to reset"}];
+  HET["rethink"] = [{lab:"名詞",say:"a rethink"},{lab:"動詞",say:"to rethink"}];
+  HET["reuse"] = [{lab:"名詞",say:"the reuse"},{lab:"動詞",say:"to reuse"}];
+  HET["rewrite"] = [{lab:"名詞",say:"a rewrite"},{lab:"動詞",say:"to rewrite"}];
+  HET["subordinate"] = [{lab:"名詞、形容詞",say:"a subordinate"},{lab:"動詞",say:"to subordinate"}];
+  HET["syndicate"] = [{lab:"名詞",say:"a syndicate"},{lab:"動詞",say:"to syndicate"}];
+  HET["transform"] = [{lab:"名詞",say:"a transform"},{lab:"動詞",say:"to transform"}];
+  HET["underestimate"] = [{lab:"名詞",say:"an underestimate"},{lab:"動詞",say:"to underestimate"}];
+  HET["upstairs"] = [{lab:"副詞",say:"to go upstairs"},{lab:"形容詞",say:"an upstairs window"},{lab:"名詞",say:"the upstairs"}];
+  HET["warehouse"] = [{lab:"名詞",say:"a warehouse"},{lab:"動詞",say:"to warehouse"}];
+  HET["accents"] = [{lab:"名詞",say:"the accents"},{lab:"動詞",say:"he accents"}];
+  HET["associates"] = [{lab:"動詞",say:"she associates"},{lab:"名詞",say:"business associates"}];
+  HET["compliments"] = [{lab:"名詞",say:"nice compliments"},{lab:"動詞",say:"he compliments"}];
+  HET["conflicts"] = [{lab:"名詞",say:"two conflicts"},{lab:"動詞",say:"it conflicts"}];
+  HET["contests"] = [{lab:"名詞",say:"two contests"},{lab:"動詞",say:"he contests"}];
+  HET["contracts"] = [{lab:"名詞",say:"two contracts"},{lab:"動詞",say:"it contracts"}];
+  HET["converts"] = [{lab:"動詞",say:"she converts"},{lab:"名詞",say:"new converts"}];
+  HET["documents"] = [{lab:"名詞",say:"the documents"},{lab:"動詞",say:"she documents"}];
+  HET["increases"] = [{lab:"名詞",say:"price increases"},{lab:"動詞",say:"it increases"}];
+  HET["lives"] = [{lab:"名詞複數，life",say:"many lives"},{lab:"動詞，live",say:"he lives"}];
+  HET["objects"] = [{lab:"名詞",say:"strange objects"},{lab:"動詞",say:"she objects"}];
+  HET["overlooks"] = [{lab:"名詞",say:"scenic overlooks"},{lab:"動詞",say:"he overlooks"}];
+  HET["protests"] = [{lab:"名詞",say:"street protests"},{lab:"動詞",say:"he protests"}];
+  HET["rebels"] = [{lab:"動詞",say:"he rebels"},{lab:"名詞",say:"the rebels"}];
+  HET["rejects"] = [{lab:"名詞",say:"the rejects"},{lab:"動詞",say:"she rejects"}];
+  HET["subjects"] = [{lab:"名詞",say:"school subjects"},{lab:"動詞",say:"it subjects"}];
+  HET["transfers"] = [{lab:"動詞",say:"she transfers"},{lab:"名詞",say:"two transfers"}];
+  HET["transforms"] = [{lab:"名詞",say:"the transforms"},{lab:"動詞",say:"it transforms"}];
+  HET["perfect"] = [{lab:"形容詞",say:"a perfect day"},{lab:"動詞",say:"to perfect"}];
+  HET["permit"] = [{lab:"名詞",say:"a permit"},{lab:"動詞",say:"to permit"}];
+  HET["present"] = [{lab:"形容詞、名詞",say:"a birthday present"},{lab:"動詞",say:"to present"}];
+  HET["produce"] = [{lab:"動詞",say:"to produce"},{lab:"名詞",say:"fresh produce",tts:"fresh proh-doos"}];
+  HET["progress"] = [{lab:"名詞",say:"some progress"},{lab:"動詞",say:"to progress"}];
+  HET["project"] = [{lab:"名詞",say:"a project"},{lab:"動詞",say:"to project"}];
+  HET["protest"] = [{lab:"名詞",say:"a protest"},{lab:"動詞",say:"to protest",tts:"to pruh-test"}];
+  HET["read"] = [{lab:"現在式",say:"to read"},{lab:"過去式",say:"read it yesterday",tts:"red it yesterday"}];
+  HET["rebel"] = [{lab:"動詞",say:"to rebel"},{lab:"名詞",say:"a rebel"}];
+  HET["record"] = [{lab:"名詞",say:"a world record",tts:"a world reck-erd"},{lab:"動詞",say:"to record"}];
+  HET["refund"] = [{lab:"名詞",say:"a refund"},{lab:"動詞",say:"to refund"}];
+  HET["refuse"] = [{lab:"名詞",say:"household refuse",tts:"household ref-yoos"},{lab:"動詞",say:"to refuse"}];
+  HET["reject"] = [{lab:"動詞",say:"to reject"},{lab:"名詞",say:"a reject"}];
+  HET["resume"] = [{lab:"動詞",say:"to resume"},{lab:"名詞",say:"a resume",tts:"a rez-uh-may"}];
+  HET["row"] = [{lab:"一排或划船",say:"to row a boat"},{lab:"爭吵",say:"a family row",tts:"a family rau"}];
+  HET["sake"] = [{lab:"名詞",say:"for the sake of"}];
+  HET["segment"] = [{lab:"名詞",say:"a segment"},{lab:"動詞",say:"to segment"}];
+  HET["separate"] = [{lab:"形容詞",say:"two separate rooms"},{lab:"動詞",say:"to separate",tts:"to sep-uh-rate"}];
+  HET["sewer"] = [{lab:"下水道",say:"a sewer pipe",tts:"a soo-er pipe"},{lab:"縫紉的人",say:"a skilled sewer",tts:"a skilled so-er"}];
+  HET["sow"] = [{lab:"名詞",say:"a sow",tts:"a sau"},{lab:"動詞",say:"to sow seeds"}];
+  HET["subject"] = [{lab:"名詞、形容詞",say:"a subject"},{lab:"動詞",say:"to subject"}];
+  HET["supplement"] = [{lab:"名詞",say:"a supplement"},{lab:"動詞",say:"to supplement"}];
+  HET["survey"] = [{lab:"動詞",say:"to survey"},{lab:"名詞",say:"a survey"}];
+  HET["suspect"] = [{lab:"動詞",say:"to suspect",tts:"to suh-spect"},{lab:"名詞、形容詞",say:"a suspect"}];
+  HET["tear"] = [{lab:"名詞",say:"tears in her eyes"},{lab:"動詞",say:"to tear paper",tts:"to tare paper"}];
+  HET["torment"] = [{lab:"名詞",say:"a torment"},{lab:"動詞",say:"to torment"}];
+  HET["transfer"] = [{lab:"動詞",say:"to transfer"},{lab:"名詞",say:"a transfer"}];
+  HET["transplant"] = [{lab:"動詞",say:"to transplant"},{lab:"名詞",say:"a transplant"}];
+  HET["transport"] = [{lab:"動詞",say:"to transport"},{lab:"名詞",say:"public transport"}];
+  HET["underline"] = [{lab:"動詞",say:"to underline"}];
+  HET["update"] = [{lab:"名詞",say:"an update"},{lab:"動詞",say:"to update"}];
+  HET["upset"] = [{lab:"名詞",say:"an upset"},{lab:"動詞、形容詞",say:"to upset"}];
+  HET["use"] = [{lab:"名詞",say:"the use of"},{lab:"動詞",say:"to use"}];
+  HET["used"] = [{lab:"一般",say:"a used car"},{lab:"used to",say:"I used to"}];
+  HET["wind"] = [{lab:"名詞",say:"the wind"},{lab:"動詞",say:"to wind a clock"}];
+  HET["wound"] = [{lab:"傷口",say:"a wound"},{lab:"wind 的過去式",say:"he wound it"}];
   /*HET-END*/
   function normw(word) { return String(word == null ? '' : word).trim().toLowerCase(); }
-  function het(word) { var v = HET[normw(word)]; return v ? v.slice() : null; }
+  function het(word) { var k = normw(word); return Object.prototype.hasOwnProperty.call(HET, k) ? HET[k].slice() : null; }
 
   var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -322,20 +462,42 @@ a{color:var(--crimson)}.hide{display:none!important}
     var v = Object.prototype.hasOwnProperty.call(HET, hk) ? HET[hk] : null;  // constructor、toString 這類字不能取到物件內建的東西
     if (!v || !HET_SPK) return '';
     return '<span class="spkset">' + v.map(function (x) {
-      var say = esc(x.say);
-      return '<button class="spk spkv" type="button" data-w="' + say + '" aria-label="聽 ' + say + ' 的發音" title="聽發音">' +
+      var say = esc(x.say), tts = esc(x.tts || x.say);
+      return '<button class="spk spkv" type="button" data-w="' + tts + '" aria-label="聽 ' + say + ' 的發音" title="聽發音">' +
         SVG + '<span class="spkt">' + say + '</span></button>';
     }).join('') + '</span>';
   }
 
   function html(word, withHet) {
-    if (withHet && HET[normw(word)]) return hetHtml(word);
+    if (Object.prototype.hasOwnProperty.call(HET, normw(word))) return hetHtml(word);
     if (!ok(word)) return '';
     var w = esc(String(word).trim());
     return '<button class="spk" type="button" data-w="' + w + '" aria-label="聽 ' + w + ' 的發音" title="聽發音">' + SVG + '</button>';
   }
 
+  /* 只要某個詞性的喇叭（同義字、名詞清單這類依詞性排的頁面用）。pos 寫 'n.'、'v.'、'adj.'、'adv.'；
+   * 標示是意思而不是詞性的字，在下面對照；挑不出來就全部保留。 */
+  var POSZH = { 'n.': '名詞', 'v.': '動詞', 'adj.': '形容詞', 'adv.': '副詞' };
+  var SENSE = { '有學問的': '形容詞', 'learn 的過去式、過去分詞': '動詞', '一般': '形容詞', 'used to': '動詞',
+    '低音': '名詞、形容詞', '鱸魚': '名詞', '鴿子': '名詞', 'dive 的過去式': '動詞', '傷口': '名詞、動詞', 'wind 的過去式': '動詞',
+    '打擊': '名詞、動詞', '自助餐': '名詞', '現在式': '動詞', '過去式': '動詞', 'bless 的過去式、過去分詞': '動詞',
+    '帶領': '動詞', '鉛': '名詞', '鞠躬': '動詞', '弓、蝴蝶結': '名詞', '一排或划船': '名詞、動詞', '爭吵': '名詞',
+    '下水道': '名詞', '年老的': '形容詞', '…歲的': '形容詞', '無效': '形容詞', '病弱者': '名詞', '割草': '動詞', '乾草堆': '名詞', '縫紉的人': '名詞' };
+  function byPos(word, pos) {
+    var v = het(word), all = html(word);
+    var want = String(pos).split('/').map(function (x) { return POSZH[x]; }).filter(Boolean);
+    if (!v || !want.length || !all) return all;
+    var box = document.createElement('span'); box.innerHTML = all;
+    var bs = [].slice.call(box.querySelectorAll('.spkv'));
+    var keep = bs.filter(function (b, i) { var l = v[i].lab, z = SENSE[l] || l; return want.some(function (x) { return z.indexOf(x) >= 0; }); });
+    if (!keep.length || keep.length === bs.length) return all;
+    bs.forEach(function (b) { if (keep.indexOf(b) < 0) b.parentNode.removeChild(b); });
+    return box.innerHTML;
+  }
+
   function el(word) {
+    var set = hetHtml(word);
+    if (set) { var t = document.createElement('span'); t.innerHTML = set; return t.firstChild; }
     if (!ok(word)) return null;
     var b = document.createElement('button');
     b.className = 'spk'; b.type = 'button';
@@ -352,9 +514,10 @@ a{color:var(--crimson)}.hide{display:none!important}
     '.tts .spk{display:inline-flex;align-items:center;justify-content:center}' +
     '.spk:hover,.spk.playing{border-color:var(--crimson,#AE3626);background:var(--crimson,#AE3626);color:var(--paper-card,#fff)}' +
     '.spk svg{width:1em;height:1em;display:block;fill:currentColor;margin:0;flex:none}' +
-    '.spkset{display:none;flex-wrap:wrap;gap:.3rem .4rem;margin:.2rem 0 0 .45rem;vertical-align:middle}' +
+    '.spkset{display:none;flex-wrap:wrap;gap:.3rem .4rem;margin:.2rem 0 0 .45rem;vertical-align:middle;max-width:100%;text-indent:0;white-space:normal}' +
     '.tts .spkset{display:inline-flex}' +
-    '.spkv{display:none;margin-left:0;font-size:.82rem;white-space:nowrap}' +
+    '.spkv{display:none;margin-left:0;font-size:.82rem;max-width:100%;min-height:36px}' +
+    '@media print{.spk,.spkset{display:none !important}}' +
     '.tts .spkv{display:inline-flex;align-items:center;gap:.35rem}' +
     '.spkv .spkt{line-height:1.2;font-family:system-ui,-apple-system,"Noto Sans TC","Segoe UI",sans-serif;font-weight:500}' +
     '.spk-help{display:none;margin:.7rem 0;padding:.6rem .85rem;border:1px solid rgba(128,110,80,.35);border-radius:6px;background:rgba(128,110,80,.08);font-size:.92rem;line-height:1.7}' +
@@ -476,7 +639,7 @@ a{color:var(--crimson)}.hide{display:none!important}
     }
   }
 
-  window.SPK = { ok: ok, html: html, el: el, attach: attach, het: het, nospk: NOSPK.slice() };
+  window.SPK = { byPos: byPos, ok: ok, html: html, el: el, attach: attach, het: het, nospk: NOSPK.slice() };
 })();
 
 </script>
@@ -1374,7 +1537,7 @@ function next(){
   $('stg').textContent=run.timed?'第 '+stageOf(run.score)+' 關':'練習';
   $('srcl').textContent=[srcName(it),lvName(it)].filter(Boolean).join('　');
   $('word').textContent=it.w;$('word').classList.toggle('long',/[^ ]{14}/.test(it.w));
-  $('sub').innerHTML='<span class="pos">'+esc(it.p)+'</span>'+kkHtml(it.k)+(window.SPK?SPK.html(say(it.w),true):'');
+  $('sub').innerHTML='<span class="pos">'+esc(it.p)+'</span>'+kkHtml(it.k)+(window.SPK?'<span class="qf">'+(SPK.byPos||SPK.html)(say(it.w),it.p)+'</span>':'');
   {const c=[it].concat(it.d.map(j=>W[j]));run.opts=run.k?shufBy(c,(run.k+it.i*7919)%2147483646+1):shuf(c)}
   $('opts').innerHTML=run.opts.map((o,n)=>'<button class="opt" data-n="'+n+'"><span class="n">'+(n+1)+'.</span><span>'+esc(o.g)+'</span></button>').join('');
   $('fb').innerHTML='';$('nextw').innerHTML='';upd();window.scrollTo(0,0);$('word').focus({preventScroll:true});

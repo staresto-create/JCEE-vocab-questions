@@ -132,6 +132,7 @@ mark{background:var(--okb);color:inherit;font-weight:700;padding:0 3px;border-ra
 .foot{margin-top:24px}
 .bonus{right:12px;top:20px;z-index:2}
 h1{text-wrap:balance}.nw{white-space:nowrap}.hud{grid-template-columns:auto auto minmax(min-content,1fr) auto auto}.tabs small{white-space:nowrap}.note,.big small{text-wrap:pretty}
+.qf .spkv:only-child .spkt{display:none}
 </style></head><body><div class="wrap">
 <section id="home">
 <h1 id="hh" tabindex="-1">限時選義：<span class="nw">龍騰 B3 L7–L9</span>、<span class="nw">《核心字彙》第 4 冊</span> <span class="nw">U17–U20</span></h1>
@@ -948,7 +949,7 @@ function nextW(it){
   if(run.timed)run.used.add(wk(it.w));if(run.kind!=='R')mark(it);
   $('srcl').textContent=[srcName(it),lvName(it)].filter(Boolean).join('　');
   $('word').textContent=it.w;$('word').classList.toggle('long',/[^ ]{14}/.test(it.w));
-  $('sub').innerHTML='<span class="pos">'+esc(it.p)+'</span>'+kkHtml(it.k)+(window.SPK?SPK.html(say(it.w),true):'');
+  $('sub').innerHTML='<span class="pos">'+esc(it.p)+'</span>'+kkHtml(it.k)+(window.SPK?'<span class="qf">'+(SPK.byPos||SPK.html)(say(it.w),it.p)+'</span>':'');
   run.opts=shuf([it].concat(it.d.map(j=>W[j])));
   $('opts').innerHTML=run.opts.map((o,n)=>'<button class="opt" data-n="'+n+'"><span class="n">'+(n+1)+'.</span><span>'+esc(o.g)+'</span></button>').join('');
 }

@@ -21,6 +21,15 @@
   (document.head || document.documentElement).appendChild(st);
 
   var AB = { '名詞': 'n.', '動詞': 'v.', '形容詞': 'adj.', '副詞': 'adv.' };
+  /* 照課本編排的頁面（段考、課本單字、單字書）沿用課本的 n.、v.；其他頁面寫名詞、動詞 */
+  var BOOK = /\/(class|textbook)\/|core-vocab|zishi|b3-l7/.test(location.pathname);
+  var ZH = {};
+  Object.keys(AB).forEach(function (k) { ZH[AB[k]] = k; });
+  function zhLab(lab) {
+    var a = String(lab).split('/'), pos = a.every(function (z) { return ZH[z]; });
+    if (!pos) return a.join('、');
+    return BOOK ? lab : a.map(function (z) { return ZH[z]; }).join('、');
+  }
   function esc(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -28,7 +37,7 @@
     if (raw.indexOf('　') < 0) return '[' + esc(raw) + ']';
     return raw.split('　').map(function (x) {
       var m = /^（(.+?)）(.+)$/.exec(x);
-      return '<i>' + (m ? m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/') + ' [' + esc(m[2]) + ']' : '[' + esc(x) + ']') + '</i>';
+      return '<i>' + (m ? zhLab(m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/')) + ' [' + esc(m[2]) + ']' : '[' + esc(x) + ']') + '</i>';
     }).join(' ');
   }
   function parts(word) {
@@ -36,7 +45,8 @@
     if (!r) return [];
     return r.split('　').map(function (x) {
       var m = r.indexOf('　') >= 0 && /^（(.+?)）(.+)$/.exec(x);
-      return m ? { lab: m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/'), kk: m[2] } : { lab: '', kk: x };
+      var lab = m ? m[1].split('、').map(function (z) { return AB[z] || esc(z); }).join('/') : '';
+      return m ? { lab: lab, zh: zhLab(lab), kk: m[2] } : { lab: '', zh: '', kk: x };
     });
   }
   /* 合併寫法（例如 refine（ment））查不到時，用括號前的單字的音標 */

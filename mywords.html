@@ -457,7 +457,7 @@ function render(){
 var PRN={full:33,blank:25,first:4,ans:58};
 function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
 function lvShort(e){if(!e)return '';if(e.kd==='片語')return '片語';if(e.kd==='超綱')return '詞彙表以外';return e.lv?'第 '+e.lv+' 級':''}
-function kkTxt(w){try{if(!window.KK||!KK.parts)return '';var p=KK.parts(w);if(!p||!p.length)return '';return p.map(function(x){return (x.lab?x.lab+' ':'')+'['+x.kk+']'}).join(' ')}catch(e){return ''}}
+function kkTxt(w){try{if(!window.KK||!KK.parts)return '';var p=KK.parts(w);if(!p||!p.length)return '';return p.map(function(x){return (x.zh?x.zh+' ':'')+'['+x.kk+']'}).join(' ')}catch(e){return ''}}
 function prRange(n){
   if(radio('prRng')!=='part')return {a:1,b:n,ok:n>0};
   var a=parseInt($('prA').value,10),b=parseInt($('prB').value,10);

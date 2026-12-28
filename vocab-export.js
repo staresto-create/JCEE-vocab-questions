@@ -55,7 +55,7 @@
     if (!window.KK || !KK.parts) return '';
     var p = KK.parts(w);
     if (!p || !p.length) return '';
-    return p.map(function (x) { return (x.lab ? x.lab + ' ' : '') + '[' + x.kk + ']'; }).join(' ');
+    return p.map(function (x) { return (x.zh ? x.zh + ' ' : '') + '[' + x.kk + ']'; }).join(' ');
   }
 
   function line(w, d, withKk) {

@@ -225,7 +225,7 @@ var $=function(i){return document.getElementById(i)},on={},q='';
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 [2,3,4,5,6].forEach(function(l){on[l]=1;var b=document.createElement('button');b.type='button';b.textContent='第 '+l+' 級';b.setAttribute('aria-pressed','true');
 b.onclick=function(){on[l]=on[l]?0:1;b.setAttribute('aria-pressed',on[l]?'true':'false');draw()};$('lvRow').appendChild(b)});
-function spk(w){if(!window.SPK)return'';var h=SPK.html(w,true);if(h.indexOf('spkv')<0)return h;var t=document.createElement('div');t.innerHTML=h;var bs=[].slice.call(t.querySelectorAll('button.spkv')),keep=bs.filter(function(b){return /^(a|an|the|fresh) /.test(b.getAttribute('data-w')||'')});if(!keep.length||keep.length===bs.length)return h;bs.forEach(function(b){if(keep.indexOf(b)<0)b.parentNode.removeChild(b)});return t.innerHTML}
+function spk(w){return window.SPK?(SPK.byPos||SPK.html)(w,'adv.'):''}
 function kk(w){if(!window.KK)return'';var v=KK.parts(w),m=v.filter(function(x){return x.lab&&x.lab.split('/').indexOf('adv.')>=0});if(m.length)v=m;return '<span class="kks">'+v.map(function(x){return '<span class="kkv">['+esc(x.kk)+']</span>'}).join('')+'</span>'}
 function chip(h){return '<a class="'+(h[4]?'ans':'')+'" href="../'+(h[0].indexOf('ZK')===0?'zhikao':'gsat')+'/#q-'+h[0]+'">'+h[1]+' '+h[2]+'第 '+h[3]+' 題'+(h[5]?' · '+esc(h[5]):'')+'</a>'}
 function item(e){var u=encodeURIComponent(e.w),h=e.h.slice(0,2).map(chip).join('');
