@@ -186,7 +186,7 @@ function exOf(e){var x=EX[e.key];if(x)return x;var k=Object.keys(e.forms);for(va
 function exGloss(x){return x&&x.z?((x.p&&!/^[a-z.\/]+\.\s/.test(x.z))?x.p+' ':'')+x.z:'';}
 function glossOf(e){
   if(e.out){var le=LEX[e.key];if(le&&le.g&&!le.tb)return plain(le.g);var xg=exGloss(exOf(e));if(xg)return xg;return (le&&le.g)?plain(le.g):'';}
-  var p=POLY[e.key]; if(p)return p.fam&&p.test?p.fam+'；'+p.test:(p.fam||p.test||'');
+  var p=POLY[e.key]; if(p&&String(p.w).toLowerCase()===e.key)return p.fam&&p.test?p.fam+'；'+p.test:(p.fam||p.test||'');
   if(LEX[e.key]&&LEX[e.key].g)return plain(LEX[e.key].g);
   /* 補充字表是逐字查證的，詞性不同的字（例如 amaze 與 amazement 同組）要優先用它，不能借同組字的釋義 */
   var xg2=exGloss(EX[e.key]);if(xg2)return xg2;
@@ -272,9 +272,11 @@ function loadTb(){
   return tbLoading;
 }
 function load(){
-  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=92').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
+  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=93').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
     D=r[0];setup(D.rows);
     if(r[1])r[1].w.forEach(function(x){POLY[String(x.w).toLowerCase()]=x;});
+    // 卡片教的是複數形的字（goods、proceeds），查複數形也要連得到卡片
+    if(r[1])r[1].w.forEach(function(x){if(x.ans===x.w+'s'&&x.test&&x.test.indexOf(x.ans+'（')===0){var k=x.ans.toLowerCase();if(!POLY[k])POLY[k]=x;}});
     if(r[2]){var W=r[2].words;Object.keys(W).forEach(function(k){LEX[k.toLowerCase()]=W[k];});}
     if(r[3]){var G=r[3].words||{};Object.keys(G).forEach(function(k){EX[k.toLowerCase()]=G[k];});(r[3].skip||[]).forEach(function(k){SKIP[String(k).toLowerCase()]=1;});}
   });
