@@ -37,7 +37,7 @@ var PLACE={};'taiwan taiwanese france paris germany berlin italy rome spain madr
 var BASIC={};'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety fourth fifth sixth seventh eighth ninth tenth could might should would ought does did monday tuesday wednesday thursday friday saturday sunday january february april june july august september october november december according mr mrs ms dr ok oh hi bye ones tens hundreds thousands cm kg km mm ml co non anti pre pro th st nd rd'.split(' ').forEach(function(w){BASIC[w]=1;});
 var SKIP={};
 /* 詞彙表沒有單獨收的常用片語字（according to），不要還原成第 5 級的 accord */
-var NOLEM={according:1,insure:1,discord:1};
+var NOLEM={according:1,insure:1,discord:1,impale:1,inhere:1};
 /* 文章裡的人名（Saint Phalle、Foster’s rule 等），不當一般單字 */
 var NAMES=/Saint Phalle|J\. Bristol Foster|Foster['’]s rule|Mrs\. Tuck|Grace Wambui/g;
 var DBL=/([b-df-hj-np-tv-z])\1$/;
@@ -55,6 +55,7 @@ function setup(rows){
   }
 }
 function look(f){var i=IDX[f];return i?ROWS[i-1]:null;}
+var CVC=/(^|[^aeiou])[aeiou][^aeiouwxy]$/;
 function cands(t){
   var c=[],n=t.length;
   if(IRR[t])c.push(IRR[t]);
@@ -63,8 +64,8 @@ function cands(t){
   if(n>4&&/oes$/.test(t))c.push(t.slice(0,-2));
   if(n>2&&/s$/.test(t))c.push(t.slice(0,-1));
   if(n>3&&/ied$/.test(t))c.push(t.slice(0,-3)+'y');
-  if(n>2&&/ed$/.test(t)){var b=t.slice(0,-2);c.push(b);c.push(b+'e');if(DBL.test(b))c.push(b.slice(0,-1));}
-  if(n>4&&/ing$/.test(t)){var s=t.slice(0,-3);c.push(s);c.push(s+'e');if(DBL.test(s))c.push(s.slice(0,-1));if(/ying$/.test(t))c.push(t.slice(0,-4)+'ie');}
+  if(n>2&&/ed$/.test(t)){var b=t.slice(0,-2);if(CVC.test(b)){c.push(b+'e');c.push(b);}else{c.push(b);c.push(b+'e');}if(DBL.test(b))c.push(b.slice(0,-1));}
+  if(n>4&&/ing$/.test(t)){var s=t.slice(0,-3);if(CVC.test(s)){c.push(s+'e');c.push(s);}else{c.push(s);c.push(s+'e');}if(DBL.test(s))c.push(s.slice(0,-1));if(/ying$/.test(t))c.push(t.slice(0,-4)+'ie');}
   if(n>3&&/ier$/.test(t))c.push(t.slice(0,-3)+'y');
   if(n>3&&/iest$/.test(t))c.push(t.slice(0,-4)+'y');
   if(n>3&&/er$/.test(t)){var e=t.slice(0,-2);c.push(e);c.push(e+'e');if(DBL.test(e))c.push(e.slice(0,-1));}
@@ -271,7 +272,7 @@ function loadTb(){
   return tbLoading;
 }
 function load(){
-  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=89').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
+  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=90').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
     D=r[0];setup(D.rows);
     if(r[1])r[1].w.forEach(function(x){POLY[String(x.w).toLowerCase()]=x;});
     if(r[2]){var W=r[2].words;Object.keys(W).forEach(function(k){LEX[k.toLowerCase()]=W[k];});}

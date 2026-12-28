@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>形似字辨析：拼法相近的字怎麼分 · 學測、指考英文題庫</title>
-<meta name="description" content="950 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
+<meta name="description" content="1000 多組拼法相近、容易看錯用錯的英文單字（如 affect／effect、adapt／adopt），附 KK 音標、發音、意思與搭配詞比較、例句、小練習和歷屆試題紀錄；可用英文、中文或組號查。">
 <style>
 :root{--paper:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--soft:#5B5648;--rule:#DCD3BB;--red:#AE3626;--sage:#3E6E52;--sagebg:#E6EEE4;--gold:#8A6720;color-scheme:light dark;--paper-card:#FFFDF7;--crimson:#AE3626}
 @media screen and (prefers-color-scheme:dark){:root{--paper:#1B1916;--card:#25221d;--paper-card:#25221d;--ink:#F2F0EE;--soft:#DAD8D3;--rule:#4a4437;--red:#F0A89E;--crimson:#E4B6B0;--sage:#8cc2a1;--sagebg:#26332a;--gold:#D9B56A}}
@@ -127,7 +127,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=9')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=11')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -137,16 +137,16 @@ var byId=Object.create(null),byWord=Object.create(null);
 all.forEach(function(g){byId[g.id]=g;g.t.forEach(function(w){(byWord[w]=byWord[w]||[]).push(g)})});
 function title(g){return g.new?g.tr.map(function(r){return esc(r).replace(/\x01/g,'<span class="red">').replace(/\x02/g,'</span>')}).join('／'):esc(g.t.join('／'))}
 function gist(g){var a=g.rows.map(function(r){return r.zh.split('\n')[0].replace(/（[^）]*）/g,'').split(/[、；，]/)[0]});
-  return a.map(function(x,i){return a.indexOf(x)!==a.lastIndexOf(x)?x+'（'+({'n.':'名詞','v.':'動詞','adj.':'形容詞','adv.':'副詞'}[g.rows[i].pos.split(/[\/／（]/)[0]]||g.rows[i].pos)+'）':x}).join('・')}
+  var P=function(i){return {'n.':'名詞','v.':'動詞','adj.':'形容詞','adv.':'副詞'}[g.rows[i].pos.split(/[\/／（]/)[0]]||g.rows[i].pos};return a.map(function(x,i){return a.some(function(y,j){return y===x&&P(j)!==P(i)})?x+'（'+P(i)+'）':x}).filter(function(x,i,o){return o.indexOf(x)===i}).join('・')}
 var tab='all',limit=20,lastY=0,lvf='';
-function norm(s){return s.normalize('NFKC').replace(/[\u2018\u2019\u02BC]/g,"'").toLowerCase().replace(/[.?!。？！]+/g,' ').trim()}
+function norm(s){return s.replace(/\s+/g,' ').normalize('NFKC').replace(/[\u2018\u2019\u02BC]/g,"'").toLowerCase().replace(/[.?!。？！]+/g,' ').trim()}
 var forms=Object.create(null);
 function addForm(f,id,base){(forms[f]=forms[f]||[]).push([id,base])}
 all.forEach(function(g){g.t.forEach(function(w){
   var e=w.replace(/e$/,''),y=w.replace(/y$/,'i');
-  [w+'s',w+'es',w+'d',w+'ed',w+'ing',w+'ly',e+'ing',e+'ed',y+'es',y+'ed',y+'ly',w+w.slice(-1)+'ed',w+w.slice(-1)+'ing'].forEach(function(f){var bad={plan:/^(planed|planes)$/,past:/^(pastes|pasted|pasting)$/,these:/^theses$/,come:/^comely$/,near:/^nearly$/,no:/^nod$/,see:/^seed$/,stab:/^stably$/,sit:/^(sites|sited)$/,bear:/^beard$/,grin:/^grind$/,even:/^evening$/,strip:/^(striped|stripes)$/,hop:/^(hoped|hopes|hoping)$/,port:/^portly$/,like:/^likely$/,cap:/^(caped|capes|caping)$/,corps:/^corpses$/,heroin:/^heroines$/,pin:/^(pined|pines|pining)$/,pros:/^(prosed|proses|prosing)$/,rap:/^(raped|rapes|raping)$/,rob:/^(robed|robes|robing)$/,scar:/^(scared|scares|scaring)$/,scrap:/^(scraped|scrapes|scraping)$/,suit:/^suites$/,tap:/^(taped|tapes|taping)$/,unit:/^(united|unites|uniting)$/,dye:/^dying$/,cast:/^castes$/,suite:/^suited$/,spin:/^(spined|spines|spining)$/,bar:/^(bared|bares|baring)$/,bath:/^(bathed|bathes)$/,breath:/^(breathed|breathes|breathing)$/,cloth:/^clothed$/,moral:/^morales$/,sing:/^singed$/};if(f!==w&&!(/^(to|too|two|them|they|these|there|three|most|almost)$/.test(w)&&f!=='mostly')&&!(Object.prototype.hasOwnProperty.call(bad,w)&&bad[w].test(f)))addForm(f,g.id,w)});
+  [w+'s',w+'es',w+'d',w+'ed',w+'ing',w+'ly',e+'ing',e+'ed',y+'es',y+'ed',y+'ly',w+w.slice(-1)+'ed',w+w.slice(-1)+'ing'].forEach(function(f){var bad={plan:/^(planed|planes|planing)$/,past:/^(pastes|pasted|pasting)$/,these:/^theses$/,come:/^comely$/,near:/^nearly$/,no:/^nod$/,see:/^seed$/,stab:/^stably$/,sit:/^(sites|sited|siting)$/,bear:/^beard$/,grin:/^grind$/,even:/^evening$/,strip:/^(striped|stripes|striping)$/,hop:/^(hoped|hopes|hoping)$/,port:/^portly$/,like:/^likely$/,cap:/^(caped|capes|caping)$/,corps:/^corpses$/,heroin:/^heroines$/,pin:/^(pined|pines|pining)$/,pros:/^(prosed|proses|prosing)$/,rap:/^(raped|rapes|raping)$/,rob:/^(robed|robes|robing)$/,scar:/^(scared|scares|scaring)$/,scrap:/^(scraped|scrapes|scraping)$/,suit:/^suites$/,tap:/^(taped|tapes|taping)$/,unit:/^(united|unites|uniting)$/,dye:/^dying$/,cast:/^castes$/,suite:/^(suited|suiting)$/,spin:/^(spined|spines|spining)$/,bar:/^(bared|bares|baring)$/,bath:/^(bathed|bathes)$/,breath:/^(breathed|breathes|breathing)$/,cloth:/^(clothed|clothes|clothing)$/,moral:/^morales$/,sing:/^singed$/,star:/^(stared|stares|staring)$/,envelope:/^(enveloped|enveloping|enveloply)$/,angel:/^angeles$/,envelop:/^envelopes$/,caste:/^(casted|casting)$/,premier:/^(premiered|premieres|premiering)$/,quit:/^(quites|quited|quiting)$/,quite:/^(quites|quited|quiting)$/,refuge:/^(refugees)$/,severe:/^(severed|severes|severing)$/};if(f!==w&&!(/^(to|too|two|them|they|these|there|three|most|almost)$/.test(w)&&f!=='mostly')&&!(Object.prototype.hasOwnProperty.call(bad,w)&&bad[w].test(f)))addForm(f,g.id,w)});
 })});
-Object.keys(D.al).forEach(function(f){var a=D.al[f];var G=(byWord[a[1]]||[]).map(function(g){return g.id});if(G.indexOf(a[0])<0)G.unshift(a[0]);G.forEach(function(id){addForm(f,id,a[1])});if(!/^(rode|ridden|rose|risen|left|meant|woke|woken|wove|woven|came|began|begun|brought|fought|hung|made|sent|stood|wrote|written|tore|torn|learnt|leant|beaten|wives|loaves|truly|wholly|born|bore|bent|blew|blown|burnt|drew|drawn|fell|felt|ground|held|knew|known|lost|saw|seen|sought|sold|shot|sang|sung|sank|sunk|sat|slew|slain|snuck|spoke|spoken|spilt|spun|swore|sworn|swept|swam|swum|thought|took|taken|bound|pled|chose|chosen|feet|shelves|selves|lives|bases|lent|fed|knelt|shone|stuck|stung|stank|stunk|swollen|swung|told|grew|crept|fled)$/.test(f))G.forEach(function(id){addForm(f+'s',id,a[1])})});
+Object.keys(D.al).forEach(function(f){var a=D.al[f];var G=(byWord[a[1]]||[]).map(function(g){return g.id});if(G.indexOf(a[0])<0)G.unshift(a[0]);G.forEach(function(id){addForm(f,id,a[1])});if(!/^(rode|ridden|rose|risen|left|meant|woke|woken|wove|woven|came|began|begun|brought|fought|hung|made|sent|stood|wrote|written|tore|torn|learnt|leant|beaten|wives|loaves|truly|wholly|born|bore|bent|blew|blown|burnt|drew|drawn|fell|felt|ground|held|knew|known|lost|saw|seen|sought|sold|shot|sang|sung|sank|sunk|sat|slew|slain|snuck|spoke|spoken|spilt|spun|swore|sworn|swept|swam|swum|thought|took|taken|bound|pled|chose|chosen|feet|shelves|selves|lives|bases|lent|fed|knelt|shone|stuck|stung|stank|stunk|swollen|swung|told|grew|crept|fled|bled|wept|overdid|overdone|scarves|stole|stolen|wore|worn)$/.test(f))G.forEach(function(id){addForm(f+'s',id,a[1])})});
 all.forEach(function(g){g.zhs=(g.rows.map(function(r){return r.zh+(r.col?r.col.join(''):'')}).join(' ')+(g.one||'')).replace(/（(名詞|動詞|形容詞|副詞|介系詞|連接詞)）/g,'')});
 function words(q){return q.split(/\s*(?:[\/,、;]|\bvs\.?(?=\s|$)|\s)\s*/).filter(Boolean)}
 function one(g,q){
@@ -160,13 +160,13 @@ function search(q){
   var m=q.match(/^(?:第\s*)?(\d+)(?:\s*組)?$/); if(m)return byId['g'+m[1]]?[byId['g'+m[1]]]:[];
   var ws=words(q),L=[];if(ws.length>1){var long=ws.filter(function(w){return w.length>2});if(long.length)ws=long}
   all.forEach(function(g){var sc=ws.map(function(w){return one(g,w)}),hit=sc.filter(function(x){return x<9}).length;
-    if(hit)L.push([(ws.length-hit)*10+Math.min.apply(null,sc),g.new?0:1,g])});
+    if(hit)L.push([g.t.indexOf(q)>=0?-1:(ws.length-hit)*10+Math.min.apply(null,sc),g.new?0:1,g])});
   L.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
   if(ws.length>1&&L.length&&L[0][0]<10)L=L.filter(function(a){return a[0]<10});
   return L.map(function(a){return a[2]});
 }
 function dist(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var d=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return p[b.length]}
-var current=[];
+var current=[],navL=null;
 function minl(g){return Math.min.apply(null,g.rows.map(function(r){return +lvKey(r.lv)||9}))}
 function mk(g,w){var m=(g.mk||{})[w]||[],h=(m[0]?'<span class="tag">當過答案</span>':'')+(m[1]?'<span class="tag" style="border-color:var(--gold);color:var(--gold)">當過誘答</span>':'');return h?'<span class="tags">'+h+'</span>':''}
 $('tiers').innerHTML=['1','2','3','4'].map(function(t){var n=all.filter(function(g){return String(g.tier)===t}).length;return '<button type="button" data-t="'+t+'">'+TN[t]+' <small>'+n+'</small></button>'}).join('');
@@ -193,7 +193,7 @@ function render(){
   $('list').innerHTML=h;
 }
 /* 這些字大考詞彙表和考題資料都沒有，查單字頁查不到，不放連結 */
-var NOREF=['adept','compliant','currant','meddle','raze','revel','revere','revile','sever','allusion','cymbal','knead','mole','teem','planing','causal','foreword','mussel','Capitol','marital','flammable','inflammable','hare','incite','canon','precedence','pros','troupe','staring','taping','every day','may be','all ready','any one','every one'];
+var NOREF=['adept','compliant','currant','meddle','raze','revel','revere','revile','sever','allusion','cymbal','knead','mole','teem','planing','causal','foreword','mussel','Capitol','marital','flammable','inflammable','hare','incite','canon','precedence','pros','troupe','staring','taping','every day','may be','all ready','any one','every one','envelop','some time'];
 function chips(w,self){
   var h=(byWord[w]||[]).filter(function(g){return g.id!==self.id}).map(function(g){return '<button type="button" class="chip" data-go="'+g.id+'">也在：'+esc(g.t.join('／'))+'</button>'}).join('');
   (Object.prototype.hasOwnProperty.call(D.sn,w)?D.sn[w]:[]).forEach(function(s){h+=ext(SITE+'cards/#deck=cf&kind=sn&view='+s[0],'字義相近：'+esc(s[1]),'chip')});
@@ -254,7 +254,7 @@ function route(){
   var k=location.hash.slice(1),g=byId[k];
   $('listview').hidden=!!g;$('cardview').hidden=!g;
   if(g){
-    var L=current.indexOf(g)>=0?current:all,i=L.indexOf(g),p=L[i-1],n=L[i+1];
+    var L=navL&&navL.indexOf(g)>=0?navL:current.indexOf(g)>=0?current:all;navL=L;var i=L.indexOf(g),p=L[i-1],n=L[i+1];
     var nav='<div class="nav"><button type="button" data-back="1">← 清單</button><button type="button" '+(p?'data-step="'+p.id+'"':'disabled')+'>上一組</button><button type="button" '+(n?'data-step="'+n.id+'"':'disabled')+'>下一組</button></div>';
     $('cardview').innerHTML=nav+'<p class="gn">第 '+g.n+' 組</p>'+(g.new?newCard(g):oldCard(g));
     document.title=g.t.join('／')+'｜形似字辨析';
@@ -265,12 +265,12 @@ document.addEventListener('click',function(e){
   if(e.target.closest('.spk'))return;
   var t=e.target.closest('[data-go],[data-back],[data-more],[data-step],[data-opt],[data-reset],[data-q]');if(!t)return;
   var d=t.dataset;
-  if(d.go){if(!$('listview').hidden)lastY=scrollY;location.hash=d.go}
+  if(d.go){navL=null;if(!$('listview').hidden)lastY=scrollY;location.hash=d.go}
   else if(d.step){history.replaceState(null,'','#'+d.step);route()}
   else if(d.q){$('q').value=d.q;render()}
   else if(d.opt){var box=t.closest('.q'),ok=box.dataset.a.toLowerCase().split('|').indexOf(d.opt.toLowerCase())>=0;t.className=ok?'ok':'no';box.querySelector('.fb').textContent=ok?'答對了。':'再想想看。';if(ok)box.querySelector('.meta').hidden=false}
   else if(d.reset){var z=t.closest('.qz'),g=byId[location.hash.slice(1)],old=[].map.call(z.querySelectorAll('.q'),function(b){return b.querySelector('p').textContent.replace(/^\d+\. /,'')}).join('\n'),n=document.createElement('div');n.innerHTML=quiz(g,old);var nz=n.firstChild;z.replaceWith(nz);var h=nz.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView()}
-  else if(d.back){history.replaceState(null,'',location.pathname+location.search);route()}
+  else if(d.back){navL=null;history.replaceState(null,'',location.pathname+location.search);route()}
   else if(d.more){limit+=20;render()}
 });
 $('q').addEventListener('input',function(){limit=20;setLv('');render()});
