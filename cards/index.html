@@ -1596,7 +1596,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   // 直接開一張插圖卡時先猜字：答對或按「直接看答案」之前，畫面上不出現這個字、例句和插圖
   function poGuess(x) {
     $('gvScope').textContent = '一字多義　·　先猜字';
-    $('gvCard').innerHTML = '<div class="bk-head"><span class="bk-word">猜猜看</span><span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span></div>' +
+    $('gvCard').innerHTML = '<div class="bk-head"><span class="bk-word">猜猜看</span></div>' +
       '<p class="po-q">' + esc(x.t2.q) + '</p><ul class="opts">' +
       x.t2.o.map(function (o) { return '<li><button type="button" class="opt">' + esc(o) + '</button></li>'; }).join('') +
       '</ul><p class="po-msg" aria-live="polite"></p><button type="button" class="po-skip">直接看答案</button><div class="po-answer"></div>';
@@ -2473,7 +2473,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=95', { cache: 'default' })
+    fetch('polysemy_data.json?v=96', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
