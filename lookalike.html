@@ -127,7 +127,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=11')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=12')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -149,7 +149,7 @@ all.forEach(function(g){g.t.forEach(function(w){
 Object.keys(D.al).forEach(function(f){var a=D.al[f];var G=(byWord[a[1]]||[]).map(function(g){return g.id});if(G.indexOf(a[0])<0)G.unshift(a[0]);G.forEach(function(id){addForm(f,id,a[1])});if(!/^(rode|ridden|rose|risen|left|meant|woke|woken|wove|woven|came|began|begun|brought|fought|hung|made|sent|stood|wrote|written|tore|torn|learnt|leant|beaten|wives|loaves|truly|wholly|born|bore|bent|blew|blown|burnt|drew|drawn|fell|felt|ground|held|knew|known|lost|saw|seen|sought|sold|shot|sang|sung|sank|sunk|sat|slew|slain|snuck|spoke|spoken|spilt|spun|swore|sworn|swept|swam|swum|thought|took|taken|bound|pled|chose|chosen|feet|shelves|selves|lives|bases|lent|fed|knelt|shone|stuck|stung|stank|stunk|swollen|swung|told|grew|crept|fled|bled|wept|overdid|overdone|scarves|stole|stolen|wore|worn)$/.test(f))G.forEach(function(id){addForm(f+'s',id,a[1])})});
 all.forEach(function(g){g.zhs=(g.rows.map(function(r){return r.zh+(r.col?r.col.join(''):'')}).join(' ')+(g.one||'')).replace(/（(名詞|動詞|形容詞|副詞|介系詞|連接詞)）/g,'')});
 function words(q){return q.split(/\s*(?:[\/,、;]|\bvs\.?(?=\s|$)|\s)\s*/).filter(Boolean)}
-function one(g,q){
+function score(g,q){
   if(g.t.indexOf(q)>=0)return 0;
   if((forms[q]||[]).some(function(a){return a[0]===g.id}))return 1;
   if(/[^\x00-\x7f]/.test(q))return g.zhs.indexOf(q)>=0?2:9;
@@ -159,7 +159,7 @@ function one(g,q){
 function search(q){
   var m=q.match(/^(?:第\s*)?(\d+)(?:\s*組)?$/); if(m)return byId['g'+m[1]]?[byId['g'+m[1]]]:[];
   var ws=words(q),L=[];if(ws.length>1){var long=ws.filter(function(w){return w.length>2});if(long.length)ws=long}
-  all.forEach(function(g){var sc=ws.map(function(w){return one(g,w)}),hit=sc.filter(function(x){return x<9}).length;
+  all.forEach(function(g){var sc=ws.map(function(w){return score(g,w)}),hit=sc.filter(function(x){return x<9}).length;
     if(hit)L.push([g.t.indexOf(q)>=0?-1:(ws.length-hit)*10+Math.min.apply(null,sc),g.new?0:1,g])});
   L.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
   if(ws.length>1&&L.length&&L[0][0]<10)L=L.filter(function(a){return a[0]<10});
@@ -224,7 +224,7 @@ function sent(e){var h='';e.en.forEach(function(p,i){h+=i%2?'<mark>'+esc(p)+'</m
 function records(g){
   var h='';
   h+='<h3>歷屆試題</h3>';
-  h+=g.hl.length?g.hl.map(function(x){return '<details><summary>'+x[0]+'（'+x[1].length+' 筆）</summary><ul class="plain">'+x[1].map(function(r){return '<li>'+(r[1]?ext(SITE+r[1],r[0]):esc(r[0]))+'</li>'}).join('')+'</ul></details>'}).join(''):'<p>詞彙題和文意選填沒有當過答案或誘答。</p>';
+  h+=g.hl.length?g.hl.map(function(x){return '<details><summary>'+x[0]+'（'+x[1].length+' 筆）</summary><ul class="plain">'+x[1].map(function(r){return '<li>'+(r[1]?ext(SITE+r[1],r[0]):esc(r[0]))+'</li>'}).join('')+'</ul></details>'}).join(''):'<p>這幾個字在正式考試的詞彙題和文意選填中，沒有單獨當過答案或誘答。'+(g.hist&&!g.isnew?'其他紀錄（例如衍生字、片語、研究用試卷）請看下面的清單。':'')+'</p>';
   if(g.hist&&!g.isnew)h+='<details><summary>衍生字、片語、閱讀測驗、克漏字</summary><ul class="plain">'+g.hist.split(/[。；]/).filter(function(x){return x.trim()}).map(function(x){return '<li>'+linkRefs(x,g.refs)+'</li>'}).join('')+'</ul></details>';
   return h;
 }
