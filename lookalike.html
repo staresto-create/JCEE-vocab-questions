@@ -106,6 +106,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <div id="listview">
 <h1>形似字辨析</h1>
 <p class="intro"><mark>拼法很像、一看就搞混的字</mark>，放在一起比：唸法、意思、搭配詞各差在哪裡。查一個字，跟它像的字一次看到。</p>
+<p class="intro"><a href="lookalike-game.html">⏱️ 形似字限時闖關 →</a></p>
 <div class="bar">
 <div class="sbox"><input id="q" type="search" placeholder="英文、中文或組號" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="查字組"><button id="clr" type="button">清除</button></div>
 <div class="tabs" id="tiers" role="group" aria-label="按歷屆試題分類" style="flex-wrap:wrap"></div>
@@ -119,7 +120,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <div id="cardview" hidden></div>
 <div data-spk-help></div>
 <footer class="foot">
-<p><a href="./">回題庫首頁</a>　·　<a href="cards/#deck=cf">用記憶卡練易混淆字</a>　·　<a href="heteronym.html">同字異音</a>　·　<a href="homophones.html">聽力易混淆字</a>　·　<a href="cards/#deck=po">一字多義</a>　·　<a href="wordwheel.html">單字輪</a></p>
+<p><a href="./">回題庫首頁</a>　·　<a href="lookalike-game.html">形似字限時闖關</a>　·　<a href="cards/#deck=cf">用記憶卡練易混淆字</a>　·　<a href="heteronym.html">同字異音</a>　·　<a href="homophones.html">聽力易混淆字</a>　·　<a href="cards/#deck=po">一字多義</a>　·　<a href="wordwheel.html">單字輪</a></p>
 <p>級別依大考中心《高中英文參考詞彙表》（111 學年度起適用）。音標是 KK 音標。喇叭用瀏覽器內建語音；真人發音請點字卡下方的字典連結。</p>
 <p>本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="./#terms">使用與著作權</a>。</p>
 </footer>
@@ -127,7 +128,7 @@ mark{background:none;color:var(--red);font-weight:700}
 <script>
 (async function(){
 var $=function(i){return document.getElementById(i)};
-var D;try{D=await (await fetch('cards/lookalike_data.json?v=13')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
+var D;try{D=await (await fetch('cards/lookalike_data.json?v=14')).json()}catch(e){$('list').textContent='資料讀取失敗，請重新整理。';return}
 var SITE='';var tierv='1';var TN={1:'當過答案',2:'當過誘答',3:'出現在文章或題目中',4:'還沒出現過'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ext(u,t,c){return '<a '+(c?'class="'+c+'" ':'')+'href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
