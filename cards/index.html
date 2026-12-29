@@ -1661,11 +1661,16 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     h += '<p class="po-row"><span class="lab">' + (x.q1 ? '原題考的是' : '另一個意思是') + '</span><b>' + esc(x.test) + '</b></p>';
     var e = x.ex, en = poSentence(x);
     h += '<div class="bk-sec"><span class="bk-src"><span class="seg">' + esc(e.src) + '</span>' + rt + '</span>' +
-         '<p class="bk-en">' + en + '</p><p class="bk-zh">' + esc(e.z) + '</p></div>';
+         '<p class="bk-en">' + en + '</p><p class="bk-zh">' + esc(e.z) + '</p>' + (x.more && x.ex.url ? '<a class="bk-link" href="' + esc(x.ex.url) + '" target="_blank" rel="noopener">看原文 →</a>' : '') + '</div>';
+    if (x.more) h += '<p class="po-row"><span class="lab">歷屆試題中的其他例子</span></p>' + x.more.map(function (m) {
+      return '<div class="bk-sec"><span class="bk-src"><span class="seg">' + esc(m.src) + '</span></span>' +
+        '<p class="bk-en">' + poSentence({ ex: m }) + '</p><p class="bk-zh">' + esc(m.z) + '</p>' +
+        '<a class="bk-link" href="' + esc(m.url) + '" target="_blank" rel="noopener">看原文 →</a></div>';
+    }).join('');
     h += '<p class="po-row"><span class="lab">怎麼看出來</span>' + esc(x.why) + '</p>';
     h += '<p class="po-row"><span class="lab">常見搭配</span>' + colHTML(x.col) + '</p>';
     h += poRefs(x);
-    return h + link;
+    return h + (x.more ? '' : link);
   }
   function renderPOView() {
     var x = POW[scope.view];
@@ -2473,7 +2478,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     poLoading = true;
     hide('home'); hide('stats'); hide('plan'); hide('gview'); show('loading');
     $('loading').textContent = '載入一字多義中…';
-    fetch('polysemy_data.json?v=97', { cache: 'default' })
+    fetch('polysemy_data.json?v=98', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         PO = d; POW = {};
