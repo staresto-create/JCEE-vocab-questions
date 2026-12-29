@@ -60,7 +60,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{o
 .big b{font-size:1.25rem;color:var(--ad-vcrimson-fg)}
 .meter{height:.6rem;margin:.45rem 0 .2rem;background:var(--ad-vrule-border);border-radius:999px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ad-vsage-border)}
-.kg{display:inline-block;font-size:.75rem;line-height:1.3;margin-left:.3rem;padding:.05rem .45rem;border-radius:4px;border:1px solid var(--ad-vink-fg);color:var(--ad-vink-fg);white-space:nowrap;vertical-align:.1em}.kgrow{font-size:.92rem;margin:.1rem 0 0}.kgrow+.tnote{margin-bottom:.6rem}.nb{white-space:nowrap}
+.kg{display:inline-block;font-size:.75rem;line-height:1.3;margin-left:.3rem;padding:.05rem .45rem;border-radius:4px;border:1px solid var(--ad-vink-fg);color:var(--ad-vink-fg);white-space:nowrap;vertical-align:.1em}.kgrow{font-size:.92rem;margin:.1rem 0 0}.kgrow+.tnote{margin-bottom:.6rem}.nb{display:inline-block;max-width:100%}
 .tnote{font-size:.82rem;color:var(--ad-vinksoft-fg);margin:.35rem 0 0}
 .refs{margin-top:.4rem;line-height:2}
 .refs a{display:inline-block;font-size:.84rem;line-height:1.5;padding:.38rem .6rem;margin:0 .3rem .2rem 0;border:1px solid var(--ad-vcrimsonsoft-border);border-radius:3px;background:var(--ad-xF7ECE8-bg);color:var(--ad-vink-fg);text-decoration:none}
@@ -131,7 +131,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <section class="card" id="res" hidden></section>
 
   <footer class="foot" id="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="../mywords.html">我的單字本</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="freq.html">學測全卷用字統計</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="level-coverage.html">學測詞彙題答案的級別</a>　·　<a href="../wordlevel.html">單字分級查詢</a>
+    <a href="../">回題庫首頁</a>　·　<a href="./">單字記憶卡</a>　·　<a href="../mywords.html">我的單字本</a>　·　<a href="synonyms.html">同義字</a>　·　<a href="antonyms.html">反義字</a>　·　<a href="adjectives.html">形容詞分組</a>　·　<a href="verbs.html">動詞分組</a>　·　<a href="nouns.html">名詞分組</a>　·　<a href="adverbs.html">副詞分組</a>　·　<a href="zh-en.html">中譯英用字</a>　·　<a href="mark.html">貼上文章查單字</a>　·　<a href="freq.html">學測全卷用字統計</a>　·　<a href="coverage.html">詞彙表覆蓋清單</a>　·　<a href="level-coverage.html">學測詞彙題答案的級別</a>　·　<a href="../wordlevel.html">單字分級查詢</a>
   <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
   </footer>
 </div>
@@ -139,7 +139,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <script src="../speaker.js"></script>
 <script src="../mywords.js"></script>
 <script src="../kk.js"></script>
-<script src="../passage-vocab.js?v=20261229a-b32"></script>
+<script src="../passage-vocab.js?v=20261229c"></script>
 <script>
 (function(){
 'use strict';
@@ -161,7 +161,7 @@ function kaoguoHtml(k){
 }
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var has=Object.prototype.hasOwnProperty;
-var KG=null,HASFREQ=false, FREQ=null, FIDX={}, TB=null, CV=null, COV=null, CF=null, SNI=null, WLOK=false, ready=false;
+var GI=null, KG=null,HASFREQ=false, FREQ=null, FIDX={}, TB=null, CV=null, COV=null, CF=null, SNI=null, WLOK=false, ready=false;
 var GN={1:'初級',2:'中級',3:'中高級'};
 var SITE={
   gsat:{n:'學測單字',base:'../gsat/#q-',suf:''},
@@ -197,14 +197,27 @@ function load(){
     soft(jget('confusables_sense_index.json')),
     loadWL(),
     soft(jget('corevocab_data.json')),
-    soft(jget('kaoguo_data.json'))
+    soft(jget('kaoguo_data.json')),
+    soft(jget('group_index.json?v=1'))
   ]).then(function(r){
     if(r[1])indexFreq(r[1]);
-    TB=r[2];COV=PV.ctx().D&&PV.ctx().D.q?PV.ctx().D:null;CF=r[4];SNI=r[5];WLOK=r[6];CV=r[7];KG=r[8];
+    TB=r[2];COV=PV.ctx().D&&PV.ctx().D.q?PV.ctx().D:null;CF=r[4];SNI=r[5];WLOK=r[6];CV=r[7];KG=r[8];GI=r[9]&&r[9].w?r[9].w:null;
   });
 }
 
 /* ---------- 各段落 ---------- */
+/* 這個字在同義、反義、四個詞性分組頁與中譯英用字的資料（group_index.json） */
+function gi(t){return GI&&has.call(GI,t)?GI[t]:null;}
+function gGloss(x){return x&&x.g?x.g.map(function(g){return g[0]+' '+g[2];}).join('；'):'';}
+/* 帶否定字首、但原字沒有的字（dissatisfied 之於 satisfy）：意思和原字不同，不能借原字的中文 */
+function negOf(t,k){var m=/^(un|in|im|il|ir|non|dis)/.exec(t);return !!m&&k.indexOf(m[1])!==0&&t.length-m[1].length>=4;}
+/* 詞彙題的選項資料已經把這個字形歸在某個原字底下，但拼字規則還原不到的（inquiringly 歸在 inquire） */
+function byTested(t){
+  var R=COV&&COV.rows||[];
+  for(var i=0;i<R.length;i++){var T=R[i][4]||[];for(var j=0;j<T.length;j++)if((negOf(t,String(R[i][0]).toLowerCase())||t.slice(0,3)===String(R[i][0]).toLowerCase().slice(0,3))&&String(T[j][0]).toLowerCase()===t)return {key:String(R[i][0]).toLowerCase(),out:false,n:1,forms:{},lv:R[i][1],pos:R[i][2],row:R[i],grp:{tested:T,gloss:''}};}
+  return null;
+}
+var HW='';   /* 畫面上的大字：題目清單裡，字形和它不同的才在括號裡寫出來 */
 function badges(key,e){
   var h='',W=window.WL,c=null,g=0,t=false,k;
   if(e&&!e.out)c=e.lv;
@@ -223,7 +236,7 @@ function freqSec(key,typed,lv){
   HASFREQ=false;var N=FREQ.papers,h='<div class="sec"><h3>學測全卷出現次數</h3>';
   var how='<p class="tnote">詞彙、克漏字、文意選填、篇章結構、閱讀測驗、混合題的文章、題目和選項都計入；翻譯題、作文題目和英聽沒有計。字形變化算回詞彙表的詞條（例如 went 算 go），專有名詞不算。<a href="freq.html">計算方式與逐字清單</a></p>';
   if(!r){
-    if(lv===1)return h+'<p>一級字太常見，這份統計沒有逐字列出：一級字占了全部字次的 '+FREQ.cov[0].own+'%。</p>'+how+'</div>';
+    if(lv===1)return h+'<p>'+(HW!==key?'<b lang="en">'+esc(key)+'</b> 是一級字。':'')+'一級字太常見，這份統計沒有逐字列出：一級字占了全部字次的 '+FREQ.cov[0].own+'%。</p>'+how+'</div>';
     if(!lv)return h+'<p>這份統計對詞彙表以外的字，只列出現在 2 份以上試卷的字，所以沒有查到這個字。</p>'+how+'</div>';
     return h+'<p>83 到 115 學年度的 '+N+' 份學測試卷中，沒有出現這個字。</p>'+how+'</div>';
   }
@@ -243,11 +256,16 @@ function qLink(id,site,label,k,form){
 }
 function refList(key,typed,e){
   var seen={},items=[],lex=PV.ctx().LEX,L=lex[key]||lex[typed];
-  function add(id,site,label,k,form){if(seen[id])return;seen[id]=1;items.push({id:id,s:site,t:label,k:k,f:form});}
+  var F={};if(L&&L.refs)L.refs.forEach(function(r){if(r.f&&r.f!==HW)F[r.id]=r.f;});
+  if(e&&e.grp&&e.grp.tested&&COV&&HW===typed&&typed!==key)e.grp.tested.forEach(function(x){if(x[0].toLowerCase()===typed)(x[1]||[]).forEach(function(q){var c=COV.q[q[0]];if(c)add(q[0],c[0],c[1],q[1],'');});});
+  var G=gi(typed)||gi(key);
+  if(G&&G.h&&COV)G.h.forEach(function(q){var c=COV.q[q[0]];if(c)add(q[0],c[0],c[1],q[1],q[2]&&q[2]!==HW?q[2]:'');});
+  if(typed!==key&&lex[typed]&&lex[typed]!==L&&lex[typed].refs)lex[typed].refs.forEach(function(r){add(r.id,r.s,r.t,r.k,r.f&&r.f!==HW?r.f:'');});
+  function add(id,site,label,k,form){if(seen[id])return;seen[id]=1;items.push({id:id,s:site,t:label,k:k,f:form||F[id]||''});}
   if(e&&e.grp&&e.grp.tested&&COV){
-    e.grp.tested.forEach(function(x){(x[1]||[]).forEach(function(q){var c=COV.q[q[0]];if(c)add(q[0],c[0],c[1],q[1],x[0]!==key?x[0]:'');});});
+    e.grp.tested.forEach(function(x){(x[1]||[]).forEach(function(q){var c=COV.q[q[0]];if(c)add(q[0],c[0],c[1],q[1],x[0]!==HW?x[0]:'');});});
   }
-  if(L&&L.refs)L.refs.forEach(function(r){add(r.id,r.s,r.t,r.k,'');});
+  if(L&&L.refs)L.refs.forEach(function(r){add(r.id,r.s,r.t,r.k,r.f||(lex[key]&&HW!==key?key:''));});
   return items;
 }
 function refSec(key,typed,e){
@@ -301,10 +319,24 @@ function exSec(key,typed){
   if(x.c&&x.c.length)h+='<ul class="co">'+x.c.map(function(c){return '<li><span lang="en">'+esc(c[0])+'</span><span class="cz">'+esc(c[1])+'</span></li>';}).join('')+'</ul>';
   return h+'</div>';
 }
+var GP={'adj.':['adjectives.html','形容詞分組'],'v.':['verbs.html','動詞分組'],'n.':['nouns.html','名詞分組'],'adv.':['adverbs.html','副詞分組']};
+function grpSec(key,typed){
+  var t=gi(typed)?typed:(typed!==key&&negOf(typed,key)?'':key),x=t&&gi(t);
+  if(!x)return '';
+  var u='#w='+encodeURIComponent(t),who=t!==HW?'（'+esc(t)+'）':'',h='<div class="sec"><h3>意思相近、相反的單字</h3>';
+  function en(a){return '<span lang="en">'+a.slice(0,5).map(esc).join('、')+'</span>'+(a.length>5?'等 '+a.length+' 個':'');}
+  function row(href,lab,body){h+='<a class="btnl" href="'+href+'"><span><b>'+lab+who+'</b>　'+body+' →</span></a>';}
+  if(x.s)row('synonyms.html'+u,'同義字',en(x.s));
+  if(x.a)row('antonyms.html'+u,'反義字',en(x.a));
+  if(x.p)row('antonyms.html'+u,'成對的字',en(x.p));
+  (x.g||[]).forEach(function(g){row(GP[g[0]][0]+u,GP[g[0]][1],esc(g[1]));});
+  if(x.z)h+='<p class="rl">中譯英用字'+who+'</p><div class="sgs">'+x.z.map(function(z){return '<a href="zh-en.html#'+z[0]+'"><span>'+esc(z[2])+'：<span lang="en">'+esc(z[1])+'</span></span></a>';}).join('')+'</div>';
+  return h+'</div>';
+}
 function polySec(key,typed){
   var P=PV.ctx().POLY,p=P[key]||P[typed];
   if(!p)return '';
-  var h='<div class="sec"><h3>一字多義</h3><p>這個'+(p.w.indexOf(' ')>0?'片語':'字')+'有不只一個意思，'+(p.lv?'上方的中文列出了其中幾個意思。':'上方只列出歷屆試題中的意思，另一個常見的意思是「'+esc((p.fam||'').replace(/^[^（]*（[^）]*）/,''))+'」。')+'</p>';
+  var h='<div class="sec"><h3>一字多義</h3><p>這個'+(p.w.indexOf(' ')>0?'片語':'字')+(key!==HW?'的原形 <b lang="en">'+esc(key)+'</b> ':'')+'有不只一個意思'+(key!==HW?'。':'，')+(key!==HW?'':p.lv?'上方的中文列出了其中幾個意思。':'上方只列出歷屆試題中的意思，另一個常見的意思是「'+esc((p.fam||'').replace(/^[^（]*（[^）]*）/,''))+'」。')+'</p>';
   if(p.col)h+='<dl class="kv"><dt>常見搭配</dt><dd lang="en">'+colHTML(p.col)+'</dd></dl>';
   return h+'<p class="tnote"><a href="./#deck=po&amp;view='+p.n+'&amp;ans=1">到一字多義卡看完整說明與歷屆試題 →</a></p></div>';
 }
@@ -339,6 +371,7 @@ function footprint(key,typed,e,parts){
     if(/龍 B/.test(rows))tg.push('龍騰');if(/(乙|甲)\s?B|乙115/.test(rows))tg.push('三民');if(/核 B/.test(rows))tg.push('核心字彙');if(/字識 /.test(rows))tg.push('字識');
     if(tg.length)it.push(['fp-tb','教材：'+tg.join('、')]);}
   if(parts.ex)it.push(['fp-ex','例句與字詞搭配']);
+  if(parts.grp)it.push(['fp-grp','意思相近、相反的單字']);
   if(parts.poly)it.push(['fp-poly','一字多義']);
   if(parts.conf)it.push(['fp-conf','易混淆字組']);
   if(parts.root)it.push(['fp-root','字根與字首字尾']);
@@ -368,6 +401,8 @@ function suggest(t){
   out.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].localeCompare(b[2]);});
   return out.slice(0,5).map(function(x){return x[2];});
 }
+/* 有否定字首、字典查得到的真字（WordNet、hunspell en_US 核對過）：不套假字規則 */
+var NEGOK=' disabuse disabused disabuses disabusing disaccord disaccorded disaccording disaccords disaccustom disaffect disaffected disaffecting disaffection disaffects disaffiliate disaffiliated disaffiliates disaffiliating disaffirm disagreeable disagreeableness disagreeably disallow disallowance disallowed disallowing disallows disappearance disappearances disarmed disarming disarms disarrange disarranged disarrangement disarranges disarranging disarray disarrayed disarraying disarrays disarticulate disarticulated disarticulates disarticulating disassemble disassembled disassembles disassemblies disassembling disassembly disassociate disassociated disassociates disassociating disassociation disband disbanded disbanding disbands disbranch disbudded disbudding disbuds disburden disburdened disburdening disburdens disclaim disclaimed disclaiming disclaims discolor discolored discoloring discolors discomfortable discompose discomposed discomposes discomposing disconfirming disconnection disconnections discontent discontented discontenting discontentment discontents discontinuities discontinuity discontinuous discontinuously discorporate discourteous discourteously discourtesies discourtesy discrown disembarrass disembarrassed disembarrasses disembarrassing disembarrassment disenable disenabled disenables disenabling disengage disengaged disengagement disengagements disengages disengaging disentitle disestablish disestablished disestablishes disestablishing disestablishment disesteem disesteemed disesteeming disesteems disfavor disfavored disfavoring disfavors disfeature disfigure disfigured disfigures disfiguring disfluency disforest disforested disforesting disforests disfranchise disfranchised disfranchises disfranchising disfunction disgracefulness disharmony dishonesty dishonor dishonorable dishonorableness dishonored dishonoring dishonors disillusion disillusioned disillusioning disillusions disincentive disincentives disincline disinclined disinclines disinclining disinfect disinfected disinfecting disinfection disinfects disinflation disinformation disinherit disinherited disinheriting disinherits disintegration disinterest disinterested disinterestedly disinterestedness disinterests disinvest disinvestment disinvolve disjoin disjoined disjoining disjoins disjoint disjointed disjointing disjoints disjunction disjunctions dislocate dislocated dislocates dislocating dislocation dislocations disloyal disloyally disloyalty dismember dismembered dismembering dismembers dismount dismounted dismounting dismounts disobedience disobedient disobediently disobey disobeyed disobeying disobeys disoblige disobliged disobliges disobliging disoperation disorganization disorganize disorganized disorganizes disorganizing disorient disorientation disoriented disorienting disorients disowned disowning disowns dispassion dispassionate dispassionately dispassionateness dispeople displacement displacements displeasure dispossess dispossessed dispossesses dispossessing dispossession dispraise dispraised dispraises dispraising disprize disproof disproofs disproportion disproportions disprove disproved disproves disproving disqualification disqualifications disquiet disquieted disquieting disquiets disregardless disremember disrepair disrespect disrespectable disrespected disrespectful disrespectfully disrespecting disrespects disrobe disrobed disrobes disrobing dissatisfactory disserve disservice disservices dissimilar dissimilarities dissimilarity dissimilarly dissociable dissymmetry distaste distastes disunify disunion disunite disunited disunites disuniting disunity disused disusing disvalue illegals illegitimate illegitimately illiberal illiberally illiberalness illiterately illiterateness illiterates illogicalness immature immaturely immatureness immeasurable immeasurableness immeasurably immemorial immemorially immobile immoderate immoderately immoderateness immodest immodestly immorally immortally immortals impartially impassive impassively impassiveness imperfect imperfectly imperfectness imperfects impermanent impermanently impermissible impermissibly impersonally impolite impolitely impoliteness impossibleness impossibles impotent impotently impractical impractically impracticalness imprecise imprecisely impreciseness improbable improbableness improbably improper improperly improperness impure impurely impureness impurer impurest inaccessible inaccessibly inaccurate inaccurately inactive inactively inactiveness inadequately inadequateness inaesthetic inanimate inanimately inanimateness inapparent inapplicable inappropriately inappropriateness inaptly inaptness inarticulate inarticulately inarticulateness inartificial inartistic inauthentic incapable incapableness incapably incautious incautiously incautiousness incertain incoherent incoherently incoherentness incommunicative incomparable incomparableness incomparably incompatible incompatibles incompetent incompetently incompetents incompletely incompleteness incomprehensive inconsecutive inconsequent inconsequently inconsiderable inconsiderably inconsiderate inconsiderately inconsiderateness inconsistent inconsistently inconstant inconstantly inconvenient inconveniently incoordinate incorrect incorrectly incorrectness incorrupt incorrupted incorruptness incurious incuriously indecent indecently indecisively indecisiveness indefensible indefensibly indefinitely indefiniteness indeliberate indelicate indelicately indirectness indiscreet indiscreetly indiscreetness indistinct indistinctive indistinctly indistinctness inedible inedibly ineffective ineffectively ineffectiveness inefficiently inelaborate inelastic inelegant inelegantly ineligible ineligibles ineligibly ineloquent ineloquently inessential inessentials inexact inexactly inexactness inexpensiveness inexpert inexpertly inexplicit inexplicitness inexpressive inexpressively infamous infamously infamousness infeasible infertile infirm infirmly infirmness inflexible inflexibleness informally infrequent infrequently inglorious ingloriously ingloriousness inhospitable inhospitableness inhospitably inhuman inhumanly inhumanness innumerous inoffensive inoffensively inoffensiveness inoperative inorganic inorganically insecurely insecureness insensible insensitive insensitively insensitiveness insignificant insignificantly insincere insincerely insociable instable insubordinate insubordinately insubstantial insubstantially insufficiently intolerant intolerantly invalided invaliding invalidly invalidness invalids invariableness invariables invisibleness invulnerable invulnerably irrationally irrationals irregardless irregularly irregulars irrelative irrelevantly irreligious irreligiously irreligiousness irrespectively irresponsibleness irresponsibly nonacademic nonacid nonactive nonactives nonadministrative nonaggressive nonagricultural nonalcoholic nonallergic nonapplicable nonathletic nonautomatic nonbasic noncellular nonclassical nonclinical noncoherent noncommercial noncommercials noncommunicative noncommunist noncompetitive noncompetitively noncomprehensive noncomprehensively nonconfidential nonconscious nonconsecutive nonconstructive noncontagious noncontinuous noncontroversial nonconventional noncooperative noncriminal noncriminals noncritical noncrucial noncumulative noncurrent nondeadly nondemocratic nondestructive nondiplomatic nondisciplinary nondisposable nondistinctive nondomestic nondominant nondramatic nondrying nondurable noneconomic nonedible noneducational noneffective nonelastic nonelected nonelectric nonelectrical noneligible nonemotional nonempty nonequivalent nonequivalents nonessential nonethical nonexclusive nonexempt nonexperimental nonexplosive nonexplosives nonextinct nonfatal nonfinancial nonfinite nonflexible nonfunctional nongreasy nonhistorical nonhuman nonidentical nonimmune noninclusive nonindependent nonindustrial noninfectious noninformative noninstinctive nonintellectual nonintellectuals nonjudicial nonlegal nonlethal nonliteral nonliterary nonliterate nonlogical nonmagnetic nonmeaningful nonmeasurable nonmechanical nonmedical nonmetal nonmetals nonmilitary nonmodern nonmoral nonmusical nonnative nonnatives nonnatural nonnegative nonnuclear nonobjective nonofficial nonofficially nonopening nonoperational nonoperative nonorganic nonorthodox nonparallel nonparallels nonpermanent nonpersistent nonpersonal nonphysical nonphysically nonpoisonous nonpolar nonpolitical nonpolitically nonpregnant nonproductive nonprofessional nonprofessionals nonprofitable nonprogressive nonprotective nonpublic nonracial nonradioactive nonrandom nonrational nonrecreational nonreflective nonreligious nonrepresentative nonresident nonresidential nonresidents nonresistant nonrigid nonrural nonscientific nonselective nonsensitive nonsexual nonsignificant nonslippery nonsocial nonsovereign nonspecific nonspecifically nonspiritual nonspirituals nonstandard nonstrategic nonstriking nonstructural nonsubjective nonsuccessive nonsurgical nonsweet nonsynthetic nontalkative nontechnical nontoxic nontraditional nontransparent nontrivial nontropical nontypical nonuniversal nonurban nonverbal nonverbally nonviable nonviolently nonvisual nonvocal nonvocational nonvoluntary nonwhite nonwhites unable unacademic unacceptableness unacceptably unaccessible unaccountable unaccountably unaesthetic unaffectionate unafraid unaggressive unalert unalike unambiguous unambiguously unambitious unambitiously unangry unanimated unapparent unappropriated unarmed unarticulate unarticulated unartistic unashamed unashamedly unassociated unathletic unattractive unattractively unattractiveness unauthentic unaware unawareness unawares unbacked unbeloved unbitter unbloodied unbloody unborn uncertain uncertainly uncertainness uncharacteristic uncharacteristically uncharitable uncharitableness uncharitably uncheerful uncheerfulness uncivil uncivilly unclassical unclean uncleaned uncleanest uncleanly uncleanness unclear uncleared unclearer unclearest unclearly unclearness unclose unclosed uncomfortableness uncomic uncommercial uncommon uncommoner uncommonest uncommonly uncommonness uncommunicative uncommunicativeness uncomparable uncomparably uncompassionate uncompetitive uncompetitiveness uncomplete uncompleted uncompounded unconscientious unconscientiousness unconsciously unconsciousness unconstitutional unconstitutionally unconstructive uncontroversial uncontroversially unconventionally uncool uncooperative uncooperatively uncoordinated uncorrected uncorrupted uncountable uncourteous uncreative uncreativeness uncritical uncritically uncurious uncustomary undamped undead undemocratic undemocratically undescriptive undesirable undesirables undimmed undiplomatic undiplomatically undirected undistinguished undomestic undoubled undramatic undramatically undried undulled undynamic uneager uneconomic uneconomical uneconomically uneffective unelaborate unelaborated unelected unemotional unemotionally unenergetic unenergetically unenjoyable unenthusiastic unenthusiastically unequal unequaled unequalled unequally unerect unessential unethically uneven unevenness unexacting unexceptional unexceptionally unexcited unexciting unexcitingly unexclusive unexplicit unexpressed unexpressive unfairer unfairest unfairly unfairness unfaithful unfaithfully unfaithfulness unfamiliarly unfashionable unfavorable unfavorableness unfeasible unfeminine unfertile unfirm unfitly unfitness unfits unfitted unfitting unfortunates unfree unfrequented unfriendlier unfriendliest unfriendliness unfriendly unfunctional unfunny ungenerous ungenerously ungentle unglamorous ungraceful ungracefully ungracefulness ungracious ungraciously ungraciousness ungrammatical ungrammatically ungratefulness unhandier unhandiest unhandsome unhandy unharmful unhealthful unhealthfulness unhealthiest unhealthiness unhealthy unhelpful unhelpfully unhelpfulness unheroic unhistorical unholier unholiest unholiness unholy unhopeful unhuman unhumorous unideal unimaginative unimaginatively unimportant unimposing unimpressive unimpressively uninfluential uninformative uninformatively uninitiate uninitiated unintellectual unintelligent unintelligently uninterested uninterestedly uninteresting uninterestingly uninterestingness unironed unjointed unjust unjustly unjustness unkeyed unkind unkinder unkindest unkindly unkindness unknowledgeable unlawfully unlawfulness unlearned unlearnedly unlighted unliterary unlive unlived unliving unlogical unloose unloosed unlooses unloosing unlovelier unloveliest unlovely unmarried unmasculine unmeant unmeasurable unmechanical unmedical unmemorable unmemorably unmilitary unmoderated unmoral unmusical unmusically unmute unmuted unnatural unnaturally unnaturalness unnoticeable unnoticeableness unobjective unobvious unoffensive unoffensively unofficial unofficially unopen unopened unoriginal unoriginally unorthodox unowned unpainful unparallel unparalleled unpatented unpatriotic unpatriotically unpeaceful unperfected unpersuasive unpersuasiveness unplayful unpleasantly unpleasantness unpoetic unpolite unpolitical unpopular unportable unpractical unpresidential unpretty unproductive unproductively unproductiveness unprofessional unprofessionally unprofitable unprofitableness unprogressive unpromising unpromisingly unprompted unprotective unpunctual unquiet unquieter unquietest unquietly unreadiness unready unrealistic unrealistically unreasonable unreasonableness unreflective unreliableness unreligious unremarkable unrepresentative unresistant unrespectable unrespectful unripe unripeness unriper unripest unrivaled unrivalled unromantic unromantically unrounded unsafe unsafely unsafeness unsafer unsafest unsalted unsatisfactoriness unsatisfactory unscientific unscientifically unsecured unselected unselective unselfish unselfishly unselfishness unsensitive unsentimental unsentimentally unserious unsexual unsexy unskilled unskillful unskillfully unskillfulness unsmooth unsmoothed unsociable unsociableness unsociably unsocial unsocially unsophisticated unsoured unsparing unspecific unspectacular unspectacularly unspiritual unstable unstableness unsteadier unsteadiest unsteadiness unsteady unstylish unsubstantial unsubtle unsubtly unsuccessful unsuccessfully unsuitable unsuitableness unsurely unsureness unsurprised unsuspected unsuspicious unsustainable unsweet unsymbolic unsympathetic unsympathetically unsystematic unsystematically untalkative untamed untanned untechnical unthankful unthoughtful unthoughtfulness untidier untidiest untidily untidiness untidy untired untraditional untrimmed untrue untruer untruest untruthful untruthfully untruthfulness untypical untypically unusefulness unusualness unuttered unvoluntary unwarier unwariest unwarily unwariness unwarmed unwary unwearied unweary unwearying unwelcome unwelcoming unwell unwellness unwholesome unwholesomeness unwilling unwillingly unwillingness unwise unwisely unwiseness unwiser unwisest unworthier unworthiest unworthily unworthiness unworthy ';
 function missHtml(t,cam){
   var sg=/^[a-z]+$/.test(t)?suggest(t):[],h='';
   if(sg.length)h+='<p class="zh">你是不是要找：</p><div class="sgs">'+sg.map(function(w){return '<a href="#w='+encodeURIComponent(w)+'" data-sg="'+esc(w)+'" lang="en">'+esc(w)+'</a>';}).join('')+'</div>';
@@ -380,40 +415,64 @@ function search(raw,quiet){
   if(ph){phraseShow(ph,quiet);return;}
   var typed=toks[0].toLowerCase().replace(/[’]/g,"'"),note='';
   if(toks.length>1)note='<p class="notice">一次只查一個字，這次查的是第一個字 <b lang="en">'+esc(toks[0])+'</b>。</p>';
-  var hy=/-/.test(typed),LX=PV.ctx().LEX,whole=hy&&(has.call(LX,typed)||(WLOK&&(has.call(window.WL.c,typed)||has.call(window.WL.g,typed)||has.call(window.WL.zc,typed))));
+  var FORM={inflated:'inflate',inflates:'inflate',inflating:'inflate',instilled:'instill',instills:'instill',instilling:'instill',dispatched:'dispatch',dispatches:'dispatch',dispatching:'dispatch',distilled:'distill',distills:'distill',distilling:'distill',dispositions:'disposition',displacing:'displace',disqualified:'disqualify',disqualifies:'disqualify',dissatisfies:'dissatisfy',disintegrating:'disintegrate',discontinuing:'discontinue',dislodging:'dislodge',disinviting:'disinvite',disorderlier:'disorderly',disorderliest:'disorderly',infancies:'infancy',disbarring:'disbar',disbarred:'disbar',disbars:'disbar',disbelieved:'disbelieve',disbelieves:'disbelieve',discontinued:'discontinue',discontinues:'discontinue',discredited:'discredit',discrediting:'discredit',discredits:'discredit',disintegrated:'disintegrate',disintegrates:'disintegrate',disinvited:'disinvite',disinvites:'disinvite',dislodged:'dislodge',dislodges:'dislodge',displaced:'displace',displaces:'displace',displeased:'displease',displeases:'displease',disqualifying:'disqualify',disregarded:'disregard',disregarding:'disregard',disregards:'disregard',dissatisfying:'dissatisfy',distrusted:'distrust',distrusting:'distrust',distrusts:'distrust'};
+  if(has.call(FORM,typed)){note+='<p class="notice">你輸入的是 <b lang="en">'+esc(typed)+'</b>，查的是原形 <b lang="en">'+FORM[typed]+'</b>。</p>';typed=FORM[typed];toks=[typed];}
+  var hy=/-/.test(typed),LX=PV.ctx().LEX,whole=hy&&(has.call(LX,typed)||(WLOK&&(has.call(window.WL.c,typed)||has.call(window.WL.g,typed)||has.call(window.WL.zc,typed)))||!!gi(typed));
   if(hy&&!whole){show(note+'<div class="hw"><span class="w" lang="en">'+esc(typed)+'</span></div><p class="zh">本題庫沒有收這個字（可能太基本、是專有名詞，或拼錯了）。</p>'+missHtml(typed,'<a href="'+PV.camUrl(typed)+'" target="_blank" rel="noopener">到劍橋英漢字典看更多</a>'));return;}
-  var A=hy?{order:[]}:PV.analyze(toks[0]),e=A.order[0]||null,key=e?e.key:typed;
+  var A=hy?{order:[]}:PV.analyze(toks[0]),e=A.order[0]||null;
+  if(!e||(e.out&&!gi(typed)))e=byTested(typed)||e;
+  else if(e.out&&gi(typed)&&!gi(typed).b)e=byTested(typed)||e;
+  var key=e?e.key:typed;
   function isDer(t,k){return t!==k&&(t.indexOf(k)>0||(t.indexOf(k.replace(/[ye]$/,''))===0&&/(ly|ily|ally|ness|ment|ful|less|ity)$/.test(t)));}
-  var der=!!(e&&typed!==key&&isDer(typed,key)),hw=der?typed:key;
+  /* own：分組頁單獨列出的字（learned「博學的」、lasting「持久的」），中文用它自己的，不借原字的 */
+  var gt=gi(typed),own=!!(e&&typed!==key&&gt&&gt.g),neg=!!(e&&typed!==key&&negOf(typed,key));
+  var der=!!(e&&typed!==key&&(own||neg||isDer(typed,key))),hw=der?typed:key,listed=der&&WLOK&&has.call(window.WL.c,typed);
+  HW=hw;
   var head='<div class="hw"><span class="w" lang="en">'+esc(hw)+'</span>'+
     (window.SPK?(SPK.html(hw,true)||''):'')+(window.KK?KK.html(hw):'')+
     (e&&!e.out&&e.pos&&!der?'<span class="p">'+esc(e.pos)+'</span>':'')+'</div>'+
     (window.MW?'<div class="mwRow">'+MW.btn(hw,'')+'<span class="mwHint">加入之後，可以在<a href="../mywords.html">我的單字本</a>查看、複習。</span></div>':'');
-  if(e&&typed!==key)head+=der?'<p class="tnote">大考詞彙表沒有單獨列 <b lang="en">'+esc(typed)+'</b>，依詞彙表編輯原則算到 <b lang="en">'+esc(key)+'</b>；下面的級別、份數和題目，是 <b lang="en">'+esc(key)+'</b> 的資料。</p>':'<p class="tnote">你輸入的是 <b lang="en">'+esc(typed)+'</b>，查的是原形 <b lang="en">'+esc(key)+'</b>。</p>';
+  if(listed)head+='<p class="tnote">下面的份數和題目，也包含 <b lang="en">'+esc(key)+'</b> 的資料。</p>';
+  else if(e&&typed!==key)head+=der?'<p class="tnote">大考詞彙表沒有單獨列 <b lang="en">'+esc(typed)+'</b>，依詞彙表編輯原則算到 <b lang="en">'+esc(key)+'</b>；下面的級別、份數和題目，是 <b lang="en">'+esc(key)+'</b> 的資料。</p>':'<p class="tnote">你輸入的是 <b lang="en">'+esc(typed)+'</b>，查的是原形 <b lang="en">'+esc(key)+'</b>。</p>';
+  if(neg)head+='<p class="tnote"><b lang="en">'+esc(typed)+'</b> 有否定字首，意思和 <b lang="en">'+esc(key)+'</b> 不同。</p>';
+  else if(own&&/(ed|ing)$/.test(typed)){var kl='<a href="#w='+encodeURIComponent(key)+'" lang="en">'+esc(key)+'</a>',tb='<b lang="en">'+esc(typed)+'</b>';
+    head+='<p class="tnote">'+(typed==='talented'?'要看名詞 <b lang="en">talent</b> 的意思，請查 '+kl+'。':'下面是 '+tb+' 當'+(typed==='understanding'?'名詞、形容詞':'形容詞')+'的意思。它也是動詞 <b lang="en">'+esc(key)+'</b> 的'+(/ing$/.test(typed)?' -ing 形':'過去式、過去分詞')+'；要看動詞的意思，請查 '+kl+'。')+'</p>';}
+  if(gt&&gt.b&&(!e||e.out))head+='<p class="tnote">大考詞彙表沒有列 <b lang="en">'+esc(typed)+'</b>；分組頁比照 <a href="#w='+encodeURIComponent(gt.b)+'" lang="en">'+esc(gt.b)+'</a>，列在第 '+gt.g[0][3]+' 級。</p>';
   var g=der?'':(e?PV.glossOf(e):'');
   if(der&&WLOK&&has.call(window.WL.zc,typed)){var z0=window.WL.zc[typed];g=(z0[0]?z0[0]+' ':'')+z0[1];}
   if(!g&&!der&&WLOK&&has.call(window.WL.zc,key)){var zz=window.WL.zc[key];g=(zz[0]?zz[0]+' ':'')+zz[1];}
-  if(!e&&!g&&PV.ctx().LEX[typed]&&PV.ctx().LEX[typed].g)g=PV.ctx().LEX[typed].g;
-  var cam='<a href="'+PV.camUrl(key)+'" target="_blank" rel="noopener">到劍橋英漢字典看更多</a>';
+  if(!e&&!g&&PV.ctx().LEX[typed]&&PV.ctx().LEX[typed].g)g=String(PV.ctx().LEX[typed].g).replace(/(^|；)\s*((?:[a-z]+\.(?:\/[a-z]+\.)*\s*)?)[^；→]*→/g,'$1$2');
+  if(!g&&der)g=gGloss(gt);
+  if(!g&&der&&PV.ctx().LEX[typed]&&PV.ctx().LEX[typed].g)g=String(PV.ctx().LEX[typed].g).replace(/(^|；)\s*((?:[a-z]+\.(?:\/[a-z]+\.)*\s*)?)[^；→]*→/g,'$1$2');
+  else if(own)gt.g.forEach(function(x){if((' '+g).indexOf(' '+x[0])<0&&g.split(' ')[0].split('/').indexOf(x[0])<0)g+='；'+x[0]+' '+x[2];});   /* 分組頁多一個詞性（understanding 當形容詞）就補上 */
+  if(!g&&der){var xx=PV.ctx().EX[typed];if(xx&&xx.z)g=(xx.p&&!/^[a-z.\/]+\.\s/.test(xx.z)?xx.p+' ':'')+xx.z;}
+  /* 逐字審過的中文優先 */
+  if(WLOK&&window.WL.zf&&has.call(window.WL.zf,hw))g=window.WL.zf[hw];
+  /* 否定字首加上去、實際沒有這個字（disamazing、unprettier）：不要當成真字 */
+  var real=has.call(LX,typed)||!!gt||(WLOK&&['c','g','zc','z','zf'].some(function(k){return window.WL[k]&&(Array.isArray(window.WL[k])?window.WL[k].indexOf(typed)>=0:has.call(window.WL[k],typed));}))||NEGOK.indexOf(' '+typed+' ')>=0;
+  if(neg&&!g&&!real){show(note+'<div class="hw"><span class="w" lang="en">'+esc(typed)+'</span></div><p class="zh">本題庫沒有收這個字（可能太基本、是專有名詞，或拼錯了）。</p>'+missHtml(typed,'<a href="'+PV.camUrl(typed)+'" target="_blank" rel="noopener">到劍橋英漢字典看更多</a>'));return;}
+  if(!g&&!der)g=gGloss(gi(key))||gGloss(gt);
+  if(!g&&WLOK&&window.WL.z){var wz=der?typed:key;if(has.call(window.WL.z,wz)){var z1=window.WL.z[wz];g=(z1[0]?z1[0]+' ':'')+z1[1];}}
+  var cam='<a href="'+PV.camUrl(der?typed:key)+'" target="_blank" rel="noopener">到劍橋英漢字典看更多</a>';
   var W0=window.WL||{},LX0=PV.ctx().LEX||{};
-  var known=(e&&!e.out)||has.call(LX0,key)||has.call(LX0,typed)||has.call(FIDX,key)||has.call(FIDX,typed)||(WLOK&&(has.call(W0.c,key)||has.call(W0.g,key)||has.call(W0.zc,key)||W0.t.indexOf(key)>=0));
+  var known=(e&&!e.out)||has.call(LX0,key)||has.call(LX0,typed)||has.call(FIDX,key)||has.call(FIDX,typed)||(WLOK&&(has.call(W0.c,key)||has.call(W0.g,key)||has.call(W0.zc,key)||has.call(W0.z||{},key)||has.call(W0.zf||{},key)||W0.t.indexOf(key)>=0))||!!gt||!!gi(key);
   if(!known){
     if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(typed));}catch(x){}}
     show(note+'<div class="hw"><span class="w" lang="en">'+esc(toks[0])+'</span></div>'+'<p class="zh">本題庫沒有收這個字（可能太基本、是專有名詞，或拼錯了）。</p>'+missHtml(typed,cam));
     return;
   }
   var kgh=(!der&&KG&&has.call(KG,key))?kaoguoHtml(KG[key]):'';
-  var h=note+head+'<div class="zh">'+(g?esc(g):'這個字的中文意思請看<a href="'+PV.camUrl(key)+'" target="_blank" rel="noopener">劍橋英漢字典</a>。')+'</div>'+kgh+'<div class="bds">'+badges(key,e)+'</div>'+
+  var h=note+head+'<div class="zh">'+(g?esc(g):'這個字的中文意思請看<a href="'+PV.camUrl(der?typed:key)+'" target="_blank" rel="noopener">劍橋英漢字典</a>。')+'</div>'+kgh+'<div class="bds">'+(listed?badges(typed,null):badges(key,e))+'</div>'+
     (key==='measure'?'<p class="tnote">大考詞彙表把這個字分成兩條：動詞 measure(ment)「測量」在第 2 級，名詞 measure(s)「措施」在第 4 級，上方顯示的是動詞的級別。</p>':'');
   var lvn=(e&&!e.out)?e.lv:0;
-  var P={freq:freqSec(key,typed,lvn),ref:refSec(key,typed,e),tb:tbSec(key,typed),ex:exSec(key,typed),poly:polySec(key,typed),conf:confSec(key,typed),root:rootSec(key,typed)};
+  var P={freq:freqSec(key,typed,lvn),ref:refSec(key,typed,e),tb:tbSec(key,typed),ex:exSec(key,typed),grp:grpSec(key,typed),poly:polySec(key,typed),conf:confSec(key,typed),root:rootSec(key,typed)};
   /* 「沒查到」的區塊也是一個區塊，但不算這個字有資料：只有真的有內容的才列進足跡 */
-  var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B|字識 /.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
+  var has2={freq:!!(FREQ&&(FIDX[key]||FIDX[typed])),ref:refList(key,typed,e).length>0,tb:/(龍|乙|甲|核) B|字識 /.test(PV.tb.line(key===typed?[key]:[key,typed],TB,CV).join('；')),ex:!!P.ex,grp:!!P.grp,poly:!!P.poly,conf:!!P.conf,root:!!P.root};
   h+=footprint(key,typed,e,has2);
-  h+=tag(P.freq,'fp-freq')+tag(P.ref,'fp-ref')+tag(P.tb,'fp-tb')+tag(P.ex,'fp-ex')+tag(P.poly,'fp-poly')+tag(P.conf,'fp-conf')+tag(P.root,'fp-root');
+  h+=tag(P.freq,'fp-freq')+tag(P.ref,'fp-ref')+tag(P.tb,'fp-tb')+tag(P.ex,'fp-ex')+tag(P.grp,'fp-grp')+tag(P.poly,'fp-poly')+tag(P.conf,'fp-conf')+tag(P.root,'fp-root');
   h+='<div class="sec"><p class="tnote">'+cam+'　·　<a href="../wordlevel.html">單字分級查詢</a></p></div>';
   show(h);
-  if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(key));}catch(x){}}
+  if(!quiet){try{history.replaceState(null,'','#w='+encodeURIComponent(der?typed:key));}catch(x){}}
 }
 /* 片語卡（turn to、break down 等）：整個片語查得到，不要只拿第一個字去查 */
 function phraseHit(toks){

@@ -32,12 +32,14 @@ window.TBL={html:html};})();}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var D=null, IDX={}, ROWS=[], GROUP={}, POLY={}, LEX={}, EX={}, TB=null, CV=null, loading=null;
 /* 不規則變化 */
-var IRR={fined:'fine',was:'be',were:'be',been:'be',being:'be',am:'be',is:'be',are:'be',had:'have',has:'have',having:'have',did:'do',done:'do',does:'do',doing:'do',went:'go',gone:'go',goes:'go',going:'go',made:'make',said:'say',took:'take',taken:'take',came:'come',saw:'see',seen:'see',got:'get',gotten:'get',gave:'give',given:'give',knew:'know',known:'know',thought:'think',found:'find',told:'tell',felt:'feel',left:'leave',kept:'keep',began:'begin',begun:'begin',brought:'bring',bought:'buy',built:'build',caught:'catch',chose:'choose',chosen:'choose',drew:'draw',drawn:'draw',drove:'drive',driven:'drive',ate:'eat',eaten:'eat',fell:'fall',fallen:'fall',flew:'fly',flown:'fly',forgot:'forget',forgotten:'forget',grew:'grow',grown:'grow',heard:'hear',held:'hold',lay:'lie',lain:'lie',led:'lead',lost:'lose',meant:'mean',met:'meet',paid:'pay',ran:'run',rode:'ride',ridden:'ride',rose:'rise',risen:'rise',sang:'sing',sung:'sing',sat:'sit',slept:'sleep',spoke:'speak',spoken:'speak',spent:'spend',stood:'stand',swam:'swim',swum:'swim',taught:'teach',threw:'throw',thrown:'throw',understood:'understand',woke:'wake',woken:'wake',wore:'wear',worn:'wear',wrote:'write',written:'write',broke:'break',broken:'break',hid:'hide',hidden:'hide',shook:'shake',shaken:'shake',stole:'steal',stolen:'steal',sold:'sell',sent:'send',shot:'shoot',sought:'seek',lent:'lend',bent:'bend',dealt:'deal',dug:'dig',fed:'feed',fought:'fight',hung:'hang',laid:'lay',lit:'light',won:'win',wound:'wind',men:'man',women:'woman',children:'child',people:'person',feet:'foot',teeth:'tooth',mice:'mouse',geese:'goose',better:'good',best:'good',worse:'bad',worst:'bad',more:'much',most:'much',less:'little',least:'little',farther:'far',further:'far',elder:'old',eldest:'old',lives:'life',wives:'wife',knives:'knife',wolves:'wolf',leaves:'leaf',halves:'half',shelves:'shelf',thieves:'thief',loaves:'loaf',selves:'self',analyses:'analysis',crises:'crisis',phenomena:'phenomenon',criteria:'criterion',data:'datum',bacteria:'bacterium',became:'become',ripest:'ripe',riper:'ripe',bred:'breed',blown:'blow',blew:'blow',drank:'drink',drunk:'drink',shown:'show',torn:'tear',tore:'tear',sprung:'spring',sprang:'spring',struck:'strike',undone:'undo',undid:'undo',frozen:'freeze',froze:'freeze',withdrawn:'withdraw',withdrew:'withdraw',cannot:'can',sped:'speed',strung:'string',overthrew:'overthrow',burnt:'burn',arose:'arise',arisen:'arise',bitten:'bite',borne:'bear',born:'bear',bled:'bleed',burst:'burst',clung:'cling',crept:'creep',dwelt:'dwell',fled:'flee',flung:'fling',forbade:'forbid',forbidden:'forbid',foresaw:'foresee',foreseen:'foresee',forgave:'forgive',forgiven:'forgive',knelt:'kneel',leapt:'leap',overcame:'overcome',rang:'ring',rebuilt:'rebuild',retold:'retell',rewrote:'rewrite',rewritten:'rewrite',sank:'sink',sunk:'sink',shone:'shine',shrank:'shrink',shrunk:'shrink',slid:'slide',stuck:'stick',stung:'sting',swept:'sweep',swore:'swear',sworn:'swear',swung:'swing',undertook:'undertake',undertaken:'undertake',wove:'weave',woven:'weave',wept:'weep',wrung:'wring',overtook:'overtake',overtaken:'overtake',awoke:'awake',awoken:'awake',strove:'strive',strode:'stride'};
+var IRR={fined:'fine',was:'be',were:'be',been:'be',being:'be',am:'be',is:'be',are:'be',had:'have',has:'have',having:'have',did:'do',done:'do',does:'do',doing:'do',went:'go',gone:'go',goes:'go',going:'go',made:'make',said:'say',took:'take',taken:'take',came:'come',saw:'see',seen:'see',got:'get',gotten:'get',gave:'give',given:'give',knew:'know',known:'know',thought:'think',found:'find',told:'tell',felt:'feel',left:'leave',kept:'keep',began:'begin',begun:'begin',brought:'bring',bought:'buy',built:'build',caught:'catch',chose:'choose',chosen:'choose',drew:'draw',drawn:'draw',drove:'drive',driven:'drive',ate:'eat',eaten:'eat',fell:'fall',fallen:'fall',flew:'fly',flown:'fly',forgot:'forget',forgotten:'forget',grew:'grow',grown:'grow',heard:'hear',held:'hold',lay:'lie',lain:'lie',led:'lead',lost:'lose',meant:'mean',met:'meet',paid:'pay',ran:'run',rode:'ride',ridden:'ride',rose:'rise',risen:'rise',sang:'sing',sung:'sing',sat:'sit',slept:'sleep',spoke:'speak',spoken:'speak',spent:'spend',stood:'stand',swam:'swim',swum:'swim',taught:'teach',threw:'throw',thrown:'throw',understood:'understand',woke:'wake',woken:'wake',wore:'wear',worn:'wear',wrote:'write',written:'write',broke:'break',broken:'break',hid:'hide',hidden:'hide',shook:'shake',shaken:'shake',stole:'steal',stolen:'steal',sold:'sell',sent:'send',shot:'shoot',sought:'seek',lent:'lend',bent:'bend',dealt:'deal',dug:'dig',fed:'feed',fought:'fight',hung:'hang',laid:'lay',lit:'light',won:'win',wound:'wind',men:'man',women:'woman',children:'child',people:'person',feet:'foot',teeth:'tooth',mice:'mouse',geese:'goose',better:'good',best:'good',worse:'bad',worst:'bad',more:'much',most:'much',less:'little',least:'little',farther:'far',further:'far',elder:'old',eldest:'old',lives:'life',wives:'wife',knives:'knife',wolves:'wolf',leaves:'leaf',halves:'half',shelves:'shelf',thieves:'thief',loaves:'loaf',selves:'self',analyses:'analysis',crises:'crisis',phenomena:'phenomenon',criteria:'criterion',data:'datum',bacteria:'bacterium',became:'become',ripest:'ripe',riper:'ripe',bred:'breed',blown:'blow',blew:'blow',drank:'drink',drunk:'drink',shown:'show',torn:'tear',tore:'tear',sprung:'spring',sprang:'spring',struck:'strike',undone:'undo',undid:'undo',frozen:'freeze',froze:'freeze',withdrawn:'withdraw',withdrew:'withdraw',cannot:'can',sped:'speed',strung:'string',overthrew:'overthrow',burnt:'burn',arose:'arise',arisen:'arise',bitten:'bite',borne:'bear',born:'bear',bled:'bleed',burst:'burst',clung:'cling',crept:'creep',dwelt:'dwell',fled:'flee',flung:'fling',forbade:'forbid',forbidden:'forbid',foresaw:'foresee',foreseen:'foresee',forgave:'forgive',forgiven:'forgive',knelt:'kneel',leapt:'leap',overcame:'overcome',rang:'ring',rebuilt:'rebuild',retold:'retell',rewrote:'rewrite',rewritten:'rewrite',sank:'sink',sunk:'sink',shone:'shine',shrank:'shrink',shrunk:'shrink',slid:'slide',stuck:'stick',stung:'sting',swept:'sweep',swore:'swear',sworn:'swear',swung:'swing',undertook:'undertake',undertaken:'undertake',wove:'weave',woven:'weave',wept:'weep',wrung:'wring',overtook:'overtake',overtaken:'overtake',awoke:'awake',awoken:'awake',strove:'strive',strode:'stride',misled:'mislead',mimicked:'mimic',mimicking:'mimic'};
 var PLACE={};'taiwan taiwanese france paris germany berlin italy rome spain madrid portugal britain england english london scotland ireland wales netherlands dutch belgium switzerland swiss austria vienna sweden swedish norway norwegian denmark danish finland finnish iceland russia russian moscow ukraine ukrainian poland polish greece greek turkey turkish egypt egyptian israel iran iraq syria lebanon india indian pakistan bangladesh nepal tibet china chinese beijing shanghai taipei taichung kaohsiung tainan hsinchu taoyuan keelung hualien taitung penghu kinmen matsu hongkong macau japan japanese tokyo osaka kyoto korea korean seoul vietnam vietnamese thailand thai bangkok singapore malaysia malaysian indonesia indonesian jakarta philippines filipino manila cambodia laos myanmar mongolia mongolian asia asian europe european africa african america american canada canadian toronto vancouver mexico mexican brazil brazilian argentina chile peru colombia cuba australia australian sydney melbourne oceania zealand antarctica arctic pacific atlantic mediterranean nigeria kenya ethiopia morocco ghana california texas florida hawaii alaska york chicago boston seattle washington francisco angeles vegas'.split(' ').forEach(function(x){PLACE[x]=1;});
 var BASIC={};'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety fourth fifth sixth seventh eighth ninth tenth could might should would ought does did monday tuesday wednesday thursday friday saturday sunday january february april june july august september october november december according mr mrs ms dr ok oh hi bye ones tens hundreds thousands cm kg km mm ml co non anti pre pro th st nd rd'.split(' ').forEach(function(w){BASIC[w]=1;});
 var SKIP={};
 /* 詞彙表沒有單獨收的常用片語字（according to），不要還原成第 5 級的 accord */
-var NOLEM={according:1,insure:1,discord:1,impale:1,inhere:1};
+var NOLEM={according:1,insure:1,discord:1,impale:1,inhere:1,distill:1,instill:1,inflate:1,dispatch:1,disposition:1};  /* distill 不是 dis＋till、instill 不是 in＋still、inflate 不是 in＋flat，後兩個同理 */
+/* 還原時會抓錯原字的字：historically 是 historical 不是 historic；disgraceful(ly) 是 disgrace 不是 graceful */
+var OWN={historically:'historical',disgraceful:'disgrace',disgracefully:'disgrace'};
 /* 文章裡的人名（Saint Phalle、Foster’s rule 等），不當一般單字 */
 var NAMES=/Saint Phalle|J\. Bristol Foster|Foster['’]s rule|Mrs\. Tuck|Grace Wambui/g;
 var DBL=/([b-df-hj-np-tv-z])\1$/;
@@ -99,6 +101,7 @@ function lemma(t){
   /* am、being 在文章裡幾乎都是 be 的變化形（I am、is being），不是「上午」「生物」；先還原成 be，其他同形字（found、left、rose…）詞義兩可，維持原樣並在中文裡註明過去式 */
   if((t==='am'||t==='being')&&look(IRR[t]))return IRR[t];
   if(look(t))return t;
+  if(OWN[t]&&look(OWN[t]))return OWN[t];
   var c=cands(t);
   for(var i=0;i<c.length;i++)if(okBase(t,c[i],c))return c[i];
   if(NOLEM[t]||c.some(function(x){return NOLEM[x];}))return null;
@@ -184,8 +187,30 @@ function exSing(w){
 }
 function exOf(e){var x=EX[e.key];if(x)return x;var k=Object.keys(e.forms);for(var i=0;i<k.length;i++)if(EX[k[i]])return EX[k[i]];return null;}
 function exGloss(x){return x&&x.z?((x.p&&!/^[a-z.\/]+\.\s/.test(x.z))?x.p+' ':'')+x.z:'';}
+/* 詞彙表外、補充字表也沒有的字：借單字頁的中文（wordlevel-data.js，有載入才用）。
+   變化形只拆字尾 -s、-es、-ies、-ed、-ied、-ing，而且原形要有對得上的詞性。 */
+function wlGloss(t){
+  var W=window.WL;if(!W)return '';
+  function get(k,need){
+    var h=Object.prototype.hasOwnProperty;
+    var v=(W.z&&h.call(W.z,k)&&W.z[k])||(W.zc&&h.call(W.zc,k)&&W.zc[k]);
+    var f=W.zf&&h.call(W.zf,k)&&W.zf[k];
+    var pos=f?f:(v?v[0]:'');
+    if(!pos||(need&&!need.test(pos)))return '';
+    return f||(v[0]+' '+v[1]);
+  }
+  var r=get(t);if(r)return r;
+  var n=/(^|[^a-z])(n|v)\./,v=/(^|[^a-z])v\./,m,c=[];
+  if(/ies$/.test(t))c.push([t.slice(0,-3)+'y',n]);
+  if(/(s|x|z|ch|sh)es$/.test(t))c.push([t.slice(0,-2),n]);
+  if(/[^s]s$/.test(t))c.push([t.slice(0,-1),n]);
+  if(/ied$/.test(t))c.push([t.slice(0,-3)+'y',v]);
+  if((m=/^(.+?)(ed|ing)$/.exec(t))&&t.length>4){var s=m[1];if(!/ied$/.test(t)){c.push([s+'e',v]);c.push([s,v]);if(/([bdgklmnprt])\1$/.test(s))c.push([s.slice(0,-1),v]);}}
+  for(var i=0;i<c.length;i++){r=get(c[i][0],c[i][1]);if(r)return r;}
+  return '';
+}
 function glossOf(e){
-  if(e.out){var le=LEX[e.key];if(le&&le.g&&!le.tb)return plain(le.g);var xg=exGloss(exOf(e));if(xg)return xg;return (le&&le.g)?plain(le.g):'';}
+  if(e.out){var le=LEX[e.key];if(le&&le.g&&!le.tb)return plain(le.g);var xg=exGloss(exOf(e));if(xg)return xg;return (le&&le.g)?plain(le.g):wlGloss(e.key);}
   var p=POLY[e.key]; if(p&&String(p.w).toLowerCase()===e.key)return p.fam&&p.test?p.fam+'；'+p.test:(p.fam||p.test||'');
   if(LEX[e.key]&&LEX[e.key].g)return plain(LEX[e.key].g);
   /* 補充字表是逐字查證的，詞性不同的字（例如 amaze 與 amazement 同組）要優先用它，不能借同組字的釋義 */
@@ -313,5 +338,29 @@ function html(text,opt){
   });
 }
 function tbHasForm(lines){return lines.some(function(r){return /：/.test(r);});}
-window.PV={tb:{line:tbLine,legend:tbLegend,hasForm:tbHasForm},html:html,load:load,analyze:analyze,glossOf:glossOf,exOf:exOf,camUrl:camUrl,ctx:function(){return {D:D,POLY:POLY,LEX:LEX,EX:EX};}};
+/* 搜尋框用：輸入變化形（studied、children、happier）時，找出頁面有收的原形。
+   list 是 [單字, 詞性] 的陣列；詞性不合的不算（number 不是 numb、news 不是 new）。頁面本來就有收這個字時，回傳空陣列。 */
+var XIRR={ground:'grind',bound:'bind',spun:'spin',withheld:'withhold',upheld:'uphold',underwent:'undergo',undergone:'undergo',beaten:'beat',sprung:'spring',criteria:'criterion',oxen:'ox',lice:'louse',dying:'die',lying:'lie',tying:'tie'};
+function bases(q,list){
+  var pos={},out=[],c;
+  if(!/^[a-z]{3,}$/.test(q))return out;
+  list.forEach(function(x){(pos[x[0]]=pos[x[0]]||[]).push(x[1]);});
+  function is(w,re){return !!pos[w]&&pos[w].some(function(p){return re.test(p);});}
+  if(pos[q])return out;
+  c=cands(q);if(XIRR[q])c.unshift(XIRR[q]);
+  c.forEach(function(w){
+    if(out.length||w.length<2||!pos[w])return;
+    var irr=IRR[q]===w||XIRR[q]===w;
+    if(irr||(/s$/.test(q)&&!/ss$/.test(q)&&is(w,/^(n|v)/))||(/(ed|ing)$/.test(q)&&w.length>2)||(/(er|est)$/.test(q)&&is(w,/^ad/))||(/ly$/.test(q)&&is(w,/^adj/))||(/ness$/.test(q)&&is(w,/^adj/)))out.push(w);
+  });
+  return out;
+}
+/* #w= 連結進來時，把標色的那一格捲到畫面中間。喇叭、導覽列晚一點才出現會推動版面，所以稍後再對準一次；使用者已經自己捲動就不動。 */
+function jump(el){
+  if(!el)return;
+  function go(){if(document.contains(el))el.scrollIntoView({block:'center'});}
+  var moved=false;['wheel','touchstart','keydown','mousedown'].forEach(function(n){window.addEventListener(n,function(){moved=true;},{once:true,passive:true});});
+  go();setTimeout(function(){if(!moved)go();},400);setTimeout(function(){if(!moved)go();},1000);
+}
+window.PV={bases:bases,jump:jump,tb:{line:tbLine,legend:tbLegend,hasForm:tbHasForm},html:html,load:load,analyze:analyze,glossOf:glossOf,exOf:exOf,camUrl:camUrl,ctx:function(){return {D:D,POLY:POLY,LEX:LEX,EX:EX};}};
 })();
