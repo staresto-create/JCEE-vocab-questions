@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>代名詞用法 · 學測、指考歷屆試題中的</title>
-<meta name="description" content="整理學測、指考歷屆試題中的 21 種代名詞用法（如 others、one／ones、each other、do so），每一例標出指涉對象，附考卷原句、歷屆試題出處與答對率。">
+<meta name="description" content="整理學測、指考歷屆試題中的 21 個代名詞用法（如 others、one／ones、each other、do so），每一例標出指涉對象，附考卷原句、歷屆試題出處與答對率。">
 <style>
 :root{
   --paper:#F6F1E4; --paper-card:#FFFDF7; --ink:#221F1A; --ink-soft:#5B5648; --rule:#DCD3BB;
@@ -218,7 +218,7 @@ function render(){
   });
   if(state.o==='a') list=list.slice().sort(function(a,b){return a.w.toLowerCase()<b.w.toLowerCase()?-1:1;});
   else list=list.slice().sort(function(a,b){return b.n-a.n||(a.w<b.w?-1:1);});
-  $('#count').textContent='共 '+list.length+' 條';
+  $('#count').textContent='共 '+list.length+' 個';
   var max=DATA.reduce(function(m,e){return Math.max(m,e.n);},1);
   if(!list.length){ $('#body').innerHTML='<li class="empty">沒有符合的條目。</li>'; return; }
   $('#body').innerHTML=list.map(function(e){

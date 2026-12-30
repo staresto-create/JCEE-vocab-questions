@@ -60,7 +60,7 @@ var SETS={
    "tip": "lead to：導致、帶來（led 是過去式和過去分詞）",
    "zh": "全球對非洲風格時尚的需求，為一些非洲設計師和品牌帶來驚人的銷售量。",
    "src": "指考 108 年・克漏字",
-   "url": "https://staresto-create.github.io/zhikao-cloze-test/#set-Z108_11,Z108_12,Z108_13,Z108_14,Z108_15|%E7%89%87%E8%AA%9E%E5%8B%95%E8%A9%9E"
+   "url": "https://staresto-create.github.io/zhikao-cloze-test/?hl=led%20to#full-108_11-15"
   },
   {
    "s": "People with high self-esteem are not hurt by criticism; they do not regard criticism ___ personal rejection.",
@@ -134,7 +134,7 @@ var SETS={
    "tip": "be familiar with：熟悉",
    "zh": "大概我們大多數人都聽過這句話：「你笑，全世界跟著你笑；你哭，就只有你自己哭。」",
    "src": "學測 87 年・克漏字",
-   "url": "https://staresto-create.github.io/grammar-cloze-test/#set-G87_31_2,G87_32_2,G87_33_2,G87_34_2,G87_35_2,G87_36_2,G87_37_2,G87_38_2,G87_39_2,G87_40_2|%E7%89%87%E8%AA%9E%E5%8B%95%E8%A9%9E"
+   "url": "https://staresto-create.github.io/grammar-cloze-test/#set-G87_31_2|%E7%89%87%E8%AA%9E%E5%8B%95%E8%A9%9E"
   },
   {
    "s": "We all know that too much stress is not good ___ our health, but too little is not ideal, either.",
@@ -146,7 +146,7 @@ var SETS={
    "tip": "be good for：對……有益",
    "zh": "我們都知道壓力太大對健康不好，但壓力太小也不理想。",
    "src": "指考 110 年・克漏字",
-   "url": "https://staresto-create.github.io/zhikao-cloze-test/#set-Z110_12,Z110_14,Z110_15,Z110_11,Z110_13|%E7%89%87%E8%AA%9E%E5%8B%95%E8%A9%9E"
+   "url": "https://staresto-create.github.io/zhikao-cloze-test/?hl=good%20for#full-Z110_11-15"
   }
  ]
 };
