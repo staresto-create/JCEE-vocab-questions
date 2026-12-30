@@ -139,6 +139,30 @@ a{color:inherit;text-decoration:none}
 #count::after{content:"　年度標示：補＝補考、辦＝試辦、研＝研究用試卷、參＝參考試卷（98參＝95 課綱、102參＝99 課綱，98、102 是施測年；107參＝107 年起施測；111參、115參＝111、115 學年度起適用）。";color:#666}
 }
 </style>
+<style id="drill-css">
+#drill h2{margin-bottom:.3rem}
+#drill button{touch-action:manipulation;font:inherit;color:var(--ad-vink-fg);background:var(--ad-vpapercard-bg);border:1.5px solid var(--ad-vrule-border);border-radius:8px;cursor:pointer}
+#drill .pri{display:block;width:100%;padding:.75rem;margin-top:.6rem;background:var(--ad-vink-bg);color:var(--ad-vpaper-bg);border-color:var(--ad-vink-border);font-weight:700}
+#drill .sec{display:block;width:100%;padding:.6rem;margin-top:.5rem}
+#drill .quit{padding:.55rem .8rem;font-size:.85rem;float:right}
+#drill .prog{font-size:.85rem;color:var(--ad-vinksoft-fg);margin:0}
+#drill .sent{clear:both;font-family:var(--serif);font-size:1.35rem;line-height:1.55;margin:.7rem 0}
+#drill .sent u{text-decoration-color:var(--crimson);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+#drill [data-next]{scroll-margin-bottom:12px}
+#drill .spk2{margin-left:0;padding:.15rem .6rem;font-size:.85rem}
+#drill .q{margin:.6rem 0 .3rem;font-weight:600}
+#drill .opt{display:block;width:100%;text-align:left;padding:.75rem .9rem;margin:.5rem 0;font-size:1.05rem;min-height:3.2rem}
+#drill .opt:disabled{cursor:default;color:var(--ad-vink-fg);opacity:1;-webkit-text-fill-color:currentColor}
+#drill [tabindex]:focus{outline:none}
+#drill .opt.ok{border-color:var(--sage);background:var(--ad-vsagesoft-bg);font-weight:700}
+#drill .opt.no{border-color:var(--crimson);background:var(--ad-xF7ECE8-bg)}
+#drill .fb{border-top:1px dashed var(--ad-vrule-border);margin-top:.8rem;padding-top:.6rem}
+#drill .fb p{margin:.35rem 0}
+#drill .res{font-weight:700;font-size:1.1rem}
+#drill .good{color:var(--ad-vsage-fg)}#drill .bad{color:var(--ad-vcrimson-fg)}
+@media screen{body.drilling .wrap>:not(header):not(#drill):not(footer):not(.pgnav){display:none !important}}
+@media print{#drill{display:none !important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -146,6 +170,8 @@ a{color:inherit;text-decoration:none}
     <h1>片語動詞</h1>
     <div class="sub">學測 · 指考歷屆試題中的</div>
   </header>
+
+  <section class="card" id="drill" aria-label="點選練習"></section>
 
   <p class="lede">片語動詞是「動詞＋副詞」（有時後面再加介系詞）合起來才有意思的組合，例如 <b>pick up</b>、<b>come up with</b>。每個單字都認得，合起來卻常常讀不懂，選項也容易選錯；而且大考中心的《高中英文參考詞彙表》不收片語，得另外記。這一頁整理歷屆試題的文章和題目裡出現過的 <b>274</b> 個片語動詞，每一個附中文意思、考卷原句、出現在哪幾份試卷，以及大考中心公布的答對率。</p>
 
@@ -252,6 +278,60 @@ sync(); render();
 </script>
 <script>
 /*print-ref*/(function(){var o=[];window.addEventListener('beforeprint',function(){o=[];document.querySelectorAll('details').forEach(function(d){if(!d.open){d.open=true;o.push(d);}});});window.addEventListener('afterprint',function(){o.forEach(function(d){d.open=false;});o=[];});})();
+</script>
+<script>
+(function(){
+var D=[{"p": "turn out", "s": "We thought the man was a student, but he [turned out] to be our new English teacher. He starts teaching us today.", "zh": "我們以為那個人是學生，原來他是我們的新英文老師，今天就開始教我們。", "o": ["原來是", "假裝是", "不可能是"], "w": ["他今天真的來教課，不是假裝的。「假裝」是 pretend。", "後面說他今天就開始教我們，所以他真的是老師。"], "x": "turn out to be：結果是、原來是，常用在「本來不知道，後來才發現」。"}, {"p": "end up", "s": "We got lost and [ended up] at a night market.", "zh": "我們迷路了，最後到了一個夜市。", "o": ["最後到了", "先出發去", "特地趕去"], "w": ["end 是「結束」，講的是最後，不是一開始。", "前面說迷路了，所以不是特地去的。"], "x": "end up：最後到了某個地方或變成某種情況，通常不是原本的計畫。"}, {"p": "come up with", "s": "Amy [came up with] a great idea for our class T-shirt, and everyone loved it.", "zh": "Amy 替我們的班服想出一個很棒的點子，大家都很喜歡。", "o": ["想出", "跟上", "放棄"], "w": ["這裡講的是班服的點子，不是跟著誰走。「跟上」是 keep up with。", "大家都喜歡這個點子，所以不是放棄。「放棄」是 give up。"], "x": "come up with：想出（點子、辦法）。"}, {"p": "figure out", "s": "I've never used this washing machine before, and I can't [figure out] how to start it.", "zh": "我從來沒用過這台洗衣機，搞不懂要怎麼啟動。", "o": ["搞懂", "記住", "示範給人看"], "w": ["從來沒用過，談不上記不記得。「記住」是 remember。", "自己都沒用過，不會是要示範給別人看。「示範」是 show。"], "x": "figure out：弄懂、弄清楚。"}, {"p": "turn down", "s": "I asked him to go to the movies with me, but he [turned] me [down] because he was busy.", "zh": "我約他看電影，可是他因為很忙，拒絕了我。", "o": ["拒絕了", "看不起", "答應了"], "w": ["後面說他很忙，不是瞧不起人。「看不起」是 look down on。", "前面有 but，結果和我希望的相反。"], "x": "turn down：拒絕。也可以指把音量調小（turn down the music）。"}, {"p": "show up", "s": "We waited for an hour, but Kevin never [showed up], so we left without him.", "zh": "我們等了一個小時，Kevin 始終沒出現，所以我們就先走了。", "o": ["出現", "炫耀", "遲到"], "w": ["句子講的是等人等不到。「炫耀」是 show off。", "等了一小時他都沒來，不可能是「從不遲到」。「遲到」是 be late。"], "x": "show up：出現、到場。"}], box=document.getElementById('drill'), set=[], i=0, wrong=[];
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function $(s){return box.querySelector(s)}
+function hush(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function top(){box.scrollIntoView({block:'start'})}
+var at=0;
+function on(el,fn){el.onclick=function(){if(Date.now()-at<400)return;fn()}}
+function focusOn(s){var e=$(s);if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
+function home(){
+  hush(); at=Date.now(); document.body.classList.remove('drilling');
+  box.innerHTML='<h2>點選練習：看句子，選意思</h2><p class="tnote" style="margin:0">'+D.length+' 題，只要點、不用打字。練習時下面的清單會先收起來。</p><button type="button" class="pri" data-go>開始練習</button>';
+  on($('[data-go]'),function(){document.body.classList.add('drilling');start(D)});
+}
+function start(list){set=list;i=0;wrong=[];show()}
+function quitBtn(){return '<button type="button" class="quit">結束，看清單</button>'}
+function bindQuit(){on($('.quit'),function(){home();top();focusOn('h2')})}
+function show(){
+  hush(); at=Date.now();
+  var q=set[i];
+  var h=quitBtn()+'<p class="prog">第 '+(i+1)+' 題，共 '+set.length+' 題（本站自編句子）</p><p class="sent">'+q.s.replace(/\[/g,'<u>').replace(/\]/g,'</u>')+'</p>';
+  h+='<button type="button" class="spk spk2" data-w="'+q.s.replace(/[\[\]]/g,'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="聽句子" title="聽句子">🔊 聽句子</button>';
+  h+='<p class="q">畫底線的部分是什麼意思？</p>';
+  shuf([0,1,2]).forEach(function(n){h+='<button type="button" class="opt" data-n="'+n+'">'+q.o[n]+'</button>'});
+  h+='<div class="out" aria-live="polite"></div>';
+  box.innerHTML=h; bindQuit(); top();
+  focusOn('.sent');
+  box.querySelectorAll('.opt').forEach(function(b){on(b,function(){pick(+b.getAttribute('data-n'))})});
+}
+function pick(n){
+  at=Date.now(); var q=set[i];
+  box.querySelectorAll('.opt').forEach(function(b){
+    var m=+b.getAttribute('data-n'); b.disabled=true;
+    if(m===0){b.className='opt ok';b.textContent='✓ '+q.o[0]} else if(m===n){b.className='opt no';b.textContent='✗ '+q.o[m]}
+  });
+  if(n!==0) wrong.push(q);
+  var h='<div class="fb"><p class="res '+(n===0?'good':'bad')+'">'+(n===0?'答對了！':'答錯了，看一下就會了。')+'</p>';
+  if(n!==0) h+='<p>'+q.w[n-1]+'</p>';
+  h+='<p>'+q.x+'</p><p>全句：'+q.zh+'</p><button type="button" class="pri" data-next>'+(i+1<set.length?'下一題':'看成績')+'</button></div>';
+  $('.out').innerHTML=h; on($('[data-next]'),function(){i++; i<set.length?show():done()}); focusOn('.res'); $('[data-next]').scrollIntoView({block:'nearest'});
+}
+function done(){
+  hush(); at=Date.now();
+  var h=quitBtn()+'<p class="res" style="clear:both">答對 '+(set.length-wrong.length)+' 題，共 '+set.length+' 題</p>';
+  if(wrong.length) h+='<p>要再看一次的片語：<b>'+wrong.map(function(q){return q.p}).join('、')+'</b></p><button type="button" class="pri" data-re>只練答錯的</button>';
+  h+='<button type="button" class="sec" data-all>全部再做一次</button>';
+  box.innerHTML=h; bindQuit(); top();
+  if(wrong.length) on($('[data-re]'),function(){start(shuf(wrong))});
+  on($('[data-all]'),function(){start(shuf(D))}); focusOn('.res');
+}
+home();
+})();
 </script>
 <script src="backbar.js" defer></script>
 </body>

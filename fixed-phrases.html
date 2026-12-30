@@ -164,6 +164,30 @@ ul.list details>summary{padding-top:.5rem;padding-bottom:.5rem}
 }
 @media print{.stick .jump{display:none}.legend{font-size:8.5pt;color:#666}.stick{position:static}ul.list li.seg{break-after:avoid;border-bottom:1px solid #888;padding:.4rem 0 .1rem;font-size:11pt}.ex{white-space:pre-line}}
 </style>
+<style id="drill-css">
+#drill h2{margin-bottom:.3rem}
+#drill button{touch-action:manipulation;font:inherit;color:var(--ad-vink-fg);background:var(--ad-vpapercard-bg);border:1.5px solid var(--ad-vrule-border);border-radius:8px;cursor:pointer}
+#drill .pri{display:block;width:100%;padding:.75rem;margin-top:.6rem;background:var(--ad-vink-bg);color:var(--ad-vpaper-bg);border-color:var(--ad-vink-border);font-weight:700}
+#drill .sec{display:block;width:100%;padding:.6rem;margin-top:.5rem}
+#drill .quit{padding:.55rem .8rem;font-size:.85rem;float:right}
+#drill .prog{font-size:.85rem;color:var(--ad-vinksoft-fg);margin:0}
+#drill .sent{clear:both;font-family:var(--serif);font-size:1.35rem;line-height:1.55;margin:.7rem 0}
+#drill .sent u{text-decoration-color:var(--crimson);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+#drill [data-next]{scroll-margin-bottom:12px}
+#drill .spk2{margin-left:0;padding:.15rem .6rem;font-size:.85rem}
+#drill .q{margin:.6rem 0 .3rem;font-weight:600}
+#drill .opt{display:block;width:100%;text-align:left;padding:.75rem .9rem;margin:.5rem 0;font-size:1.05rem;min-height:3.2rem}
+#drill .opt:disabled{cursor:default;color:var(--ad-vink-fg);opacity:1;-webkit-text-fill-color:currentColor}
+#drill [tabindex]:focus{outline:none}
+#drill .opt.ok{border-color:var(--sage);background:var(--ad-vsagesoft-bg);font-weight:700}
+#drill .opt.no{border-color:var(--crimson);background:var(--ad-xF7ECE8-bg)}
+#drill .fb{border-top:1px dashed var(--ad-vrule-border);margin-top:.8rem;padding-top:.6rem}
+#drill .fb p{margin:.35rem 0}
+#drill .res{font-weight:700;font-size:1.1rem}
+#drill .good{color:var(--ad-vsage-fg)}#drill .bad{color:var(--ad-vcrimson-fg)}
+@media screen{body.drilling .wrap>:not(header):not(#drill):not(footer):not(.pgnav){display:none !important}}
+@media print{#drill{display:none !important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -171,6 +195,8 @@ ul.list details>summary{padding-top:.5rem;padding-bottom:.5rem}
     <h1>固定用語與插入語</h1>
     <div class="sub">學測 · 指考歷屆試題裡出現過的</div>
   </header>
+
+  <section class="card" id="drill" aria-label="點選練習"></section>
 
   <p class="lede">克漏字和閱讀測驗的句子裡，常出現一些省略後也不影響句子結構的簡短用語，像 <b>it turns out</b>、<b>as such</b>、<b>if any</b>，也有一些無法逐字翻譯的固定說法，像 <b>at all</b>、<b>let alone</b>、<b>or so</b>。這些地方若沒讀懂，整句就容易誤解，選項也容易選錯。這一頁整理<b>歷屆試題裡確實出現過</b>的 89 個，不論出現在克漏字、文意選填、篇章結構、閱讀測驗、混合題或詞彙題，只要在<b>試題的文章、題幹或選項裡</b>就收錄；每一個附中文意思、出處，如果曾作為克漏字、文意選填或詞彙題的答案，也附上<b>大考中心公布的答對率</b>。</p>
 
@@ -300,6 +326,60 @@ sync(); render();
 </script>
 <script>
 /*print-ref*/(function(){var o=[];window.addEventListener('beforeprint',function(){o=[];document.querySelectorAll('details').forEach(function(d){if(!d.open){d.open=true;o.push(d);}});});window.addEventListener('afterprint',function(){o.forEach(function(d){d.open=false;});o=[];});})();
+</script>
+<script>
+(function(){
+var D=[{"p": "at all", "s": "I didn't sleep [at all] last night, so I'm really tired.", "zh": "我昨晚完全沒睡，所以好累。", "o": ["一點也（沒）", "全部", "很晚才"], "w": ["at all 裡的 all 不是「全部」，兩個字合起來才是「一點也（不）」。", "句子是 didn't sleep，根本沒睡，不是晚睡。「很晚才睡」是 go to bed very late。"], "x": "not … at all：一點也不、完全沒有。"}, {"p": "at times", "s": "My brother is nice, but [at times] he can be really annoying.", "zh": "我弟弟人很好，可是有時候真的很煩。", "o": ["有時候", "每一次", "準時"], "w": ["前面說他人很好，不會每一次都很煩。「每一次」是 every time。", "句子跟時間到了沒無關。「準時」是 on time。"], "x": "at times：有時候，意思接近 sometimes。"}, {"p": "by no means", "s": "It's only halftime. The game is [by no means] over.", "zh": "現在才中場休息，比賽絕對還沒結束。", "o": ["絕對還沒", "沒有辦法", "差不多快要"], "w": ["means 有「方法」的意思，但 by no means 不是「沒辦法」。才中場休息，比賽還會繼續。", "才中場休息，離結束還早。"], "x": "by no means：絕不、一點也不。by no means over 就是「絕對還沒結束」。"}, {"p": "not necessarily", "s": "Expensive shoes are [not necessarily] comfortable. Try them on before you buy them.", "zh": "貴的鞋子不一定舒服，買之前先試穿。", "o": ["不一定", "一定不", "沒有必要"], "w": ["如果一定不舒服，就不用試穿了。", "舒不舒服要試了才知道，跟「有沒有必要」無關。「沒有必要」是 not necessary。"], "x": "not necessarily：不一定、未必。"}, {"p": "in vain", "s": "He tried [in vain] to wake his sister up. She just kept sleeping.", "zh": "他想叫醒妹妹，可是沒成功，她還是繼續睡。", "o": ["沒有成功", "很順利地", "不小心"], "w": ["妹妹還在睡，表示沒叫醒。", "tried 是「努力去做」，不是不小心。「不小心」是 by accident。"], "x": "in vain：沒有成功、白費力氣。"}, {"p": "in return", "s": "Jill helped me with math. [In return] for her help, I taught her to cook.", "zh": "Jill 教我數學，為了回報她，我教她做菜。", "o": ["作為回報", "回家以後", "相反地"], "w": ["後面接 for her help（她的幫忙），講的是回報，不是回家。", "兩件事是互相幫忙，不是相反。「相反地」是 on the contrary。"], "x": "in return：作為回報、作為交換。"}], box=document.getElementById('drill'), set=[], i=0, wrong=[];
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function $(s){return box.querySelector(s)}
+function hush(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function top(){box.scrollIntoView({block:'start'})}
+var at=0;
+function on(el,fn){el.onclick=function(){if(Date.now()-at<400)return;fn()}}
+function focusOn(s){var e=$(s);if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
+function home(){
+  hush(); at=Date.now(); document.body.classList.remove('drilling');
+  box.innerHTML='<h2>點選練習：看句子，選意思</h2><p class="tnote" style="margin:0">'+D.length+' 題，只要點、不用打字。練習時下面的清單會先收起來。</p><button type="button" class="pri" data-go>開始練習</button>';
+  on($('[data-go]'),function(){document.body.classList.add('drilling');start(D)});
+}
+function start(list){set=list;i=0;wrong=[];show()}
+function quitBtn(){return '<button type="button" class="quit">結束，看清單</button>'}
+function bindQuit(){on($('.quit'),function(){home();top();focusOn('h2')})}
+function show(){
+  hush(); at=Date.now();
+  var q=set[i];
+  var h=quitBtn()+'<p class="prog">第 '+(i+1)+' 題，共 '+set.length+' 題（本站自編句子）</p><p class="sent">'+q.s.replace(/\[/g,'<u>').replace(/\]/g,'</u>')+'</p>';
+  h+='<button type="button" class="spk spk2" data-w="'+q.s.replace(/[\[\]]/g,'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="聽句子" title="聽句子">🔊 聽句子</button>';
+  h+='<p class="q">畫底線的部分是什麼意思？</p>';
+  shuf([0,1,2]).forEach(function(n){h+='<button type="button" class="opt" data-n="'+n+'">'+q.o[n]+'</button>'});
+  h+='<div class="out" aria-live="polite"></div>';
+  box.innerHTML=h; bindQuit(); top();
+  focusOn('.sent');
+  box.querySelectorAll('.opt').forEach(function(b){on(b,function(){pick(+b.getAttribute('data-n'))})});
+}
+function pick(n){
+  at=Date.now(); var q=set[i];
+  box.querySelectorAll('.opt').forEach(function(b){
+    var m=+b.getAttribute('data-n'); b.disabled=true;
+    if(m===0){b.className='opt ok';b.textContent='✓ '+q.o[0]} else if(m===n){b.className='opt no';b.textContent='✗ '+q.o[m]}
+  });
+  if(n!==0) wrong.push(q);
+  var h='<div class="fb"><p class="res '+(n===0?'good':'bad')+'">'+(n===0?'答對了！':'答錯了，看一下就會了。')+'</p>';
+  if(n!==0) h+='<p>'+q.w[n-1]+'</p>';
+  h+='<p>'+q.x+'</p><p>全句：'+q.zh+'</p><button type="button" class="pri" data-next>'+(i+1<set.length?'下一題':'看成績')+'</button></div>';
+  $('.out').innerHTML=h; on($('[data-next]'),function(){i++; i<set.length?show():done()}); focusOn('.res'); $('[data-next]').scrollIntoView({block:'nearest'});
+}
+function done(){
+  hush(); at=Date.now();
+  var h=quitBtn()+'<p class="res" style="clear:both">答對 '+(set.length-wrong.length)+' 題，共 '+set.length+' 題</p>';
+  if(wrong.length) h+='<p>要再看一次的片語：<b>'+wrong.map(function(q){return q.p}).join('、')+'</b></p><button type="button" class="pri" data-re>只練答錯的</button>';
+  h+='<button type="button" class="sec" data-all>全部再做一次</button>';
+  box.innerHTML=h; bindQuit(); top();
+  if(wrong.length) on($('[data-re]'),function(){start(shuf(wrong))});
+  on($('[data-all]'),function(){start(shuf(D))}); focusOn('.res');
+}
+home();
+})();
 </script>
 <script src="backbar.js" defer></script>
 </body>
