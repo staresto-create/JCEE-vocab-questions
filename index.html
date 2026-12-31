@@ -446,7 +446,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
-@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22480%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
@@ -567,6 +567,22 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .hl-c p a,.hl-c .d a{position:relative;z-index:1;}
 .hl-c .d,.hl-c p{font-size:14px;text-wrap:pretty;}
 </style>
+<style id="ui-v2">
+@media screen{
+.findbar,.hs-card,form.admit,#today3,details.scp-home,.countdown{border:1px solid var(--ad-vrule-border) !important;box-shadow:none !important;border-radius:12px !important;}
+.countdown{background:var(--ad-vpapercard-bg) !important;}
+.fb-chips a{text-decoration-color:var(--crimson) !important;}
+.admit .wnote,.admit .wfoot{font-size:14px;}
+.admit-more summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ad-vinksoft-fg);font-weight:700;font-size:14px;}
+.admit-more summary::-webkit-details-marker{display:none;}
+.weak-link.ui-list{margin:12px 0 !important;border:1px solid var(--ad-vrule-border);border-radius:12px;background:var(--ad-vpapercard-bg);text-align:left;}
+.weak-link.ui-list a{display:flex !important;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px !important;text-decoration:none;color:var(--ad-vink-fg) !important;border-top:1px solid var(--ad-vrule-border);}
+.weak-link.ui-list a:first-child{border-top:0;}
+.weak-link.ui-list b{display:block;font-size:16px;}
+.weak-link.ui-list small{display:block;font-size:14px;line-height:1.6;color:var(--ad-vinksoft-fg);}
+.weak-link.ui-list a::after{content:"›";font-size:20px;font-weight:700;color:var(--ad-x9C2C1E-fg);}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -592,7 +608,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <label for="asq">想報考的校系，會不會參採英文？<span class="tag2">升學</span></label>
       <p class="wnote">申請入學沒設英文門檻的校系，分發入學仍可能參採學測英文。要考分科的人也要注意：分發採計的是學測英文的 60 級分。輸入學校或系名，兩種管道一起查。</p>
       <div class="wrow"><input id="asq" type="text" inputmode="text" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="例如：中興 財金、台大 外文" aria-label="輸入學校或系名"><button type="submit">查</button></div>
-      <p class="wfoot">116 學年度：申請入學 2,240 個校系、分發入學 1,777 個系組。資料來自大學甄選委員會與大學考試入學分發委員會。</p>
+      <details class="admit-more"><summary><span>資料來源與校系數量</span></summary><p class="wfoot">116 學年度：申請入學 2,240 個校系、分發入學 1,777 個系組。資料來自大學甄選委員會與大學考試入學分發委員會。</p></details>
     </form>
     <script>
     document.getElementById('admitBox').addEventListener('submit',function(ev){ev.preventDefault();var v=document.getElementById('asq').value.trim();location.href='apply-english/'+(v?'?q='+encodeURIComponent(v):'')+'#h-find';});
@@ -640,7 +656,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       </div>
     </details>
     <div data-start-here id="start-here"></div>
-    <div class="weak-link" style="margin:-4px 4px 14px;font-size:.95em;"><a href="diagnosis.html" style="display:inline-block;padding:11px 0;">寫完模考或 111 年起的學測？填入各大題<span style="white-space:nowrap">答對幾題</span>，看哪一大題相對較弱：<span style="white-space:nowrap">答對率診斷 <span aria-hidden="true">→</span></span></a></div>
+    <div class="weak-link ui-list"><a href="diagnosis.html"><span><b>答對率診斷</b><small>寫完模考或 111 年起的學測？填入各大題的答對題數，看哪一大題相對較弱</small></span></a></div>
     <script>
     (function(){
       var card = document.getElementById('hs-card');
@@ -814,9 +830,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <span class="date" id="cdDate">學測 1 月 22 至 24 日；英文科在 1 月 23 日（六）上午考</span>
     </div>
     <div id="progressHome"></div>
-    <div class="weak-link" style="margin:6px 4px 0;font-size:.95em;"><a href="weakness.html">看哪一類題型答錯的比例最高：我的待加強題型</a></div>
-    <div class="weak-link" style="margin:2px 4px 0;font-size:.95em;"><a href="backup.html">要換手機或清除瀏覽資料？先備份做題進度</a></div>
-    <div class="weak-link" style="margin:2px 4px 0;font-size:.95em;"><a href="errata.html">勘誤與更正：站上更正過哪些地方</a></div>
+    <div class="weak-link ui-list"><a href="weakness.html"><span><b>我的待加強題型</b><small>看哪一類題型答錯的比例最高</small></span></a><a href="backup.html"><span><b>備份進度、換手機</b><small>換手機或清除瀏覽資料之前，先備份做題進度</small></span></a><a href="errata.html"><span><b>勘誤與更正</b><small>本題庫更正過的地方</small></span></a></div>
     <script>
     /* 總站首頁的進度總表：題數是各題庫歷屆試題的題數，題庫增減題目時要跟著改 */
     try{ if(window.SCProgress) SCProgress.mountHome(document.getElementById('progressHome'), [
@@ -863,6 +877,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <aside class="newstrip" aria-label="最新上線">
       <div class="newstrip-h"><span class="spot-tag">最新上線</span><span id="lastUpd" data-d="2026-12-31">最近一次更新：2026 年 12 月 31 日</span></div>
       <ul>
+        <li><span class="nd">12/31</span><span class="nb">🎨 <a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/#deck=po">一字多義卡配上插圖（改版）</a><span class="nx">532 張卡，左圖是熟悉的意思，右圖是另一個意思。</span></span></li>
         <li><span class="nd">12/31</span><span class="nb">📅 <a href="https://staresto-create.github.io/JCEE-vocab-questions/daily-sentence.html">每日一句擴充到 94 句</a><span class="nx">新增 24 個長句，取自歷屆試題和英文網站。先判斷，再看句型說明和中譯，還能連回原文。</span></span></li>
         <li><span class="nd">12/29</span><span class="nb">⏱️ <a href="https://staresto-create.github.io/JCEE-vocab-questions/lookalike-game.html">形似字限時闖關：3,587 題</a><span class="nx">1,039 組長得像的字，哪一個才放得進句子？限時作答，答對加時間，一關一關往上闖。</span></span></li>
         <li><span class="nd">12/29</span><span class="nb">🎧 <a href="https://staresto-create.github.io/JCEE-vocab-questions/homophones.html">聽力易混淆字</a><span class="nx">there／their 這類同音字、sheep／ship 這類近音字，成組聽發音，還有「最佳回應」、「聽音選字」、「看句選字」三種練習。</span></span></li>
@@ -1524,6 +1539,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     </div>
     <div class="rec-count" aria-live="polite"></div>
     <div class="rec-list">
+    <details class="rec-item" data-cat="word" data-kind="tool" data-d="2026-12-31" open>
+      <summary class="rec-sum"><span class="rec-emoji">🎨</span><span class="rec-main"><span class="rec-name">一字多義卡配上插圖（改版） <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">單字</span><span class="rec-kind k-tool">改版</span></span></span><span class="rec-side"><span class="rec-date">12/31</span><span class="rec-tog"></span></span></summary>
+      <div class="rec-body"><p>532 張卡，左圖是熟悉的意思，右圖是另一個意思。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/#deck=po">一字多義卡</a> →</p></div>
+    </details>
     <details class="rec-item" data-cat="word" data-kind="new" data-d="2026-12-29" open>
       <summary class="rec-sum"><span class="rec-emoji">⏱️</span><span class="rec-main"><span class="rec-name">形似字限時闖關：3,587 題 <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">單字</span><span class="rec-kind k-new">新遊戲</span></span></span><span class="rec-side"><span class="rec-date">12/29</span><span class="rec-tog"></span></span></summary>
       <div class="rec-body"><p>1,039 組長得像的字，哪一個才放得進句子？限時作答，答對加時間，一關一關往上闖。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/lookalike-game.html">形似字限時闖關</a> →</p></div>

@@ -470,7 +470,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
-@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22480%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E9%AB%98%E4%B8%AD%E8%8B%B1%E6%96%87%E9%A1%8C%E5%BA%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2FJCEE-vocab-questions%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--foot-note);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
@@ -559,6 +559,26 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{.ansbar,.ansbar-space{display:none !important;}}
 #quiz ~ [data-spk-hint],[data-spk-hint]{bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
 </style>
+<style id="ui-v2">
+@media screen{
+.unitbar .ubrow{gap:8px;}
+.unitbar a,.unitbar .cur{display:inline-flex;align-items:center;min-height:44px;padding:0 9px !important;border-radius:8px;border:1px solid var(--rule);background:var(--paper-card);color:var(--ink);font-size:14px;}
+body details.sh{background:var(--paper-card);border:1.5px solid var(--sage);}
+body details.sh>summary{background:var(--paper-card);color:var(--ink);}
+body details.sh .sh-sub{color:var(--ink-soft);font-size:14px;}
+body details.sh .sh-tag{border:1px solid var(--sage);color:var(--sage);background:var(--paper-card);font-size:14px;}
+body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
+#u-start{box-shadow:none;}
+#u-start .big-btn{background:var(--crimson);border-color:var(--crimson);color:var(--paper-card);}
+@media (max-width:600px){.unitbar{margin-bottom:12px;}#u-start{padding-top:20px;}}
+@media (max-width:374px){.unitbar .ubrow{gap:6px;}.unitbar a,.unitbar .cur{padding:0 6px !important;}#u-start .big-btn{padding-left:6px;padding-right:6px;}}
+@media (max-width:359px){#u-start .big-btn{font-size:18px;letter-spacing:.02em;}}
+.map-entry{border:1px solid var(--rule);background:var(--paper-card);}
+.ui-more{margin:0 0 4px;}
+.ui-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--link-crimson);}
+}
+@media print{.ui-more>summary{display:none !important;}.ui-more::details-content{display:block;content-visibility:visible;height:auto;}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -575,10 +595,9 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   <!-- HOME -->
   <div id="home">
   <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../howto.html">怎麼使用這個題庫</a><a href="../find.html">找功能</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-range">依範圍練習</a><a href="#u-mock">歷屆試題</a><a href="map/">題目地圖</a><a href="#u-list">單字清單</a><a href="#skelCard">讀句子的第一步</a></div></nav>
-    <div data-start-here></div>
     <div class="card" id="u-start">
       <p class="home-lead">今天，先寫一回。</p>
-      <p class="home-desc">不用設定，按下去就開始。題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（83–90 年學測與 91、92 年補考）列在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p>
+      <p class="home-desc">不用設定，按下去就開始。</p>
       <div class="field" style="margin:0 0 12px;">
         <label id="topNLab">每回題數</label>
         <div class="seg" role="radiogroup" aria-labelledby="topNLab">
@@ -594,13 +613,16 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <button class="ghost-btn" onclick="startOrdered('rand')">隨機 <span class="topNn">10</span> 題</button>
       </div>
       <p class="btn-hint">由難到易適合想挑戰的人；隨機是任意抽題。</p>
-      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、難易度、答案的級別？</b><a href="#u-range" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「依範圍練習」設定 ↓</a></p>
+      <details class="ui-more"><summary>題目怎麼排序？每題附哪些資料？</summary><p class="home-desc">「立即開始」的題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（83–90 年學測與 91、92 年補考）列在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p></details>
+      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、難易度、答案的級別？</b><a href="#u-range" style="color:var(--link-crimson)" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「依範圍練習」設定 ↓</a></p>
       <div id="progressHost"></div>
       <a class="map-entry" href="map/">
         <span class="me-title">題目地圖：500 題依答對率排成<span style="white-space:nowrap">一張圖 →</span></span>
         <span class="me-sub">每題一格，顏色越紅答對率越低，可以依難易、答案的級別篩選。點任何一格，會直接開啟該題，可以馬上作答。</span>
       </a>
     </div>
+    <div data-start-here id="start-here"></div>
+    <script>if(/[?&]start=[abcd](?:&|#|$)/.test(location.search))window.addEventListener('load',function(){document.getElementById('start-here').scrollIntoView();});</script>
 
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的全部題目印成一張考卷，不含答案、解析、選項中譯和單字分級。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card" style="padding:24px 26px;">
