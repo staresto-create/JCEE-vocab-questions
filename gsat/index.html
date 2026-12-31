@@ -579,6 +579,25 @@ body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
 }
 @media print{.ui-more>summary{display:none !important;}.ui-more::details-content{display:block;content-visibility:visible;height:auto;}}
 </style>
+<style id="ui-v3">
+@media screen{
+.unitbar{margin-top:14px;}
+.unitbar .ublab{flex:0 0 100%;border:0 !important;padding:0 !important;opacity:1;font-size:13px;color:var(--ink-soft);}
+.unitbar .ubrow + .ubrow{margin-top:14px;}
+.wrap a:where(:not([class]):not([style])){color:var(--link-crimson);}
+#u-start .home-desc a[href="#u-range"]{color:var(--link-crimson) !important;}
+#u-start .ord-more{margin-top:12px;}
+#u-start #passProg{margin:8px 0 0 !important;padding-left:0 !important;}
+#u-start .ghost-btn{border-color:var(--ink) !important;}
+header .sub{text-wrap:balance;}
+}
+@media screen and (max-width:359px){#u-start{padding-left:14px !important;padding-right:14px !important;}#u-start .big-btn{font-size:16px;letter-spacing:0;}}
+</style>
+<style>@media screen{#u-start .big-btn{font-size:18px;letter-spacing:.02em;padding-left:6px;padding-right:6px;}}@media screen and (max-width:359px){#u-start .big-btn{font-size:16px;letter-spacing:0;}}</style>
+<style id="ui-v4">
+@media screen{.unitbar a{color:var(--ink) !important;}#u-start .ui-more>summary{color:var(--ink) !important;}}
+@media screen and (max-width:359px){#u-start .ghost-btn{font-size:14px;padding-left:4px;padding-right:4px;}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -594,12 +613,12 @@ body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
 
   <!-- HOME -->
   <div id="home">
-  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../howto.html">怎麼使用這個題庫</a><a href="../find.html">找功能</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-range">依範圍練習</a><a href="#u-mock">歷屆試題</a><a href="map/">題目地圖</a><a href="#u-list">單字清單</a><a href="#skelCard">讀句子的第一步</a></div></nav>
+  
     <div class="card" id="u-start">
-      <p class="home-lead">今天，先寫一回。</p>
-      <p class="home-desc">不用設定，按下去就開始。</p>
+      <p class="home-lead">今天，先練一回。</p>
+      <p class="home-desc">不用設定，按下去就開始：題目由易到難，下一回接著上一回出。</p>
       <div class="field" style="margin:0 0 12px;">
-        <label id="topNLab">每回題數</label>
+        <label id="topNLab">一回練幾題？</label>
         <div class="seg" role="radiogroup" aria-labelledby="topNLab">
           <label class="seg-opt"><input type="radio" name="topN" value="5"><span>5 題</span></label>
           <label class="seg-opt"><input type="radio" name="topN" value="10" checked><span>10 題</span></label>
@@ -607,13 +626,13 @@ body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
           <label class="seg-opt"><input type="radio" name="topN" value="30"><span>30 題</span></label>
         </div>
       </div>
-      <button class="big-btn" onclick="startOrdered('asc')">立即開始 · 由易到難 <span class="topNn">10</span> 題</button>
+      <button class="big-btn" onclick="startOrdered('asc')">開始這一回（由易到難，<span class="topNn">10</span> 題）</button>
       <div class="alt-row">
-        <button class="ghost-btn" onclick="startOrdered('desc')">由難到易 <span class="topNn">10</span> 題</button>
-        <button class="ghost-btn" onclick="startOrdered('rand')">隨機 <span class="topNn">10</span> 題</button>
+        <button class="ghost-btn" onclick="startOrdered('desc')">由難到易（<span class="topNn">10</span> 題）</button>
+        <button class="ghost-btn" onclick="startOrdered('rand')">隨機（<span class="topNn">10</span> 題）</button>
       </div>
-      <p class="btn-hint">由難到易適合想挑戰的人；隨機是任意抽題。</p>
-      <details class="ui-more"><summary>題目怎麼排序？每題附哪些資料？</summary><p class="home-desc">「立即開始」的題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（83–90 年學測與 91、92 年補考）列在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p></details>
+      <p class="btn-hint">由難到易：從答對率最低的題目開始。隨機：任意抽題。</p>
+      <details class="ui-more"><summary>「由易到難」怎麼排？每題附哪些資料？</summary><p class="home-desc">「開始這一回」的題目依<b>大考中心公布的全體考生答對率</b>由易到難排序，下一回接著上一回出；沒有官方答對率的題目（83–90 年學測與 91、92 年補考）列在最後。每題附中譯、選項單字分級（大考中心六級），有官方答對率的題目另附當年答對率，部分題目另有深入解析。</p></details>
       <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、難易度、答案的級別？</b><a href="#u-range" style="color:var(--link-crimson)" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「依範圍練習」設定 ↓</a></p>
       <div id="progressHost"></div>
       <a class="map-entry" href="map/">
@@ -621,8 +640,9 @@ body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
         <span class="me-sub">每題一格，顏色越紅答對率越低，可以依難易、答案的級別篩選。點任何一格，會直接開啟該題，可以馬上作答。</span>
       </a>
     </div>
+    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../howto.html">怎麼使用這個題庫</a><a href="../find.html">找功能</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-range">依範圍練習</a><a href="#u-mock">歷屆試題</a><a href="map/">題目地圖</a><a href="#u-list">單字清單</a><a href="#skelCard">讀句子的第一步</a></div></nav>
     <div data-start-here id="start-here"></div>
-    <script>if(/[?&]start=[abcd](?:&|#|$)/.test(location.search))window.addEventListener('load',function(){document.getElementById('start-here').scrollIntoView();});</script>
+    <script>if(/[?&]start=[abcd](?:&|#|$)/.test(location.search)&&!location.hash)document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){document.getElementById('start-here').scrollIntoView();},0);});</script>
 
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的全部題目印成一張考卷，不含答案、解析、選項中譯和單字分級。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card" style="padding:24px 26px;">
@@ -816,7 +836,7 @@ body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
     </div>
 
     <div class="card" style="padding:24px 26px;">
-      <div class="sec-title">學習歷程</div>
+      <div class="sec-title">我的學習歷程</div>
       <div id="historyBox"></div>
       <button class="ghost-btn" style="margin-top:12px;" onclick="if(confirm('確定要清除學習歷程統計嗎？此動作無法復原（錯題本不會被清除）。')){clearMyHistory();location.reload();}">清除學習歷程統計</button>
     </div>
@@ -975,7 +995,7 @@ function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=M
 
 /* ---------- Home setup ---------- */
 function initHome(){
-  document.getElementById('bankCount').textContent = QUESTIONS.length + ' 題已建檔';
+  document.getElementById('bankCount').textContent = '共 ' + QUESTIONS.length + ' 題';
   const years = [...new Set(QUESTIONS.map(q=>q.y))].sort((a,b)=>b-a);   // 年度新→舊
   const yFrom = document.getElementById('yFrom'), yTo = document.getElementById('yTo'), mockYear = document.getElementById('mockYear');
   years.forEach(y=>{
@@ -1822,6 +1842,9 @@ try{ var hh0 = document.getElementById('home'); if(history.state && history.stat
         if(!hide) bg();
         to.hidden=hide;
       }).observe(bar);
+      var tick=false;
+      var sync=function(){tick=false;var r=bar.getBoundingClientRect();var hide=!(r.height>0&&r.bottom<=0);if(!hide)bg();to.hidden=hide;};
+      window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sync);}},{passive:true});
     }
   }
 })();
