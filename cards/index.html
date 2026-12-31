@@ -1652,7 +1652,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
   }
   // variant：'1' 原題、'2' 中文選字、'' 看整張卡（沒有作答）
   function poHTML(x, variant) {
-    var h = '<div class="bk-head"><span class="bk-word">' + esc(x.w) + '</span>' + (x.ns ? '' : spkBtn(x.w)) +
+    var h = '<div class="bk-head"><span class="bk-word">' + esc(x.w) + '</span>' + (x.ns ? '' : spkBtn(x.w)) + ((!x.ns && window.KK && KK.html(x.w)) || '') +
             '<span class="lvtag">' + (x.lv ? x.lv + ' 級' : '不在大考詞彙表') + '</span>' + (TIER_LABEL[x.tier] ? '<span class="lvtag">' + TIER_LABEL[x.tier] + '</span>' : '') + (x.tg ? '<span class="lvtag">' + esc(x.tg) + '</span>' : '') + '</div>';
     var rt = (x.q1 && typeof x.q1.rate === 'number') ? '<span class="seg po-rate">全體考生答對率 ' + x.q1.rate + '%</span>' : '';
     var link = x.ex.url ? '<a class="bk-link" href="' + esc(x.ex.url) + '" target="_blank" rel="noopener">' + (/題幹/.test(x.ex.src) || /#q-/.test(x.ex.url) ? '看原題' : (x.tier === 'pas' ? '看原文章' : '看原題')) + ' →</a>' : '';
@@ -2486,6 +2486,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     $('loading').textContent = '載入一字多義中…';
     fetch('polysemy_data.json?v=121', { cache: 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        // 音標表讀完再畫卡，直接開某一張卡的連結才不會漏掉音標
+        return (window.KK ? KK.ready : Promise.resolve()).then(function () { return d; });
+      })
       .then(function (d) {
         PO = d; POW = {};
         d.w.forEach(function (x) { POW[x.n] = x; });
