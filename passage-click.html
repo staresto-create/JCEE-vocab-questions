@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>短文點選填空</title>
-<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171a19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F1E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1916" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="短文點選填空">
@@ -13,8 +13,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="passage-click.webmanifest">
 <style>
-  :root{--bg:#faf8f4;--card:#fff;--ink:#222;--sub:#667;--line:#e3ded3;--acc:#2f6f5e;--ok:#1d7a4d;--okbg:#e4f4ea;--bad:#b3261e;--badbg:#fbe9e7;}
-  @media (prefers-color-scheme:dark){:root{--bg:#171a19;--card:#202523;--ink:#ecece8;--sub:#a3aaa6;--line:#343b38;--acc:#7cc4ae;--ok:#7fd6a2;--okbg:#1f3a2c;--bad:#ff9d94;--badbg:#42241f;}}
+  :root{color-scheme:light;--bg:#F6F1E4;--card:#FFFDF7;--ink:#221F1A;--sub:#5B5648;--line:#DCD3BB;--acc:#AE3626;--ok:#1d7a4d;--okbg:#e4f4ea;--bad:#b3261e;--badbg:#fbe9e7;--selbg:#F3E3DE;--selfg:#8E2A1D;--tint:rgba(174,54,38,.1);--tint2:rgba(174,54,38,.28);--btn:#AE3626;}
+  @media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#C2BFBB;--line:#514A37;--acc:#E4B6B0;--ok:#7fd6a2;--okbg:#1f3a2c;--bad:#ff9d94;--badbg:#42241f;--selbg:#4A2A25;--selfg:#F6D5CF;--tint:rgba(228,182,176,.13);--tint2:rgba(228,182,176,.32);--btn:#B4402F;}}
+  @media screen{:root[data-theme=dark]{color-scheme:dark;--bg:#1B1916;--card:#26231F;--ink:#F2F0EE;--sub:#C2BFBB;--line:#514A37;--acc:#E4B6B0;--ok:#7fd6a2;--okbg:#1f3a2c;--bad:#ff9d94;--badbg:#42241f;--selbg:#4A2A25;--selfg:#F6D5CF;--tint:rgba(228,182,176,.13);--tint2:rgba(228,182,176,.32);--btn:#B4402F;}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"Noto Sans TC","PingFang TC",sans-serif;}
   main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
@@ -25,8 +26,8 @@
   h2{font-size:18px;margin:0 0 2px}
   .tag{color:var(--sub);font-size:13px;margin:0 0 12px}
   .text{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.9}
-  .blank{font:inherit;display:inline-block;min-width:3.2em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--acc);background:rgba(47,111,94,.1);color:var(--acc);border-radius:6px 6px 0 0;cursor:pointer}
-  .blank.on{background:rgba(47,111,94,.28)}
+  .blank{font:inherit;display:inline-block;min-width:3.2em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--acc);background:var(--tint);color:var(--acc);border-radius:6px 6px 0 0;cursor:pointer}
+  .blank.on{background:var(--tint2);color:var(--selfg)}
   .blank.done{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:600}
   .panel{display:block;margin:8px 0 10px;padding:10px 12px;background:var(--bg);border:1px solid var(--acc);border-radius:10px;line-height:1.6;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif}
   .panel .hint{color:var(--sub);font-size:14px}
@@ -52,18 +53,19 @@
   .lv{display:inline-block;font-size:12px;line-height:1.5;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:2px;white-space:nowrap}
   .gsp{font:inherit;font-size:13px;border:0;background:transparent;padding:6px;margin:0 2px;cursor:pointer;min-width:32px;min-height:32px;vertical-align:middle;line-height:1}
   .blank.swap{min-width:44px;padding:0 5px;text-align:center;background:none;border-bottom:2px dotted var(--acc);border-radius:0}
-  .blank.swap.on{background:rgba(47,111,94,.2)}
+  .blank.swap.on{background:var(--tint2)}
+  .blank.swap.on:not(.done){color:var(--selfg)}
   .blank.swap.done{background:var(--okbg);border-bottom:2px solid var(--ok)}
   .arrow{color:var(--ok);font-family:-apple-system,"Noto Sans TC",sans-serif;font-size:15px}
   .src{font-size:12.5px;color:var(--sub);margin-top:6px}
   .acts{display:flex;gap:8px;margin-top:10px}
   .acts.vers{margin:6px 0 10px;flex-wrap:wrap}
   .act{font:inherit;font-size:15px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;min-height:44px}
-  .act.next,.act.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-  @media (prefers-color-scheme:dark){.act.next,.act.on{color:#10241d}}
+  .act.next{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+  .act.on{background:var(--selbg);border-color:var(--acc);color:var(--selfg);font-weight:700;box-shadow:inset 0 0 0 1px var(--acc)}
   .reset.warn{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
   .opts:empty{display:none}
-  .cand{display:inline;border-bottom:2px dashed var(--acc);background:rgba(47,111,94,.12);padding:0 2px;border-radius:4px 4px 0 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:transparent}
+  .cand{display:inline;border-bottom:2px dashed var(--acc);background:var(--tint);padding:0 2px;border-radius:4px 4px 0 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:transparent}
   .cand.dis{cursor:default}
   .cand.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
   .cand.right,.refans{background:var(--okbg);border-bottom:2px solid var(--ok);color:var(--ok);font-weight:600}
@@ -76,8 +78,14 @@
   button,.cand{touch-action:manipulation}
   .spk,.act,.reset{min-height:44px;min-width:44px}
   .opt:not(:disabled):active,.act:active,.spk:active,.reset:active,.blank:active{transform:scale(.97);filter:brightness(.95)}
-  button:focus-visible,.cand:focus-visible,.zh summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-  @media (prefers-color-scheme:dark){.blank{background:rgba(124,196,174,.13)}.blank.swap{background:none}.blank.on,.blank.swap.on{background:rgba(124,196,174,.32)}.blank.done,.blank.swap.done{background:var(--okbg)}.cand{background:rgba(124,196,174,.14)}}
+  html body :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
+  .zh summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;list-style:none}
+  .zh summary::-webkit-details-marker{display:none}
+  .zh summary::after{content:"＋ 展開";flex:none;margin-left:auto;border:1px solid var(--acc);border-radius:999px;padding:1px 12px;font:700 13px/1.5 -apple-system,"Noto Sans TC","PingFang TC",sans-serif;white-space:nowrap}
+  .zh[open] summary::after{content:"－ 收合"}
+  .zh[open] summary{margin-bottom:4px}
+  @media (hover:hover){.opt:not(:disabled):hover,.act:not(.next):not(.on):hover,.reset:not(.warn):hover{border-color:var(--acc)}.act.next:hover{filter:brightness(1.08)}.spk:hover,.zh summary:hover::after{background:var(--selbg);color:var(--selfg)}.blank:not(.done):hover{background:var(--tint2);color:var(--selfg)}.cand:not(.dis):hover{background:var(--tint2)}.gsp:hover{background:var(--tint);border-radius:8px}main a:hover,.cc-note a:hover,.pgnav a:hover{color:var(--acc)}}
+  @media print{.spk,.gsp,.acts,.reset,.zh summary::after{display:none!important}.card{break-inside:avoid;border-color:#999}}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
@@ -85,7 +93,8 @@
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:#6b6558;margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
-<style>@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-note{color:#b3ab9c}}:root[data-theme="dark"] .cc-note{color:#b3ab9c}</style></head>
+<style>@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-note{color:#b3ab9c}}@media screen{:root[data-theme="dark"] .cc-note{color:#b3ab9c}}</style>
+</head>
 <body>
 <main>
   <h1>短文點選填空</h1>
@@ -482,7 +491,11 @@ P.forEach((base,pi)=>{
   let state = states[0];
   const cm = {}; (p.text.match(/<<\w:[^>]+>>/g)||[]).forEach(s=>{const m=s.match(/<<(\w):([^>]+)>>/); cm[m[1]]=m[2];});
   let total = Object.keys(p.q).length;
+  /* 每次重畫後把鍵盤焦點放回原來的按鈕（原按鈕不見或停用時，放到下一個可按的地方），用鍵盤作答才不會每按一次就回到頁首 */
+  function fkey(e){const d=e.dataset||{};for(const k of ['n','o','c','v','t'])if(d[k]!==undefined)return [k,d[k]];for(const c of ['redo1','next','reset','full','sent'])if(e.classList.contains(c))return ['.',c];return e.tagName==='SUMMARY'?['s','']:null;}
+  function ffind(k){if(!k)return null;if(k[0]==='.')return card.querySelector('.'+k[1]);if(k[0]==='s')return card.querySelector('details.zh>summary');return [].find.call(card.querySelectorAll('[data-'+k[0]+']'),x=>x.dataset[k[0]]===k[1])||null;}
   function render(){
+    const fk=(card.isConnected&&card.contains(document.activeElement))?fkey(document.activeElement):null;
     let html = withMarker(p.text, state.open).replace(/\{(\d)\}/g,(m,n)=>{
       const d = state.done[n];
       if(p.kind==='swap'||p.kind==='ref'){
@@ -495,7 +508,7 @@ P.forEach((base,pi)=>{
       const o=state.open, oq=o&&p.q[o];
       if(oq && oq.cands && oq.cands.includes(id)){
         const w=(state.wrong[o]||[]).includes(id), r=state.done[o]&&id===oq.ans;
-        return `<span role="button" tabindex="0" class="cand ${w?'wrong':''} ${r?'right':''} ${(w||state.done[o])?'dis':''}" data-c="${id}">${t}</span>`;
+        return `<span role="button" tabindex="${(w||state.done[o])?-1:0}"${(w||state.done[o])?' aria-disabled="true"':''} class="cand ${w?'wrong':''} ${r?'right':''} ${(w||state.done[o])?'dis':''}" data-c="${id}">${t}</span>`;
       }
       const hit=Object.keys(state.done).some(k=>p.q[k].ans===id);
       return hit?`<span class="refans">${t}</span>`:t;
@@ -544,6 +557,8 @@ P.forEach((base,pi)=>{
     const r1=card.querySelector('.redo1'); if(r1) r1.onclick=()=>{state.confirm=false; delete state.done[n]; state.wrong[n]=[]; const qo=p.q[n].opts; if(qo){for(let i=qo.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qo[i],qo[j]]=[qo[j],qo[i]];}} render();};
     const nx=card.querySelector('.panel .next'); if(nx) nx.onclick=()=>{state.open=Object.keys(p.q).find(k=>!state.done[k]); render();};
     const dz=card.querySelector('details.zh'); if(dz) dz.ontoggle=()=>{state.zh=dz.open;};
+    card.querySelectorAll('.cand').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}});
+    if(fk){let t=ffind(fk);if(!t||t.disabled||t.classList.contains('dis'))t=card.querySelector('.panel .next')||card.querySelector('.panel .opt:not(:disabled)')||card.querySelector('.cand:not(.dis)')||card.querySelector('.panel .redo1')||card.querySelector('.blank.on')||card.querySelector('.reset');if(t)t.focus({preventScroll:true});}
     if(state.open){const pe=card.querySelector('.panel'); if(pe) pe.scrollIntoView({block:'nearest',behavior:'smooth'});}
     card.querySelector('.reset').onclick=()=>{ if(!state.confirm && cnt>0){state.confirm=true;state.confirmAt=Date.now();render();return;} if(state.confirm&&Date.now()-state.confirmAt<600)return; stopSpeak();state.done={};state.open=null;state.wrong={};state.confirm=false;render();};
   }
