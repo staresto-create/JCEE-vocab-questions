@@ -11,8 +11,8 @@ var S=document.currentScript, BASE=S?S.src.replace(/[^\/]*$/,''):'';
 var PAGES=[['roots','字根家族表','roots/'],['tree','字根樹','roots/tree.html'],['aff','字首字尾表','affixes/'],['list','單字總表','wordlist.html'],['wheel','單字輪','wordwheel.html'],['core','核心字彙','core-vocab-3.html'],['lt','龍騰課本單字','textbook/longteng.html'],['sm','三民課本單字','textbook/sanmin.html'],['gept','單字分級查詢','wordlevel.html'],['toeic','多益單字','toeic.html'],['card','單字記憶卡','cards/']];
 var CORE_PAGES={3:1,4:1,5:1,6:1}; /* 目前只有第 3 到 6 冊有 core-vocab-N.html */
 var css=''+
-'.vrbar{--rb-bg:#fff;--rb-line:#cdd6d6;--rb-cur:#fdf1c8;--rb-curline:#d9a400;--rb-off:rgba(128,128,128,.14);display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px;padding:0;list-style:none}'+
-'.vrnav{display:block;margin:0;padding:0}.vrd{margin:12px 0 8px}.vrd>summary{display:flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--rb-line,#cdd6d6);border-radius:6px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}.vrd>summary::-webkit-details-marker{display:none}.vrd>summary::before{content:none!important}.vrd>summary::after{content:"＋ 展開";white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:1px 12px;margin-left:auto;font-weight:400;font-size:13px;opacity:.8}.vrd[open]>summary::after{content:"－ 收合"}html body .vrd>summary::after{border-color:#AE3626!important;color:#AE3626!important;font-size:13px!important;font-weight:700!important;opacity:1!important}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .vrd>summary::after{border-color:#E4B6B0!important;color:#E4B6B0!important}}.vrd>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}'+
+'.vrbar{--rb-bg:#fff;--rb-line:#cdd6d6;--rb-cur:#F3E3DE;--rb-curline:#AE3626;--rb-off:rgba(128,128,128,.14);display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px;padding:0;list-style:none}'+
+'.vrnav{display:block;margin:0;padding:0}.vrd{margin:12px 0 8px}.vrd>summary{display:flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--rb-line,#cdd6d6);border-radius:6px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}.vrd>summary::-webkit-details-marker{display:none}.vrd>summary::before{content:none!important}.vrd>summary::after{content:"＋ 展開";white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:1px 12px;margin-left:auto;font-weight:400;font-size:13px;opacity:.8}.vrd[open]>summary::after{content:"－ 收合"}html body .vrbar a[aria-current]{color:#8E2A1D!important}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .vrbar a[aria-current]{color:#F6D5CF!important}}html body .vrd>summary{border-color:#DCD3BB}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .vrd>summary{border-color:#514A37}}html body .vrd>summary::after{border-color:#AE3626!important;color:#AE3626!important;font-size:13px!important;font-weight:700!important;opacity:1!important}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .vrd>summary::after{border-color:#E4B6B0!important;color:#E4B6B0!important}}.vrd>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}'+
 '.vrbar li{margin:0;padding:0;border:0!important}'+
 '.vrbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;min-height:48px;padding:6px 10px;border:1px solid var(--rb-line);border-radius:6px;background:var(--rb-bg);color:inherit;text-decoration:none;font-family:inherit;font-weight:700;font-size:15px;line-height:1.25}'+
 '.vrbar a:hover{border-color:var(--rb-curline)}'+
@@ -20,13 +20,13 @@ var css=''+
 '.vrbar a small{font-weight:400;font-size:12px;opacity:.8}'+
 '.vrbar a[aria-current]{background:var(--rb-cur);box-shadow:inset 0 -3px 0 var(--rb-curline);font-weight:800}'+
 '.reshint{font-size:13px;opacity:.85;margin:0 0 10px}'+
-'.rchips{--rb-line:#7fa9a6;--rb-link:#1f6f6a;--rb-off:rgba(128,128,128,.14);display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px;line-height:1.4}'+
+'.rchips{--rb-line:#7fa9a6;--rb-link:#AE3626;--rb-off:rgba(128,128,128,.14);display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px;line-height:1.4}'+
 '.rchips a{min-height:44px;padding:2px 12px}.rchips span{min-height:28px;padding:2px 9px}.rchips a,.rchips span{display:inline-flex;align-items:center;border-radius:14px;text-decoration:none}'+
 '.rchips a{border:1px solid var(--rb-line);color:var(--rb-link)}'+
 '.rchips a:hover{background:rgba(31,111,106,.08)}'+
 '.rchips .has{border:0;opacity:.85}'+
 '.rchips .lab{min-height:28px;display:inline-flex;align-items:center;opacity:.8}'+
-'@media screen and (prefers-color-scheme: dark){.vrbar{--rb-bg:#2D2A25;--rb-line:#4F5959;--rb-cur:#3B3322;--rb-curline:#E0B53A}.rchips{--rb-line:#5E8A87;--rb-link:#CDEAE9;--rb-off:rgba(255,255,255,.08)}.rchips .has{border-color:#5E6A6A}}'+
+'@media screen and (prefers-color-scheme: dark){.vrbar{--rb-bg:#2D2A25;--rb-line:#4F5959;--rb-cur:#4A2A25;--rb-curline:#E4B6B0}.rchips{--rb-line:#6A5A45;--rb-link:#E4B6B0;--rb-off:rgba(255,255,255,.08)}.rchips .has{border-color:#5E6A6A}}'+
 '@media print{.vrnav,.vrd,.vrbar,.reshint,.rchips{display:none!important}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function url(p){return BASE+p}
