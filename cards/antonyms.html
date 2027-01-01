@@ -159,7 +159,6 @@ details#scope>summary{min-height:44px}details#scope>summary::after{border-color:
   .lvb{font-size:.74rem}
 }
 @media (prefers-color-scheme:dark){
-  #lvRow button,#posRow button{background:transparent;color:#C9C6C0;border:1px dashed #8A857D}
   #lvRow button[aria-pressed=true],#posRow button[aria-pressed=true]{background:#3a352f;color:#F2F0EE;border:1px solid #F2F0EE}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#E4B6B0}
   .opt.ok{background:#25392d;color:#E9F2EA;border-color:#8FBF9F}
@@ -186,6 +185,16 @@ html{scroll-padding-top:4.8rem}
 @media print{body::after{content:"高中英文題庫\A staresto-create.github.io/JCEE-vocab-questions\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<style id="about-fold">details#about>summary h2{margin:0;font-size:1.05rem}details#about section{margin-top:.9rem}details#about section h2{font-size:1.05rem}
+details#about{padding:.7rem 1rem;margin-bottom:.8rem}details#about>summary{min-height:32px;display:flex;align-items:center}.tabs{margin-top:0}header.top{margin-bottom:.7rem}details#about>summary,details#scope>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;min-height:44px}
+details#about>summary::-webkit-details-marker,details#scope>summary::-webkit-details-marker{display:none}
+details#about>summary h2,details#scope>summary h2{flex:1;margin:0;font-size:1.05rem}
+details#about>summary::after,details#scope>summary::after{content:"＋ 展開";white-space:nowrap;font-size:.82rem;color:var(--ad-vinksoft-fg);border:1px solid #8a8278;border-radius:999px;padding:.15rem .7rem}
+details#about[open]>summary::after,details#scope[open]>summary::after{content:"－ 收合"}
+@media print{details#about>summary::after,details#scope>summary::after{display:none!important}}
+</style>
+<style id="sel-style">.row button[aria-pressed]{min-height:40px;border:2px solid #8A8278;border-radius:8px;font-size:14px;padding:0 .5rem;white-space:nowrap}.row button[aria-pressed]::before{content:"\2713\00a0";visibility:hidden}.row button[aria-pressed=true]::before{visibility:visible}#lvRow,#posRow,#stRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#lvRow .lb,#posRow .lb,#stRow .lb{grid-column:1/-1}#stRow{grid-template-columns:repeat(2,1fr)}.tabs button[aria-pressed]{min-height:44px;border-radius:8px}.row button[aria-pressed=true],#lvRow button[aria-pressed=true],#posRow button[aria-pressed=true]{background:#F3E3DE;color:#8E2A1D;border:2px solid #AE3626;font-weight:700}.tabs button[aria-pressed=true]{background:#FFFDF7;color:#221F1A;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #AE3626}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .row button[aria-pressed=true],:root:not([data-theme=light]) #lvRow button[aria-pressed=true],:root:not([data-theme=light]) #posRow button[aria-pressed=true]{background:#4A2A25;color:#F6D5CF;border:2px solid #E4B6B0;font-weight:700}:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:#26221D;color:#F2F0EE;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #E4B6B0}}.row button[aria-pressed]::after{content:"\2713\00a0";visibility:hidden}#sufRow button[aria-pressed]{min-height:36px;padding:0 .45rem}#sufRow button::before,#sufRow button::after{display:none}#sufRow button[aria-pressed=true]::before{display:inline}@media print{#lvRow,#posRow,.tabs{display:none!important}}</style>
+<style id="xref-css">.xref{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin:.2rem 0 .8rem;font-size:14px}.xref b,.xref a{display:inline-flex;align-items:center;min-height:40px;padding:0 3px}.xref a{color:var(--ad-vink-fg);text-underline-offset:4px}.xref b{color:var(--ad-vcrimson-fg);border-bottom:3px solid currentColor}a.wlink{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}@media print{.xref{display:none}a.wlink{text-decoration:none}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -195,12 +204,18 @@ html{scroll-padding-top:4.8rem}
     <div class="sub">意思相反的字，成對背 · 目前收 361 組、587 字，另有成對的字 37 組</div>
   </header>
 
-  <section class="card" aria-labelledby="h-why">
+  <div class="tabs" id="tabs" role="group" aria-label="切換：看字表或做練習">
+    <button type="button" id="tabB" aria-pressed="true">看字表</button>
+    <button type="button" id="tabP" aria-pressed="false">做練習</button>
+  </div>
+
+  <details class="card" id="about">
+  <summary><h2>為什麼要成對背、怎麼用</h2></summary>
+  <section aria-labelledby="h-why">
     <h2 id="h-why">為什麼要成對背</h2>
     <p>意思相反的字<b>放在一起背</b>，看到其中一個，就容易想起另一個，例如 abundant（豐富的）和 scarce（稀少的）。歷屆詞彙題裡，也有用前後一正一反的對比當線索的：86 年學測詞彙題第 4 題，前一句說大家聽到的都是 negative criticism（負面的批評），空格要填方向相反的 <a href="word.html#w=constructive">constructive</a>（建設性的）；103 年學測詞彙題第 13 題，後一句說 No modern agricultural methods are used（沒有使用現代農業技術），空格要填和 modern 相反的 <a href="word.html#w=primitive">primitive</a>（原始的）。每個字旁邊的「查單字」，可以點進去看這個字在歷屆學測出現過幾次；如果它在學測或指考的詞彙題、克漏字或中譯英裡出現過，也會列出是哪幾題。</p>
   </section>
-
-  <section class="card" aria-labelledby="h-use">
+  <section aria-labelledby="h-use">
     <h2 id="h-use">怎麼用</h2>
     <ol>
       <li><span class="k">先看中文意思。</span>很多字不只一個意思，兩個字通常只在<b>某一個意思</b>上相反。每個字下面的中文，就是這一組相反的那個意思。</li>
@@ -214,6 +229,8 @@ html{scroll-padding-top:4.8rem}
       <span>音標：KK 音標</span>
     </div>
   </section>
+  </details>
+
 
   <details class="card" id="scope">
     <summary><h2 id="h-scope">收錄範圍</h2></summary>
@@ -227,11 +244,8 @@ html{scroll-padding-top:4.8rem}
       <li>boy 和 girl 這類「同一類的兩邊」不算相反，另外放在最後的「成對的字」，不放進練習題。</li>
     </ol>
   </details>
+<nav class="xref" aria-label="相關單字頁">相關：<a href="prefix.html">字首同化</a><b aria-current="page">反義字</b><a href="synonyms.html">同義字</a><a href="suffix.html">字尾分組</a><a href="reverse.html">單字逆序表</a></nav>
 
-  <div class="tabs" id="tabs" role="group" aria-label="切換：看字表或做練習">
-    <button type="button" id="tabB" aria-pressed="true">看字表</button>
-    <button type="button" id="tabP" aria-pressed="false">做練習</button>
-  </div>
   <div class="row" id="lvRow" role="group" aria-label="依級別篩選"><span class="lb">級別</span></div>
   <div class="row" id="posRow" role="group" aria-label="依詞性篩選"><span class="lb">詞性</span></div>
 
@@ -332,19 +346,28 @@ function renderGroups(){
   $('nav').classList.toggle('hidden',!ids.length);
 }
 /* ---- 篩選列 ---- */
+/* 點一項只看那一項，再點別項加選；一項都沒選就回到全部 */
+function pick(set,all,v){if(set.size===all.length){set.clear();set.add(v);}else if(set.has(v)){set.delete(v);if(!set.size)all.forEach(function(x){set.add(x);});}else set.add(v);}
+function allBtn(row,fn){var b=document.createElement('button');b.type='button';b.textContent='全部';b.setAttribute('aria-pressed','true');b.setAttribute('data-all','1');b.addEventListener('click',fn);row.appendChild(b);}
+function mark(row,set,all){var full=set.size===all.length;[].forEach.call(row.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(b.hasAttribute('data-all')?full:!full&&set.has(b._v))?'true':'false');});}
+var PKEYS=[];
+function syncF(){mark($('lvRow'),onL,LEVELS);mark($('posRow'),onP,PKEYS);}
 var lvRow=$('lvRow');
+allBtn(lvRow,function(){LEVELS.forEach(function(x){onL.add(x);});syncF();renderAll();});
 LEVELS.forEach(function(l){
-  var b=document.createElement('button');b.type='button';b.textContent=lvTxt(l);b.setAttribute('aria-pressed','true');
-  b.addEventListener('click',function(){if(onL.has(l))onL.delete(l);else onL.add(l);b.setAttribute('aria-pressed',onL.has(l)?'true':'false');renderAll();});
+  var b=document.createElement('button');b.type='button';b.textContent=lvTxt(l);b.setAttribute('aria-pressed','false');b._v=l;
+  b.addEventListener('click',function(){pick(onL,LEVELS,l);syncF();renderAll();});
   lvRow.appendChild(b);
 });
 var posRow=$('posRow');
+allBtn(posRow,function(){PKEYS.forEach(function(k){onP.add(k);});syncF();renderAll();});
 POSL.forEach(function(P){
   if(!DATA.pairs.some(function(p){return p.pos===P[0];}))return;
-  var b=document.createElement('button');b.type='button';b.textContent=P[1];b.setAttribute('aria-pressed','true');
-  b.addEventListener('click',function(){if(onP.has(P[0]))onP.delete(P[0]);else onP.add(P[0]);b.setAttribute('aria-pressed',onP.has(P[0])?'true':'false');renderAll();});
+  var b=document.createElement('button');b.type='button';b.textContent=P[1];b.setAttribute('aria-pressed','false');b._v=P[0];PKEYS.push(P[0]);
+  b.addEventListener('click',function(){pick(onP,PKEYS,P[0]);syncF();renderAll();});
   posRow.appendChild(b);
 });
+onP=new Set(PKEYS);syncF();
 var qt=null;
 $('q').addEventListener('input',function(){
   var v=this.value.trim();
@@ -480,7 +503,7 @@ if(window.VE)VE.mount($('veBox'),function(){
 },{scope:'目前列出的全部字（有選級別、詞性或搜尋，就只匯出列出的那些）',file:'antonyms'});
 function renderAll(){renderGroups();if(!$('pracSec').classList.contains('hidden'))newPool();}
 /* 從別頁連進來時，先還原級別與詞性，免得要找的單字被篩掉 */
-function resetF(){LEVELS.forEach(function(l){onL.add(l);});POSL.forEach(function(P){onP.add(P[0]);});[].forEach.call(document.querySelectorAll('#lvRow button,#posRow button'),function(b){b.setAttribute('aria-pressed','true');});}
+function resetF(){LEVELS.forEach(function(l){onL.add(l);});PKEYS.forEach(function(k){onP.add(k);});syncF();}
 function toHit(){var el=document.querySelector('#groups .wb.hit')||document.querySelector('#groups .pr');if(el&&window.PV)PV.jump(el);}
 function fromHash(){
   var hm=/(?:^|[#&])w=([^&]+)/.exec(location.hash);
@@ -532,5 +555,6 @@ window.addEventListener('beforeprint',on);window.addEventListener('afterprint',o
 if(window.matchMedia){var mq=window.matchMedia('print');if(mq.addEventListener)mq.addEventListener('change',function(e){e.matches?on():off();});}})();
 </script>
 <script src="../backbar.js" defer></script>
+<script>(function(){var saved=null;addEventListener('beforeprint',function(){if(saved)return;saved=[].map.call(document.querySelectorAll('details#about,details#about details'),function(d){var w=d.open;d.open=true;return[d,w]})});addEventListener('afterprint',function(){if(!saved)return;saved.forEach(function(x){x[0].open=x[1]});saved=null})})();</script>
 </body>
 </html>

@@ -109,6 +109,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 <style>/* 沒有另外設定的連結一律磚紅，不用瀏覽器預設藍 */
 :where(a:link,a:visited){color:#AE3626}
 @media screen and (prefers-color-scheme:dark){:where(a:link,a:visited){color:#EE9A8D}}</style>
+<style id="about-fold">details#about>summary h2{margin:0;font-size:1.05rem}details#about section{margin-top:.9rem}details#about section h2{font-size:1.05rem}
+details#about{padding:.7rem 1rem;margin-bottom:.8rem}details#about>summary{min-height:32px;display:flex;align-items:center}.tabs{margin-top:0}header.top{margin-bottom:.7rem}</style>
+<style id="sel-style">.row button[aria-pressed]{min-height:40px;border:2px solid #8A8278;border-radius:8px;font-size:14px;padding:0 .5rem;white-space:nowrap}.row button[aria-pressed]::before{content:"\2713\00a0";visibility:hidden}.row button[aria-pressed=true]::before{visibility:visible}#lvRow,#posRow,#stRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#lvRow .lb,#posRow .lb,#stRow .lb{grid-column:1/-1}#stRow{grid-template-columns:repeat(2,1fr)}.tabs button[aria-pressed]{min-height:44px;border-radius:8px}.row button[aria-pressed=true],#lvRow button[aria-pressed=true],#posRow button[aria-pressed=true]{background:#F3E3DE;color:#8E2A1D;border:2px solid #AE3626;font-weight:700}.tabs button[aria-pressed=true]{background:#FFFDF7;color:#221F1A;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #AE3626}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .row button[aria-pressed=true],:root:not([data-theme=light]) #lvRow button[aria-pressed=true],:root:not([data-theme=light]) #posRow button[aria-pressed=true]{background:#4A2A25;color:#F6D5CF;border:2px solid #E4B6B0;font-weight:700}:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:#26221D;color:#F2F0EE;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #E4B6B0}}.row button[aria-pressed]::after{content:"\2713\00a0";visibility:hidden}#sufRow button[aria-pressed]{min-height:36px;padding:0 .45rem}#sufRow button::before,#sufRow button::after{display:none}#sufRow button[aria-pressed=true]::before{display:inline}@media print{.tabs{display:none!important}}</style>
+<style id="xref-css">.xref{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin:.2rem 0 .8rem;font-size:14px}.xref b,.xref a{display:inline-flex;align-items:center;min-height:40px;padding:0 3px}.xref a{color:var(--ad-vink-fg);text-underline-offset:4px}.xref b{color:var(--ad-vcrimson-fg);border-bottom:3px solid currentColor}a.wlink{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}@media print{.xref{display:none}a.wlink{text-decoration:none}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -117,11 +121,19 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <div class="sub">從字尾找字 · 高中英文參考詞彙表第一到第六級</div>
   </header>
 
-  <p class="lede" id="lede">一般字典照第一個字母排，這份表反過來，從最後一個字母往前排。這樣一來，同樣結尾的字就會排在一起：<span class="ex">pic<b>ture</b></span>、<span class="ex">fu<b>ture</b></span>、<span class="ex">architec<b>ture</b></span> 是同一串，<span class="ex">-tion</span>、<span class="ex">-ment</span>、<span class="ex">-able</span> 也各自成串。記住一個熟悉的字，就能順著字尾帶出一整串拼法相同的字。</p>
+  <div class="tools" id="tools">
+    <input type="search" id="q" placeholder="輸入字尾，例如 ture" aria-label="輸入字尾" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="row" id="sufRow" role="group" aria-label="常見字尾"><span class="lb">常見</span></div>
+    <div class="row" id="lvRow" role="group" aria-label="依級別篩選"><span class="lb">級別</span></div>
+    <div class="row" id="stRow" role="group" aria-label="依出現過與否篩選"><span class="lb">出現過</span></div>
+  </div>
 
-  <section class="card" aria-labelledby="h-use">
+  <details class="card" id="about">
+  <summary><h2>這份表是什麼、怎麼用</h2></summary>
+  <p class="lede" id="lede">一般字典照第一個字母排，這份表反過來，從最後一個字母往前排。這樣一來，同樣結尾的字就會排在一起：<span class="ex">pic<b>ture</b></span>、<span class="ex">fu<b>ture</b></span>、<span class="ex">architec<b>ture</b></span> 是同一串，<span class="ex">-tion</span>、<span class="ex">-ment</span>、<span class="ex">-able</span> 也各自成串。記住一個熟悉的字，就能順著字尾帶出一整串拼法相同的字。</p>
+  <section aria-labelledby="h-use">
     <h2 id="h-use">怎麼用</h2>
-    <p>在下面的搜尋框輸入字尾，例如 <span class="ex">ture</span>，就會列出所有這樣結尾的字，並依字尾前面的字母再分成小組，<span class="ex">-cture</span>、<span class="ex">-sture</span>、<span class="ex">-lture</span> 各自排在一起。也可以直接點常見字尾的按鈕。每個字都向右對齊，字尾上下對齊，一眼就看得出哪些字結尾相同。</p>
+    <p>在上面的搜尋框輸入字尾，例如 <span class="ex">ture</span>，就會列出所有這樣結尾的字，並依字尾前面的字母再分成小組，<span class="ex">-cture</span>、<span class="ex">-sture</span>、<span class="ex">-lture</span> 各自排在一起。也可以直接點常見字尾的按鈕。每個字都向右對齊，字尾上下對齊，一眼就看得出哪些字結尾相同。</p>
     <p>級別按鈕可以只留下想看的級別，例如程度還在打底的同學，可以先只看一到四級。</p>
     <p>這份表只列拼法，不附音標（多數字有喇叭，唸法因詞性而不同的字沒有）。想看音標、聽字尾怎麼唸、練習補字尾，可以到<a href="suffix.html">字尾分組</a>；字首和字根相接處連寫兩個相同字母的字（像 appear、illegal），整理在<a href="prefix.html">字首同化</a>。</p>
     <ul class="key">
@@ -135,13 +147,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <p>「出現過」的算法和<a href="coverage.html">詞彙表覆蓋清單</a>相同：只要這個字出現在詞彙題的四個選項裡，答案和誘答都算，片語不算。字形變化依詞彙表〈編輯原則〉算回原來的字，例如複數、動詞變化、比較級，以及加上 <span class="af">-ly</span>、<span class="af">-ness</span>、否定字首的字。覆蓋清單只收錄二到六級，這份表另外把一級也算進來。</p>
     </details>
   </section>
+  </details>
+<nav class="xref" aria-label="相關單字頁">相關：<a href="prefix.html">字首同化</a><a href="antonyms.html">反義字</a><a href="synonyms.html">同義字</a><a href="suffix.html">字尾分組</a><b aria-current="page">單字逆序表</b></nav>
 
-  <div class="tools" id="tools">
-    <input type="search" id="q" placeholder="輸入字尾，例如 ture" aria-label="輸入字尾" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <div class="row" id="sufRow" role="group" aria-label="常見字尾"><span class="lb">常見</span></div>
-    <div class="row" id="lvRow" role="group" aria-label="依級別篩選"><span class="lb">級別</span></div>
-    <div class="row" id="stRow" role="group" aria-label="依出現過與否篩選"><span class="lb">出現過</span></div>
-  </div>
+
   <p class="count" id="count" aria-live="polite"></p>
   <div id="veBox"></div>
   <div id="body"><p class="empty">載入字表中…</p></div>
@@ -173,6 +182,7 @@ function readHash(){
   h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
   state.q=p.q||'';
   var lv=(p.lv||'').split(/[,.]/).map(Number).filter(function(x){return x>=1&&x<=6;});
+  lv=lv.filter(function(x,i){return lv.indexOf(x)===i;});
   state.lv=lv.length?lv:[1,2,3,4,5,6];
   state.st=p.s==='1'?1:0;
 }
@@ -192,13 +202,18 @@ function mkBtn(box,label,fn){
 function syncButtons(){
   var q=clean(state.q);
   Array.prototype.forEach.call($('#sufRow').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===q?'true':'false');});
-  Array.prototype.forEach.call($('#lvRow').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',state.lv.indexOf(+b.getAttribute('data-v'))>=0?'true':'false');});
+  Array.prototype.forEach.call($('#lvRow').querySelectorAll('button'),function(b){var v=+b.getAttribute('data-v'),full=state.lv.length===6;b.setAttribute('aria-pressed',(v===0?full:!full&&state.lv.indexOf(v)>=0)?'true':'false');});
   Array.prototype.forEach.call($('#stRow').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===state.st?'true':'false');});
 }
 function go(){limit=PAGE;syncButtons();render();writeHash();}
 
 // 把字尾標紅：只標字母部分的最後 n 個字母
 function wordHTML(w,n){
+  var s=wordSpan(w,n); if(/[^\x20-\x7E]/.test(w))return s;
+  var a=document.createElement('a'); a.className='wlink'; a.href='word.html#w='+encodeURIComponent(w);
+  while(s.firstChild)a.appendChild(s.firstChild); s.appendChild(a); return s;
+}
+function wordSpan(w,n){
   var span=document.createElement('span'); span.className='w';
   if(!n){span.textContent=w;return span;}
   var cnt=0, i=w.length;
@@ -301,8 +316,9 @@ fetch('reverse_data.json').then(function(r){if(!r.ok)throw new Error(r.status);r
   Object.keys(d.stats).forEach(function(l){tot+=d.stats[l].n; tt+=d.stats[l].t;});
   $('#scopeText').textContent='字表取自大考中心《高中英文參考詞彙表》（111 學年度起適用）第一到第六級全部 6,012 個詞條，拆開不同寫法以後一共 '+fmt(tot)+' 個字。出現過與否看的是本題庫的詞彙題：學測 '+g[0]+' 到 '+g[1]+' 年共 '+g[2]+' 題，指考（含早年的聯考）'+z[0]+' 到 '+z[1]+' 年共 '+z[2]+' 題，其中出現過或出現過其他字形的字有 '+fmt(tt)+' 個。';
   SUF.forEach(function(s){var b=mkBtn($('#sufRow'),'-'+s,function(){state.q=(clean(state.q)===s)?'':s;$('#q').value=state.q;go();});b.setAttribute('data-v',s);});
+  mkBtn($('#lvRow'),'全部',function(){state.lv=[1,2,3,4,5,6];go();}).setAttribute('data-v','0');
   [1,2,3,4,5,6].forEach(function(l){var b=mkBtn($('#lvRow'),'第 '+l+' 級',function(){
-    var i=state.lv.indexOf(l); if(i>=0){if(state.lv.length>1)state.lv.splice(i,1);}else state.lv.push(l); go();});b.setAttribute('data-v',l);});
+    if(state.lv.length===6)state.lv=[l];else{var i=state.lv.indexOf(l); if(i>=0){state.lv.splice(i,1);if(!state.lv.length)state.lv=[1,2,3,4,5,6];}else state.lv.push(l);} go();});b.setAttribute('data-v',l);});
   [[0,'全部的字'],[1,'只看出現過的字']].forEach(function(it){var b=mkBtn($('#stRow'),it[1],function(){state.st=it[0];go();});b.setAttribute('data-v',it[0]);});
   readHash(); $('#q').value=state.q; syncButtons();
   var tm=null;
@@ -318,5 +334,6 @@ fetch('reverse_data.json').then(function(r){if(!r.ok)throw new Error(r.status);r
 })();
 </script>
 <script src="../backbar.js" defer></script>
+<script>(function(){var saved=null;addEventListener('beforeprint',function(){if(saved)return;saved=[].map.call(document.querySelectorAll('details#about,details#about details,details#scope,details#scope details'),function(d){var w=d.open;d.open=true;return[d,w]})});addEventListener('afterprint',function(){if(!saved)return;saved.forEach(function(x){x[0].open=x[1]});saved=null})})();</script>
 </body>
 </html>

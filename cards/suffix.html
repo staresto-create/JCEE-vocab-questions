@@ -106,6 +106,16 @@ footer.foot a{color:var(--ad-vcrimson-fg)}
 <style>/* 沒有另外設定的連結一律磚紅，不用瀏覽器預設藍 */
 :where(a:link,a:visited){color:#AE3626}
 @media screen and (prefers-color-scheme:dark){:where(a:link,a:visited){color:#EE9A8D}}</style>
+<style id="about-fold">details#about>summary h2{margin:0;font-size:1.05rem}details#about section{margin-top:.9rem}details#about section h2{font-size:1.05rem}
+details#about{padding:.7rem 1rem;margin-bottom:.8rem}details#about>summary{min-height:32px;display:flex;align-items:center}.tabs{margin-top:0}header.top{margin-bottom:.7rem}details#about>summary,details#scope>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;min-height:44px}
+details#about>summary::-webkit-details-marker,details#scope>summary::-webkit-details-marker{display:none}
+details#about>summary h2,details#scope>summary h2{flex:1;margin:0;font-size:1.05rem}
+details#about>summary::after,details#scope>summary::after{content:"＋ 展開";white-space:nowrap;font-size:.82rem;color:var(--ad-vinksoft-fg);border:1px solid #8a8278;border-radius:999px;padding:.15rem .7rem}
+details#about[open]>summary::after,details#scope[open]>summary::after{content:"－ 收合"}
+@media print{details#about>summary::after,details#scope>summary::after{display:none!important}}
+</style>
+<style id="sel-style">.row button[aria-pressed]{min-height:40px;border:2px solid #8A8278;border-radius:8px;font-size:14px;padding:0 .5rem;white-space:nowrap}.row button[aria-pressed]::before{content:"\2713\00a0";visibility:hidden}.row button[aria-pressed=true]::before{visibility:visible}#lvRow,#posRow,#stRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#lvRow .lb,#posRow .lb,#stRow .lb{grid-column:1/-1}#stRow{grid-template-columns:repeat(2,1fr)}.tabs button[aria-pressed]{min-height:44px;border-radius:8px}.row button[aria-pressed=true],#lvRow button[aria-pressed=true],#posRow button[aria-pressed=true]{background:#F3E3DE;color:#8E2A1D;border:2px solid #AE3626;font-weight:700}.tabs button[aria-pressed=true]{background:#FFFDF7;color:#221F1A;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #AE3626}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .row button[aria-pressed=true],:root:not([data-theme=light]) #lvRow button[aria-pressed=true],:root:not([data-theme=light]) #posRow button[aria-pressed=true]{background:#4A2A25;color:#F6D5CF;border:2px solid #E4B6B0;font-weight:700}:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:#26221D;color:#F2F0EE;border-color:var(--ad-vrule-border);box-shadow:inset 0 -4px #E4B6B0}}.row button[aria-pressed]::after{content:"\2713\00a0";visibility:hidden}#sufRow button[aria-pressed]{min-height:36px;padding:0 .45rem}#sufRow button::before,#sufRow button::after{display:none}#sufRow button[aria-pressed=true]::before{display:inline}@media print{#pracSec{display:none!important}#browseSec{display:block!important}#lvRow,#posRow,.tabs{display:none!important}}</style>
+<style id="xref-css">.xref{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin:.2rem 0 .8rem;font-size:14px}.xref b,.xref a{display:inline-flex;align-items:center;min-height:40px;padding:0 3px}.xref a{color:var(--ad-vink-fg);text-underline-offset:4px}.xref b{color:var(--ad-vcrimson-fg);border-bottom:3px solid currentColor}a.wlink{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}@media print{.xref{display:none}a.wlink{text-decoration:none}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -115,13 +125,19 @@ footer.foot a{color:var(--ad-vcrimson-fg)}
     <div class="sub">發音相同的字尾一起記 · 目前收 17 組、733 字</div>
   </header>
 
-  <section class="card" aria-labelledby="h-why">
+  <div class="tabs" id="tabs" role="group" aria-label="切換：看字表或做練習">
+    <button type="button" id="tabB" aria-pressed="true">看字表</button>
+    <button type="button" id="tabP" aria-pressed="false">做練習</button>
+  </div>
+
+  <details class="card" id="about">
+  <summary><h2>為什麼做這一頁、怎麼用</h2></summary>
+  <section aria-labelledby="h-why">
     <h2 id="h-why">為什麼做這一頁</h2>
     <p>不少同學抱怨，<b>單字背了又忘</b>，尤其是長的字，每次都像在背一串沒有規則的字母。其實很多長字的後半段，你早就在認得的字裡看過：beneficial 的字尾和 special 一樣，education 的字尾和 nation 一樣。</p>
     <p>所以這一頁把<b>字尾唸法相同</b>的字放在一起。字尾記住了，每個字就只剩前半段要另外記。另外，只記拼字、沒有念出來的字很容易忘，所以每個字都附上音標，請先念出來，再看字尾怎麼拼。</p>
   </section>
-
-  <section class="card" aria-labelledby="h-use">
+  <section aria-labelledby="h-use">
     <h2 id="h-use">怎麼用</h2>
     <ol>
       <li><span class="k">先念出來。</span>一個音節一個音節念，再整個字念一遍。</li>
@@ -136,11 +152,10 @@ footer.foot a{color:var(--ad-vcrimson-fg)}
       <span>音節切分與重音依 Merriam-Webster；級別是大考中心《高中英文參考詞彙表》</span>
     </div>
   </section>
+  </details>
+<nav class="xref" aria-label="相關單字頁">相關：<a href="prefix.html">字首同化</a><a href="antonyms.html">反義字</a><a href="synonyms.html">同義字</a><b aria-current="page">字尾分組</b><a href="reverse.html">單字逆序表</a></nav>
 
-  <div class="tabs" id="tabs" role="group" aria-label="切換：看字表或做練習">
-    <button type="button" id="tabB" aria-pressed="true">看字表</button>
-    <button type="button" id="tabP" aria-pressed="false">做練習</button>
-  </div>
+
   <div class="row" id="lvRow" role="group" aria-label="依級別篩選"><span class="lb">級別</span></div>
 
   <div id="browseSec">
@@ -209,7 +224,7 @@ document.addEventListener('click',function(ev){
 function lvOK(e){return on.has(e.lv);}
 function table(list,cls,kkt){
   var r=list.filter(lvOK).map(function(e){
-    return '<tr class="'+(cls||'')+'"><td class="lv">'+e.lv+'</td><td><span class="w">'+sylHTML(e)+'</span>'+spkBtn(e.w)+'<span class="kkm">'+kkCell(e,kkt)+'</span></td><td class="kk">'+kkCell(e,kkt)+'</td><td>'+e.g+'</td></tr>';
+    return '<tr class="'+(cls||'')+'"><td class="lv">'+e.lv+'</td><td><span class="w">'+'<a class="wlink" href="word.html#w='+encodeURIComponent(e.w)+'">'+sylHTML(e)+'</a>'+'</span>'+spkBtn(e.w)+'<span class="kkm">'+kkCell(e,kkt)+'</span></td><td class="kk">'+kkCell(e,kkt)+'</td><td>'+e.g+'</td></tr>';
   }).join('');
   if(!r) r='<tr><td colspan="4" class="empty-msg">這個級別沒有符合的字。</td></tr>';
   return '<div class="tw"><table><thead><tr><th>級</th><th>單字</th><th class="kk">音標</th><th>中文</th></tr></thead><tbody>'+r+'</tbody></table></div>';
@@ -308,13 +323,17 @@ function renderAll(){
 }
 /* 複製到 Quizlet、下載 Anki 匯入檔：匯出目前級別篩選後列出的全部字（共用 vocab-export.js，格式與單字總表相同） */
 VE.mount($('veBox'),function(){var out=[];DATA.groups.forEach(function(g){g.anchors.filter(lvOK).forEach(function(e){out.push({w:e.w,d:VE.plain(e.g)});});g.sections.forEach(function(s){s.words.filter(lvOK).forEach(function(e){out.push({w:e.w,d:VE.plain(e.g)});});});});return out;},{scope:'目前列出的全部字（有選級別就只匯出那幾級）',file:'suffix_words'});
+/* 點一項只看那一項，再點別項加選；一項都沒選就回到全部 */
+function pick(set,all,v){if(set.size===all.length){set.clear();set.add(v);}else if(set.has(v)){set.delete(v);if(!set.size)all.forEach(function(x){set.add(x);});}else set.add(v);}
+function allBtn(row,fn){var b=document.createElement('button');b.type='button';b.textContent='全部';b.setAttribute('aria-pressed','true');b.setAttribute('data-all','1');b.addEventListener('click',fn);row.appendChild(b);}
+function mark(row,set,all){var full=set.size===all.length;[].forEach.call(row.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(b.hasAttribute('data-all')?full:!full&&set.has(b._v))?'true':'false');});}
 var lvRow=$('lvRow');
+allBtn(lvRow,function(){LEVELS.forEach(function(x){on.add(x);});mark(lvRow,on,LEVELS);renderAll();});
 LEVELS.forEach(function(l){
   var b=document.createElement('button');
-  b.type='button';b.textContent='第 '+l+' 級';b.setAttribute('aria-pressed','true');
+  b.type='button';b.textContent='第 '+l+' 級';b.setAttribute('aria-pressed','false');b._v=l;
   b.addEventListener('click',function(){
-    if(on.has(l)) on.delete(l); else on.add(l);
-    b.setAttribute('aria-pressed',on.has(l)?'true':'false');
+    pick(on,LEVELS,l);mark(lvRow,on,LEVELS);
     renderAll();
   });
   lvRow.appendChild(b);
@@ -327,5 +346,6 @@ renderAll();
 });
 </script>
 <script src="../backbar.js" defer></script>
+<script>(function(){var saved=null;addEventListener('beforeprint',function(){if(saved)return;saved=[].map.call(document.querySelectorAll('details#about,details#about details,details#scope,details#scope details'),function(d){var w=d.open;d.open=true;return[d,w]})});addEventListener('afterprint',function(){if(!saved)return;saved.forEach(function(x){x[0].open=x[1]});saved=null})})();</script>
 </body>
 </html>
