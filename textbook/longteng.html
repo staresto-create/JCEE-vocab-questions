@@ -219,8 +219,8 @@ function drawLessons(){
  var lc=document.getElementById('lessons');lc.innerHTML=h;
  lc.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;cur.l=+t.dataset.l;cur.t=0;render();setHash();if(cur.l)window.scrollTo(0,document.getElementById('out').offsetTop-10)};
  var opt=function(){return DATA[cur.b-1].map(function(L){return'<option value="'+L.n+'">'+(L.lab?'Review '+L.lab.replace(/\D/g,''):'L'+L.n)+'　'+esc(L.t)+'</option>'}).join('')};
- document.getElementById('lrange').innerHTML='<p class="rn">要看連續幾課（例如段考範圍）：選起訖課，範圍內的字會一起列出，下面的匯出也只匯出這一段。</p><label>從 <select id="rf" aria-label="起始課">'+opt()+'</select></label><label>到 <select id="rt" aria-label="結束課">'+opt()+'</select></label>';
- var onR=function(){var f=+document.getElementById('rf').value,t=+document.getElementById('rt').value;if(t<f){if(this.id==='rf')t=f;else f=t}cur.l=f;cur.t=t>f?t:0;render();setHash();window.scrollTo(0,document.getElementById('out').offsetTop-10)};
+ document.getElementById('lrange').innerHTML='<p class="rn">要看連續幾課（例如段考範圍）：選起訖課，範圍內的字會一起列出，下面的匯出也只匯出這一段。</p><label>從 <select id="rf" aria-label="起始課"><option value="" disabled>請選擇</option>'+opt()+'</select></label><label>到 <select id="rt" aria-label="結束課"><option value="" disabled>請選擇</option>'+opt()+'</select></label>';
+ var onR=function(){var f=+document.getElementById('rf').value,t=+document.getElementById('rt').value;if(!f)f=t;if(!t)t=f;if(t<f){if(this.id==='rf')t=f;else f=t}cur.l=f;cur.t=t>f?t:0;render();setHash();window.scrollTo(0,document.getElementById('out').offsetTop-10)};
  document.getElementById('rf').onchange=onR;document.getElementById('rt').onchange=onR;
 }
 function syncRange(){var f=document.getElementById('rf'),t=document.getElementById('rt');if(!f||!t)return;f.value=cur.l||'';t.value=cur.t>cur.l?cur.t:(cur.l||'')}

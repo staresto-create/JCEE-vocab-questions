@@ -55,7 +55,9 @@ a{color:var(--ac)}.hide{display:none!important}#nextw{position:fixed;left:0;righ
 #fb{scroll-margin-bottom:96px}
 @media(prefers-color-scheme:dark){.big:not(.alt),.chip[aria-pressed=true]{color:#0b1a33}.big.hero{color:#fff}}
 .wd{font-size:1.05rem;line-height:1.6;color:var(--tx);white-space:pre-line;margin:6px 0}#quit{font-size:1rem;padding:10px 18px;min-height:46px}.nb{white-space:nowrap}.opt.pick::after{content:"　← 你選的"}.wd{margin:2px 0;padding-left:1em;text-indent:-1em}.wd b{font-family:Helvetica,Arial,sans-serif}.opt{font-family:Helvetica,Arial,"Noto Sans TC",sans-serif}.spk{margin-left:6px}.lv{display:inline-block;font-size:.78rem;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:6px;text-indent:0;opacity:.8;white-space:nowrap}.opt.ok:not(.pick)::after{content:"　✓ 答案"}.opt.gone{display:none}.sent u.filled{color:var(--ok);padding:0 2px}.wd .spk{margin-left:4px}.het{display:inline-block;font-size:.82rem;margin-left:6px;text-indent:0}
-</style></head><body>
+</style><style>/* 闖關進行中不顯示返回列，避免誤按 */
+.wrap:has(>#home.hide)>.pgnav{display:none}</style>
+</head><body>
 <div class="wrap">
 <section id="home">
 <h1>形似字限時闖關</h1>
@@ -620,4 +622,5 @@ $('redo').onclick=function(){start('P',shuf(run.wrong));run.redo=true};
 $('back').onclick=function(){show('home');home()};
 load(JSON.parse($('data').textContent));
 </script>
+<script src="backbar.js" defer></script>
 </body></html>

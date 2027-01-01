@@ -215,7 +215,10 @@ li.empty{color:var(--ad-x3d5059-fg);font-size:.92rem}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
 <script src="resbar.js"></script>
-<style id="ww-hl">.wcol .hl{color:var(--teal)}@media screen and (prefers-color-scheme:light),print{:root{--ground:#F6F1E4;--ink:#221F1A;--teal:#AE3626;--teal-soft:#F4E4DF;--muted:#5B5648;--line:#DCD3BB}}@media screen and (prefers-color-scheme:dark){.wcol .hl{color:#EE9A8D}:root{--teal:#AE3626;--ad-vteal-bg:#AE3626;--ad-vteal-border:#F4D3CD;--ad-vteal-fg:#F4B8AE;--ad-vtealsoft-bg:#2E2220;--ad-vtealsoft-fg:#F4E4DF}}@media screen{.opts button.right{background:#3E6E52;border-color:#3E6E52;color:#fff}}</style></head>
+<style id="ww-hl">.wcol .hl{color:var(--teal)}@media screen and (prefers-color-scheme:light),print{:root{--ground:#F6F1E4;--ink:#221F1A;--teal:#AE3626;--teal-soft:#F4E4DF;--muted:#5B5648;--line:#DCD3BB}}@media screen and (prefers-color-scheme:dark){.wcol .hl{color:#EE9A8D}:root{--teal:#AE3626;--ad-vteal-bg:#AE3626;--ad-vteal-border:#F4D3CD;--ad-vteal-fg:#F4B8AE;--ad-vtealsoft-bg:#2E2220;--ad-vtealsoft-fg:#F4E4DF}}@media screen{.opts button.right{background:#3E6E52;border-color:#3E6E52;color:#fff}}</style><style>/* 沒有另外設定的連結一律磚紅，不用瀏覽器預設藍 */
+:where(a:link,a:visited){color:#AE3626}
+@media screen and (prefers-color-scheme:dark){:where(a:link,a:visited){color:#EE9A8D}}</style>
+</head>
 <body>
 <div class="wrap">
   <h1>單字輪</h1>
@@ -636,7 +639,7 @@ document.getElementById('sgo').onclick=doSearch;
 sq.onkeydown=e=>{ if(e.key==='Enter') doSearch(); };
 sq.oninput=()=>{ if(!sq.value.trim()) smsg.textContent=''; };
 const toWheel=document.getElementById('toWheel'), tabsd=document.getElementById('tabsd');
-function syncTW(){ const r=tabsd.getBoundingClientRect(); toWheel.hidden = r.bottom>0 && r.top<innerHeight; }
+function syncTW(){ const r=tabsd.getBoundingClientRect(); toWheel.hidden = r.bottom>0; }
 toWheel.onclick=()=>{ tabsd.open=true; tabsd.scrollIntoView({block:'start',behavior:'smooth'}); };
 window.addEventListener('scroll',syncTW,{passive:true}); window.addEventListener('resize',syncTW); setInterval(syncTW,300);
 if(window.innerWidth>=700) document.getElementById('tabsd').open = true;
