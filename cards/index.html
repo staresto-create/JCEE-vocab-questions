@@ -401,6 +401,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <script src="../start.js" defer></script>
 <script src="../resbar.js"></script>
+<style id="ui-v2">@media screen{#home #homeLead{margin-bottom:12px}#home #startBtn{display:block;width:100%;min-height:58px;font-size:18px;font-weight:700;background:var(--ad-vcrimson-border,#AE3626);border-color:var(--ad-vcrimson-border,#AE3626);color:#fff;}#home #startBtn[disabled]{background:var(--ad-vrule-bg);border-color:var(--ad-vrule-bg);color:var(--ad-vinksoft-fg);}}</style>
+<style>@media screen{#home #startBtn:hover:not([disabled]){filter:brightness(1.1)}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -420,17 +422,17 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
       <button id="tabC" class="deck-tab" type="button">易混淆字組</button>
       <button id="tabP" class="deck-tab" type="button">一字多義</button>
     </div>
-    <div data-start-here data-open="1"></div>
     <div class="card">
+      <p id="homeLead" class="home-lead">用出現過的字複習，不是背字典</p>
+      <button id="startBtn" class="big-btn">開始複習</button>
+      <p id="scopeLine" class="scope-line"></p>
+      <div data-start-here style="margin:10px 0 14px"></div>
       <div id="recapBox"></div>
       <div id="planLine" class="plan-line"></div>
-      <p id="homeLead" class="home-lead">用出現過的字複習，不是背字典</p>
       <p id="homeDesc" class="home-desc">
         每一張卡片的字都真的在學測或指考詞彙題出現過，四個選項也是當年那一題的四個，三個錯的就是當年那三個。其中 206 個字另有詞彙選擇題，做過一次之後才會出，卡片上會標明不是大考原題。
         答對的字往後推，答錯的當場再來一次。
       </p>
-      <button id="startBtn" class="big-btn">開始複習</button>
-      <p id="scopeLine" class="scope-line"></p>
 
       <div id="homeStat" class="home-stat"></div>
       <div id="rangeRow" class="range-row"></div>
@@ -2641,5 +2643,6 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </script>
 <script src="../backbar.js" defer></script>
 <script src="../hshint.js" defer></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-start-here] a");if(!a||a.pathname!==location.pathname)return;setTimeout(function(){var h=document.getElementById("home"),b=document.getElementById("startBtn");if(h&&!h.classList.contains("hide")&&b)b.scrollIntoView({block:"center"});},300);});</script>
 </body>
 </html>
