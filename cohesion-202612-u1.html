@@ -9,7 +9,7 @@
 <meta property="og:description" content="最重要的放最前面，愈後面愈次要。從最後一段往上砍，砍到只剩第一句，還講得通嗎？">
 <style>
 
-:root{
+:root{--ad-xfff-bg:#fff;--ad-x3d5059-fg:#3d5059;--ad-xe8d3b4-border:#ecc9a2;--ad-xa8ccc8-line:#a8ccc8;--ad-xa9bbd0-line:#a9bbd0;
   --ground:#f1f3f2; --ink:#17282f; --teal:#1f6f6a; --teal-soft:#dfeceb;
   --muted:#77878d; --line:#cdd6d6; --exam:#b4661c; --exam-soft:#fdf4e7;
   --gen:#4a6a90; --gen-soft:#e0e7f0;
@@ -55,7 +55,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
 .go:focus-visible{outline:2px solid var(--ad-vteal-border);outline-offset:2px}
 .go[hidden]{display:none}
 .lead{background:var(--ad-xfff-bg);border:1px solid var(--ad-vline-border);border-radius:.4rem;padding:.9rem 1rem;margin:0 0 .7rem;font-family:var(--serif);font-size:1.02rem;line-height:1.95}
-.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 #ecc9a2}
+.lead c{cursor:pointer;border-radius:.2rem;padding:.06rem .2rem;background:var(--ad-vexamsoft-bg);box-shadow:inset 0 -2px 0 var(--ad-xe8d3b4-border)}
 .lead c:hover{box-shadow:inset 0 -2px 0 var(--ad-vexam-border)}
 .lead c.got{background:var(--ad-vexam-bg);color:var(--ad-onflip-fg);box-shadow:none}
 .lead c b{font-family:var(--sans);font-size:.72rem;font-weight:600;background:var(--ad-xfff-bg);color:var(--ad-vexam-fg);border-radius:.2rem;padding:.02rem .3rem;margin-right:.3rem}
@@ -78,8 +78,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
 .divline{stroke:var(--ad-vink-border);stroke-width:2;stroke-dasharray:5 4}
 .side{cursor:pointer}
 .side rect{fill:var(--ad-xfff-bg);stroke:var(--ad-vline-border);stroke-width:2}
-.side.l rect{fill:var(--ad-vtealsoft-bg);stroke:#a8ccc8}
-.side.r rect{fill:var(--ad-vgensoft-bg);stroke:#a9bbd0}
+.side.l rect{fill:var(--ad-vtealsoft-bg);stroke:var(--ad-xa8ccc8-line)}
+.side.r rect{fill:var(--ad-vgensoft-bg);stroke:var(--ad-xa9bbd0-line)}
 .side text{font-family:var(--serif);font-size:10.5px;fill:var(--ad-vink-fg)}
 .side.on rect{stroke:var(--ad-vexam-border);stroke-width:3}
 .mk text{font-family:var(--serif);font-size:10px;fill:var(--ad-vexam-fg);font-style:italic}
@@ -114,8 +114,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
 .ln.pb{margin-top:.55rem}
 .text .split{font-family:var(--sans);font-size:.78rem;color:var(--ad-vexam-fg);border-top:1px dashed var(--ad-vexam-border);margin:.8rem .4rem .7rem 2.6rem;padding-top:.35rem}
 .text m{cursor:pointer;border-radius:.2rem;padding:.02rem .14rem}
-.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 #a8ccc8}
-.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 #a9bbd0}
+.text m[data-kind="sub"]{background:var(--ad-vtealsoft-bg);box-shadow:inset 0 -2px 0 var(--ad-xa8ccc8-line)}
+.text m[data-kind="gen"]{background:var(--ad-vgensoft-bg);box-shadow:inset 0 -2px 0 var(--ad-xa9bbd0-line)}
 .text m[data-kind="mk"]{border-bottom:2px dotted var(--ad-vexam-border);font-style:italic}
 .text m.lit[data-kind="sub"]{background:var(--ad-vteal-bg);color:var(--ad-onflip-fg);box-shadow:none}
 .text m.lit[data-kind="gen"]{background:var(--ad-vgen-bg);color:var(--ad-onflip-fg);box-shadow:none}
@@ -171,6 +171,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
 <style id="sel-style">html body .modes button[aria-pressed=true]{background:#F3E3DE!important;color:#8E2A1D!important;border:2px solid #AE3626!important;box-shadow:none!important;font-weight:700}html body .modes button[aria-pressed=true] *{color:inherit!important}html body .modes button[aria-pressed=true]:not(:has(small,br,div,span))::before{content:"\2713\00a0"}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) body .modes button[aria-pressed=true]{background:#4A2A25!important;color:#F6D5CF!important;border-color:#E4B6B0!important}}</style>
+<style id="re4-og">@media screen{html:root{--ground:#F6F1E4;--ink:#221F1A;--teal:#AE3626;--teal-soft:#F3E3DE;--muted:#5B5648;--line:#DCD3BB;--exam:#7A5510;--exam-soft:#F5E9CB;--ok:#2F5E43;--ok-soft:#E4EEE2;--gen:#3D5A7E;--gen-soft:#E6EAF0;--ad-vground-bg:#F6F1E4;--ad-vground-fg:#F6F1E4;--ad-vground-border:#F6F1E4;--ad-vteal-bg:#AE3626;--ad-vteal-fg:#AE3626;--ad-vteal-border:#AE3626;--ad-vtealsoft-bg:#F3E3DE;--ad-vtealsoft-fg:#F3E3DE;--ad-vtealsoft-border:#F3E3DE;--ad-vexam-bg:#7A5510;--ad-vexam-fg:#7A5510;--ad-vexam-border:#7A5510;--ad-vexamsoft-bg:#F5E9CB;--ad-vexamsoft-fg:#F5E9CB;--ad-vexamsoft-border:#F5E9CB;--ad-vok-bg:#2F5E43;--ad-vok-fg:#2F5E43;--ad-vok-border:#2F5E43;--ad-voksoft-bg:#E4EEE2;--ad-voksoft-fg:#E4EEE2;--ad-voksoft-border:#E4EEE2;--ad-vgen-bg:#3D5A7E;--ad-vgen-fg:#3D5A7E;--ad-vgen-border:#3D5A7E;--ad-vgensoft-bg:#E6EAF0;--ad-vgensoft-fg:#E6EAF0;--ad-vgensoft-border:#E6EAF0;--ad-vink-bg:#221F1A;--ad-vink-fg:#221F1A;--ad-vink-border:#221F1A;--ad-vline-bg:#DCD3BB;--ad-vline-fg:#DCD3BB;--ad-vline-border:#DCD3BB;--ad-vmuted-bg:#5B5648;--ad-vmuted-fg:#5B5648;--ad-vmuted-border:#5B5648;--ad-xfff-bg:#FFFDF7;--ad-x3d5059-fg:#3F3A30;--ad-x8a8278-fg:#5B5648;--ad-xe8d3b4-border:#E3D3A8;--ad-onflip-fg:#fff;--ad-x4a6a90-fg:#3D5A7E;--re-field:#8A8269;--re-ph:#6E685A}.go,.bar button.p{background:#AE3626;border-color:#AE3626;color:#fff}.bar button[disabled],.bar button.p[disabled]{background:var(--ad-xfff-bg);border-color:var(--ad-vline-border);color:var(--ad-vmuted-fg)}.pool button.pick{background:var(--teal-soft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.bx.sel rect:not([class]){fill:var(--teal-soft);stroke:var(--teal)}.st.done,.also .st.done{background:#AE3626;border-color:#AE3626;color:#fff}.cell textarea{border-color:var(--re-field)}::placeholder{color:var(--re-ph);opacity:1}.go,.bar button,.opts button,.pool button,.words button{min-height:44px}.resume button{min-height:36px;padding:.3rem .8rem;border-color:var(--ad-vteal-border)}.also a,.series a,.more a{display:inline-block;padding:.45rem 0}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}.bx:focus-visible rect:not([class]){stroke:var(--teal);stroke-width:4}}@media screen and (max-width:480px){.fig{margin-left:-1.1rem;margin-right:-1.1rem;border-left:0;border-right:0;border-radius:0;padding-left:.3rem;padding-right:.3rem}}@media screen and (prefers-color-scheme:dark){html:root{--ground:#1B1916;--ink:#F2F0EE;--teal:#EE9A8D;--teal-soft:#3A2421;--muted:#C2BFBB;--line:#514A37;--exam:#E0BC72;--exam-soft:#352E1D;--ok:#CBDDD2;--ok-soft:#1F2A1F;--gen:#BBC7D6;--gen-soft:#23272E;--ad-vground-bg:#1B1916;--ad-vground-fg:#1B1916;--ad-vground-border:#1B1916;--ad-vteal-bg:#EE9A8D;--ad-vteal-fg:#EE9A8D;--ad-vteal-border:#EE9A8D;--ad-vtealsoft-bg:#3A2421;--ad-vtealsoft-fg:#3A2421;--ad-vtealsoft-border:#3A2421;--ad-vexam-bg:#E0BC72;--ad-vexam-fg:#E0BC72;--ad-vexam-border:#E0BC72;--ad-vexamsoft-bg:#352E1D;--ad-vexamsoft-fg:#352E1D;--ad-vexamsoft-border:#352E1D;--ad-vok-bg:#CBDDD2;--ad-vok-fg:#CBDDD2;--ad-vok-border:#CBDDD2;--ad-voksoft-bg:#1F2A1F;--ad-voksoft-fg:#1F2A1F;--ad-voksoft-border:#1F2A1F;--ad-vgen-bg:#BBC7D6;--ad-vgen-fg:#BBC7D6;--ad-vgen-border:#BBC7D6;--ad-vgensoft-bg:#23272E;--ad-vgensoft-fg:#23272E;--ad-vgensoft-border:#23272E;--ad-vink-bg:#F2F0EE;--ad-vink-fg:#F2F0EE;--ad-vink-border:#F2F0EE;--ad-vline-bg:#514A37;--ad-vline-fg:#514A37;--ad-vline-border:#514A37;--ad-vmuted-bg:#C2BFBB;--ad-vmuted-fg:#C2BFBB;--ad-vmuted-border:#C2BFBB;--ad-xfff-bg:#26231F;--ad-x3d5059-fg:#DAD8D3;--ad-x8a8278-fg:#C2BFBB;--ad-xe8d3b4-border:#58482F;--ad-onflip-fg:#1B1916;--ad-x4a6a90-fg:#BBC7D6;--re-field:#8F8877;--re-ph:#A8A39A;color-scheme:dark}}@media screen{html body .opts button[data-state="right"],html body .crow .cb button[data-state="right"]{background:var(--ok);border-color:var(--ok);color:var(--ad-onflip-fg)}html body .opts.en button[data-state="right"],html body .picks button[data-state="right"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}html body .lead c.got,html body .col c.got,html body .col s.lit,html body .text m.lit[data-kind]{color:var(--ad-onflip-fg)}html body .go:not(.alt){background:#AE3626;border-color:#AE3626;color:#fff}html body .go.alt{background:var(--ad-xfff-bg);color:var(--teal);border-color:var(--line)}html body .modes button,html body .qcard .hd button,html body .picks button{min-height:44px}summary{cursor:pointer;list-style:none;min-height:44px;padding:.4rem 0}summary::-webkit-details-marker{display:none}summary::before{content:"＋ 展開　";color:var(--teal);font-weight:700;white-space:nowrap}details[open]>summary::before{content:"－ 收合　"}}@media screen{html:root{--ad-xa8ccc8-line:var(--teal);--ad-xa9bbd0-line:var(--gen);--card:var(--ad-xfff-bg);--ink2:var(--ad-x3d5059-fg);--onink:var(--ad-onflip-fg);--teal-fg:var(--teal);--exam-fg:var(--exam);--gen-fg:var(--gen);--mk-red:var(--teal);--mk-brown:var(--exam)}html body .text m[data-kind="sub"],html body .text m[data-kind="who"]{box-shadow:inset 0 -2px 0 var(--mk-red)}html body .text m.lit[data-kind="sub"],html body .text m.lit[data-kind="who"]{background:var(--mk-red);box-shadow:none}html body .text m[data-kind="time"]{box-shadow:inset 0 -2px 0 var(--mk-brown)}html body .text m.lit[data-kind="time"],html body .text m.lit[data-kind="mk"]{background:var(--mk-brown);box-shadow:none}html body .text m[data-kind="mk"]{border-bottom-color:var(--mk-brown)}html body .panel .k:not(.g):not(.e):not(.r){color:var(--mk-red);border-color:var(--mk-red)}html body .opts[class] button[data-state="right"] i{color:inherit}html body .lines li b{color:var(--muted)}html body .fig svg,html body .tl svg{--line:var(--re-field);--ad-vline-border:var(--re-field);--ad-vline-fg:var(--re-field);--ad-vline-bg:var(--re-field)}html body .mk text{paint-order:stroke;stroke:var(--ad-xfff-bg);stroke-width:5px;stroke-linejoin:round}html body .blk .hd button[disabled]{color:var(--muted);opacity:.55}html body .slab.dark path{fill:var(--ground)}html body .slab.dark.on path{fill:var(--exam-soft)}html body .opts button.badpick,html body .picks button.badpick{border-color:var(--teal)}html body .opts button.badpick .me,html body .picks button.badpick .me{color:var(--teal)}html body .wrap button{min-height:44px;min-width:44px}html body .series .back,html body .more a{padding:.7rem 0}html body .sum input{min-height:44px}html body .panel{max-height:38vh;overflow-y:auto;overscroll-behavior:contain}html body .lead c.got,html body .col c.got{cursor:default}html body .text.off-sub m[data-kind="sub"],html body .text.off-gen m[data-kind="gen"],html body .text.off-time m[data-kind="time"],html body .text.off-who m[data-kind="who"],html body .text.off-ref m[data-kind="ref"]{background:none;box-shadow:none;color:inherit}html body .ln>i{font-size:.75rem}}@media screen and (prefers-color-scheme:dark){html:root{--mk-red:#F0786A;--mk-brown:#D6A06A}}@media screen and (max-width:640px){.text{counter-reset:ln;padding-left:.95rem;padding-right:.95rem}.text .ttl,.text .split{margin-left:0;margin-right:0}.text .ln{display:inline;padding:0;counter-increment:ln;-webkit-box-decoration-break:clone;box-decoration-break:clone}.text .ln::after{content:" "}.text .ln.hy::after{content:none}html body .text .ln>i{display:inline;font-size:0;padding:0;line-height:0;-webkit-user-select:none;user-select:none}html body .text .ln>i::before{content:counter(ln);font-size:.66rem;font-weight:600;color:var(--muted);position:relative;top:-.5em;margin-right:.2em;line-height:0}.text .ln>span,.text .ln.ind>span{display:inline;padding-left:0}.text .ln.pb::before{content:"";display:block;height:.65rem}.text .ln.sub{display:block;margin:.65rem 0 .1rem}.text .ln.sub.pb::before{content:none}}@media print{html:root{--ground:#F6F1E4;--ink:#221F1A;--teal:#AE3626;--teal-soft:#F3E3DE;--muted:#5B5648;--line:#DCD3BB;--exam:#7A5510;--exam-soft:#F5E9CB;--ok:#2F5E43;--ok-soft:#E4EEE2;--gen:#3D5A7E;--gen-soft:#E6EAF0;--ad-vground-bg:#F6F1E4;--ad-vground-fg:#F6F1E4;--ad-vground-border:#F6F1E4;--ad-vteal-bg:#AE3626;--ad-vteal-fg:#AE3626;--ad-vteal-border:#AE3626;--ad-vtealsoft-bg:#F3E3DE;--ad-vtealsoft-fg:#F3E3DE;--ad-vtealsoft-border:#F3E3DE;--ad-vexam-bg:#7A5510;--ad-vexam-fg:#7A5510;--ad-vexam-border:#7A5510;--ad-vexamsoft-bg:#F5E9CB;--ad-vexamsoft-fg:#F5E9CB;--ad-vexamsoft-border:#F5E9CB;--ad-vok-bg:#2F5E43;--ad-vok-fg:#2F5E43;--ad-vok-border:#2F5E43;--ad-voksoft-bg:#E4EEE2;--ad-voksoft-fg:#E4EEE2;--ad-voksoft-border:#E4EEE2;--ad-vgen-bg:#3D5A7E;--ad-vgen-fg:#3D5A7E;--ad-vgen-border:#3D5A7E;--ad-vgensoft-bg:#E6EAF0;--ad-vgensoft-fg:#E6EAF0;--ad-vgensoft-border:#E6EAF0;--ad-vink-bg:#221F1A;--ad-vink-fg:#221F1A;--ad-vink-border:#221F1A;--ad-vline-bg:#DCD3BB;--ad-vline-fg:#DCD3BB;--ad-vline-border:#DCD3BB;--ad-vmuted-bg:#5B5648;--ad-vmuted-fg:#5B5648;--ad-vmuted-border:#5B5648;--ad-xfff-bg:#FFFDF7;--ad-x3d5059-fg:#3F3A30;--ad-x8a8278-fg:#5B5648;--ad-xe8d3b4-border:#E3D3A8;--ad-onflip-fg:#fff;--ad-x4a6a90-fg:#3D5A7E;--re-field:#8A8269;--re-ph:#6E685A;--ad-xa8ccc8-line:var(--teal);--ad-xa9bbd0-line:var(--gen);--card:var(--ad-xfff-bg);--ink2:var(--ad-x3d5059-fg);--onink:#fff;--teal-fg:var(--teal);--exam-fg:var(--exam);--gen-fg:var(--gen);--mk-red:var(--teal);--mk-brown:var(--exam)}html body .text m[data-kind="sub"],html body .text m[data-kind="who"]{box-shadow:inset 0 -2px 0 var(--teal)}html body .text m[data-kind="time"]{box-shadow:inset 0 -2px 0 var(--exam)}html body .opts button[data-state="right"],html body .crow .cb button[data-state="right"]{background:var(--ok);border-color:var(--ok);color:#fff}html body .opts.en button[data-state="right"],html body .picks button[data-state="right"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}html body .opts[class] button[data-state="right"] i{color:inherit}}@media screen{html body .fig .node tspan.n,html body .fig .node text.n,html body .fig .slab tspan.n,html body .fig .tier tspan.n{font-size:10px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -266,16 +267,16 @@ h2{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0 0 .5rem;co
   <p>名詞化是 Halliday 功能語法裡「語法隱喻」（grammatical metaphor）最主要的做法：把原本用動詞說的過程，改用名詞說（Halliday & Matthiessen, <i>An Introduction to Functional Grammar</i>）。</p>
   <p><b>點圖上任一格</b>，課文對應行會亮起來。</p>
   <figure class="fig" id="fig2"></figure>
-  <p><b>也可以直接點課文裡有底色的字。</b>青色是這篇的新工具，藍灰是舊工具再練一次，兩種都可以各自關掉。</p>
+  <p><b>也可以直接點課文裡有底色的字。</b>紅色是這篇的新工具，藍灰是舊工具再練一次，兩種都可以各自關掉。</p>
   <div class="modes">
-    <button id="m1" aria-pressed="true">名詞化（青）</button>
+    <button id="m1" aria-pressed="true">名詞化（紅）</button>
     <button id="m2" aria-pressed="true">上義詞與下義詞（藍灰）</button>
   </div>
   <div class="text" id="tx"></div>
   <div class="panel" id="pn">
     <span class="k" id="pk">線索</span>
     <div class="ch" id="pc">點圖上的一格，或課文裡有底色的字</div>
-    <p class="nt" id="pt">青色是動詞變名詞的線，藍灰是從 space junk 往下拆的線。</p>
+    <p class="nt" id="pt">紅色是動詞變名詞的線，藍灰是從 space junk 往下拆的線。</p>
   </div>
   <div class="recall">
     <b>另外三樣，前面單元教過，這篇自己確認得出來：</b>
@@ -583,7 +584,7 @@ function buildText(){
     var n=i+1;
     if(SPLIT&&n===SPLIT) h+='<p class="split">'+esc(SPLITNOTE)+'</p>';
     var cls="ln"+(INDENT[n]?" ind"+(n>1?" pb":""):"");
-    h+='<div class="'+cls+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
+    h+='<div class="'+cls+(/[-\u2010\u2014](\|[^{}]*\})?$/.test(LINES[i])?" hy":"")+'" data-n="'+n+'"><i>'+((n%5===0)?n:"")+'</i><span>'+renderLine(LINES[i])+'</span></div>';
   }
   $("tx").innerHTML=h;
 }
@@ -688,5 +689,6 @@ $("rst").addEventListener("click",wipe);
 </script>
 <p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
 <script src="backbar.js" defer></script>
+<script id="re4-kb">(function(){var S=".lead c,.col c";function up(){var a=document.querySelectorAll(S);for(var i=0;i<a.length;i++){if(!a[i].hasAttribute("tabindex")){a[i].setAttribute("tabindex","0");a[i].setAttribute("role","button");a[i].setAttribute("data-kb","1");}}}up();if(window.MutationObserver){var w=document.querySelector(".wrap");if(w)new MutationObserver(up).observe(w,{childList:true,subtree:true});}document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var c=e.target;if(!c||!c.getAttribute||!c.getAttribute("data-kb"))return;e.preventDefault();c.click();});})();</script>
 </body>
 </html>
