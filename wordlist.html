@@ -215,8 +215,8 @@ th[scope=row]{font-weight:400;text-align:left}
 .big4{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--ink);text-decoration:none;background:var(--card);border:1.5px solid var(--ctl-line);border-radius:4px;padding:12px 12px;min-height:80px;cursor:pointer;box-shadow:var(--shadow)}
 .big4 b{font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;font-size:17px;line-height:1.35}
 .big4 b::after{content:" ›";color:var(--gold)}
-.big4[aria-expanded] b::after{content:" ▾"}
-.big4[aria-expanded=true] b::after{content:" ▴"}
+.big4[aria-expanded] b::after{content:" ＋"}
+.big4[aria-expanded=true] b::after{content:" －"}
 .big4 span{font-size:13px;color:var(--sub);line-height:1.5}
 .big4.pri{background:var(--gold-soft);border-color:var(--gold)}
 .big4:hover{border-color:var(--gold)}
@@ -420,6 +420,15 @@ ol.wl.hz li.r:not(.rv) .rz.none::before{content:"（沒有中文意思）";borde
 <script src="resbar.js"></script>
 <style id="sel-style">html body #fc button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fg button[aria-pressed=true]:not(:has(small,br,div))::before,html body #ft button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fw button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fk button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fv button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fm button[aria-pressed=true]:not(:has(small,br,div))::before,html body #ff button[aria-pressed=true]:not(:has(small,br,div))::before{content:"\2713\00a0"}html body #fc button[aria-pressed=true],html body #fg button[aria-pressed=true],html body #ft button[aria-pressed=true],html body #fw button[aria-pressed=true],html body #fk button[aria-pressed=true],html body #fv button[aria-pressed=true],html body #fm button[aria-pressed=true],html body #ff button[aria-pressed=true]{background:#F3E3DE!important;color:#8E2A1D!important;border:2px solid #AE3626!important;box-shadow:none!important;font-weight:700}html body #fc button[aria-pressed=true] *,html body #fg button[aria-pressed=true] *,html body #ft button[aria-pressed=true] *,html body #fw button[aria-pressed=true] *,html body #fk button[aria-pressed=true] *,html body #fv button[aria-pressed=true] *,html body #fm button[aria-pressed=true] *,html body #ff button[aria-pressed=true] *{color:inherit!important}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) body #fc button[aria-pressed=true],:root:not([data-theme=light]) body #fg button[aria-pressed=true],:root:not([data-theme=light]) body #ft button[aria-pressed=true],:root:not([data-theme=light]) body #fw button[aria-pressed=true],:root:not([data-theme=light]) body #fk button[aria-pressed=true],:root:not([data-theme=light]) body #fv button[aria-pressed=true],:root:not([data-theme=light]) body #fm button[aria-pressed=true],:root:not([data-theme=light]) body #ff button[aria-pressed=true]{background:#4A2A25!important;color:#F6D5CF!important;border-color:#E4B6B0!important}}</style>
 <style id="sel-fix">html body #az button.on,html body #seg button[aria-checked=true]{background:#F3E3DE!important;color:#8E2A1D!important;border:2px solid #AE3626!important;box-shadow:none!important;font-weight:700}html body #az button.on *,html body #seg button[aria-checked=true] *{color:inherit!important}html body #az button.on:not(:has(small,br,div,span))::before,html body #seg button[aria-checked=true]:not(:has(small,br,div,span))::before{content:"\2713\00a0"}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) body #az button.on,:root:not([data-theme=light]) body #seg button[aria-checked=true]{background:#4A2A25!important;color:#F6D5CF!important;border-color:#E4B6B0!important}}</style>
+<style>/* fold-cue 2026-10-25：全站可展開的區塊統一提示。標題右側一律是「＋ 展開」，展開後變「－ 收合」；舊的箭頭與各式提示字樣一併取代。 */
+details:not(.sh) > summary{list-style:none; cursor:pointer; position:relative; padding-right:92px !important;}
+details:not(.sh) > summary::-webkit-details-marker{display:none;}
+details:not(.sh) > summary::marker{content:"";}
+details:not(.sh) > summary *::before, details:not(.sh) > summary *::after, details:not(.sh) > summary::before{content:none !important;}
+details:not(.sh) > summary::after{content:"＋ 展開" !important; display:block !important; position:absolute !important; right:10px !important; top:50% !important; transform:translateY(-50%) !important; margin:0 !important; padding:2px 10px !important; border:1px solid currentColor !important; border-radius:999px !important; background:transparent !important; color:inherit !important; opacity:.85; font:400 12.5px/1.5 "Noto Sans TC",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none !important; white-space:nowrap !important; text-decoration:none !important; width:auto !important; height:auto !important;}
+details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
+@media print{details:not(.sh) > summary::after{display:none !important;}}
+</style>
 </head>
 <body>
 <div class="wrap">

@@ -75,6 +75,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 @media print{.acts,.go,.tg{display:none}}
 @media (prefers-color-scheme:dark){.go.solid,.flag{color:#1B1916}}
 </style>
+<style>/* fold-cue 2026-10-25：全站可展開的區塊統一提示。標題右側一律是「＋ 展開」，展開後變「－ 收合」；舊的箭頭與各式提示字樣一併取代。 */
+details:not(.sh) > summary{list-style:none; cursor:pointer; position:relative; padding-right:92px !important;}
+details:not(.sh) > summary::-webkit-details-marker{display:none;}
+details:not(.sh) > summary::marker{content:"";}
+details:not(.sh) > summary *::before, details:not(.sh) > summary *::after, details:not(.sh) > summary::before{content:none !important;}
+details:not(.sh) > summary::after{content:"＋ 展開" !important; display:block !important; position:absolute !important; right:10px !important; top:50% !important; transform:translateY(-50%) !important; margin:0 !important; padding:2px 10px !important; border:1px solid currentColor !important; border-radius:999px !important; background:transparent !important; color:inherit !important; opacity:.85; font:400 12.5px/1.5 "Noto Sans TC",system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none !important; white-space:nowrap !important; text-decoration:none !important; width:auto !important; height:auto !important;}
+details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
+@media print{details:not(.sh) > summary::after{display:none !important;}}
+</style>
 </head>
 <body>
 <main>
@@ -83,7 +92,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;c
 <p class="few">做過的題目從 2026 年 10 月下旬起才陸續開始記錄，在那之前答對的題目不會算進做過的題數，所以答錯的比例可能偏高。</p>
 <div id="demoBar"></div>
 <div id="out" aria-busy="true" aria-live="polite"><p class="few">載入中…</p></div>
-<details class="note"><summary>計算方式（點開看）</summary>
+<details class="note"><summary>計算方式</summary>
 <p><b>(1) 做過：</b>你在練習頁作答過的題目，答對答錯都算，同一題只算一次；中譯英要看完參考答案並自評才算。整篇練習交卷時沒作答的空格或題目，會算答錯、收進錯題本，所以這一頁也把這些題目算成做過。這一點和總站首頁的「你的練習進度」、各題庫首頁的進度列不同：進度不計入沒作答的題目。</p>
 <p><b>(2) 答錯：</b>目前仍留在錯題本的題目。之後在練習頁再做同一題並答對，這一題就會從錯題本移除；你自己清除錯題本時，原本在裡面的題目，這裡也會當成已答對。也就是說，答錯後又重做答對的題目不算；同一題答錯好幾次，也只算一題，不是累計答錯的次數。至於中譯英，是看完參考答案後自評，選「我需要加強」的題目算答錯；混合題則以「格」計，沒拿到滿分的格算答錯。</p>
 <p><b>(3) 分類：</b>單字依大考中心《高中英文參考詞彙表》分級，以該題答案的級別為準；答案不在《高中英文參考詞彙表》內的題目，歸在「片語」或「詞彙表外的單字」。克漏字依文法點分，文意選填依本題庫的分類，篇章結構依測驗目標，閱讀測驗依題型，中譯英依主題。文意選填和中譯英的一題可以同時屬於多個分類，所以各列的題數加起來可能比歷屆試題的總題數多。</p>
@@ -258,7 +267,7 @@ function noRec(site){
   else if(site.kind!=='vocab')t+='整篇練習要交卷才會記錄，測試模式的作答不會記錄。';
   return t;
 }
-function tgLabel(site,open){return (open?'收合':'展開')+(site.kind==='vocab'?'各級別':'各分類')+'分析 '+(open?'▴':'▾');}
+function tgLabel(site,open){return (open?'－ 收合':'＋ 展開')+(site.kind==='vocab'?'各級別':'各分類')+'分析';}
 function goBtn(site){var acts=el('div','acts');var a=el('a','go','去練「'+site.name+'」');a.href=site.path;acts.appendChild(a);return acts;}
 function reloadBtn(){var acts=el('div','acts');var b=el('button','go','重新整理');b.type='button';b.onclick=function(){location.reload();};acts.appendChild(b);return acts;}
 function metaOf(x){
