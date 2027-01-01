@@ -168,7 +168,7 @@ footer a{color:var(--accent)}
 @media print{.toWheel{display:none!important}}
 </style>
 <script src="resbar.js"></script>
-</head>
+<style id="ww-hl">.wcol .hl{color:var(--hl)}body.cv-both .wd:not(.open) .wcol .hl,body.cv-parse .wd:not(.open) .wcol .hl{color:inherit}</style></head>
 <body>
 <div class="wrap">
   <h1>單字輪<em>｜</em>學測用字拆解</h1>
@@ -229,6 +229,22 @@ function partsHtml(wh, it){
     return '<span class="pt' + (ci >= 0 ? ' col' : '') + '"' + (ci >= 0 ? ' style="--cc:var(--c' + ci + ')"' : '') + '><b>' + esc(p[0]) + '</b>' + m + (pi < it.parts.length - 1 ? '<span class="pl">+</span>' : '') + '</span>';
   }).join(' ');
 }
+function headHtml(wh, it){
+  const w = it.w, low = w.toLowerCase(), marks = [];
+  let from = 0;
+  it.parts.forEach((p, pi) => {
+    const f = String(p[0]).toLowerCase().replace(/[^a-z]/g, '');
+    const i = f ? low.indexOf(f, from) : -1;
+    if (i < 0) return;
+    const other = pi === 0 && f !== low && wh.items.some(x => x.w.toLowerCase() === f) && ['engineering','genetics','gentleman','motorcycle'].indexOf(low) >= 0;
+    const ci = p[2] && !other ? colorOf(wh, p[2]) : -1;
+    if (ci >= 0) marks.push([i, i + f.length, ci]);
+    from = i + f.length;
+  });
+  let h = '', at = 0;
+  marks.forEach(m => { h += esc(w.slice(at, m[0])) + '<span class="hl" style="--hl:var(--c' + m[2] + ')">' + esc(w.slice(m[0], m[1])) + '</span>'; at = m[1]; });
+  return h + esc(w.slice(at));
+}
 function exHtml(s){ return esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>'); }
 
 function wheelHtml(wh, wi){
@@ -244,7 +260,7 @@ function wheelHtml(wh, wi){
     const wl = ' <a href="cards/word.html#w=' + encodeURIComponent(it.w) + '" title="看這個單字的級別、歷屆試題和教材">查單字</a>';
     const fyr = FQY[it.w] ? '<div class="meta fy">學年度：' + FQY[it.w][0] + '</div>' : '';
     const sv = it.sv === 'one' ? '<span>字源：只有一個來源</span>' : (it.sv === 'der' ? '<span>字源：衍生字，依原來的單字拆解</span>' : '');
-    return '<li class="wd" data-w="' + it.w + '"><div class="wrow"><span class="wcol">' + esc(it.w) + '</span>' + sp + kk + '</div>' +
+    return '<li class="wd" data-w="' + it.w + '"><div class="wrow"><span class="wcol">' + headHtml(wh, it) + '</span>' + sp + kk + '</div>' +
       '<div class="parse">' + partsHtml(wh, it) + '</div>' +
       (it.var ? '<p class="var">' + esc(it.var) + '</p>' : '') +
       '<div class="zh"><span class="pos">' + esc(it.pos) + '</span>' + esc(it.zh) + '</div>' +

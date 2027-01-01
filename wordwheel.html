@@ -215,7 +215,7 @@ li.empty{color:var(--ad-x3d5059-fg);font-size:.92rem}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
 <script src="resbar.js"></script>
-</head>
+<style id="ww-hl">.wcol .hl{color:var(--teal)}@media screen and (prefers-color-scheme:light),print{:root{--ground:#F6F1E4;--ink:#221F1A;--teal:#AE3626;--teal-soft:#F4E4DF;--muted:#5B5648;--line:#DCD3BB}}@media screen and (prefers-color-scheme:dark){.wcol .hl{color:#EE9A8D}:root{--teal:#AE3626;--ad-vteal-bg:#AE3626;--ad-vteal-border:#F4D3CD;--ad-vteal-fg:#F4B8AE;--ad-vtealsoft-bg:#2E2220;--ad-vtealsoft-fg:#F4E4DF}}@media screen{.opts button.right{background:#3E6E52;border-color:#3E6E52;color:#fff}}</style></head>
 <body>
 <div class="wrap">
   <h1>單字輪</h1>
@@ -400,11 +400,49 @@ function draw(){
     if(onlyIn && !inR(it) && sel!==i) return '';
     const [tg, exam] = tagOf(it);
     return `<li data-i="${i}" class="${sel===i?'on':''}"><span class="tag ${exam?'':'sup'}">${tg}</span>`
-         + `<div class="w"><span class="wcol">${it.w}</span>${SPK.html(it.w,true)||'<span class="spk-ph" aria-hidden="true"></span>'}${KK.html(it.w)}</div><div class="p">${it.p}</div><div class="g">${it.g}</div>${fqHtml(it.w)}</li>`;
+         + `<div class="w"><span class="wcol">${headHtml(d,it)}</span>${SPK.html(it.w,true)||'<span class="spk-ph" aria-hidden="true"></span>'}${KK.html(it.w)}</div><div class="p">${it.p}</div><div class="g">${it.g}</div>${fqHtml(it.w)}</li>`;
   }).join('');
   if(!list.children.length) list.innerHTML = '<li class="empty">這一輪沒有目前範圍內的單字。取消勾選「清單只列出目前範圍內的單字」，就能看到這一輪全部 '+d.items.length+' 個單字。</li>';
 }
 
+// ---- 單字裡的字首字根上色 ----
+function headHtml(d, it){
+  const clean = t => t.toLowerCase().replace(/[^a-z]/g, '');
+  const vars = d.c.replace(/（[^）]*）/g, '').split(/[\/、,]/).map(v => ({f: clean(v), pre: /-\s*$/.test(v), suf: /^\s*-/.test(v)})).filter(v => v.f);
+  const low = it.w.toLowerCase();
+  const toks = it.p.split('+').map(x => clean((x.trim().match(/^-?[A-Za-z]+-?/) || [''])[0]));
+  vars.sort((a, b) => b.f.length - a.f.length);
+  const wrap = (i, n) => it.w.slice(0, i) + '<span class="hl">' + it.w.slice(i, i + n) + '</span>' + it.w.slice(i + n);
+  if (['indigenous', 'discipline', 'extraordinary'].indexOf(low) >= 0) return it.w;
+  const sufs = vars.filter(v => v.suf);
+  if (sufs.length) {
+    const raw = it.p.split('+').map(x => (x.trim().match(/^-[A-Za-z]+/) || [''])[0]).filter(Boolean).map(clean).reverse();
+    for (const t of raw) {
+      if (!sufs.some(v => v.f === t || v.f.endsWith(t) || t.endsWith(v.f))) continue;
+      for (const tail of ['', 's', 'ly']) if (low.endsWith(t + tail)) return wrap(low.length - t.length - tail.length, t.length);
+    }
+    return it.w;
+  }
+  // 字首遇到後面的字母會變形（col-、ap-、ef- 等），衍生字的拆解第一段是原來的單字
+  const ALLO = {con: ['col', 'cor', 'com', 'co'], ad: ['ac', 'af', 'ag', 'al', 'an', 'ap', 'ar', 'as', 'at', 'a'], ex: ['ef', 'es', 'ec', 'e'], dis: ['dif', 'di'], in: ['il', 'im', 'ir'], sub: ['suc', 'suf', 'sug', 'sup', 'sus'], ob: ['oc', 'of', 'op']};
+  const pre = vars.filter(v => v.pre);
+  if (pre.length) {
+    const t0 = toks[0] || '';
+    const own = pre.map(v => v.f);
+    let all = own.slice();
+    own.forEach(f => { all = all.concat(ALLO[f] || []); });
+    all.sort((a, b) => b.length - a.length);
+    const f = all.find(f => low.startsWith(f) && (t0 === f || (own.indexOf(f) >= 0 && t0.startsWith(f))));
+    const g = f || (t0.length >= 5 && all.find(f => f.length > 1 && t0.startsWith(f) && low.startsWith(f)));
+    if (g) return '<span class="hl">' + it.w.slice(0, g.length) + '</span>' + it.w.slice(g.length);
+  }
+  for (const v of vars) {
+    if (toks.indexOf(v.f) < 0) continue;
+    const i = (v.pre && low.startsWith(v.f) ? 0 : low.indexOf(v.f));
+    if (i >= 0) return it.w.slice(0, i) + '<span class="hl">' + it.w.slice(i, i + v.f.length) + '</span>' + it.w.slice(i + v.f.length);
+  }
+  return it.w;
+}
 // ---- 考自己 ----
 const mLearn=document.getElementById('mLearn'), mQuiz=document.getElementById('mQuiz'),
       quiz=document.getElementById('quiz'), optsEl=document.getElementById('opts'),
