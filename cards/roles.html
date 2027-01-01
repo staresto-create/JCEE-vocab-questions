@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單字角色卡：一個角色串起幾個意思 · 學測、指考英文題庫</title>
+<meta name="description" content="10 個常考的一字多義單字（order、spring、watch、charge、book、present、match、issue、board、draw），每個字配一個角色和插圖，附例句、中譯和英文自介發音。">
+<style>
+:root{--paper:#F6F1E4;--paper-card:#FFFDF7;--ink:#221F1A;--ink-soft:#5B5648;--rule:#DCD3BB;--crimson:#AE3626;--sage:#3E6E52;--gold-soft:#EFE3C4;
+  --serif:"Times New Roman",Times,"Liberation Serif","Noto Serif","PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#1B1916;--paper-card:#25221d;--ink:#F2F0EE;--ink-soft:#DAD8D3;--rule:#3d382e;--crimson:#E4B6B0;--sage:#8cc2a1;--gold-soft:#352E1D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:36rem;margin:0 auto;padding:1.4rem 1rem 4rem}
+header.top{border-bottom:3px double var(--ink);padding-bottom:.6rem;margin-bottom:1rem}
+h1{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.3;margin:0}
+.sub{font-size:.85rem;color:var(--ink-soft)}
+.tips{margin:0 0 1rem;padding-left:1.2rem}
+nav#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem;scroll-margin-top:.6rem}
+#menu a{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--paper-card);color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.1rem}
+#menu small{font-family:var(--sans);font-size:.75rem}
+#menu a[aria-current=true]{border:2px solid var(--crimson);color:var(--crimson);font-weight:700}
+.c{background:var(--paper-card);border:1px solid var(--rule);border-radius:8px;padding:.9rem;margin-top:1rem;scroll-margin-top:.6rem}
+.js .c:not(.on){display:none}
+.c header{display:flex;justify-content:space-between;align-items:baseline}
+h2{font-family:var(--serif);font-size:1.8rem;margin:0;color:var(--crimson)}
+.no,.hint{font-size:.8rem;color:var(--ink-soft)}
+.role{margin:.1rem 0 .4rem;font-weight:700}
+.pic{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin-top:.5rem}
+.pic img{display:block;width:100%;height:auto;border-radius:8px}
+.hint{margin:.2rem 0 .6rem;text-align:center}
+.intro{border-left:3px solid var(--sage);padding-left:.7rem}.intro p{margin:0 0 .3rem;font-family:var(--serif);font-size:1.15rem}
+button.say,.pn button,.up button{font:inherit;min-height:44px;border:1px solid var(--rule);border-radius:99px;background:var(--paper);color:var(--ink);padding:.3rem 1rem;cursor:pointer}
+ul{list-style:none;margin:.6rem 0 0;padding:0}li{border-top:1px solid var(--rule);padding:.6rem 0}
+.c li b,.c li span{display:block}.c li b{color:var(--crimson)}.en{font-family:var(--serif);font-size:1.12rem;line-height:1.5}.zh{color:var(--ink-soft)}
+.ex,.lk{font-size:.92rem}.lk a,.foot a{color:var(--crimson)}.lk a{display:inline-block;padding:.4rem 0;font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:.6rem}.up{text-align:center;margin:.7rem 0 0}
+.foot{font-size:.82rem;color:var(--ink-soft);margin-top:2rem;border-top:1px solid var(--rule);padding-top:.8rem}.cc-note{margin:.6rem 0 0}
+#zoom{position:fixed;inset:0;z-index:50;background:#000e;overflow:auto;-webkit-overflow-scrolling:touch}#zoom[hidden]{display:none}
+#zoom img{display:block;width:200%;max-width:1600px;margin:0}
+#zoom button{position:fixed;top:.6rem;right:.6rem;min-width:48px;min-height:48px;border-radius:99px;border:0;background:#fff;color:#000;font:inherit}
+@media (min-width:700px){#zoom img{width:auto;margin:0 auto}}
+[data-spk] .spk svg{width:1em;height:1em}
+.say{display:none}.tts button.say{display:inline-block}[data-spk] .spk{min-width:44px;min-height:44px}
+@media print{body{font-size:10pt;line-height:1.4}.js .c:not(.on){display:block}.c{border:0;padding:0;break-before:page}.c:first-of-type{break-before:auto}.tips,#menu,.pn,.up,.say,.hint,.lk,[data-spk],[data-spk-help],.foot{display:none!important}.pic img{max-width:13rem;margin:auto}li{break-inside:avoid;padding:.2rem 0}h2{font-size:1.4rem}.intro p,.en{font-size:1rem}}
+</style>
+<script>document.documentElement.className='js'</script>
+<script src="../speaker.js"></script>
+<script src="../backbar.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>單字角色卡：一個角色串起幾個意思</h1><div class="sub">10 個字　·　每個字一個角色、一張圖</div></header>
+<ul class="tips">
+<li>很多常考字不只一個意思。先認識<b>角色</b>，再看它怎麼把這些意思串在一起。</li>
+<li>角色和「怎麼串」是<b>幫助記憶</b>的說法；考試時仍要看上下文判斷是哪個意思。</li>
+</ul>
+<div data-spk-help></div>
+<nav id="menu" aria-label="單字選單"><a href="#order" data-i="0"><small>(1)</small> <span lang="en">order</span></a><a href="#spring" data-i="1"><small>(2)</small> <span lang="en">spring</span></a><a href="#watch" data-i="2"><small>(3)</small> <span lang="en">watch</span></a><a href="#charge" data-i="3"><small>(4)</small> <span lang="en">charge</span></a><a href="#book" data-i="4"><small>(5)</small> <span lang="en">book</span></a><a href="#present" data-i="5"><small>(6)</small> <span lang="en">present</span></a><a href="#match" data-i="6"><small>(7)</small> <span lang="en">match</span></a><a href="#issue" data-i="7"><small>(8)</small> <span lang="en">issue</span></a><a href="#board" data-i="8"><small>(9)</small> <span lang="en">board</span></a><a href="#draw" data-i="9"><small>(10)</small> <span lang="en">draw</span></a></nav>
+<article class="c" id="order" aria-labelledby="h-order">
+<header><h2 id="h-order" lang="en">order</h2><span class="no">第 1／10 張</span></header>
+<p class="role">排隊班長：什麼都要排好</p>
+<div data-spk="order"></div>
+<button type="button" class="pic" aria-label="放大 order 的插圖"><img src="img/roles/order.webp" alt="order 的角色插圖：排隊班長和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Order. I make sure everything has its place.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　核心是「排好」：排順序、排整齊。要維持秩序就得下命令；吩咐店家準備東西，就是點餐、訂購。</p>
+<ul><li><b>順序</b><span class="en" lang="en">The photos on the wall are arranged in order of date.</span><span class="zh">牆上的照片按照時間先後排列。</span></li><li><b>整齊　in order</b><span class="en" lang="en">My sister always keeps her room in order.</span><span class="zh">我姊姊的房間總是整整齊齊。</span></li><li><b>命令</b><span class="en" lang="en">The guard ordered the driver to move his car.</span><span class="zh">警衛命令駕駛把車移開。</span></li><li><b>點餐</b><span class="en" lang="en">At the breakfast shop, Kevin ordered a ham sandwich and a cup of soy milk.</span><span class="zh">凱文在早餐店點了一份火腿三明治和一杯豆漿。</span></li><li><b>訂購</b><span class="en" lang="en">Amy ordered a pair of sneakers online last week.</span><span class="zh">艾美上星期在網路上訂了一雙運動鞋。</span></li></ul>
+<p class="lk"><a href="word.html#w=order">查 order 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="9">← draw</button><button type="button" data-go="1">spring →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="spring" aria-labelledby="h-spring">
+<header><h2 id="h-spring" lang="en">spring</h2><span class="no">第 2／10 張</span></header>
+<p class="role">彈簧小姐：說跳就跳出來</p>
+<div data-spk="spring"></div>
+<button type="button" class="pic" aria-label="放大 spring 的插圖"><img src="img/roles/spring.webp" alt="spring 的角色插圖：彈簧小姐和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Spring. I love to jump up and burst out.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　每個意思都是「跳出來、冒出來」：春天是草木冒出來的季節、水冒出來、彈簧彈回來、人跳起來。</p>
+<ul><li><b>春天</b><span class="en" lang="en">In spring, many families go to Yangmingshan to see the flowers.</span><span class="zh">春天時，很多家庭會上陽明山賞花。</span></li><li><b>泉水</b><span class="en" lang="en">The hikers discovered a spring and washed their faces in its cool water.</span><span class="zh">登山客發現一處泉水，用清涼的泉水洗臉。</span></li><li><b>彈簧</b><span class="en" lang="en">The old sofa is uncomfortable because one of its springs is broken.</span><span class="zh">這張舊沙發有一根彈簧壞了，坐起來很不舒服。</span></li><li><b>跳起</b><span class="en" lang="en">When the alarm went off, Jason sprang out of bed.</span><span class="zh">鬧鐘一響，傑森立刻跳下床。（spring 的過去式是 sprang）</span></li></ul>
+<p class="lk"><a href="word.html#w=spring">查 spring 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="0">← order</button><button type="button" data-go="2">watch →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="watch" aria-labelledby="h-watch">
+<header><h2 id="h-watch" lang="en">watch</h2><span class="no">第 3／10 張</span></header>
+<p class="role">守夜人：眼睛一直睜著</p>
+<div data-spk="watch"></div>
+<button type="button" class="pic" aria-label="放大 watch 的插圖"><img src="img/roles/watch.webp" alt="watch 的角色插圖：守夜人和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Watch. I stay awake and keep my eyes open.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　每個意思都和「醒著盯住」有關。手錶也是：早期指叫醒人的鐘。</p>
+<ul><li><b>觀看</b><span class="en" lang="en">Thousands of fans watched the baseball game at the stadium.</span><span class="zh">數千名球迷在球場看棒球賽。</span></li><li><b>照看</b><span class="en" lang="en">Mom asked me to watch my little brother while she went to the market.</span><span class="zh">媽媽去市場的時候，要我看著弟弟。</span></li><li><b>看守、守夜　keep watch</b><span class="en" lang="en">The campers took turns keeping watch all night.</span><span class="zh">露營的人整晚輪流守夜。</span></li><li><b>小心　watch out</b><span class="en" lang="en">Watch out for scooters when you cross the alley.</span><span class="zh">過巷子時要小心機車。</span></li><li><b>手錶</b><span class="en" lang="en">He checked his watch and realized that he was already late.</span><span class="zh">他看了看手錶，發現自己已經遲到了。</span></li></ul>
+<p class="lk"><a href="word.html#w=watch">查 watch 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="1">← spring</button><button type="button" data-go="3">charge →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="charge" aria-labelledby="h-charge">
+<header><h2 id="h-charge" lang="en">charge</h2><span class="no">第 4／10 張</span></header>
+<p class="role">裝貨員：把東西裝進去、加上去</p>
+<div data-spk="charge"></div>
+<button type="button" class="pic" aria-label="放大 charge 的插圖"><img src="img/roles/charge.webp" alt="charge 的角色插圖：裝貨員和幾個小畫面" width="800" height="1068" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Charge. I load things up: a price, a duty, or even your phone&#x27;s battery.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　把帳算到你頭上、把電裝進手機、把罪名加到某人身上、把責任放在某人肩上。</p>
+<ul><li><b>免費　free of charge</b><span class="en" lang="en">The bike shop put air in my tires free of charge.</span><span class="zh">腳踏車店免費幫我的輪胎打氣。</span></li><li><b>收費</b><span class="en" lang="en">The parking lot charges 40 dollars an hour.</span><span class="zh">這個停車場每小時收費四十元。</span></li><li><b>刷卡</b><span class="en" lang="en">Dad charged the hotel bill to his credit card.</span><span class="zh">爸爸用信用卡付了飯店的帳單。</span></li><li><b>充電</b><span class="en" lang="en">Remember to charge your phone before the field trip.</span><span class="zh">校外教學前記得幫手機充電。</span></li><li><b>控告、指控</b><span class="en" lang="en">The man was charged with stealing a scooter.</span><span class="zh">那名男子被控偷竊機車。</span></li><li><b>指責、指稱</b><span class="en" lang="en">Some parents charge that the new rule is unfair.</span><span class="zh">有些家長指責新規定不公平。（較正式，新聞常見）</span></li><li><b>負責　in charge of</b><span class="en" lang="en">Ms. Lin is in charge of the school&#x27;s English club.</span><span class="zh">林老師負責學校的英語社。</span></li></ul><p class="ex">這個意思和「裝」的關係不明顯，另外記：往前衝　The angry bull charged at the man.（發怒的公牛朝那個男人衝過去。）</p>
+<p class="lk"><a href="word.html#w=charge">查 charge 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="2">← watch</button><button type="button" data-go="4">book →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="book" aria-labelledby="h-book">
+<header><h2 id="h-book" lang="en">book</h2><span class="no">第 5／10 張</span></header>
+<p class="role">登記員：什麼都記進本子</p>
+<div data-spk="book"></div>
+<button type="button" class="pic" aria-label="放大 book 的插圖"><img src="img/roles/book.webp" alt="book 的角色插圖：登記員和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Book. I write things down and save you a seat.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　book 原本指「書、本子」：寫成的一本是書；把名字和位子記進本子裡，就是預訂。</p>
+<ul><li><b>書</b><span class="en" lang="en">The library book is due next week.</span><span class="zh">圖書館那本書下週到期。</span></li><li><b>預訂　book a table / ticket</b><span class="en" lang="en">We booked a table for six.</span><span class="zh">我們訂了六個人的位子。</span></li><li><b>訂滿了　fully booked</b><span class="en" lang="en">The hotel is fully booked this weekend.</span><span class="zh">那家飯店這個週末訂滿了。</span></li></ul>
+<p class="lk"><a href="word.html#w=book">查 book 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="3">← charge</button><button type="button" data-go="5">present →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="present" aria-labelledby="h-present">
+<header><h2 id="h-present" lang="en">present</h2><span class="no">第 6／10 張</span></header>
+<p class="role">送上前大使：把東西拿到你面前</p>
+<div data-spk="present"></div>
+<button type="button" class="pic" aria-label="放大 present 的插圖"><img src="img/roles/present.webp" alt="present 的角色插圖：送上前大使和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Present. I bring things right in front of you.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　核心是「在面前」：送到你面前的是禮物，人在面前就是在場，時間在眼前就是現在，把報告拿到大家面前就是發表。</p>
+<ul><li><b>禮物</b><span class="en" lang="en">Amy got a present from her best friend.</span><span class="zh">艾美收到好朋友送的禮物。</span></li><li><b>在場的</b><span class="en" lang="en">All the class leaders were present at the meeting.</span><span class="zh">所有班長都出席了會議。</span></li><li><b>目前的、現任的</b><span class="en" lang="en">The present principal is very friendly.</span><span class="zh">現任校長很親切。</span></li><li><b>現在　at present</b><span class="en" lang="en">At present, my sister lives in Taichung.</span><span class="zh">我姊姊目前住在台中。</span></li><li><b>發表（動詞）</b><span class="en" lang="en">We will present our report on Friday.</span><span class="zh">我們星期五要上台報告。</span></li><li><b>頒發（動詞）</b><span class="en" lang="en">The principal presented the prize to Jason.</span><span class="zh">校長把獎頒給傑森。</span></li></ul><p class="ex">唸法：當「禮物、在場的、現在」唸 PRE-sent（重音在前）；當動詞「發表、頒發」唸 pre-SENT（重音在後）。</p>
+<p class="lk"><a href="word.html#w=present">查 present 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="4">← book</button><button type="button" data-go="6">match →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="match" aria-labelledby="h-match">
+<header><h2 id="h-match" lang="en">match</h2><span class="no">第 7／10 張</span></header>
+<p class="role">配對高手：兩邊要對得上</p>
+<div data-spk="match"></div>
+<button type="button" class="pic" aria-label="放大 match 的插圖"><img src="img/roles/match.webp" alt="match 的角色插圖：配對高手和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Match. I put two sides together.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　核心是「配成一對、旗鼓相當」：兩隊實力相當對上就是比賽，顏色對得上是相配，資料對得上是相符，打不過就是配不上當對手。</p>
+<ul><li><b>比賽</b><span class="en" lang="en">We watched a volleyball match after school.</span><span class="zh">放學後我們看了一場排球賽。</span></li><li><b>相配</b><span class="en" lang="en">Those shoes match your jacket.</span><span class="zh">那雙鞋跟你的外套很配。</span></li><li><b>相符</b><span class="en" lang="en">The two answers do not match.</span><span class="zh">兩個答案對不起來。</span></li><li><b>對手　be no match for</b><span class="en" lang="en">I am no match for my brother at chess.</span><span class="zh">下西洋棋我根本不是我哥的對手。</span></li></ul><p class="ex">火柴是另一個來源的字，另外記：He lit the candle with a match.（他用火柴點蠟燭。）</p>
+<p class="lk"><a href="word.html#w=match">查 match 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="5">← present</button><button type="button" data-go="7">issue →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="issue" aria-labelledby="h-issue">
+<header><h2 id="h-issue" lang="en">issue</h2><span class="no">第 8／10 張</span></header>
+<p class="role">出口管理員：把東西送出去</p>
+<div data-spk="issue"></div>
+<button type="button" class="pic" aria-label="放大 issue 的插圖"><img src="img/roles/issue.webp" alt="issue 的角色插圖：出口管理員和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Issue. I send things out.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　原本的意思是「出口、往外走」：證件、警報往外發就是核發、發布；雜誌一次發出的那一本是「期」；端出來討論的事就是議題。</p>
+<ul><li><b>議題、問題</b><span class="en" lang="en">Air pollution is a serious issue.</span><span class="zh">空氣污染是嚴重的問題。</span></li><li><b>發布（動詞）</b><span class="en" lang="en">The government issued a heavy rain warning.</span><span class="zh">政府發布了大雨特報。</span></li><li><b>核發（動詞）</b><span class="en" lang="en">The government issued him a new ID card.</span><span class="zh">政府發給他一張新的身分證。</span></li><li><b>（雜誌）一期</b><span class="en" lang="en">I bought the latest issue of the magazine.</span><span class="zh">我買了最新一期的雜誌。</span></li></ul>
+<p class="lk"><a href="word.html#w=issue">查 issue 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="6">← match</button><button type="button" data-go="8">board →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="board" aria-labelledby="h-board">
+<header><h2 id="h-board" lang="en">board</h2><span class="no">第 9／10 張</span></header>
+<p class="role">木板先生：很多東西都是木板做的</p>
+<div data-spk="board"></div>
+<button type="button" class="pic" aria-label="放大 board 的插圖"><img src="img/roles/board.webp" alt="board 的角色插圖：木板先生和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Board. I started as a piece of wood.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　原本是一塊木板：寫字的是黑板、貼公告的是公布欄；以前 board 也指桌子，圍著桌子開會的那群人就叫董事會、委員會；古字也指船邊，所以上船、上飛機叫 board。</p>
+<ul><li><b>黑板（或白板）</b><span class="en" lang="en">The teacher wrote the answer on the board.</span><span class="zh">老師把答案寫在黑板上。</span></li><li><b>公布欄　bulletin board</b><span class="en" lang="en">Check the bulletin board for the exam schedule.</span><span class="zh">考試時間表請看公布欄。</span></li><li><b>登機、上車（動詞）</b><span class="en" lang="en">We boarded the plane at nine.</span><span class="zh">我們九點登機。</span></li><li><b>在船上、機上　on board</b><span class="en" lang="en">All the passengers are on board.</span><span class="zh">所有乘客都上機了。</span></li><li><b>董事會、委員會</b><span class="en" lang="en">The board will meet on Monday.</span><span class="zh">董事會星期一開會。</span></li></ul>
+<p class="lk"><a href="word.html#w=board">查 board 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="7">← issue</button><button type="button" data-go="9">draw →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article><article class="c" id="draw" aria-labelledby="h-draw">
+<header><h2 id="h-draw" lang="en">draw</h2><span class="no">第 10／10 張</span></header>
+<p class="role">拉線高手：把東西拉過來</p>
+<div data-spk="draw"></div>
+<button type="button" class="pic" aria-label="放大 draw 的插圖"><img src="img/roles/draw.webp" alt="draw 的角色插圖：拉線高手和幾個小畫面" width="800" height="1067" loading="lazy"></button>
+<p class="hint">點圖可以放大</p>
+<div class="intro"><p lang="en">Hi, I&#x27;m Draw. I pull things toward me.</p><button type="button" class="say">🔊 聽自介</button></div>
+<p class="link"><b>怎麼串</b>　核心是「拉」：拉窗簾、拿筆拉出線條就是畫、把人拉過來是吸引、從裡面拉出一支是抽籤、從資料拉出結論。</p>
+<ul><li><b>拉</b><span class="en" lang="en">Please draw the curtains. It&#x27;s too bright.</span><span class="zh">太亮了，請把窗簾拉上。</span></li><li><b>畫</b><span class="en" lang="en">Kevin drew a dog in his notebook.</span><span class="zh">凱文在筆記本上畫了一隻狗。</span></li><li><b>吸引</b><span class="en" lang="en">The night market draws many tourists.</span><span class="zh">這個夜市吸引很多觀光客。</span></li><li><b>引起注意　draw attention</b><span class="en" lang="en">Her bright red hat drew a lot of attention.</span><span class="zh">她那頂鮮紅色的帽子很引人注意。</span></li><li><b>抽籤　draw lots</b><span class="en" lang="en">Let&#x27;s draw lots to see who goes first.</span><span class="zh">我們抽籤決定誰先。</span></li><li><b>得出　draw a conclusion</b><span class="en" lang="en">What conclusion can you draw from the chart?</span><span class="zh">從這張圖表你能得出什麼結論？</span></li></ul><p class="ex">過去式 drew。「平手」另外記：The game ended in a draw.（比賽打成平手。）</p>
+<p class="lk"><a href="word.html#w=draw">查 draw 的完整資料（級別、歷屆試題、一字多義）→</a></p>
+<div class="pn"><button type="button" data-go="8">← board</button><button type="button" data-go="0">order →</button></div>
+<p class="up"><button type="button">↑ 回到單字選單</button></p>
+</article>
+<footer class="foot"><a href="https://staresto-create.github.io/JCEE-vocab-questions/">← 回題庫首頁</a>　·　<a href="index.html#deck=po">一字多義卡</a>　·　<a href="../heteronym.html">同字異音</a><br>插圖由 AI 繪製；聽發音由瀏覽器內建語音負責。資料更新：2027-01-01。免費、無廣告的非營利自學題庫。
+<p class="cc-note">本題庫自己寫的部分（解析、中譯、分類、標註與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示─非商業性）授權：可以分享，但須註明出處，不得用於商業用途。試題來源與完整說明請見<a href="https://staresto-create.github.io/JCEE-vocab-questions/#terms">使用與著作權</a>。</p>
+</footer>
+</div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="放大插圖" hidden><button type="button">關閉</button><img alt=""></div>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.c')),links=[].slice.call(document.querySelectorAll('#menu a')),menu=document.getElementById('menu');
+var tts='speechSynthesis' in window;
+function show(i,scroll){
+  cards.forEach(function(c,k){c.classList.toggle('on',k===i)});
+  links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  if(tts)speechSynthesis.cancel();
+  if(scroll)cards[i].scrollIntoView();
+}
+function fromHash(){var h=location.hash.slice(1).toLowerCase();for(var k=0;k<cards.length;k++)if(cards[k].id===h)return k;return -1}
+function go(i){try{history.replaceState(null,'','#'+cards[i].id)}catch(e){}show(i,true)}
+links.forEach(function(a,i){a.onclick=function(e){e.preventDefault();go(i)}});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){go(+b.getAttribute('data-go'))}});
+[].forEach.call(document.querySelectorAll('.up button'),function(b){b.onclick=function(){menu.scrollIntoView()}});
+addEventListener('hashchange',function(){var i=fromHash();if(i>=0)show(i,true)});
+var s=fromHash();show(s<0?0:s,s>=0);
+if(window.SPK)[].forEach.call(document.querySelectorAll('.c [data-spk]'),function(d){d.innerHTML=SPK.html(d.getAttribute('data-spk'))});
+if(tts)cards.forEach(function(c){c.querySelector('.say').onclick=function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(c.querySelector('.intro p').textContent);var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)&&!/multilingual/i.test(x.name)}),x=v.filter(function(y){return /en[-_]US/i.test(y.lang)})[0]||v[0];if(x)u.voice=x;u.lang=x?x.lang:'en-US';u.rate=.9;speechSynthesis.speak(u)}});
+var z=document.getElementById('zoom'),zi=z.querySelector('img'),from;
+var wrap=document.querySelector('.wrap');
+var closing=0;if(history.state&&history.state.z)history.replaceState(null,'');
+function hide(){closing=0;if(z.hidden)return;z.hidden=true;wrap.inert=false;document.body.style.overflow='';if(from)from.focus()}
+function close(){if(closing)return;if(history.state&&history.state.z){closing=1;history.back()}else hide()}
+addEventListener('popstate',hide);addEventListener('hashchange',hide);
+[].forEach.call(document.querySelectorAll('.pic'),function(p){p.onclick=function(){from=p;var im=p.querySelector('img');zi.src=im.src;zi.alt=im.alt;z.hidden=false;z.scrollTop=0;z.scrollLeft=0;document.body.style.overflow='hidden';wrap.inert=true;try{history.pushState({z:1},'')}catch(e){}z.querySelector('button').focus()}});
+z.onclick=close;
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!z.hidden)close()});
+})();
+</script>
+</body>
+</html>
