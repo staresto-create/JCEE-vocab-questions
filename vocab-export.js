@@ -18,12 +18,12 @@
   /* 樣式全放在這裡，各頁不必自己加。顏色不跟著各頁的主色走：按鈕用固定的緋紅（淺色）與較亮的緋紅（深色），
    * 白字對比 6.3:1 與 4.7:1，按鈕和頁面底色的對比都在 3:1 以上；說明文字一律用本區塊的文字色，不被各頁的 summary 樣式改淡。 */
   var CSS = '.veBar{--ve-a:#AE3626;--ve-af:#fff;--ve-ring:#17282f;margin:.8rem 0;padding:.6rem .8rem;border:1px solid rgba(128,128,128,.35);border-radius:.4rem;font-size:.92rem;line-height:1.7}' +
-    '@media (prefers-color-scheme:dark){.veBar{--ve-a:#C0503F;--ve-ring:#F2F0EE}}' +
+    '@media (prefers-color-scheme:dark){.veBar{--ve-a:#E4B6B0;--ve-ring:#F2F0EE}}' +
     '.veBar .veT{font-weight:700;margin:0 0 .3rem}' +
     '.veRow{margin:.3rem 0}' +
     '.veBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.5rem;max-width:30rem}' +
-    '.veB{font:inherit;font-size:.95rem;font-weight:700;min-height:44px;padding:.35rem .9rem;border:1.5px solid var(--ve-a);border-radius:6px;background:var(--ve-a);color:var(--ve-af);cursor:pointer;text-align:center;line-height:1.35;box-sizing:border-box}' +
-    '.veB:hover{filter:brightness(1.12)}.veB:active{transform:translateY(1px);filter:brightness(.92)}' +
+    '.veB{font:inherit;font-size:.95rem;font-weight:700;min-height:44px;padding:.35rem .9rem;border:1.5px solid var(--ve-a);border-radius:6px;background:transparent;color:var(--ve-a);cursor:pointer;text-align:center;line-height:1.35;box-sizing:border-box}' +
+    '.veB:hover{background:rgba(174,54,38,.1)}.veB:active{transform:translateY(1px);filter:brightness(.92)}' +
     '.veB:disabled{opacity:.45;cursor:default;filter:none;transform:none}' +
     '.veB:focus-visible,.veCk input:focus-visible,.veHow summary:focus-visible{outline:2px solid var(--ve-ring);outline-offset:2px}' +
     '.veCk{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;min-height:44px}' +

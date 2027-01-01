@@ -195,6 +195,8 @@ table.low td:nth-child(3){white-space:nowrap}
 .sortrow button[aria-pressed=true]{background:var(--ad-vink-bg);border-color:var(--ad-vink-border);color:var(--ad-vpaper-bg)}
 .scope{font-size:.85rem;color:var(--ad-vinksoft-fg);margin:.6rem 0 0}
 </style>
+<style id="sel-style">html body #fLv button[aria-pressed=true]:not(:has(small,br,div))::before,html body #fRt button[aria-pressed=true]:not(:has(small,br,div))::before,html body .sortrow button[aria-pressed=true]:not(:has(small,br,div))::before,html body #dFilt button[aria-pressed=true]:not(:has(small,br,div))::before{content:"\2713\00a0"}html body #fLv button[aria-pressed=true],html body #fRt button[aria-pressed=true],html body .sortrow button[aria-pressed=true],html body #dFilt button[aria-pressed=true]{background:#F3E3DE!important;color:#8E2A1D!important;border:2px solid #AE3626!important;box-shadow:none!important;font-weight:700}html body #fLv button[aria-pressed=true] *,html body #fRt button[aria-pressed=true] *,html body .sortrow button[aria-pressed=true] *,html body #dFilt button[aria-pressed=true] *{color:inherit!important}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) body #fLv button[aria-pressed=true],:root:not([data-theme=light]) body #fRt button[aria-pressed=true],:root:not([data-theme=light]) body .sortrow button[aria-pressed=true],:root:not([data-theme=light]) body #dFilt button[aria-pressed=true]{background:#4A2A25!important;color:#F6D5CF!important;border-color:#E4B6B0!important}}</style>
+<style>details.why{margin:0 0 1.4rem}details.why summary{min-height:44px;padding-top:.5rem}</style>
 </head>
 <body>
 <div class="wrap">
@@ -203,11 +205,34 @@ table.low td:nth-child(3){white-space:nowrap}
     <div class="sub">116 學年度大學申請入學 · 64 所學校 2,240 個校系 · 各校系的英文檢定標準與篩選倍率</div>
   </header>
 
+  
+
+  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#h-find">查詢校系</a><a href="#h-sum">總覽</a><a href="#h-sch">各校統計</a><a href="#h-alloc">分發入學</a><a href="#h-term">名詞說明</a></div></nav>
+  <section class="card" aria-labelledby="h-find">
+    <h2 id="h-find">查詢校系</h2>
+    <div class="tools fl">
+      <input type="search" id="q" placeholder="例如：中興 財金" autocomplete="off" aria-label="學校或系名">
+      <div class="row" id="fLv" role="group" aria-labelledby="lbLv"><span class="lb" id="lbLv">英文檢定</span>
+        <button type="button" data-v="all" aria-pressed="true">全部</button><button type="button" data-v="頂">頂標</button><button type="button" data-v="前">前標</button><button type="button" data-v="均">均標</button><button type="button" data-v="後">後標</button><button type="button" data-v="底">底標</button><button type="button" data-v="--">未設檢定</button><button type="button" data-v="noeng">不採計英文</button>
+      </div>
+      <div class="row" id="fRt" role="group" aria-labelledby="lbRt"><span class="lb" id="lbRt">英文倍率</span>
+        <button type="button" data-v="all">全部</button><button type="button" data-v="2.5">2.5 倍以下</button><button type="button" data-v="3" aria-pressed="true">3 倍以下</button><button type="button" data-v="5">5 倍以下</button><button type="button" data-v="has">有設倍率</button><button type="button" data-v="none">未設倍率</button>
+      </div>
+      <div class="sortrow" role="group" aria-labelledby="lbSo"><span class="lb" id="lbSo" style="font-size:.8rem;color:var(--ad-vinksoft-fg)">排序</span>
+        <button type="button" id="sOrd" aria-pressed="false">依學校代碼</button><button type="button" id="sRt" aria-pressed="true">依英文倍率（小到大）</button>
+      </div>
+    </div>
+    <p class="tnote" style="margin:.2rem 0 .5rem"><b>學校和系名可以一起輸入</b>，中間空一格；系名以分則上的寫法為準，輸入一部分就可以，例如輸入「資訊」會找到資訊管理學系、資訊工程學系；學校與系名的常見簡稱（台大、成大、資管、財金、企管等）也查得到，「台」與「臺」都可以。本頁預設只列英文倍率 3 倍以下的校系；輸入關鍵字後，「英文倍率」的條件會自動切成「全部」，想縮小範圍再點選倍率即可。</p>
+    <div class="count" id="cnt" aria-live="polite"></div>
+    <div id="res"></div>
+    <button type="button" class="more" id="more" hidden>顯示更多</button>
+    <p class="scope">本頁收錄的 2,240 個校系，也包括青年儲蓄帳戶組、APCS 組、資安組與需要術科考試的校系。</p>
+  </section>
+  <details class="why"><summary>為什麼要先查英文門檻、倍率怎麼看</summary>
   <p class="lede">如果正在猶豫接下來要把時間多分給哪一科，可以先查想報考的校系在申請入學時怎麼篩選英文。第一階段，校系會先用<b>檢定標準</b>設門檻，再用<b>篩選倍率</b>決定多少人進入第二階段；116 學年度的 2,240 個校系中，有 <b>1,444 個</b>在第一階段會用到英文成績：設英文檢定、設英文倍率，或是把英文和其他科合併篩選。這一頁依大學甄選入學委員會 11 月 3 日公告的校系分則整理，輸入學校或系名就能查詢，每個校系代碼都連到甄選會的分則原文。</p>
   <p class="lede"><b>篩選倍率不是加權，方向剛好相反：倍率愈小，這一科篩選得愈嚴格。</b>倍率決定第一階段預計留下多少人：招生名額 × 倍率。例如招生名額 10 名、英文倍率 3 倍，英文這一項預計留下 30 人。倍率愈小，預計留下的人愈少，英文成績的通過門檻通常愈高；倍率愈大，預計留下的人愈多，通過門檻通常愈低。如果在篩選邊界遇到同級分，人數可能超過預計；這些同級分的考生，要依分則上的「同級分超額篩選」順序繼續比較其他項目，直到最後一項仍然同分，才會全數通過。校系設有多項篩選時，每一項都要通過，任何一項沒通過，就進不了第二階段。</p>
   <p class="lede"><b>這一頁整理的是申請入學。</b>申請入學不看英文的校系，在分發入學時還是可能參採學測英文，可以到下方的<a href="#h-alloc">分發入學</a>查。</p>
-  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">本頁單元</span><a href="#h-sum">總覽</a><a href="#h-find">查詢校系</a><a href="#h-sch">各校統計</a><a href="#h-alloc">分發入學</a><a href="#h-term">名詞說明</a></div></nav>
-
+</details>
   <section class="card" aria-labelledby="h-sum">
     <h2 id="h-sum">總覽</h2>
     <div class="big">
@@ -229,26 +254,7 @@ table.low td:nth-child(3){white-space:nowrap}
     </details>
   </section>
 
-  <section class="card" aria-labelledby="h-find">
-    <h2 id="h-find">查詢校系</h2>
-    <p class="tnote" style="margin:.2rem 0 .5rem"><b>學校和系名可以一起輸入</b>，中間空一格；系名以分則上的寫法為準，輸入一部分就可以，例如輸入「資訊」會找到資訊管理學系、資訊工程學系；學校與系名的常見簡稱（台大、成大、資管、財金、企管等）也查得到，「台」與「臺」都可以。本頁預設只列英文倍率 3 倍以下的校系；輸入關鍵字後，「英文倍率」的條件會自動切成「全部」，想縮小範圍再點選倍率即可。</p>
-    <div class="tools fl">
-      <input type="search" id="q" placeholder="例如：中興 財金" autocomplete="off" aria-label="學校或系名">
-      <div class="row" id="fLv" role="group" aria-labelledby="lbLv"><span class="lb" id="lbLv">英文檢定</span>
-        <button type="button" data-v="all" aria-pressed="true">全部</button><button type="button" data-v="頂">頂標</button><button type="button" data-v="前">前標</button><button type="button" data-v="均">均標</button><button type="button" data-v="後">後標</button><button type="button" data-v="底">底標</button><button type="button" data-v="--">未設檢定</button><button type="button" data-v="noeng">不採計英文</button>
-      </div>
-      <div class="row" id="fRt" role="group" aria-labelledby="lbRt"><span class="lb" id="lbRt">英文倍率</span>
-        <button type="button" data-v="all">全部</button><button type="button" data-v="2.5">2.5 倍以下</button><button type="button" data-v="3" aria-pressed="true">3 倍以下</button><button type="button" data-v="5">5 倍以下</button><button type="button" data-v="has">有設倍率</button><button type="button" data-v="none">未設倍率</button>
-      </div>
-      <div class="sortrow" role="group" aria-labelledby="lbSo"><span class="lb" id="lbSo" style="font-size:.8rem;color:var(--ad-vinksoft-fg)">排序</span>
-        <button type="button" id="sOrd" aria-pressed="false">依學校代碼</button><button type="button" id="sRt" aria-pressed="true">依英文倍率（小到大）</button>
-      </div>
-    </div>
-    <div class="count" id="cnt" aria-live="polite"></div>
-    <div id="res"></div>
-    <button type="button" class="more" id="more" hidden>顯示更多</button>
-    <p class="scope">本頁收錄的 2,240 個校系，也包括青年儲蓄帳戶組、APCS 組、資安組與需要術科考試的校系。</p>
-  </section>
+  
 
   <section class="card" aria-labelledby="h-sch">
     <h2 id="h-sch">各校統計</h2>
@@ -320,7 +326,7 @@ table.low td:nth-child(3){white-space:nowrap}
   <p class="tnote">資料來源：大學甄選入學委員會公告的 116 學年度大學申請入學校系分則（<a href="https://www.cac.edu.tw/apply116/query.php" target="_blank" rel="noopener">校系分則查詢 ↗</a>）。本題庫先以 University TW 彙整的資料為基礎，再逐一補上甄選會分則有、University TW 沒有的校系（青年儲蓄帳戶組、APCS 組、資安組、術科校系等），最後逐頁和分則原文核對英文檢定、英文倍率與合併篩選。資料整理日期：2026-11-05。</p>
 
   <footer class="foot">
-    <a href="../">回題庫首頁</a>　·　<a href="../no-english/">國立大學不採計英文的校系</a>　·　<a href="../gsat-trends/">學測各科級分差距與英文字數</a><br>
+    <a href="../">← 回題庫首頁</a>　·　<a href="../no-english/">國立大學不採計英文的校系</a>　·　<a href="../gsat-trends/">學測各科級分差距與英文字數</a><br>
     資料更新：2026-11-05。免費、無廣告的非營利自學題庫。
   <p class="cc-note">本題庫自己寫的部分（統計、分類與編排）採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="license noopener">CC BY-NC 4.0</a>（姓名標示－非商業性）。校系分則與簡章內容屬大學甄選入學委員會及各大學。</p>
   <p style="text-align:center;font-size:12px;color:var(--ad-vinksoft-fg)">© 2026 staresto-create ZZSH</p>
@@ -430,5 +436,6 @@ table.low td:nth-child(3){white-space:nowrap}
 })();
 </script>
 <script src="../backbar.js" defer></script>
+<script>(function(){var d=document.querySelector("details.why"),was;if(!d)return;addEventListener("beforeprint",function(){was=d.open;d.open=true});addEventListener("afterprint",function(){d.open=was})})();</script>
 </body>
 </html>
