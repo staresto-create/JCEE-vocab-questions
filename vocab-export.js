@@ -32,8 +32,12 @@
     '.veBar .veHow{margin-top:.4rem;font-size:.88rem}' +
     '.veBar .veHow summary{color:inherit;font-weight:600;cursor:pointer;display:flex;align-items:center;min-height:44px;padding-top:0!important;padding-bottom:0!important;padding-left:0!important;list-style:none}' +
     '.veBar .veHow summary::-webkit-details-marker{display:none}.veBar .veHow summary::marker{content:""}' +
-    '.veBar .veHow summary::before{content:"▸";margin-right:.5rem;transition:transform .15s}' +
-    '.veBar .veHow[open]>summary::before{transform:rotate(90deg)}' +
+    '.veBar .veHow summary{gap:.6rem}.veBar .veHow summary::before{content:none}' +
+    '.veBar .veHow summary{text-wrap:balance}html body .veBar.veBar .veHow>summary{padding-right:0!important}' +
+    'html body .veBar.veBar .veHow>summary::after{content:"＋ 展開";display:inline-block!important;flex:none;position:static!important;transform:none!important;margin:0!important;padding:1px 12px!important;border:1px solid #AE3626!important;border-radius:999px!important;background:none!important;color:#AE3626!important;font-size:13px!important;font-weight:700!important;opacity:1!important;white-space:nowrap}' +
+    'html body .veBar.veBar .veHow[open]>summary::after{content:"－ 收合"!important}' +
+    '@media screen and (prefers-color-scheme:dark){html body .veBar.veBar .veHow>summary::after{color:#E4B6B0!important;border-color:#E4B6B0!important}}' +
+    '@media print{html body .veBar.veBar .veHow>summary::after{display:none!important}}' +
     '.veHow ul{margin:.3rem 0 0;padding-left:1.2rem}.veHow li{margin:.25rem 0}' +
     '.veBar a{color:inherit;text-decoration:underline;text-underline-offset:2px}' +
     '.veBox{box-sizing:border-box;width:100%;min-height:6rem;padding:.4rem .5rem;border:1px solid rgba(128,128,128,.5);border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:.85rem;margin-top:.4rem}' +

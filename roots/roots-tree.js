@@ -98,7 +98,7 @@ function draw(fi,anim){
   for(var k=0;k<4;k++){var o2=E('g',{transform:'translate('+(50+k*80)+' '+(80+rd()*30)+')','aria-hidden':'true'},svg);var lf=E('path',{d:'M0 0Q8 -10 0 -22Q-8 -10 0 0Z',fill:GREENS[k%4],'class':'fall'},o2);lf.style.animationDelay=(1+k*1.8)+'s';lf.style.setProperty('--fy',Math.round(L.Hc-90)+'px')}}
  ST.tags=tg;ST.hidden=L.hidden;
  /* 「還有 N 枝」 */
- $('again').onclick=function(){draw(cur,true)};var mb=$('more');if(L.hidden>0){mb.hidden=false;mb.textContent='還有 '+L.hidden+' 枝 ▾';mb.onclick=function(){expanded=true;draw(cur,true)}}else mb.hidden=true;
+ $('again').onclick=function(){draw(cur,true)};var mb=$('more');if(L.hidden>0){mb.hidden=false;mb.textContent='＋ 還有 '+L.hidden+' 枝';mb.setAttribute('aria-expanded','false');mb.onclick=function(){expanded=true;draw(cur,true)}}else if(expanded&&!OPT.ans&&!OPT.flag&&bs.length>MAXB){mb.hidden=false;mb.textContent='－ 收合';mb.setAttribute('aria-expanded','true');mb.onclick=function(){expanded=false;draw(cur,true)}}else mb.hidden=true;
  info(f,bs);chips(f,bs);plist(f,bs);
 }
 /* 沒有畫成樹的字：清單版面，同一套名牌樣式 */

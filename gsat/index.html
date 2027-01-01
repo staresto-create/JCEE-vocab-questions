@@ -286,12 +286,6 @@
     /* 收合時只留各段小標：小標多半就是這題的線索或結論，比截斷的前四行好用 */
     .note-body.clamped .note-txt{display:none;}
     .note-body.clamped .note-sec{margin-top:6px;}
-    .note-toggle{
-    display:inline-block; margin-top:8px; cursor:pointer; user-select:none;
-    font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px; color:var(--ink-soft);
-    border-bottom:1px dotted var(--rule); padding-bottom:1px;
-    }
-    .note-toggle:hover{color:var(--crimson); border-color:var(--crimson);}
   .note-box{
     margin-top:10px; padding:12px 14px; background:var(--tint-sage2); border-radius:3px; border:1px solid var(--rule);
     font-size:13px; line-height:1.8; color:var(--ink-soft); display:none; white-space:pre-line;
@@ -601,6 +595,7 @@ header .sub{text-wrap:balance;}
 <style>/* 沒有另外設定的連結一律磚紅，不用瀏覽器預設藍 */
 :where(a:link,a:visited){color:#AE3626}
 @media screen and (prefers-color-scheme:dark){:where(a:link,a:visited){color:#EE9A8D}}</style>
+<style id="clamp-pill">html body .note-toggle{display:inline-flex;margin-top:8px;background:none;font-family:inherit;line-height:1.5;cursor:pointer;align-items:center;min-height:44px;padding:0 16px;border:1px solid #AE3626;border-radius:999px;color:#AE3626;font-size:13px;font-weight:700}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .note-toggle{color:#E4B6B0;border-color:#E4B6B0}}html body .note-toggle:focus-visible{outline:3px solid #AE3626;outline-offset:2px}@media screen and (prefers-color-scheme:dark){html:root:not([data-theme=light]) body .note-toggle:focus-visible{outline-color:#E4B6B0!important}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -975,7 +970,8 @@ function toggleClamp(el){
   const target = el.previousElementSibling;
   if(!target) return;
   const clamped = target.classList.toggle('clamped');
-  el.textContent = clamped ? '展開全文 ▾' : '收合 ▴';
+  el.textContent = clamped ? '＋ 展開全文' : '－ 收合';
+  el.setAttribute('aria-expanded', String(!clamped));
 }
 /* ---------- State ---------- */
 let session = { list: [], idx: 0, correctCount: 0, wrongIds: [], results: [], mode: '', timerId: null, startTime: 0 };
@@ -1578,7 +1574,7 @@ function selectAnswer(letter, q){
     const noteHtml = noteSecHtml(q.note);
     noteBox.innerHTML = q.note.length > 160
     ? '<div class="note-body clamped">'+noteHtml+'</div>'
-        + '<span class="note-toggle" onclick="toggleClamp(this)">展開全文 ▾</span>'
+        + '<button type="button" class="note-toggle" aria-expanded="false" onclick="toggleClamp(this)">＋ 展開全文</button>'
     : '<div class="note-body">'+noteHtml+'</div>';
     // 延伸閱讀接在 note 框最後，收合時也看得到
     noteBox.innerHTML += readMoreHtml(q.readMore);
