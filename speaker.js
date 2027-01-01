@@ -296,6 +296,11 @@
     return b;
   }
 
+  function helpDark(r) {
+    return r + ' body .spk-help{background:#2F2C28;border-color:#4B473B;color:#EDE8DE}' +
+      r + ' body .spk-help>details>summary:focus-visible{outline-color:#E4B6B0}';
+  }
+
   /* 樣式：顏色沿用各頁自己的色票變數，沒有就用備用色 */
   var css = '.spk{display:none;font:inherit;vertical-align:middle;align-self:center;margin-left:.45rem;padding:.12rem .38rem;line-height:1;' +
     'background:var(--paper-card,#fff);color:var(--crimson,#AE3626);border:1px solid var(--rule,#d9d0bf);border-radius:3px;cursor:pointer}' +
@@ -308,9 +313,18 @@
     '@media print{.spk,.spkset{display:none !important}}' +
     '.tts .spkv{display:inline-flex;align-items:center;gap:.35rem}' +
     '.spkv .spkt{line-height:1.2;font-family:system-ui,-apple-system,"Noto Sans TC","Segoe UI",sans-serif;font-weight:500}' +
-    '.spk-help{display:none;margin:.7rem 0;padding:.6rem .85rem;border:1px solid rgba(128,110,80,.35);border-radius:6px;background:rgba(128,110,80,.08);font-size:.92rem;line-height:1.7}' +
+    '.spk-help{display:none;margin:.7rem 0;padding:.6rem .85rem;border:1px solid #DCD3BB;border-radius:8px;background:#FFFDF7;color:#221F1A;font-size:.92rem;line-height:1.7}' +
     'body.spk-ready:not(.tts) .spk-help{display:block}' +
     '.spk-help summary{cursor:pointer;font-weight:600}' +
+    'html body .spk-help>details>summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:48px;margin:0;padding:0!important;list-style:none;color:inherit!important}' +
+    'html body .spk-help>details>summary::-webkit-details-marker{display:none}' +
+    'html body .spk-help>details>summary::before{content:none}' +
+    'html body .spk-help>details>summary::after{content:"＋ 展開";position:static!important;transform:none!important;display:block!important;flex:none;margin:0!important;padding:2px 10px!important;border:1px solid currentColor!important;border-radius:999px!important;color:inherit!important;background:transparent!important;opacity:.85;font:400 12.5px/1.5 "Noto Sans TC",system-ui,sans-serif!important;white-space:nowrap}' +
+    'html body .spk-help>details[open]>summary::after{content:"－ 收合"}' +
+    'html body .spk-help li{border:0;padding:0;background:none}' +
+    'html body .spk-help>details>summary:focus-visible{outline:3px solid #AE3626;outline-offset:2px;border-radius:6px}' +
+    '@media screen and (prefers-color-scheme:dark){' + helpDark('html:root:not([data-theme=light])') + '}' +
+    '@media screen{' + helpDark('html:root[data-theme=dark]') + '}' +
     '.spk-help ul{margin:.5rem 0 .3rem;padding-left:1.3rem}' +
     '.spk-help p{margin:.3rem 0 0}' +
     '@media print{.spk-help{display:none !important}}' +
