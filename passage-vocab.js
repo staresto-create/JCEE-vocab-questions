@@ -297,7 +297,7 @@ function loadTb(){
   return tbLoading;
 }
 function load(){
-  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=121').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
+  if(!loading)loading=Promise.all([jget('cards/reverse_data.json'),jget('cards/polysemy_data.json?v=123').catch(function(){return null;}),jget('lexicon/lexicon_data.json').catch(function(){return null;}),jget('lexicon/passage_gloss.json').catch(function(){return null;}),(window.KK&&KK.ready)||null,loadVE()]).then(function(r){
     D=r[0];setup(D.rows);
     if(r[1])r[1].w.forEach(function(x){POLY[String(x.w).toLowerCase()]=x;});
     // 卡片教的是複數形的字（goods、proceeds），查複數形也要連得到卡片
