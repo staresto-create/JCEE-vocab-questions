@@ -213,8 +213,10 @@
     <a href="chunks3.html#typing"><b>打字</b><span>看中文打英文</span><em>進階版<br>30 題</em><i class="no">不列入加分</i></a>
   </div>
   <p class="go-n">語塊就是常常連在一起用的一組字。加分關卡不計時；「選意思」另有 60 秒限時挑戰。</p>
+  <p class="go-n" id="ebook"><a href="https://claude.ai/artifact/SXR4uwc1oUhQGLQ8XCoiDs" target="_blank" rel="noopener" style="color:var(--crimson)"><b>ALL+ 12 月號電子書</b> →</a></p>
+  <p class="go-n"><a href="#e=3&amp;v=list" id="favList" style="color:var(--crimson)"><b>期末考單字片語表</b>（不熟的可以收藏）→</a></p>
 
-<details class="hs-card" id="hs-card">
+<a href="../review.html?s=1" style="display:block;border:2px solid #AE3626;border-radius:12px;padding:12px 14px;margin:12px 0;color:inherit;text-align:center;text-decoration:none!important;line-height:1.6"><b style="display:block;font-size:17px">☆ 考前再看 →</b><span>不熟的收起來，考前只看這些</span></a><details class="hs-card" id="hs-card">
       <summary><span class="hs-sum">
         <svg class="hs-ic" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="16" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="23.5" r="1.4" fill="currentColor"/><path d="M15 8v8m-3-3 3 3 3-3" stroke="#b08d3c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="hs-title">加到主畫面，<span class="hs-nw">一點就能進入練習</span></span>
@@ -444,7 +446,7 @@ var DATA = null;
       });
     }
     var lessons = q.c ? q.c.split(',').map(function(s){return s.trim().toUpperCase();}) : null;
-    return { nums: nums, lessons: lessons, title: q.t || '', view: q.v || '' };
+    return { nums: nums, lessons: lessons, title: q.t || '', view: q.v || '', range: q.r || '' };
   }
 
   function inRanges(n, rs){ for (var i=0;i<rs.length;i++) if (n>=rs[i][0] && n<=rs[i][1]) return true; return false; }
@@ -838,7 +840,7 @@ var DATA = null;
         b.className = 'chip'; b.type = 'button';
         b.setAttribute('aria-pressed', my === sel ? 'true' : 'false');
         b.innerHTML = esc(s.label) + '<span class="qty">' + poolOf(s).length + '</span>';
-        b.addEventListener('click', function () { sel = my; $('listPick').open = false; renderList(); window.scrollTo(0, 0); });
+        b.addEventListener('click', function () { sel = my; $('listPick').open = false; renderList(); $('list').scrollIntoView(); });
         row.appendChild(b);
       });
       wrap.appendChild(row);
@@ -850,6 +852,7 @@ var DATA = null;
     if (hasLevels()) { var cr = coreRow(renderList); var lb = document.createElement('span'); lb.className = 'glbl'; lb.textContent = '核心字彙要看哪些'; lc.appendChild(lb); lc.appendChild(cr); }
     listChips();
     var s = SETS.flat[sel], pool = poolOf(s);
+    $('list').setAttribute('data-key', EX.key); $('list').setAttribute('data-range', s.g + '|' + s.label);
     $('listScope').textContent = '範圍：' + s.g + '　' + s.label.replace('★','') + '　' + pool.length + ' 個字';
     $('listPickSum').textContent = '換範圍（現在是 ' + s.label.replace('★','') + '）';
     $('listBox').innerHTML = '<ul class="fl-list">' + listRows(pool) + '</ul>';
@@ -857,13 +860,14 @@ var DATA = null;
   function openList(){
     ['home','quiz','done','stats'].forEach(function (id) { $(id).classList.add('hide'); });
     $('list').classList.remove('hide');
+    if (scope.range) { SETS.flat.forEach(function (x, i) { if (x.g + '|' + x.label === scope.range) sel = i; }); scope.range = ''; }
     renderList();
     // 音標表是非同步載入的；載好之後再畫一次，音標才會出現
     if (window.KK && KK.ready && KK.ready.then) KK.ready.then(function () { if (!$('list').classList.contains('hide')) renderList(); });
-    window.scrollTo(0, 0);
+    $('list').scrollIntoView();
   }
   $('listBtn').addEventListener('click', openList);
-  $('listBack').addEventListener('click', function(e){ e.preventDefault(); $('list').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); window.scrollTo(0,0); });
+  $('listBack').addEventListener('click', function(e){ e.preventDefault(); $('list').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); window.scrollTo(0,0); if (/v=list/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
 
   /* ---------- 練習紀錄 ---------- */
   var LEVELS = [
@@ -994,6 +998,7 @@ var DATA = null;
     var t=document.querySelector('header.top .title'), u=document.querySelector('header.top .sub');
     if (t) t.textContent=EX.title; if (u) u.textContent=EX.sub;
     state=loadState(); scope=parseScope(); SETS=makeSets(); sel=0;
+    var fl=$('favList'); if (fl) { fl.href='#e='+EX.id+'&v=list'; fl.querySelector('b').textContent=EX.name+'單字片語表'; }
     renderTabs(); renderHome();
     if (scope.view === 'list') openList();
   }
@@ -1012,5 +1017,6 @@ var DATA = null;
     today:today, key:key, get session(){return session;}, renderStats:renderStats };
 })();
 </script>
+<script src="../fav.js" data-exam></script>
 </body>
 </html>
