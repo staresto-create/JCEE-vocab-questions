@@ -47,7 +47,7 @@
     var a = read();
     return PAGES.filter(function (p) { return a.indexOf(p[0]) > -1; }).length + items().length;
   }
-  var NOTE = '收藏只存在這支手機（或這台電腦）的瀏覽器，換手機、換電腦看不到；清除瀏覽資料也會不見。從 LINE、IG 直接打開時，收藏可能和 Safari、Chrome 不互通。';
+  var NOTE = '收藏只存在這支手機（或這台電腦）的這個瀏覽器，清除瀏覽資料就會不見。從 Threads、LINE、IG 點進來的，請改用 Safari 或 Chrome 開啟再收藏。';
   function read() {
     try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
     catch (e) { return []; }
@@ -112,6 +112,7 @@
     o.link = el('a'); o.link.href = ROOT + 'review.html' + (exam || /-school$/.test(hand || '') ? '?s=1' : '');
     d.appendChild(o.link);
     o.note = el('small', '', noteText || NOTE); d.appendChild(o.note);
+    var bk = el('a', '', '換手機前，先備份收藏 →'); bk.href = ROOT + 'backup.html'; d.appendChild(bk);
     o.el = d; boxes.push(o);
     return d;
   }
@@ -123,7 +124,7 @@
   }
   function listPage() {
     var body = document.getElementById('body'), h1 = document.querySelector('h1');
-    var d = box(false, '只存在這支手機（或這台電腦），換手機看不到。'), o = boxes[boxes.length - 1];
+    var d = box(false), o = boxes[boxes.length - 1];
     d.classList.add('top');
     d.insertBefore(el('strong', '', '不熟的，按它下面的「☆ 考前再看」，考前只複習這幾個。'), d.firstChild);
     var head = h1.closest('header') || h1;
@@ -158,7 +159,7 @@
     css.textContent = '.un-sec li.w{position:relative}.un-sec li.w>details>summary{padding-right:50px;min-height:44px}' +
       '.un-sec li.w>.favi{position:absolute;top:2px;right:0;width:44px;height:44px;min-height:44px;margin:0;padding:0;justify-content:center;font-size:20px;border:0}';
     document.head.appendChild(css);
-    var d = box(false, '只存在這支手機（或這台電腦），換手機看不到。');
+    var d = box(false);
     d.classList.add('top');
     d.insertBefore(el('strong', '', '不熟的字，按右邊的「☆」，考前只複習這幾個。'), d.firstChild);
     var ov = document.querySelector('.card.ov');
@@ -194,7 +195,7 @@
 
   function handPage() {
     var h1 = document.querySelector('h1'), name = me.getAttribute('data-name');
-    var d = box(false, '只存在這支手機（或這台電腦），換手機看不到。');
+    var d = box(false);
     d.classList.add('top');
     d.insertBefore(el('strong', '', '看不熟的那一頁，按它上面的「☆ 考前再看」，考前只複習這幾頁。'), d.firstChild);
     h1.parentNode.insertBefore(d, h1.nextSibling);
@@ -226,7 +227,7 @@
 
   function examPage() {
     var body = document.getElementById('listBox'), sec = document.getElementById('list');
-    var d = box(false, '只存在這支手機（或這台電腦），換手機看不到。');
+    var d = box(false);
     d.classList.add('top');
     d.insertBefore(el('strong', '', '不熟的單字片語，按它下面的「☆ 考前再看」，考前只複習這幾個。'), d.firstChild);
     sec.insertBefore(d, sec.querySelector('.card'));
@@ -275,7 +276,7 @@
   else if (id) {
     var h1 = document.querySelector('h1');
     var after = h1.nextElementSibling && h1.nextElementSibling.classList.contains('sub') ? h1.nextElementSibling : h1;
-    after.parentNode.insertBefore(box(true, '只存在這支手機（或這台電腦），換手機看不到。'), after.nextSibling);
+    after.parentNode.insertBefore(box(true), after.nextSibling);
     var end = document.querySelector('nav.pn') || document.querySelector('footer');
     if (end) end.parentNode.insertBefore(box(true), end);
   } else if (!list) {
