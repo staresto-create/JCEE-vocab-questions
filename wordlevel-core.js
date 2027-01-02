@@ -136,8 +136,8 @@ function allMarks(){loadMK();var o={};Object.keys(MK).forEach(function(k){o[k]=M
 function known(k){return typeof k==='string'&&k.length<=40&&(has.call(Z,k)||hit(lookW(k)))}
 function importMarks(obj){loadMK();var n=0;if(!obj||typeof obj!=='object'||Array.isArray(obj))return 0;var seenK=Object.create(null);Object.keys(obj).forEach(function(k0){var v=obj[k0],k=String(k0).normalize('NFC').toLowerCase();if((v===1||v===2)&&known(k)){MK[k]=v;if(!seenK[k]){seenK[k]=1;n++}}});if(n)saveMK();syncDom();if(window.WLC&&WLC.onMark)WLC.onMark(null,0);return n}
 function marked(){return Object.keys(MK).length}
-function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}}
-var canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function speak(w){if(window.SPKA){SPKA.say(w,{rate:.9});return}try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}}
+var canSpeak=!!window.SPKA||'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 /* 底部面板 */
 var wd=document.createElement('div');wd.id='wd';wd.className='wd';wd.hidden=true;wd.setAttribute('role','region');wd.setAttribute('aria-label','單字說明');
 wd.innerHTML='<div class="in"><button type="button" id="wdx" aria-label="關閉">×</button><div id="wdb" tabindex="-1"></div><button type="button" class="morehint" id="wmore" hidden></button><div class="act"><button type="button" id="wp" class="nv" aria-label="上一個">‹<span class="lt"> 上一個</span></button><button type="button" id="wsp">🔊 發音</button><button type="button" id="wm1" aria-pressed="false">↻ 再複習</button><button type="button" id="wm2" aria-pressed="false">✓ 我會了</button><button type="button" id="wn" class="nv" aria-label="下一個"><span class="lt">下一個 </span>›</button></div><p class="ms" id="wms"></p></div>';

@@ -221,8 +221,8 @@ Card.prototype.skel=function(){
     out+=esc(w.slice(last)); return out;
   }).join(' ');
 };
-function spkP(w){if(!window.SPK)return'';var t=String(w).replace(/\([^)]*\)/g,' ').replace(/\b(sb|sth|sb's|one's|oneself|someone|something|somebody)\b/gi,' ').replace(/[\u2019]/g,"'").replace(/\s+/g,' ').trim();if(!t||/[^A-Za-z' -]/.test(t))return'';return SPK.html(t,true)}
-Card.prototype.say=function(){return this.toks.filter(function(t){return t.kind!=='p'}).map(function(t){return t.w}).join(' ').replace(/[.,;:!?]/g,' ')};
+function spkP(w){if(!window.SPK)return'';var t=String(w).replace(/[\u2019]/g,"'").replace(/\bsb's\b/gi,"someone's").replace(/\([^)]*\)/g,' ').replace(/\b(sb|sth|sb's|someone(?!')|something|somebody)\b/gi,' ').replace(/[\u2019]/g,"'").replace(/\s+/g,' ').trim();if(!t||/[^A-Za-z' -]/.test(t))return'';return SPK.html(t,true)}
+Card.prototype.say=function(){return this.toks.map(function(t){return t.w}).join(' ').replace(/[.,;:!?]/g,' ')};
 Card.prototype.answer=function(){
   return this.toks.map(function(t){return t.kind==='p'?'<span class="p">'+esc(t.w)+'</span>':esc(t.w)}).join(' ');
 };

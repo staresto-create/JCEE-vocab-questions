@@ -101,6 +101,7 @@
   <p class="lead">點短文裡的空格或底線字，從選項選答案（指涉題則先點代名詞或代替字，再點文中虛線的字句）。答錯或答對後都可以按「重做這題」再試一次，答對後也可以按「下一題」繼續。每篇都附<b>單字註解</b>和<b>完整中譯</b>（<b>🔊</b> 可以聽全文發音），答對後也會說明每個選項為什麼對、為什麼不對。</p>
   <div id="app"></div>
 </main>
+<script src="speaker.js" data-core="1"></script>
 <script>
 const P = [
 {
@@ -478,11 +479,16 @@ P.flatMap(p=>p.vers||[p]).forEach(p=>Object.values(p.q).forEach(q=>{if(!q.opts)r
 function withMarker(t,n){ if(!n) return t; const i=t.indexOf('{'+n+'}'); if(i<0) return t; const m=t.slice(i).match(/[.!?]["')”’]?(?=\s+[A-Z0-9"“({<]|\s*<br|\s*$)/); const e=m? i+m.index+m[0].length : t.length; return t.slice(0,e)+'@@PANEL@@'+t.slice(e); }
 function fullText(p){return p.text.replace(/<br\s*\/?>/g,' ').replace(/<<\w:([^>]+)>>/g,'$1').replace(/\{(\d)\}/g,(m,n)=>p.q[n].word||p.q[n].ans);}
 function sentOf(p,n){const raw=p.text.replace(/<br\s*\/?>/g,' ').replace(/<<\w:([^>]+)>>/g,'$1');const i=raw.indexOf('{'+n+'}');if(i<0)return fullText(p);const re=/[.!?]["')”’]?(?=\s+[A-Z0-9"“({]|\s*$)/g;let s=0,m;while((m=re.exec(raw))&&m.index<i)s=m.index+m[0].length;const e=m?m.index+m[0].length:raw.length;return raw.slice(s,e).trim().replace(/\{(\d)\}/g,(x,k)=>p.q[k].word||p.q[k].ans);}
-const canSpeak=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);let enVoice=null,curKey=null,spkQ=[];
-function pickVoice(){const v=speechSynthesis.getVoices();enVoice=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;document.documentElement.classList.toggle('nospk',v.length>0&&!enVoice);}
-if(!canSpeak)document.documentElement.classList.add('nospk');else{pickVoice();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickVoice);else speechSynthesis.onvoiceschanged=pickVoice;addEventListener('pagehide',()=>speechSynthesis.cancel());}
-function stopSpeak(){curKey=null;spkQ=[];if(canSpeak)speechSynthesis.cancel();}
-function speak(t,key){if(!canSpeak)return;const s=speechSynthesis;const same=curKey===key&&(s.speaking||s.pending);stopSpeak();if(same)return;curKey=key;const parts=t.replace(/([.!?]["')”’]?)\s+(?=[A-Z0-9"“(])/g,'$1\n').split('\n').filter(x=>x.trim());spkQ=parts.map((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=enVoice?enVoice.lang:'en-US';if(enVoice)u.voice=enVoice;u.rate=0.9;if(i===0)u.onerror=e=>{if(curKey===key&&e.error!=='interrupted'&&e.error!=='canceled'){curKey=null;alert('這台裝置目前無法播放英文發音。');}};if(i===parts.length-1)u.onend=()=>{if(curKey===key){curKey=null;spkQ=[];}};return u;});spkQ.forEach(u=>s.speak(u));}
+const A=window.SPKA;const canTTS=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);let enVoice=null,curKey=null,spkQ=[],auOn=false,haveAu=false;
+function showSpk(){let v=[];if(canTTS)v=speechSynthesis.getVoices();document.documentElement.classList.toggle('nospk',!haveAu&&(!canTTS||(v.length>0&&!enVoice)));}
+function pickVoice(){const v=speechSynthesis.getVoices();enVoice=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;showSpk();}
+if(!canTTS)showSpk();else{pickVoice();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickVoice);else speechSynthesis.onvoiceschanged=pickVoice;addEventListener('pagehide',()=>speechSynthesis.cancel());}
+if(A)A.ready(()=>{haveAu=true;showSpk();});
+function stopSpeak(){curKey=null;spkQ=[];auOn=false;if(A)A.stop();if(canTTS)speechSynthesis.cancel();}
+function speak(t,key){const s=window.speechSynthesis;const same=curKey===key&&(auOn||(canTTS&&(s.speaking||s.pending)));stopSpeak();if(same)return;curKey=key;const parts=t.replace(/([.!?]["')”’]?)\s+(?=[A-Z0-9"“(])/g,'$1\n').split('\n').filter(x=>x.trim());
+  const tts=()=>{auOn=false;if(!canTTS)return;s.cancel();curKey=key;spkQ=parts.map((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=enVoice?enVoice.lang:'en-US';if(enVoice)u.voice=enVoice;u.rate=0.9;if(i===0)u.onerror=e=>{if(curKey===key&&e.error!=='interrupted'&&e.error!=='canceled'){curKey=null;alert('這台裝置目前無法播放英文發音。');}};if(i===parts.length-1)u.onend=()=>{if(curKey===key){curKey=null;spkQ=[];}};return u;});spkQ.forEach(u=>s.speak(u));};
+  if(A&&A.play(parts,{onend:()=>{if(curKey===key){curKey=null;auOn=false;}},onfail:tts})){auOn=true;return;}
+  tts();}
 const app = document.getElementById('app');
 P.forEach((base,pi)=>{
   let p=base.vers?base.vers[0]:base;

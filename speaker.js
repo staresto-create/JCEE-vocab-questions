@@ -1,11 +1,120 @@
 /* 全站共用的「聽發音」喇叭。
  * 用法：頁面 <head> 內先載入本檔，再用 SPK.html(單字) 取得按鈕的 HTML 字串，
  * 或用 SPK.el(單字) 取得按鈕元素；回傳空字串／null 代表這個字不放喇叭。
- * 發音由瀏覽器內建語音負責；裝置沒有英文語音時，喇叭整個隱藏。
+ * 發音先播錄好的音檔（audio/ 資料夾，清單是 audio/manifest.json）；清單裡沒有的字，
+ * 或音檔播不出來，才用瀏覽器內建語音。
+ * 有自己播放程式的頁面：用 <script src=".../speaker.js" data-core="1"> 載入，
+ * 只取播放功能 SPKA（has／ready／play／say／stop），不產生按鈕和樣式。
  * 不放喇叭的字集中寫在下面的 NOSPK，只改這一個檔案，全站同步。
  */
 (function () {
   'use strict';
+
+  var SC = document.currentScript;
+
+  /* ---- 播放核心 ---- */
+  if (!window.SPKA) window.SPKA = (function () {
+    var base = 'https://staresto-create.github.io/JCEE-vocab-questions/audio/';
+    try { if (SC && SC.src) base = new URL('audio/', SC.src).href; } catch (err) {}
+    var MAN = null, waiting = [], au = null, token = 0, done = null, timer = 0, bad = {};
+    var ss = window.speechSynthesis, rawCancel = ss && ss.cancel;
+
+    function find(t) {
+      if (!MAN) return null;
+      var k = String(t == null ? '' : t).replace(/[\u2018\u2019]/g, "'").trim().toLowerCase();
+      var f = Object.prototype.hasOwnProperty.call(MAN, k) ? MAN[k] : null;
+      return f && !bad[f] ? f : null;   // 播不出來過的檔案，下次直接用手機語音
+    }
+    function finish() { var d = done; done = null; if (d) d(); }
+    function stop() {
+      token++;
+      clearTimeout(timer);
+      if (au) { au.onended = au.onerror = au.onplaying = null; try { au.pause(); } catch (err) {} }
+      finish();
+    }
+    /* 各頁原本用 speechSynthesis.cancel() 停止朗讀，讓它一併停掉音檔 */
+    if (ss) { try { ss.cancel = function () { stop(); return rawCancel.call(ss); }; } catch (err) {} }
+
+    /* texts 可以是一段文字或多句。全部都有音檔才播並回傳 true。
+     * opt.onend：播完或被停止；opt.onfail：音檔播不出來（呼叫端改用手機語音）。 */
+    function play(texts, opt) {
+      opt = opt || {};
+      var files = [].concat(texts).map(find);
+      if (!files.length || files.indexOf(null) >= 0 || !window.Audio) return false;
+      stop();
+      if (ss) { try { rawCancel.call(ss); } catch (err) {} }
+      var mine = ++token, i = 0;
+      au = au || new Audio();   // 同一個播放器重複用，iPhone 才能一句接一句
+      done = opt.onend || null;
+      function fail(e) {
+        if (mine !== token || (e && e.name === 'AbortError')) return;
+        token++;
+        clearTimeout(timer);
+        if (i > 0) bad[files[i - 1]] = 1;
+        au.onended = au.onerror = au.onplaying = null;
+        try { au.pause(); } catch (err) {}
+        var d = done; done = null;
+        if (window.console) console.info('[spk] 音檔播放失敗：' + au.src);
+        if (opt.onfail) opt.onfail(); else if (d) d();
+      }
+      function next() {
+        if (mine !== token) return;
+        if (i >= files.length) { clearTimeout(timer); finish(); return; }
+        au.src = base + files[i++];
+        clearTimeout(timer);
+        timer = setTimeout(fail, 5000);   // 網路卡住時不會有 error 事件
+        au.onplaying = function () { clearTimeout(timer); };
+        var p = au.play();
+        if (p && p.catch) p.catch(fail);
+      }
+      au.onended = next;
+      au.onerror = function () { fail(); };
+      next();
+      return true;
+    }
+
+    /* 給沒有自己處理手機語音的頁面：播音檔，沒有音檔才唸 */
+    function say(text, opt) {
+      opt = opt || {};
+      function tts() {
+        if (!ss || !window.SpeechSynthesisUtterance) { if (opt.onend) opt.onend(); return; }
+        try {
+          ss.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          var vs = ss.getVoices().filter(function (v) { return /^en/i.test(v.lang) && !/multilingual/i.test(v.name); });
+          var v = vs.filter(function (x) { return /^en[-_]US/i.test(x.lang); })[0] || vs[0];
+          if (v) u.voice = v;
+          u.lang = v ? v.lang : 'en-US'; u.rate = opt.rate || .85;
+          if (opt.onend) u.onend = u.onerror = opt.onend;
+          ss.speak(u);
+        } catch (err) {}
+      }
+      if (!play(text, { onend: opt.onend, onfail: tts })) {
+        if (MAN && window.console) console.info('[spk] 沒有音檔：' + text);
+        stop(); tts();
+      }
+    }
+
+    if (window.fetch && window.Audio) {
+      fetch(base + 'manifest.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) return;
+          MAN = j;
+          waiting.splice(0).forEach(function (f) { try { f(); } catch (err) {} });
+        })
+        .catch(function () {});
+    }
+    window.addEventListener('pagehide', stop);
+
+    return {
+      has: function (t) { return !!find(t); },
+      ready: function (f) { if (MAN) f(); else waiting.push(f); },
+      play: play, say: say, stop: stop
+    };
+  })();
+  if (SC && SC.getAttribute('data-core')) return;
+  var A = window.SPKA;
 
   /* 不放喇叭的字：瀏覽器語音只唸單字本身，無法指定詞性或意思，
    * 這些字會因詞性或意思不同而唸法不同，放了可能唸成學生不要的那個。 */
@@ -351,9 +460,35 @@
         if (sc > bestScore) { best = vs[i]; bestScore = sc; }
       }
       voice = best;
-      if (document.body) document.body.classList.toggle('tts', !!best);
+      showState();
     } catch (err) {}
   }
+  /* 有音檔清單或有英文語音就顯示喇叭；沒有英文語音的裝置，只顯示有音檔的喇叭 */
+  var haveMan = false, watching = null;
+  function showState() {
+    if (!document.body) return;
+    document.body.classList.toggle('tts', !!(voice || haveMan));
+    if (haveMan) { filterBtns(); watch(); }
+    if (voice && watching) { watching.disconnect(); watching = null; }
+  }
+  function filterBtns() {
+    var bs = document.querySelectorAll('.spk[data-w]');
+    for (var i = 0; i < bs.length; i++) {
+      var hide = !voice && !A.has(bs[i].getAttribute('data-a') || bs[i].getAttribute('data-w'));
+      if (hide) { bs[i].style.display = 'none'; bs[i].setAttribute('data-noau', ''); }
+      else if (bs[i].hasAttribute('data-noau')) { bs[i].style.display = ''; bs[i].removeAttribute('data-noau'); }
+    }
+  }
+  function watch() {
+    if (watching || voice || !window.MutationObserver) return;
+    watching = new MutationObserver(filterBtns);
+    watching.observe(document.body, { childList: true, subtree: true });
+  }
+  A.ready(function () {
+    haveMan = true;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showState);
+    else showState();
+  });
   function init() {
     if (!('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window)) return;
     pickVoice();
@@ -386,13 +521,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', helpInit);
   else helpInit();
 
-  document.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.spk');
-    if (!b || !voice) return;
-    ev.stopPropagation();
+  function unmark() { if (playing) playing.classList.remove('playing'); playing = null; }
+  function tts(b) {
+    unmark();
+    if (!voice) return;
     try {
       var ss = window.speechSynthesis; ss.cancel();
-      if (playing) playing.classList.remove('playing');
       var u = new SpeechSynthesisUtterance(b.getAttribute('data-w'));
       u.voice = voice; u.lang = voice.lang || 'en-US'; u.rate = .85;
       playing = b; b.classList.add('playing');
@@ -400,6 +534,24 @@
       ss.speak(u);
       muteHint();
     } catch (err) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.spk');
+    if (!b) return;
+    var w = b.getAttribute('data-w');
+    var a = b.getAttribute('data-a') || w;   // 一字兩唸：音檔只唸單字
+    if (w === null || (!voice && !A.has(a))) return;
+    ev.stopPropagation();
+    A.stop(); unmark();
+    var ok = A.play(a, {
+      onend: function () { b.classList.remove('playing'); },
+      onfail: function () { tts(b); }
+    });
+    if (ok) { playing = b; b.classList.add('playing'); }
+    else {
+      if (haveMan && window.console) console.info('[spk] 沒有音檔：' + w);
+      tts(b);
+    }
   });
 
   /* iPhone 的靜音開關打開時，瀏覽器的語音朗讀沒有聲音（喇叭按了也只是安靜）。
