@@ -469,6 +469,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .cc-note{font-size:12px;line-height:1.8;color:var(--foot-note);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
 <script src="../progress.js"></script>
+<script src="../fav.js?v=20270102" data-quiz></script>
 <script src="../idiom-link.js" defer></script>
 <script src="../resume.js" defer></script>
 <script src="../start.js" defer></script>
@@ -615,6 +616,7 @@ header .sub{text-wrap:balance;}
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
       <p class="home-desc">不用設定，按下去就開始：題目由易到難，下一回接著上一回出。</p>
+      <p class="fav-tip noPrint" hidden style="font-size:14px;line-height:1.7;margin:0 0 12px">⭐ <b>新功能</b>：遇到不熟的題目，作答後按「☆ 考前再看」就能收藏。<br><a href="../review.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--link-crimson);font-weight:700">我的考前再看 →</a></p><script>if(window.SCFav)document.currentScript.previousElementSibling.hidden=false;</script>
       <div class="field" style="margin:0 0 12px;">
         <label id="topNLab">一回練幾題？</label>
         <div class="seg" role="radiogroup" aria-labelledby="topNLab">
@@ -855,7 +857,9 @@ header .sub{text-wrap:balance;}
       <div class="q-tag" id="qTag"></div>
       <div class="q-sentence" id="qSentence"></div>
       <div class="options" id="qOptions"></div>
+      <p class="noPrint" id="favHint" style="font-size:13px;margin:6px 0;opacity:.85" hidden>作答後可以按「☆ 考前再看」，收藏這一題。</p>
       <div class="explain" id="qExplain">
+        <div class="noPrint" id="qFav"></div>
         <div class="zh" id="explainZh"></div>
         <div id="explainGloss"></div>
         <div class="level-note" id="qLevelNote"><p class="ln-p" data-n="lv">＊未標示級別 [ ] 的有三類，<b>沒有級別不等於這個字很難</b>：<b>片語</b>（詞彙表只收錄單詞，不收錄片語，<code>on the whole</code>、<code>come across</code> 都在這一類）、<b>單字的變化形</b>（如 -ly 副詞、-ness 名詞，詞彙表因變化規則固定而不另外收錄，<code>faulty</code> 未收錄，但 <code>fault</code> 是第 2 級），以及<b>確實未收錄的字</b>。這三類都不是資料缺漏。</p><p class="ln-p" data-n="rate">＊83–90 年與 91、92 學年度學測補考未顯示答對率，是因為大考中心沒有公布這些場次的逐題答對率統計，不是資料缺漏。</p><p class="ln-p" data-n="coll">＊<b>不是每一題都有字詞搭配欄</b>：大考中心的考試說明把詞彙題的測驗目標寫成構詞、語意、字詞搭配三項，本題庫 500 題中 430 題附上這一欄，其餘 70 題的測驗重點落在前兩項，留白不是資料缺漏。</p></div>
@@ -1365,6 +1369,15 @@ function renderFamily(q, box){
   if(box.querySelector('.fam-item')) box.classList.add('show'); else box.textContent = '';
 }
 
+/* 考前再看：存題號和題目句子，考前再看頁的答案預設收合，回頭可以重做一次 */
+function favData(q){
+  return { id: q.id,
+    w: q.y + ' 年' + q.t + ' 第 ' + q.q + ' 題',
+    g: q.s.replace(/_{3,}/g, '______'),
+    a: '(' + q.a + ') ' + q.o[q.a],
+    n: [q.sz, q.collocation ? '字詞搭配：' + q.collocation : ''].filter(Boolean).join('　') };
+}
+
 function renderQuestion(){
   let q = byId(session.list[session.idx]);
   while(!q && session.idx < session.list.length){
@@ -1402,6 +1415,7 @@ function renderQuestion(){
   });
 
   document.getElementById('qExplain').classList.remove('show');
+  document.getElementById('favHint').hidden = !window.SCFav;
   ansBarAsk();
   document.getElementById('qAccTag').classList.remove('show','low');
   document.getElementById('qAccTag').innerHTML = '';
@@ -1464,6 +1478,13 @@ function selectAnswer(letter, q){
     const idx = wb.indexOf(q.id);
     if(idx > -1){ wb.splice(idx,1); setWrongBook(wb); }
   }
+
+  document.getElementById('favHint').hidden = true;
+  { const fb = document.getElementById('qFav'); fb.textContent = '';
+    if(window.SCFav){
+      fb.appendChild(SCFav.button('gsat-vocab', favData(q), true));
+      const sm = document.createElement('small'); sm.style.cssText = 'display:block;font-size:12px;opacity:.8;margin:0 0 8px;line-height:1.6'; sm.textContent = SCFav.note; fb.appendChild(sm);
+    } }
 
   // 名詞、動詞唸法不同的字（例：content、produce）分行列出，詞性縮寫和右邊的中文一致
   document.getElementById('explainZh').textContent = q.sz || '（無中譯）';
@@ -1714,8 +1735,27 @@ function finishQuiz(){
   } else {
     wrapWrong.innerHTML = '<div class="sec-title">這一回錯題</div>' + session.wrongIds.filter(id=>byId(id)).map(id=>{
       const q = byId(id);
-      return '<div class="wrong-list-item"><span>'+q.y+'年·第'+q.q+'題</span><span>答案 '+q.a+') '+q.o[q.a]+'</span></div>';
+      return '<div class="wrong-list-item"><span>'+q.y+'年'+(q.t==='學測'?'':' '+q.t)+'·第'+q.q+'題</span><span>答案 '+q.a+') '+q.o[q.a]+'</span></div>';
     }).join('');
+  }
+
+  if(window.SCFav){
+    const addFav = (row, q) => { const b = SCFav.button('gsat-vocab', favData(q)); b.style.cssText = 'display:block;margin:0 0 8px'; b.querySelector('button').style.margin = '0'; row.after(b); };
+    const wrong = session.wrongIds.map(byId).filter(Boolean);
+    wrapWrong.querySelectorAll('.wrong-list-item').forEach((row, i) => { if(wrong[i]) addFav(row, wrong[i]); });
+    const right = session.list.map(byId).filter((q, i) => q && session.results[i] === 'ok');
+    if(right.length){
+      const det = document.createElement('details'); det.className = 'noPrint';
+      det.innerHTML = '<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">答對的 ' + right.length + ' 題也可以收藏</summary>';
+      right.forEach(q => { const row = document.createElement('div'); row.className = 'wrong-list-item';
+        row.innerHTML = '<span>' + q.y + '年' + (q.t === '學測' ? '' : ' ' + q.t) + '·第' + q.q + '題</span><span>答案 ' + q.a + ') ' + q.o[q.a] + '</span>';
+        det.appendChild(row); addFav(row, q); });
+      wrapWrong.appendChild(det);
+    }
+    const head = document.createElement('div'); head.className = 'noPrint'; head.style.cssText = 'font-size:12.5px;line-height:1.7;margin:8px 0';
+    head.innerHTML = '不論對錯，考前想再看的題目，都可以按「☆ 考前再看」收藏。<br><a href="../review.html" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">我的考前再看 →</a>';
+    const sm = document.createElement('small'); sm.style.cssText = 'display:block;opacity:.8'; sm.textContent = SCFav.note; head.appendChild(sm);
+    wrapWrong.appendChild(head);
   }
 
   const nb = document.getElementById('nextRoundBtn'), rp = document.getElementById('resultProg');

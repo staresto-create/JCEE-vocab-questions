@@ -38,7 +38,7 @@
   var IKEY = 'fav-items-v1';
   var ERR = '目前無法儲存收藏（例如使用無痕模式），請改用一般視窗開啟。';
   // 大題逐題收藏：name 是分組標題，dir 是題庫網站相對於本站的位置
-  var QUIZ = {'gsat-cloze': {name: '學測克漏字', dir: '../grammar-cloze-test/'}};
+  var QUIZ = {'gsat-vocab': {name: '學測詞彙', dir: 'gsat/'}, 'gsat-cloze': {name: '學測克漏字', dir: '../grammar-cloze-test/'}};
   function known(x) { return x && (LISTS[x.p] || QUIZ[x.p] || handName(x.p) || examName(x.p)) && x.id && x.w; }
   function raw() { try { var a = JSON.parse(localStorage.getItem(IKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function items() { return raw().filter(known); }
@@ -71,7 +71,7 @@
     '.fav a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:inherit;text-underline-offset:3px}' +
     '.fav small{display:block;font-size:13px;opacity:.8;margin-top:4px}' +
     '.favlist .item{display:flex;gap:10px;align-items:flex-start;border:1px solid currentColor;border-radius:10px;padding:12px 14px;margin:0 0 12px}' +
-    '.favlist .item button{flex:none;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}.favlist .item .col{flex:1;min-width:0}.favlist .item a{display:block;min-height:44px;color:inherit;text-decoration:none}' +
+    '.favlist .item button{flex:none;min-width:44px;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}.favlist .item .col{flex:1;min-width:0}.favlist .item a{display:block;min-height:44px;color:inherit;text-decoration:none}' +
     '.favlist .item a b{display:block;font-size:1.15em;text-decoration:underline;text-underline-offset:3px}' +
     '.favlist .item.gone a{opacity:.45}' +
     '.favi{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 2px;padding:0 14px;font:inherit;font-size:14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer}' +
@@ -350,7 +350,7 @@
     var n = mine.length + it.length;
     document.getElementById('count').textContent =
       n ? '已收藏 ' + n + ' 項。按「移除」後，離開本頁前都可以復原。' : '還沒有收藏。從下面任何一頁開始，按「☆ 考前再看」，就會出現在這裡。';
-    var keys = Object.keys(LISTS);
+    var keys = Object.keys(LISTS).concat(Object.keys(QUIZ));
     it.forEach(function (x) { if (keys.indexOf(x.p) < 0) keys.push(x.p); });
     keys.forEach(function (pg) {
       var g = it.filter(function (x) { return x.p === pg; });
@@ -375,6 +375,13 @@
         var made = row(href, x.w, sub, null,
           function () { return find(items(), pg, x.id) > -1; },
           function () { var now = items(), i = find(now, pg, x.id); if (i > -1) now.splice(i, 1); else now.push(saved); return saveItems(now); });
+        if (pg === 'gsat-vocab' && sub.indexOf('@@') > -1) {
+          [].forEach.call(made.querySelectorAll('*'), function (node) {
+            if (node.children.length || node.textContent !== sub) return;
+            node.textContent = '';
+            sub.split(/@@(.+?)@@/).forEach(function (part, i) { node.appendChild(i % 2 ? el('u', '', part) : document.createTextNode(part)); });
+          });
+        }
         if (QUIZ[pg]) {
           made.firstChild.appendChild(el('em', '', '再做一次 →'));
           if (x.a) {
