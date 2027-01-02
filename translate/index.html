@@ -576,6 +576,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 .cc-note{font-size:12px;line-height:1.8;color:var(--ad-x8a8278-fg);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
 <script src="../progress.js"></script>
+<script src="https://staresto-create.github.io/JCEE-vocab-questions/fav.js?v=20270102g" data-quiz></script>
 <script src="aiprompt.js"></script>
 <script src="../resume.js" defer></script>
 <script src="../start.js" defer></script>
@@ -647,6 +648,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../howto.html">怎麼使用這個題庫</a><a href="../find.html">找功能</a><a href="map/">題目地圖</a><a href="structure.html">句子結構練習</a><a href="selfcheck.html">寫完自我檢查</a><a href="../sentence-patterns.html">句型對照</a><a href="../cards/zh-en.html">中譯英用字</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-range">選擇練習範圍</a><a href="#u-stats">全國成績</a><a href="#adapt">改編練習</a><a href="#u-mode">練習模式</a><a href="#u-skel">讀句子的第一步</a><a href="#u-ceec">官方在考什麼</a><a href="#u-how">怎麼下手</a></div></nav>
     <div data-start-here></div>
     <p class="home-desc print-note" style="margin:0 0 14px;font-size:14px;line-height:1.8;"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，會把這一回的中文題目印成一張考卷，每題下面留書寫的橫線，不含參考譯法和解析。手機和電腦都能印（也可以存成 PDF）。</p>
+    <div class="card noPrint" id="favTip" hidden style="line-height:1.7">⭐ <b>新功能</b>：遇到不熟的歷屆試題，按「對答案」後按「☆ 考前再看」就能收藏（改編練習除外）。<br><a href="../review.html">我的考前再看 →</a></div>
     <div class="card" id="u-range">
       <h2>選擇練習範圍</h2>
       <div style="font-size:12px;color:var(--ad-vmuted-fg);margin-bottom:10px;">點一下年度就能選取（可複選），再點一次取消</div>
@@ -868,6 +870,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
         <div class="label" id="revealLabel">參考譯法</div>
         <div class="en-model" id="enModel"></div>
         <div class="ans-source" id="ansSource"></div>
+        <div id="favSlot"></div>
         <div class="pat-line" id="patLine"></div>
         <div class="chunks-box" id="chunksBox">
           <div class="ck-label">分段給分</div>
@@ -1023,6 +1026,16 @@ function startFromHash(){
 }
 
 const ADAPT = "改編練習";
+/* 考前再看：只收歷屆試題，不收改編練習 */
+function favData(item){
+  const same = ALL_ITEMS.filter(it => it.yearLabel === item.yearLabel).sort((a, b) => Number(a.id) - Number(b.id));
+  return { id: String(item.id), w: item.year + ' 年' + item.yearLabel.replace(/^\d+\s*\(|\)$/g, '') + (same.length > 1 ? ' 第 ' + (same.indexOf(item) + 1) + ' 題' : ''), g: item.zh, a: item.en };
+}
+function mountFav(item){
+  const slot = document.getElementById("favSlot");
+  slot.textContent = "";
+  if(window.SCFav && SCFav.button && item.year !== ADAPT) slot.appendChild(SCFav.button("translate", favData(item)));
+}
 async function loadItems(){
   const res = await fetch("quiz_items.json");
   ALL_ITEMS = await res.json();
@@ -1035,6 +1048,7 @@ async function loadItems(){
   buildTopicGrid();
   buildStructGrid();
   buildPatGrid();
+  if(window.SCFav && SCFav.button) document.getElementById("favTip").hidden = false;
   scrMountStrip();
   renderProgress();
   startFromSetHash() || startFromHash() || startFromSheetHash();
@@ -1365,6 +1379,7 @@ const EX_SECTIONS = [
 document.getElementById("revealBtn").addEventListener("click", ()=>{
   const item = queue[qIndex];
   document.getElementById("enModel").textContent = item.en;
+  mountFav(item);
 
   const srcBox = document.getElementById("ansSource");
   if(item.answerSource){
