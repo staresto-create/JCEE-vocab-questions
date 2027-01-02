@@ -608,7 +608,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     /* 首頁「我要找」輸入列：送出後帶著輸入的字前往 find.html；沒輸入就直接到分類頁，不會停在原地 */
     (function(){var f=document.getElementById('fbForm'),b=document.getElementById('fbQ');if(!f||!b)return;var comp=false;b.addEventListener('compositionstart',function(){comp=true});b.addEventListener('compositionend',function(){setTimeout(function(){comp=false},40)});f.addEventListener('submit',function(e){e.preventDefault();if(comp||e.isComposing)return;var v=(b.value||'').trim().slice(0,60);location.href='find.html'+(v?'#q='+encodeURIComponent(v):'');});})();
     </script>
-    <a href="review.html" style="display:block;border:2px solid #AE3626;border-radius:12px;padding:12px 14px;margin:12px 0;color:inherit;text-align:center;text-decoration:none!important;line-height:1.6"><b style="display:block;font-size:17px">☆ 考前再看 →</b><span>不熟的收起來，考前只看這些</span></a><form class="wsearch admit" id="admitBox" role="search" autocomplete="off">
+    <a href="review.html" style="display:block;border:2px solid #AE3626;border-radius:12px;padding:12px 14px;margin:12px 0;color:inherit;text-align:center;text-decoration:none!important;line-height:1.6"><b style="display:block;font-size:17px">☆ 考前再看 →</b><span>收藏不熟的單字、片語與文法</span></a><form class="wsearch admit" id="admitBox" role="search" autocomplete="off">
       <label for="asq">想報考的校系，會不會參採英文？<span class="tag2">升學</span></label>
       <p class="wnote">申請入學沒設英文門檻的校系，分發入學仍可能參採學測英文。要考分科的人也要注意：分發採計的是學測英文的 60 級分。輸入學校或系名，兩種管道一起查。</p>
       <div class="wrow"><input id="asq" type="text" inputmode="text" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="例如：中興 財金、台大 外文" aria-label="輸入學校或系名"><button type="submit">查</button></div>
@@ -1545,6 +1545,10 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
     </div>
     <div class="rec-count" aria-live="polite"></div>
     <div class="rec-list">
+    <details class="rec-item" data-cat="word" data-kind="tool" data-d="2027-01-02" open>
+      <summary class="rec-sum"><span class="rec-emoji">⭐</span><span class="rec-main"><span class="rec-name">考前再看改版 <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">單字</span><span class="rec-kind k-tool">改版</span></span></span><span class="rec-side"><span class="rec-date">1/2</span><span class="rec-tog"></span></span></summary>
+      <div class="rec-body"><p>龍騰、三民課本的單字片語和《核心字彙》、《字識+》的單字都能收藏，期末考前只複習不熟的。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/review.html">考前再看</a> →</p></div>
+    </details>
     <details class="rec-item" data-cat="word" data-kind="tool" data-d="2027-01-02" open>
       <summary class="rec-sum"><span class="rec-emoji">🎭</span><span class="rec-main"><span class="rec-name">單字角色卡 <span class="newdot">NEW</span></span><span class="rec-chips"><span class="rec-cat">單字</span><span class="rec-kind k-tool">新工具</span></span></span><span class="rec-side"><span class="rec-date">1/2</span><span class="rec-tog"></span></span></summary>
       <div class="rec-body"><p>單字角色卡改版：增加到 60 個字，包括 right、last、kind、subject 等，用角色和插圖記一字多義。</p><p class="rec-links"><a href="https://staresto-create.github.io/JCEE-vocab-questions/cards/roles.html">單字角色卡</a> →</p></div>
