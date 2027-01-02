@@ -38,7 +38,7 @@
   var IKEY = 'fav-items-v1';
   var ERR = '目前無法儲存收藏（例如使用無痕模式），請改用一般視窗開啟。';
   // 大題逐題收藏：name 是分組標題，dir 是題庫網站相對於本站的位置
-  var QUIZ = {'gsat-vocab': {name: '學測詞彙', dir: 'gsat/'}, 'gsat-cloze': {name: '學測克漏字', dir: '../grammar-cloze-test/'}, 'reading': {name: '閱讀測驗', dir: '../reading-comprehension/'}, 'passage': {name: '文意選填', dir: '../passage-completion/'}, 'discourse': {name: '篇章結構', dir: '../discourse-structure/'}};
+  var QUIZ = {'gsat-vocab': {name: '學測詞彙', dir: 'gsat/'}, 'gsat-cloze': {name: '學測克漏字', dir: '../grammar-cloze-test/'}, 'reading': {name: '閱讀測驗', dir: '../reading-comprehension/'}, 'passage': {name: '文意選填', dir: '../passage-completion/'}, 'discourse': {name: '篇章結構', dir: '../discourse-structure/'}, 'mixed': {name: '混合題', dir: '../mixed-format/'}};
   function known(x) { return x && (LISTS[x.p] || QUIZ[x.p] || handName(x.p) || examName(x.p)) && x.id && x.w; }
   function raw() { try { var a = JSON.parse(localStorage.getItem(IKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function items() { return raw().filter(known); }
