@@ -27,7 +27,7 @@
     ['transitions','轉折詞','前後句是相反、因果還是舉例'],
     ['sentence-patterns','句型對照','課本句型與歷屆中譯英的對照']
   ];
-  var LISTS = {'phrasal-verbs':'片語動詞','fixed-phrases':'固定用語與插入語','verb-prep':'動詞＋介系詞','adjective-prep':'形容詞／過去分詞＋介系詞','class/handout/l7-school':'龍騰 B3 L7 課文講義','b3-l7-l9-list':'龍騰 B3 L7–L9 與《核心字彙》U17–U20'};
+  var LISTS = {'core-vocab-3':'《核心字彙》第 3 冊','core-vocab-4':'《核心字彙》第 4 冊','core-vocab-5':'《核心字彙》第 5 冊','core-vocab-6':'《核心字彙》第 6 冊','zishi-34':'《字識+》Levels 3&4','zishi-5':'《字識+》Level 5','textbook-list':'課本單字片語','phrasal-verbs':'片語動詞','fixed-phrases':'固定用語與插入語','verb-prep':'動詞＋介系詞','adjective-prep':'形容詞／過去分詞＋介系詞','class/handout/l7-school':'龍騰 B3 L7 課文講義','b3-l7-l9-list':'龍騰 B3 L7–L9 與《核心字彙》U17–U20'};
   function examNo(p) { var m = /^exam\/zz_exam([123])_v\d+$/.exec(p); return m ? m[1] : ''; }
   function examName(p) { var n = examNo(p); return n ? ['第一次段考', '第二次段考', '期末考'][n - 1] + '單字片語表' : ''; }
   var SKEY = 'fav-school-v1';
@@ -137,11 +137,11 @@
           b = el('button', 'favi'); b.type = 'button';
           b.addEventListener('click', function () {
             var a = items(), i = find(a, lp, li.id);
-            if (i > -1) a.splice(i, 1); else a.push({ p: lp, id: li.id, w: w.textContent, g: g.textContent });
+            if (i > -1) a.splice(i, 1); else a.push({ p: lp, id: li.id, w: w.textContent, g: g.textContent, r: li.getAttribute('data-r') || '' });
             if (!saveItems(a)) { alert(ERR); return; }
             paintItem(b); paint();
           });
-          li.insertBefore(b, g.nextSibling);
+          li.insertBefore(b, (li.querySelector('.d') || g).nextSibling);
         }
         paintItem(b);
       });
@@ -149,6 +149,47 @@
     new MutationObserver(decorate).observe(body, { childList: true });
     decorate();
     addEventListener('pageshow', decorate);
+  }
+
+  // 單字書頁（核心字彙、字識+）：每個字右邊一顆 ☆
+  function wordsPage() {
+    var pg = me.getAttribute('data-words');
+    var css = el('style');
+    css.textContent = '.un-sec li.w{position:relative}.un-sec li.w>details>summary{padding-right:50px;min-height:44px}' +
+      '.un-sec li.w>.favi{position:absolute;top:2px;right:0;width:44px;height:44px;min-height:44px;margin:0;padding:0;justify-content:center;font-size:20px;border:0}';
+    document.head.appendChild(css);
+    var d = box(false, '只存在這支手機（或這台電腦），換手機看不到。');
+    d.classList.add('top');
+    d.insertBefore(el('strong', '', '不熟的字，按右邊的「☆」，考前只複習這幾個。'), d.firstChild);
+    var ov = document.querySelector('.card.ov');
+    ov.parentNode.insertBefore(d, ov);
+    var all = [];
+    function info(li) {
+      var w = li.querySelector('.wcol').textContent.trim(), u = li.closest('.un-sec').getAttribute('data-u');
+      var g = li.querySelector('.gl').cloneNode(true);
+      Array.prototype.forEach.call(g.querySelectorAll('.fq'), function (e) { e.remove(); });
+      return { p: pg, id: u + '|' + w.toLowerCase(), w: w, g: g.textContent.trim(), r: u };
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.un-sec li.w'), function (li) {
+      var b = el('button', 'favi'), x = info(li); b.type = 'button';
+      b.setAttribute('aria-label', '考前再看 ' + x.w);
+      b.addEventListener('click', function () {
+        var a = items(), i = find(a, pg, x.id);
+        if (i > -1) a.splice(i, 1); else a.push(info(li));
+        if (!saveItems(a)) { alert(ERR); return; }
+        mark(); paint();
+      });
+      li.appendChild(b); all.push([b, x.id]);
+    });
+    function mark() {
+      var a = items();
+      all.forEach(function (p) {
+        var on = find(a, pg, p[1]) > -1;
+        p[0].setAttribute('aria-pressed', on ? 'true' : 'false');
+        p[0].textContent = on ? '★' : '☆';
+      });
+    }
+    mark(); addEventListener('pageshow', mark);
   }
 
   function handPage() {
@@ -227,7 +268,8 @@
     try { localStorage.setItem(SKEY, '1'); } catch (e) {}
   }
 
-  if (exam) examPage();
+  if (me.hasAttribute('data-words')) wordsPage();
+  else if (exam) examPage();
   else if (hand) handPage();
   else if (lp) listPage();
   else if (id) {
@@ -276,6 +318,11 @@
       g.forEach(function (x) {
         var saved = x;
         var href = ROOT + pg + '.html#' + encodeURIComponent(x.id), sub = x.g;
+        if (pg === 'textbook-list' && x.r) sub += '（' + x.r + '）';
+        if (/^(core-vocab-|zishi-)/.test(pg)) {
+          href = ROOT + pg + '.html#u' + x.r + '&w=' + encodeURIComponent(x.w.toLowerCase());
+          sub += (pg.indexOf('zishi') === 0 ? '（單元 ' : '（Unit ') + x.r + '）';
+        }
         if (examNo(pg)) {
           href = ROOT + 'class/index.html#e=' + examNo(pg) + '&v=list&r=' + encodeURIComponent(x.r || '') + '&w=' + encodeURIComponent(x.w);
           if (x.r) sub += '（' + String(x.r.split('|')[1] || x.r).replace('★', '') + '）';
