@@ -301,7 +301,7 @@ function bindQuit(){on($('.quit'),function(){home();top();focusOn('h2')})}
 function show(){
   hush(); at=Date.now();
   var q=set[i];
-  var h=quitBtn()+'<p class="prog">第 '+(i+1)+' 題，共 '+set.length+' 題（本站自編句子）</p><p class="sent">'+q.s.replace(/\[/g,'<u>').replace(/\]/g,'</u>')+'</p>';
+  var h=quitBtn()+'<p class="prog">第 '+(i+1)+' 題，共 '+set.length+' 題（本題庫自編句子）</p><p class="sent">'+q.s.replace(/\[/g,'<u>').replace(/\]/g,'</u>')+'</p>';
   h+='<button type="button" class="spk spk2" data-w="'+q.s.replace(/[\[\]]/g,'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="聽句子" title="聽句子">🔊 聽句子</button>';
   h+='<p class="q">畫底線的部分是什麼意思？</p>';
   shuf([0,1,2]).forEach(function(n){h+='<button type="button" class="opt" data-n="'+n+'">'+q.o[n]+'</button>'});

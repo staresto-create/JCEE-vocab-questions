@@ -877,7 +877,7 @@ const LS_HISTORY = 'gswVocabHistory';
 
 const SITE_TAG = 'zhikao';
 const isMyId = id => /^ZK\d/.test(String(id));
-/* 學測與指考共用同一個儲存鍵，所以只讀寫本站題號，另一站的紀錄原樣保留 */
+/* 學測與指考共用同一個儲存鍵，所以只讀寫本題庫題號，另一站的紀錄原樣保留 */
 function readAllWrong(){ try{ const a = JSON.parse(localStorage.getItem(LS_WRONG)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function getWrongBook(){ return readAllWrong().filter(isMyId); }
 function setWrongBook(arr){ try{ const others = readAllWrong().filter(id=>!isMyId(id)); localStorage.setItem(LS_WRONG, JSON.stringify(others.concat((arr||[]).filter(isMyId)))); }catch(e){} }
@@ -1610,7 +1610,7 @@ function startFromHash(){
 
 /* 接續上次（2026-10-23）：記下這一題，供各站首頁與總站的「接續上次」使用。
    只存在這台裝置的這個瀏覽器；共用模組讀不到時，下面每一處都安靜略過，不影響作答。
-   連結沿用本站原有的 #q-<題目編號> 形式。 */
+   連結沿用本題庫原有的 #q-<題目編號> 形式。 */
 function scr(f){
   try{
     if(window.SCResume) f(window.SCResume);

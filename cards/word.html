@@ -376,7 +376,7 @@ function footprint(key,typed,e,parts){
   if(parts.conf)it.push(['fp-conf','易混淆字組']);
   if(parts.root)it.push(['fp-root','字根與字首字尾']);
   if(!it.length)return '';
-  return '<div class="fp" id="fp"><p class="fpt">這個字在站上有 '+it.length+' 處資料</p><p class="fps">點一項，就跳到下面那一區。</p><div class="fpl">'+
+  return '<div class="fp" id="fp"><p class="fpt">這個字在本題庫有 '+it.length+' 處資料</p><p class="fps">點一項，就跳到下面那一區。</p><div class="fpl">'+
     it.map(function(x){return '<button type="button" data-fp="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div></div>';
 }
 

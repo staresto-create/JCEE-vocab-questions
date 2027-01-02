@@ -533,7 +533,7 @@ function doPrint(){
   var v=radio('prVer'),blank=v!=='full',d=new Date();
   var name={full:'完整版',zh:'中文留白',en:'英文留白'}[v],ansOn=blank&&$('prAns').checked;
   var h='<div class="ph"><h1>我的單字本</h1><p>'+name+'　共 '+rows.length+' 個單字'+($('prNoFirm').checked?'（只印還沒背熟的）':'')+(radio('prRng')==='part'?'（第 '+pr.r.a+' 到第 '+pr.r.b+' 個）':'')+'　'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 列印</p>'+
-    '<p>'+(v==='full'?'會了的單字，在「會了」欄的方框打勾。':(v==='zh'?'在「中文意思」欄寫出意思':'在「單字」欄寫出單字，中文意思可能不只對應一個單字')+(ansOn?'，寫完對照最後的解答頁':'，寫完回到網站上的單字本對照')+'；會了的單字，在「會了」欄打勾。')+'</p>'+(v==='en'&&rows.length<pr.r.b-pr.r.a+1?'<p>沒有中文意思的單字沒有印，所以編號會跳號。</p>':'')+
+    '<p>'+(v==='full'?'會了的單字，在「會了」欄的方框打勾。':(v==='zh'?'在「中文意思」欄寫出意思':'在「單字」欄寫出單字，中文意思可能不只對應一個單字')+(ansOn?'，寫完對照最後的解答頁':'，寫完回到本題庫的單字本對照')+'；會了的單字，在「會了」欄打勾。')+'</p>'+(v==='en'&&rows.length<pr.r.b-pr.r.a+1?'<p>沒有中文意思的單字沒有印，所以編號會跳號。</p>':'')+
     '<p class="nm"><span>姓名：＿＿＿＿＿＿＿＿＿＿</span><span class="lic">高中英文題庫　staresto-create.github.io/JCEE-vocab-questions　免費資源，請勿販售</span></p></div>';
   h+='<table><colgroup><col style="width:10mm"><col style="width:66mm"><col><col style="width:20mm"><col style="width:11mm"></colgroup>'+
      '<thead><tr><th class="no" style="text-align:right">編號</th><th>單字</th><th>中文意思</th><th>級別</th><th class="ck">會了</th></tr></thead><tbody>';

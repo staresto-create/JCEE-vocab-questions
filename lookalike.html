@@ -190,7 +190,7 @@ function render(){
   else if(!L.length){
     var ws=words(q),sg=[];
     if(/^[a-z ]+$/.test(q))Object.keys(byWord).map(function(w){return[dist(ws[0],w),w]}).filter(function(a){return a[0]<=2}).sort(function(a,b){return a[0]-b[0]}).slice(0,3).forEach(function(a){sg.push('<button type="button" class="chip" data-q="'+a[1]+'">'+a[1]+'</button>')});
-    h='<p>這裡沒有收這個字。</p>'+(sg.length?'<p>你是不是要找：</p><div class="chips">'+sg.join('')+'</div>':'')+(/^[a-z-]+$/.test(ws[0]||'')?'<p>'+ext(SITE+'cards/word.html#w='+encodeURIComponent(ws[0]),'到站上查 '+esc(ws[0])+' →')+'</p>':'');
+    h='<p>這裡沒有收這個字。</p>'+(sg.length?'<p>你是不是要找：</p><div class="chips">'+sg.join('')+'</div>':'')+(/^[a-z-]+$/.test(ws[0]||'')?'<p>'+ext(SITE+'cards/word.html#w='+encodeURIComponent(ws[0]),'到本題庫查 '+esc(ws[0])+' →')+'</p>':'');
   }
   $('list').innerHTML=h;
 }
