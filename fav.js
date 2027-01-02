@@ -1,4 +1,4 @@
-/* 考前再看：收藏文法單元與用法頁 */
+/* 考前再看：收藏文法單元、用法頁、單字片語與題目 */
 (function () {
   'use strict';
   var KEY = 'fav-pages-v1';
@@ -37,7 +37,9 @@
   }
   var IKEY = 'fav-items-v1';
   var ERR = '目前無法儲存收藏（例如使用無痕模式），請改用一般視窗開啟。';
-  function known(x) { return x && (LISTS[x.p] || handName(x.p) || examName(x.p)) && x.id && x.w; }
+  // 大題逐題收藏：name 是分組標題，dir 是題庫網站相對於本站的位置
+  var QUIZ = {'gsat-cloze': {name: '學測克漏字', dir: '../grammar-cloze-test/'}};
+  function known(x) { return x && (LISTS[x.p] || QUIZ[x.p] || handName(x.p) || examName(x.p)) && x.id && x.w; }
   function raw() { try { var a = JSON.parse(localStorage.getItem(IKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function items() { return raw().filter(known); }
   // 存檔時保留目前版本不認得的舊收藏，避免改版後被清掉
@@ -69,14 +71,18 @@
     '.fav a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:inherit;text-underline-offset:3px}' +
     '.fav small{display:block;font-size:13px;opacity:.8;margin-top:4px}' +
     '.favlist .item{display:flex;gap:10px;align-items:flex-start;border:1px solid currentColor;border-radius:10px;padding:12px 14px;margin:0 0 12px}' +
-    '.favlist .item button{flex:none;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}.favlist .item a{flex:1;display:block;min-height:44px;color:inherit;text-decoration:none}' +
+    '.favlist .item button{flex:none;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}.favlist .item .col{flex:1;min-width:0}.favlist .item a{display:block;min-height:44px;color:inherit;text-decoration:none}' +
     '.favlist .item a b{display:block;font-size:1.15em;text-decoration:underline;text-underline-offset:3px}' +
     '.favlist .item.gone a{opacity:.45}' +
     '.favi{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 2px;padding:0 14px;font:inherit;font-size:14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer}' +
     '.favi[aria-pressed="true"]{background:#AE3626;border-color:#AE3626;color:#fff;font-weight:700}' +
     '.fav.top{border:2px solid #AE3626}.fav.top strong{display:block;font-size:16px;margin-bottom:4px}' +
+    '.favlist details{margin-top:4px}.favlist summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:700}.favlist summary::-webkit-details-marker{display:none}' +
+    '.favlist summary::after{content:"＋ 展開";border:1px solid currentColor;border-radius:999px;padding:0 10px;font-weight:400;font-size:12.5px}.favlist details[open] summary::after{content:"－ 收合"}.favlist details p{margin:4px 0}.favlist details .ans{font-weight:700}' +
+    '.favq .favi{margin:2px 0}.favlist .item a em{display:block;font-style:normal;font-weight:700;color:#AE3626;margin-top:6px}@media (prefers-color-scheme:dark){.favlist .item a em{color:#F0A79B}}' +
+    '.favq{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}.favq a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:inherit;text-underline-offset:3px}' +
     '.favlist h3{font-size:1em;margin:18px 0 8px}' +
-    '@media print{.fav,.favi{display:none!important}}';
+    '@media print{.fav,.favi,.favq,#qfav,.favlist details{display:none!important}}';
   document.head.appendChild(st);
 
   var id = me.getAttribute('data-page');
@@ -122,6 +128,39 @@
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? '★ 已收藏' : '☆ 考前再看';
   }
+  // 題目頁：由頁面呼叫 SCFav.button()，取得一顆收藏按鈕
+  function quizPage() {
+    var btns = [];
+    function mark(b) {
+      var on = find(items(), b.pg, b.id) > -1;
+      b.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.btn.textContent = on ? '★ 已收藏' : '☆ 考前再看';
+      if (b.link) b.link.textContent = '我的考前再看（' + total() + '）→';
+    }
+    function markAll() {
+      btns = btns.filter(function (b) { return b.btn.isConnected; });
+      btns.forEach(mark);
+    }
+    window.SCFav = {
+      note: NOTE,
+      button: function (pg, x, withLink) {
+        var d = el('span', 'favq'), b = { pg: pg, id: x.id, btn: el('button', 'favi') };
+        b.btn.type = 'button';
+        b.btn.addEventListener('click', function () {
+          var a = items(), i = find(a, pg, x.id);
+          if (i > -1) a.splice(i, 1); else a.push({ p: pg, id: x.id, w: x.w, g: x.g, a: x.a || '', n: x.n || '', r: '' });
+          if (!saveItems(a)) { alert(ERR); return; }
+          markAll();
+        });
+        d.appendChild(b.btn);
+        if (withLink) { b.link = el('a'); b.link.href = ROOT + 'review.html'; d.appendChild(b.link); }
+        btns.push(b); mark(b);
+        return d;
+      }
+    };
+    addEventListener('pageshow', markAll);
+  }
+
   function listPage() {
     var body = document.getElementById('body'), h1 = document.querySelector('h1');
     var d = box(false), o = boxes[boxes.length - 1];
@@ -269,7 +308,8 @@
     try { localStorage.setItem(SKEY, '1'); } catch (e) {}
   }
 
-  if (me.hasAttribute('data-words')) wordsPage();
+  if (me.hasAttribute('data-quiz')) quizPage();
+  else if (me.hasAttribute('data-words')) wordsPage();
   else if (exam) examPage();
   else if (hand) handPage();
   else if (lp) listPage();
@@ -295,7 +335,8 @@
       btn.textContent = gone ? '復原' : '移除';
       count();
     });
-    item.appendChild(link); item.appendChild(btn); list.appendChild(item);
+    var col = el('div', 'col'); col.appendChild(link); item.appendChild(col); item.appendChild(btn); list.appendChild(item);
+    return col;
   }
   function count() {
     var n = total();
@@ -315,10 +356,13 @@
       var g = it.filter(function (x) { return x.p === pg; });
       if (pg.indexOf('class/') === 0) g.sort(function (x, y) { return x.id.replace(/\D/g, '') - y.id.replace(/\D/g, ''); });
       if (!g.length) return;
-      list.appendChild(el('h3', '', (LISTS[pg] || handName(pg) || examName(pg)) + '（' + g.length + '）'));
+      // 題目：年度由新到舊，同年依題號
+      if (QUIZ[pg]) g.sort(function (x, y) { return (parseInt(y.w, 10) || 0) - (parseInt(x.w, 10) || 0) || x.id.localeCompare(y.id, undefined, { numeric: true }); });
+      list.appendChild(el('h3', '', (LISTS[pg] || (QUIZ[pg] && QUIZ[pg].name) || handName(pg) || examName(pg)) + '（' + g.length + '）'));
       g.forEach(function (x) {
         var saved = x;
         var href = ROOT + pg + '.html#' + encodeURIComponent(x.id), sub = x.g;
+        if (QUIZ[pg]) href = ROOT + QUIZ[pg].dir + 'index.html#q-' + encodeURIComponent(x.id);
         if (pg === 'textbook-list' && x.r) sub += '（' + x.r + '）';
         if (/^(core-vocab-|zishi-)/.test(pg)) {
           href = ROOT + pg + '.html#u' + x.r + '&w=' + encodeURIComponent(x.w.toLowerCase());
@@ -328,9 +372,17 @@
           href = ROOT + 'class/index.html#e=' + examNo(pg) + '&v=list&r=' + encodeURIComponent(x.r || '') + '&w=' + encodeURIComponent(x.w);
           if (x.r) sub += '（' + String(x.r.split('|')[1] || x.r).replace('★', '') + '）';
         }
-        row(href, x.w, sub, null,
+        var made = row(href, x.w, sub, null,
           function () { return find(items(), pg, x.id) > -1; },
           function () { var now = items(), i = find(now, pg, x.id); if (i > -1) now.splice(i, 1); else now.push(saved); return saveItems(now); });
+        if (QUIZ[pg]) {
+          made.firstChild.appendChild(el('em', '', '再做一次 →'));
+          if (x.a) {
+            var det = el('details'); det.appendChild(el('summary', '', '看答案'));
+            det.appendChild(el('p', 'ans', '答案：' + x.a)); if (x.n) det.appendChild(el('p', '', x.n));
+            made.appendChild(det);
+          }
+        }
       });
     });
     if (mine.length) list.appendChild(el('h3', '', '文法單元與用法頁（' + mine.length + '）'));
